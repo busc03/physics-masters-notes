@@ -1,8 +1,8 @@
 # Appunti della magistrale in Fisica
 
-Dispense dei corsi della laurea magistrale in Fisica (Università di Torino), con sorgente LaTeX e PDF compilato.
+Dispense dei corsi della laurea magistrale in fisica teorica (Università di Torino), con sorgente LaTeX e PDF compilato.
 
-Sono appunti presi in classe e rielaborati con l'aiuto dell'AI, a partire anche dalle trascrizioni audio delle lezioni. Perdonatemi lo slop che a volte troverete: è proprio per questo che condivido anche i file `.tex`, così potete correggerli e migliorarli.
+Sono appunti presi in classe e rielaborati con l'aiuto dell'AI, a partire anche dalle trascrizioni audio delle lezioni. Perdonate lo slop che a volte troverete: è proprio per questo che condivido anche i file `.tex`, così potete correggerli e migliorarli.
 
 Siete liberi di farne quello che volete. Vi chiedo solo, gentilmente, di non togliere il mio nome e di aggiungere una nota in cui esplicitate il vostro contributo. Grazie!
 
