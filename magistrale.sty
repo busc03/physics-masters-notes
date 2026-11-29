@@ -1,0 +1,162 @@
+\NeedsTeXFormat{LaTeX2e}
+% Stile condiviso incluso dai sorgenti LaTeX del progetto.
+\PassOptionsToPackage{hypertexnames=false}{hyperref}
+
+\RequirePackage{iftex}
+\ifXeTeX\else
+  \PackageError{magistrale}{Questo stile richiede XeLaTeX}{Compilare il documento con XeLaTeX.}
+\fi
+
+\RequirePackage{geometry}
+\geometry{
+  a4paper,
+  inner=2.50cm,
+  outer=2.50cm,
+  top=2.15cm,
+  bottom=2.35cm,
+  headheight=15pt
+}
+\RequirePackage{fontspec}
+\setmainfont[
+  Path=/usr/local/texlive/2023/texmf-dist/fonts/opentype/public/tex-gyre/,
+  UprightFont=texgyrepagella-regular.otf,
+  BoldFont=texgyrepagella-bold.otf,
+  ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf
+]{TeX Gyre Pagella}
+\setsansfont[
+  Path=/usr/local/texlive/2023/texmf-dist/fonts/opentype/public/tex-gyre/,
+  UprightFont=texgyreheros-regular.otf,
+  BoldFont=texgyreheros-bold.otf,
+  ItalicFont=texgyreheros-italic.otf,
+  BoldItalicFont=texgyreheros-bolditalic.otf,
+  Scale=0.94
+]{TeX Gyre Heros}
+\RequirePackage[english,italian]{babel}
+\RequirePackage{microtype}
+\RequirePackage{mathtools,amssymb,physics}
+% Identity 1: amssymb has no blackboard-bold digits, so \mathbb{1} prints garbage.
+% With dsfont it becomes the double-struck 1; without it, falls back to \mathbb{I}.
+\IfFileExists{dsfont.sty}{\RequirePackage{dsfont}\newcommand{\magistraleone}{\mathds{1}}}{\newcommand{\magistraleone}{\mathbb{I}}}
+\let\magistraleoldmathbb\mathbb
+\renewcommand{\mathbb}[1]{\ifx1#1\magistraleone\else\magistraleoldmathbb{#1}\fi}
+\RequirePackage{cancel}
+% Slash di Feynman (\slashed{p}); se il pacchetto manca, ripiego su \not.
+\IfFileExists{slashed.sty}{\RequirePackage{slashed}}{\providecommand{\slashed}[1]{\not{#1}}}
+% Numerazione automatica capitolo.equazione, anche dopo inserimenti intermedi.
+\numberwithin{equation}{chapter}
+\RequirePackage{booktabs,longtable,array,tabularx}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings,decorations.pathmorphing,positioning,shapes.geometric}
+\RequirePackage[compat=1.1.0]{tikz-feynman}
+% I diagrammi sono posizionati manualmente: il motore del progetto è XeLaTeX,
+% quindi non viene usato il layout automatico di LuaTeX.
+\tikzfeynmanset{warn luatex=false}
+\pgfkeys{
+  /graph drawing/node distance/.code={},
+  /graph drawing/level distance/.code={},
+  /graph drawing/sibling distance/.code={}
+}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+\RequirePackage{hyperref}
+\RequirePackage{bookmark}
+
+% Verde salvia scuro: mantiene leggibili titoli, collegamenti e numeri colorati.
+\definecolor{accent}{HTML}{60745B}
+\definecolor{deeppurple}{HTML}{665176}
+\definecolor{softpurple}{HTML}{F3EBF5}
+\definecolor{claimgreen}{HTML}{209653}
+\definecolor{softgreen}{HTML}{EFF7F1}
+\definecolor{proofbrown}{HTML}{713800}
+\definecolor{softamber}{HTML}{FFF6E8}
+\definecolor{softgray}{HTML}{F5F5F5}
+\definecolor{tocblue}{HTML}{245B8A}
+
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newcommand{\particlestableofcontents}{%
+  \hypersetup{linkcolor=tocblue}%
+  \tableofcontents
+  \hypersetup{linkcolor=accent}%
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.38em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.15}
+\setlist{itemsep=0.18em,topsep=0.3em,leftmargin=1.65em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\prismcoursename}{Dispense universitarie}
+\newcommand{\setcoursename}[1]{\renewcommand{\prismcoursename}{#1}}
+\titleformat{\chapter}[display]
+  {\sffamily\huge\bfseries\color{accent}}{}{0pt}{}
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{accent}}
+  {\textcolor{accent}{\thesection}}{0.6em}{}
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{accent}}
+  {\textcolor{accent}{\thesubsection}}{0.55em}{}
+\titleformat{\subsubsection}
+  {\sffamily\normalsize\bfseries\color{accent}}
+  {\textcolor{accent}{\thesubsubsection}}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{0.2em}{1.1em}
+\titlespacing*{\section}{0pt}{1.5em}{0.55em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.4em}
+
+% Coordina il colore dei numeri delle equazioni con titoli e riferimenti.
+\makeatletter
+\renewcommand{\tagform@}[1]{%
+  \maketag@@@{\color{accent}(\ignorespaces#1\unskip\@@italiccorr)}%
+}
+\makeatother
+
+\newtcolorbox{notebox}[1][]{
+  enhanced,breakable,colback=softpurple,colframe=black,
+  boxrule=0.9pt,arc=4pt,title={#1},colbacktitle=deeppurple,coltitle=white,
+  fonttitle=\sffamily\bfseries,drop shadow southeast,top=0.7em,bottom=0.7em}
+\newtcolorbox{remarkbox}[1][]{
+  enhanced,breakable,colback=softpurple,colframe=black,
+  boxrule=0.9pt,arc=4pt,title={#1},colbacktitle=deeppurple,coltitle=white,
+  fonttitle=\sffamily\bfseries,drop shadow southeast,top=0.7em,bottom=0.7em}
+\newtcolorbox{definitionbox}[1][]{
+  enhanced,breakable,colback=softgreen,colframe=softgreen,
+  borderline west={1.7pt}{0pt}{claimgreen},boxrule=0pt,sharp corners,
+  title={#1},colbacktitle=softgreen,coltitle=claimgreen,
+  fonttitle=\sffamily\bfseries,top=0.6em,bottom=0.6em}
+\newtcolorbox{examplebox}[1][]{
+  enhanced,breakable,colback=softamber,colframe=softamber,
+  borderline west={1.7pt}{0pt}{proofbrown},boxrule=0pt,sharp corners,
+  title={#1},colbacktitle=softamber,coltitle=proofbrown,
+  fonttitle=\sffamily\bfseries,top=0.6em,bottom=0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\prismcoursename}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\sffamily\small\bfseries\prismcoursename}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}}
+
+% Appendici: una pagina bianca dopo la fine del corso, poi la numerazione
+% delle pagine riparte da 1 (gli ancoraggi restano unici grazie a hypertexnames=false).
+\makeatletter
+\let\magistrale@appendix\appendix
+\renewcommand{\appendix}{%
+  \clearpage
+  \thispagestyle{empty}\null
+  \clearpage
+  \pagenumbering{arabic}%
+  \magistrale@appendix}
+\makeatother
