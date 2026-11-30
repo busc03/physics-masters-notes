@@ -14281,6 +14281,941 @@ ce ne saremmo accorti. Infine è sostanzialmente non collisionale: non
 diffonde nemmeno, gravita soltanto. Dal punto di vista gravitazionale,
 quindi, si comporta come i barioni.
 
+\section{La crescita delle perturbazioni di materia oscura}
+\label{sec:crescita-materia-oscura}
+
+\subsection{L'equazione senza pressione}
+
+Riprendiamo l'equazione \eqref{eq:contrasto-fourier} per un modo di
+Fourier del contrasto di densità e applichiamola alla materia oscura.
+Dal punto di vista che ci interessa la materia oscura si descrive come
+una componente non relativistica, fredda e non collisionale
+(sezione~\ref{sec:materia-oscura}): la sua pressione è trascurabile, e
+quindi anche la sua velocità del suono, \(c_{\mathrm s}\simeq0\). Nella
+pulsazione \(\omega_k^2\) resta solo il termine gravitazionale, e
+l'equazione diventa
+\begin{equation}
+ \ddot\delta+2H\dot\delta-4\pi G\bar\rho\,\delta=0 .
+ \label{eq:crescita-senza-pressione}
+\end{equation}
+Senza il termine di pressione il numero d'onda non compare più: tutti i
+modi evolvono allo stesso modo, e per semplicità scriviamo \(\delta\)
+al posto di \(\delta_{\boldsymbol k}\).
+
+Ora studiamo l'equazione per bene. La dipendenza dal tempo non sta solo
+in \(\delta\), ma anche nei coefficienti, in particolare in \(H\) e in
+\(\bar\rho\). Sappiamo però come evolvono. Il tasso di espansione è
+dominato, epoca per epoca, da una sola componente, e in ogni epoca il
+fattore di scala segue una legge semplice
+(sezione~\ref{sec:universi-una-componente}). Ha quindi senso studiare
+\eqref{eq:crescita-senza-pressione} separatamente nelle diverse epoche,
+in ordine cronologico. Fra un'epoca e l'altra la soluzione sarà
+un'interpolazione dei casi limite.
+
+\subsection{L'epoca della radiazione}
+
+Nell'epoca della radiazione il tasso di espansione è dato quasi
+soltanto dalla componente relativistica. Per la prima equazione di
+\eqref{eq:friedmann-specie},
+\[
+ H^2\simeq\frac{8\pi G}{3c^2}\,\bar\varepsilon_{\mathrm r} .
+\]
+Il termine gravitazionale di \eqref{eq:crescita-senza-pressione}
+contiene invece la densità della materia. Confrontiamolo con \(H^2\),
+usando \(\bar\varepsilon_{\mathrm m}=\bar\rho c^2\):
+\[
+ \frac{4\pi G\bar\rho}{H^2}
+ \simeq\frac{4\pi G\,\bar\varepsilon_{\mathrm m}/c^2}
+ {8\pi G\,\bar\varepsilon_{\mathrm r}/(3c^2)}
+ =\frac32\,\frac{\bar\varepsilon_{\mathrm m}}{\bar\varepsilon_{\mathrm r}}\ll1 .
+\]
+Per definizione di epoca della radiazione il rapporto è piccolo, e il
+termine con la densità della materia si trascura rispetto a quello con
+\(H\). Resta
+\begin{equation}
+ \ddot\delta+2H\dot\delta\simeq0 .
+ \label{eq:crescita-smorzamento}
+\end{equation}
+
+Questa equazione si risolve riscrivendola in modo opportuno. Deriviamo
+rispetto al tempo il prodotto \(a^2\dot\delta\):
+\[
+ \frac{\mathrm d}{\mathrm dt}\left(a^2\dot\delta\right)
+ =2a\dot a\,\dot\delta+a^2\ddot\delta
+ =a^2\left(\ddot\delta+2\,\frac{\dot a}a\,\dot\delta\right)
+ =a^2\left(\ddot\delta+2H\dot\delta\right) .
+\]
+L'equazione \eqref{eq:crescita-smorzamento} equivale quindi a
+\[
+ \frac1{a^2}\,\frac{\mathrm d}{\mathrm dt}\left(a^2\dot\delta\right)=0 ,
+ \qquad\text{cioè}\qquad
+ a^2\dot\delta=\text{costante} .
+\]
+È un'equazione del secondo ordine, quindi ha due soluzioni
+indipendenti. La prima è banale: \(\delta\) costante, che ha
+\(\dot\delta=0\). La seconda si trova separando le variabili,
+\(\mathrm d\delta\propto\mathrm dt/a^2\). Per scriverla in funzione del
+fattore di scala usiamo \(\mathrm dt=\mathrm da/\dot a=\mathrm da/(aH)\),
+come per \eqref{eq:chi-integrale-fattore-scala}. Le due soluzioni sono
+\begin{equation}
+ \boxed{\delta_1=\text{costante},
+ \qquad
+ \delta_2\propto\int\frac{\mathrm dt}{a^2}
+ =\int\frac{\mathrm da}{a^3H(a)} .}
+ \label{eq:soluzioni-smorzamento}
+\end{equation}
+Il risultato vale ogni volta che l'equazione ha la forma
+\eqref{eq:crescita-smorzamento}, qualunque sia l'andamento di \(a(t)\).
+
+Nel nostro caso la situazione è ancora più semplice, perché
+nell'epoca della radiazione \(a\propto t^{1/2}\)
+(sezione~\ref{sec:universi-una-componente}). Allora \(a^2\propto t\) e
+\[
+ \int\frac{\mathrm dt}{a^2}\propto\int\frac{\mathrm dt}t=\ln t .
+\]
+Poiché \(t\propto a^2\), si ha \(\ln t=2\ln a+\text{costante}\), e la
+soluzione generale si scrive
+\begin{equation}
+ \boxed{\delta(a)=C_-+C_+\ln a .}
+ \label{eq:crescita-radiazione}
+\end{equation}
+I coefficienti \(C_\pm\) sono fissati dalle condizioni iniziali.
+
+Il risultato dice che, durante l'epoca della radiazione, le
+perturbazioni di materia oscura, che non hanno una velocità del suono
+capace di ridistribuire altrove le sovradensità, sono una combinazione
+di un modo costante e di un modo crescente. Il modo crescente però
+cresce lentamente, solo con il logaritmo del fattore di scala.
+
+\subsection{L'epoca della materia}
+
+Nell'epoca della materia, per definizione, \(H^2\) è dato quasi
+soltanto dal contributo della materia stessa. Per la prima equazione di
+Friedmann \eqref{eq:friedmann-prima-materia} con curvatura nulla,
+\[
+ H^2\simeq\frac{8\pi G}3\,\bar\rho ,
+ \qquad\text{quindi}\qquad
+ 4\pi G\bar\rho\simeq\frac32\,H^2 .
+\]
+Questa volta il termine gravitazionale non si può trascurare, perché è
+dello stesso ordine di \(H^2\). Sostituendo in
+\eqref{eq:crescita-senza-pressione},
+\[
+ \ddot\delta+2H\dot\delta-\frac32\,H^2\delta=0 .
+\]
+Sappiamo anche come dipende dal tempo il fattore di scala: nell'epoca
+della materia \(a\propto t^{2/3}\), e il parametro di Hubble, che è la
+derivata logaritmica di \(a\), è \(H=2/(3t)\) \eqref{eq:hubble-rd-md}.
+Allora \(2H=4/(3t)\) e
+\(\tfrac32H^2=\tfrac32\cdot\tfrac4{9t^2}=\tfrac2{3t^2}\), e l'equazione
+diventa
+\begin{equation}
+ \ddot\delta+\frac4{3t}\,\dot\delta-\frac2{3t^2}\,\delta=0 .
+ \label{eq:crescita-materia-t}
+\end{equation}
+
+Per risolverla serve un ansatz. Per l'oscillatore armonico si cercano
+soluzioni esponenziali; qui la struttura è diversa. La derivata seconda
+non ha coefficienti, la derivata prima è moltiplicata per \(t^{-1}\) e
+il termine senza derivate per \(t^{-2}\). Si possono quindi cercare
+soluzioni a legge di potenza, \(\delta\propto t^\alpha\). Le derivate
+sono
+\[
+ \dot\delta\propto\alpha\,t^{\alpha-1},
+ \qquad
+ \ddot\delta\propto\alpha(\alpha-1)\,t^{\alpha-2} ,
+\]
+e sostituendo in \eqref{eq:crescita-materia-t} si ottiene
+\[
+ \alpha(\alpha-1)\,t^{\alpha-2}+\frac4{3t}\,\alpha\,t^{\alpha-1}
+ -\frac2{3t^2}\,t^\alpha
+ =\left[\alpha(\alpha-1)+\frac43\,\alpha-\frac23\right]t^{\alpha-2}=0 .
+\]
+Tutti i termini vanno come \(t^{\alpha-2}\), e la costante di
+proporzionalità si semplifica. Deve annullarsi la parentesi.
+Moltiplicando per \(3\),
+\[
+ 3\alpha^2-3\alpha+4\alpha-2=3\alpha^2+\alpha-2=0 ,
+ \qquad
+ \alpha=\frac{-1\pm\sqrt{1+24}}6=\frac{-1\pm5}6 ,
+\]
+cioè \(\alpha_1=2/3\) e \(\alpha_2=-1\). La soluzione generale è
+\begin{equation}
+ \boxed{\delta(t)=C_-\,t^{-1}+C_+\,t^{2/3} .}
+ \label{eq:crescita-materia}
+\end{equation}
+Ora c'è davvero un modo crescente, che aumenta con il passare del
+tempo, e un modo decrescente.
+
+Confrontiamo le due epoche. Nell'epoca della radiazione il modo
+crescente, quello che domina col passare del tempo, va con il logaritmo
+del fattore di scala. Nell'epoca della materia il modo crescente va come
+\(t^{2/3}\), cioè proprio come il fattore di scala:
+\(\delta\propto a\). È una proprietà di un universo dominato dalla
+materia, e tornerà utile più avanti.
+
+\subsection{L'epoca della costante cosmologica}
+
+Nell'ultima epoca il tasso di espansione è dovuto quasi completamente
+alla costante cosmologica, la cui densità di energia è costante per
+definizione:
+\[
+ H^2\simeq\frac{8\pi G}{3c^2}\,\bar\varepsilon_\Lambda=\text{costante} .
+\]
+Come nell'epoca della radiazione, il termine \(4\pi G\bar\rho\,\delta\)
+diventa trascurabile rispetto al termine di smorzamento con \(H\), e si
+torna a un'equazione della forma \eqref{eq:crescita-smorzamento}. Le
+soluzioni le conosciamo già: sono \eqref{eq:soluzioni-smorzamento}, una
+costante e un termine che va come l'integrale di \(\mathrm dt/a^2\).
+
+Quello che cambia è il fattore di scala. In questa epoca l'universo si
+espande in modo esponenziale (sezione~\ref{sec:universi-una-componente}),
+\(a\propto\exp\bigl(H_0\sqrt{\Omega_{\Lambda,0}}\,t\bigr)\). Quindi
+\[
+ \int\frac{\mathrm dt}{a^2}
+ \propto\int e^{-2H_0\sqrt{\Omega_{\Lambda,0}}\,t}\,\mathrm dt
+ \propto e^{-2H_0\sqrt{\Omega_{\Lambda,0}}\,t} ,
+\]
+e la soluzione generale è
+\begin{equation}
+ \boxed{\delta=C_-\,e^{-2H_0\sqrt{\Omega_{\Lambda,0}}\,t}+C_+ .}
+ \label{eq:crescita-lambda}
+\end{equation}
+Formalmente l'equazione è la stessa dell'epoca della radiazione, ma la
+situazione è molto diversa. Il secondo modo è ora un esponenziale
+decrescente, e il modo ``crescente'' è la costante, che diventa
+dominante. L'espansione accelerata dell'universo congela la crescita
+delle strutture: una sovradensità o una sottodensità smettono di
+crescere, perché l'universo si espande troppo velocemente perché la
+gravità riesca ad agire.
+
+\section{Barioni e materia oscura}
+\label{sec:barioni-materia-oscura}
+
+\subsection{Il contrasto di densità della materia totale}
+
+Prima abbiamo studiato i barioni, poi la materia oscura, e questo ci ha
+dato un'idea di quello che succede nei due casi. Ma l'universo in cui
+viviamo non è nessuno dei due: la densità di materia ha un contributo
+barionico e un contributo di materia oscura. Si indica la materia oscura
+con il pedice \(\mathrm c\), da \emph{cold dark matter} (CDM), cioè
+materia oscura fredda, non relativistica, come in \eqref{eq:bilancio}.
+
+La densità di materia è una delle componenti del tensore
+energia-impulso, e i tensori energia-impulso delle diverse specie si
+sommano \eqref{eq:somma-specie}: il fluido totale ha come densità la
+somma delle densità. Per la dinamica cosmologica la materia è ciò che
+scala con l'inverso del volume, e le componenti di questo tipo sono
+due, i barioni e la materia oscura. Quindi
+\[
+ \bar\rho_{\mathrm m}=\bar\rho_{\mathrm b}+\bar\rho_{\mathrm c} ,
+ \qquad
+ \delta\rho_{\mathrm m}=\delta\rho_{\mathrm b}+\delta\rho_{\mathrm c} .
+\]
+Per la definizione \eqref{eq:contrasto-densita},
+\(\delta\rho_s=\bar\rho_s\,\delta_s\) per ogni componente, e il
+contrasto di densità di tutta la materia è
+\begin{equation}
+ \delta_{\mathrm m}=\frac{\delta\rho_{\mathrm m}}{\bar\rho_{\mathrm m}}
+ =\frac{\bar\rho_{\mathrm b}\,\delta_{\mathrm b}
+ +\bar\rho_{\mathrm c}\,\delta_{\mathrm c}}{\bar\rho_{\mathrm m}} .
+ \label{eq:contrasto-materia-totale}
+\end{equation}
+È una media pesata: la fluttuazione del fluido barionico pesata con la
+densità media dei barioni, più la fluttuazione del ``fluido'' di
+materia oscura pesata con la sua densità media, il tutto diviso per la
+densità media di tutta la materia. Le virgolette ricordano che non
+sappiamo che cosa sia la materia oscura.
+
+Questo contrasto di densità però non ha una sua equazione di evoluzione
+separata. I due contrasti evolvono insieme, nel modo che vediamo ora.
+
+\subsection{Due equazioni accoppiate}
+
+Nell'equazione \eqref{eq:crescita-contrasto} il termine gravitazionale
+viene dall'equazione di Poisson \eqref{eq:poisson-perturbata}, e la
+sorgente del potenziale perturbato è la fluttuazione di densità di
+tutta la materia:
+\(\nabla_{\mathrm c}^2\delta\Psi=4\pi G\,a^2
+(\bar\rho_{\mathrm b}\delta_{\mathrm b}+\bar\rho_{\mathrm c}\delta_{\mathrm c})\).
+Le fluttuazioni della densità barionica seguono quindi un'equazione
+come \eqref{eq:contrasto-fourier}, con la velocità del suono dei
+barioni; quelle della materia oscura seguono l'equazione corrispondente
+senza velocità del suono. In ciascuna, la parte del termine
+gravitazionale dovuta all'altra componente si porta a destra:
+\begin{equation}
+ \left\{
+ \begin{aligned}
+  &\ddot\delta_{\mathrm b}+2H\dot\delta_{\mathrm b}
+  +\left(\frac{c_{\mathrm s}^2}{a^2}\,|\boldsymbol k|^2
+  -4\pi G\bar\rho_{\mathrm b}\right)\delta_{\mathrm b}
+  =4\pi G\bar\rho_{\mathrm c}\,\delta_{\mathrm c} ,\\[2pt]
+  &\ddot\delta_{\mathrm c}+2H\dot\delta_{\mathrm c}
+  -4\pi G\bar\rho_{\mathrm c}\,\delta_{\mathrm c}
+  =4\pi G\bar\rho_{\mathrm b}\,\delta_{\mathrm b} .
+ \end{aligned}
+ \right.
+ \label{eq:sistema-barioni-cdm}
+\end{equation}
+Le due equazioni sono analoghe e accoppiate: la soluzione di una è la
+sorgente dell'altra. Sono oscillatori armonici generalizzati, perché la
+pulsazione al quadrato può essere negativa, cioè la pulsazione può
+essere immaginaria; sono smorzati, per il termine con \(H\), e forzati,
+per il termine a destra. Per sapere come evolve la fluttuazione globale
+della materia \eqref{eq:contrasto-materia-totale} bisogna risolverle
+contemporaneamente. Non risolveremo questo sistema.
+
+\subsection{La differenza fra i due contrasti}
+
+Senza risolvere il sistema si può però vedere che cosa succede alla
+differenza fra i due contrasti. Dopo il disaccoppiamento dei fotoni la
+velocità del suono dei barioni diventa molto piccola
+\eqref{eq:velocita-suono-barioni}, anche se resta più grande di quella
+della materia oscura, che è del tutto trascurabile. Limitiamoci alle
+scale più grandi della scala di Jeans, \(|\boldsymbol k|\ll k_{\mathrm J}\),
+dove l'instabilità gravitazionale può far crescere le perturbazioni.
+Lì si può trascurare anche il termine con la velocità del suono dei
+barioni.
+
+Riscriviamo le due equazioni \eqref{eq:sistema-barioni-cdm} senza quel
+termine, portando a destra anche la parte gravitazionale dovuta alla
+stessa componente:
+\[
+ \ddot\delta_{\mathrm b}+2H\dot\delta_{\mathrm b}
+ =4\pi G\left(\bar\rho_{\mathrm b}\delta_{\mathrm b}
+ +\bar\rho_{\mathrm c}\delta_{\mathrm c}\right) ,
+ \qquad
+ \ddot\delta_{\mathrm c}+2H\dot\delta_{\mathrm c}
+ =4\pi G\left(\bar\rho_{\mathrm b}\delta_{\mathrm b}
+ +\bar\rho_{\mathrm c}\delta_{\mathrm c}\right) .
+\]
+I membri destri sono uguali. Sottraendo la seconda equazione dalla
+prima, si cancellano:
+\begin{equation}
+ \frac{\mathrm d^2}{\mathrm dt^2}\left(\delta_{\mathrm b}-\delta_{\mathrm c}\right)
+ +2H\,\frac{\mathrm d}{\mathrm dt}\left(\delta_{\mathrm b}-\delta_{\mathrm c}\right)=0 .
+ \label{eq:differenza-barioni-cdm}
+\end{equation}
+È di nuovo un'equazione della forma \eqref{eq:crescita-smorzamento}, e
+le sue soluzioni sono \eqref{eq:soluzioni-smorzamento}.
+
+Dalla sezione precedente sappiamo che le perturbazioni di materia
+crescono in modo sostanziale proprio nell'epoca della materia:
+nell'epoca della radiazione crescono poco, solo con il logaritmo, e
+nell'epoca della costante cosmologica sono congelate. Nell'epoca della
+materia \(a\propto t^{2/3}\), quindi \(a^2\propto t^{4/3}\), e per
+\eqref{eq:soluzioni-smorzamento}
+\begin{equation}
+ \left(\delta_{\mathrm b}-\delta_{\mathrm c}\right)(t)
+ =C_++C_-\int\frac{\mathrm dt}{t^{4/3}}
+ =C_+-3C_-\,t^{-1/3} .
+ \label{eq:differenza-materia}
+\end{equation}
+Il secondo termine decresce. La soluzione ``crescente'' è in realtà la
+costante.
+
+Il risultato è interessante per questo motivo. In generale le
+fluttuazioni del fluido barionico e del fluido di materia oscura non
+crescono indipendentemente: ciascuna è sorgente dell'altra, e la
+situazione può essere complicata a piacere. Ma nell'epoca della
+materia, quando entrambe crescono davvero, ciascuna come \(t^{2/3}\)
+\eqref{eq:crescita-materia}, la loro differenza tende a una costante.
+La differenza relativa diventa quindi sempre meno importante.
+
+\subsection{Le buche di potenziale della materia oscura}
+
+I due contrasti possono essere partiti in modo molto diverso, e
+sicuramente lo sono, a causa della velocità del suono prima del
+disaccoppiamento dei fotoni. Il disaccoppiamento avviene già durante
+l'epoca della materia. Durante l'epoca della radiazione e per tutta la
+prima parte dell'epoca della materia la materia oscura poteva già
+crescere. Si può immaginarla come nuvole molto estese di materia
+oscura, fatte di particelle o di elementi di fluido, che avevano
+cominciato ad accrescere. Della storia del bagno termico non risentiva:
+le sue interazioni con le particelle del modello standard sono così
+deboli che le particelle del bagno termico le passavano in mezzo senza
+collisioni. Anche i barioni avrebbero voluto accrescere, ma venivano
+continuamente sparpagliati dalle onde sonore sostenute dalla pressione
+di radiazione.
+
+Poi l'universo diventa dominato dalla materia e, un po' più tardi, i
+fotoni si disaccoppiano. Le onde sonore perdono il loro sostegno e
+vengono di fatto congelate: la perturbazione nella distribuzione dei
+barioni non oscilla più come onda sonora, ma resta come era al tempo
+della superficie di ultima diffusione. Da quel momento i barioni non
+sono più accoppiati ai fotoni; diventa importante il loro accoppiamento
+gravitazionale con la materia oscura fredda.
+
+A quel punto le buche di potenziale della materia oscura sono più
+profonde di quelle dei barioni, per due ragioni. C'è più materia oscura
+che materia barionica, \(\Omega_{\mathrm c}\simeq0.25\) contro
+\(\Omega_{\mathrm b}\simeq0.05\) \eqref{eq:bilancio}; e \(\delta_{\mathrm c}\)
+ha cominciato a crescere molto prima. Le due distribuzioni rispondono
+l'una all'altra, e le buche di potenziale in un certo senso si uniscono.
+Ma quella che pesa di più è la materia oscura, che quindi si muove di
+meno: sono i barioni a cadere nelle buche di potenziale della materia
+oscura e ad accrescere al loro interno. È il comportamento descritto da
+\eqref{eq:differenza-materia}: la differenza fra i due contrasti smette
+di contare.
+
+Nelle simulazioni cosmologiche si vede infatti una struttura su grande
+scala, una ragnatela cosmica (\emph{cosmic web}), formata per la
+maggior parte da materia oscura (figura~\ref{fig:ragnatela-cosmica}).
+Le strutture visibili si formano nei nodi, dove i filamenti si
+incrociano e la materia oscura è più abbondante. Lì possono avvenire
+anche processi che su scala cosmologica non sono stati possibili. La
+formazione delle molecole, per esempio, è stata trascurabile su scala
+cosmologica (sezione~\ref{sec:molecole-primordiali}), perché
+l'espansione era troppo rapida per le catture necessarie; dentro le
+buche di potenziale la densità cresce molto di più, e la formazione
+delle molecole può avvenire localmente.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (2.6,1.2);
+ \coordinate (C) at (5.2,0.3);
+ \coordinate (D) at (1.4,-1.9);
+ \coordinate (E) at (4.0,-1.6);
+ \coordinate (F) at (6.6,-1.4);
+ \coordinate (G) at (-1.2,1.6);
+ \foreach \p/\q in {A/B,B/C,A/D,D/E,E/C,C/F,E/F,A/G,G/B,B/E}
+  \draw[accent!70,dashed,thick] (\p) -- (\q);
+ \foreach \p/\r in {A/4pt,B/5.5pt,C/4.5pt,D/3pt,E/5pt,F/3pt,G/3pt}
+  \fill[accent] (\p) circle (\r);
+ \draw[->] (6.3,1.7) node[right,align=left]
+  {più materia oscura\\\(\Rightarrow\) più barioni} -- (5.4,0.55);
+ \node[deeppurple,align=center] at (2.6,2.5) {nodo};
+ \draw[deeppurple,->] (2.6,2.25) -- (2.6,1.5);
+ \node[deeppurple] at (-0.2,-1.4) {filamento};
+ \draw[deeppurple,->] (0.3,-1.25) -- (0.65,-0.95);
+\end{tikzpicture}
+\caption{Schema della ragnatela cosmica. I filamenti (linee
+tratteggiate) sono formati soprattutto da materia oscura. Nei nodi, dove
+i filamenti si incrociano, la materia oscura è più abbondante e le sue
+buche di potenziale sono più profonde: lì cadono i barioni e si formano
+le strutture.}
+\label{fig:ragnatela-cosmica}
+\end{figure}
+
+\chapter{La teoria perturbativa relativistica}
+\label{chap:perturbazioni-relativistiche}
+
+\section{Perturbare le equazioni di Einstein}
+\label{sec:perturbare-einstein}
+
+\subsection{I limiti della trattazione newtoniana}
+
+La trattazione della crescita delle strutture vista finora è
+semplificata, ma dà un'idea della fisica in gioco. Ci aspettiamo che sia
+valida, grosso modo, su scale più piccole della lunghezza \(c/H\)
+\eqref{eq:lunghezza-curvatura}. Finché si resta sotto questa scala la
+curvatura della metrica non si vede, lo spazio si può considerare
+euclideo e le leggi ordinarie della fisica newtoniana funzionano. Il
+limite però è questo. Per fare le cose per bene serve una trattazione
+relativistica, valida su tutte le scale e capace di includere tutte le
+componenti.
+
+L'idea resta quella di studiare piccole perturbazioni. Si tratta
+sempre di piccole fluttuazioni attorno a un universo altrimenti
+omogeneo, e bisognerà poi vedere come queste piccole perturbazioni
+crescono.
+
+\subsection{Background e perturbazioni}
+
+La dinamica dell'universo è data dalle equazioni di Einstein
+\eqref{eq:equazioni-campo-einstein},
+\[
+ G_{\mu\nu}=\frac{8\pi G}{c^4}\,T_{\mu\nu} .
+\]
+Quelle risolte nella prima parte, cioè le equazioni di Friedmann, ne
+sono la versione omogenea e isotropa: abbiamo preso una metrica
+costruita in modo da essere omogenea e isotropa e l'abbiamo accoppiata
+a un tensore energia-impulso costruito anch'esso omogeneo e isotropo.
+Ora mettiamo delle fluttuazioni su queste quantità. È come scrivere le
+equazioni come uno sviluppo in serie in piccole perturbazioni, con un
+termine omogeneo e un termine perturbato:
+\begin{equation}
+ \bar G_{\mu\nu}+\delta G_{\mu\nu}
+ =\frac{8\pi G}{c^4}\left(\bar T_{\mu\nu}+\delta T_{\mu\nu}\right) .
+ \label{eq:einstein-perturbate}
+\end{equation}
+La barra indica, come sempre, la parte omogenea e isotropa, detta anche
+\emph{background}.
+
+È una scrittura formale. Matematicamente, un \(\delta\) applicato a un
+oggetto con degli indici non ha un significato preciso, perché
+\(G_{\mu\nu}\) e \(T_{\mu\nu}\) sono componenti di tensori. Quello che
+si intende è questo: si perturba un tensore e, nelle coordinate scelte,
+le sue componenti si scrivono come una parte di background più una
+parte perturbata. La separazione dipende dalle coordinate.
+
+Il tensore \(\bar G_{\mu\nu}\) omogeneo e isotropo lo conosciamo: viene
+dalla metrica di Friedmann--Robertson--Walker, con l'elemento di linea
+\eqref{eq:flrw-separazione-tempo-spazio},
+\[
+ \mathrm ds^2=-c^2\mathrm dt^2+a^2(t)\,\mathrm d\ell^2 .
+\]
+Il tensore di Einstein perturbato deve partire da una perturbazione
+della metrica. Bisogna quindi rilassare l'ipotesi che aveva portato a
+scrivere questo elemento di linea, cioè l'omogeneità e l'isotropia.
+Non stiamo però abbandonando il principio cosmologico: l'universo resta
+statisticamente omogeneo e isotropo su grande scala. Localmente ci
+possono essere deviazioni dall'omogeneità e dall'isotropia, a patto che
+in media si annullino, così che su grande scala si possa ancora parlare
+di un universo omogeneo e isotropo.
+
+\subsection{Universo spazialmente piatto}
+
+D'ora in avanti, salvo indicazione contraria, assumiamo che l'universo
+sia spazialmente piatto, \(K=0\). Le ragioni sono due. La prima è che
+una curvatura diversa da zero non cambia il significato di quello che
+vedremo: complica i conti, ma la sostanza resta la stessa. La seconda
+è che le osservazioni indicano una curvatura spaziale molto piccola.
+Oggi c'è circa il \(30\%\) di materia, suddiviso in circa il \(25\%\) di
+materia oscura e il \(5\%\) di materia ordinaria \eqref{eq:bilancio};
+la radiazione, neutrini compresi, è dell'ordine di \(10^{-4}\); il
+resto è energia oscura. Le misure dicono che l'abbondanza relativa
+della curvatura è al massimo di qualche percento. Un percento non è
+necessariamente una quantità piccola, ma la curvatura entra in \(H\) e
+nelle distanze, per esempio nella distanza comovente radiale; se si
+calcola quanto cambiano queste grandezze facendo variare la curvatura
+entro i limiti permessi dalle misure, gli errori relativi sono piccoli.
+Chi vuole un risultato preciso deve includerla; per capire la
+trattazione non serve.
+
+Con \(K=0\) la metrica spaziale comovente è \(\delta_{ij}\), e gli
+indici spaziali si alzano e si abbassano con \(\delta_{ij}\).
+
+\section{La metrica perturbata}
+\label{sec:metrica-perturbata}
+
+\subsection{Che cosa può cambiare}
+
+Prima di scrivere le formule, pensiamo alla fisica. La metrica
+dell'universo omogeneo e isotropo discende dal principio cosmologico:
+tutti gli osservatori, ovunque si trovino, vedono intorno a sé un
+universo che si espande in modo isotropo, e l'espansione è fattorizzata
+dal fattore di scala \(a(t)\). Il tempo cosmico, la coordinata
+temporale perpendicolare alle ipersuperfici spaziali, è anche il tempo
+proprio degli osservatori comoventi: è davvero il tempo segnato
+dall'orologio di ciascuno di loro.
+
+Che cosa succede se l'omogeneità e l'isotropia non sono perfette?
+Possono succedere tre cose. La prima è che l'orologio di un
+osservatore ticchetti in modo diverso a seconda di dove si trova: il
+tempo proprio di un osservatore comovente non è più necessariamente il
+tempo cosmico. La seconda è che cambi la sincronizzazione fra gli
+orologi: due osservatori vicini possono avere orologi che vanno a ritmi
+diversi, anche a seconda della direzione in cui sono spostati l'uno
+rispetto all'altro. La terza è che l'espansione non sia più uguale
+dappertutto. C'è ancora un'espansione globale, quella del flusso di
+Hubble, ma localmente un osservatore può vedere l'universo intorno a sé
+espandersi più rapidamente, più lentamente, o in modo deformato.
+
+\subsection{Lapse, drift e strain}
+
+Vediamo come si scrive tutto questo. L'elemento di linea è
+\(\mathrm ds^2=g_{\mu\nu}\,\mathrm dx^\mu\mathrm dx^\nu\), e la metrica
+si scrive come background più perturbazione,
+\(g_{\mu\nu}=\bar g_{\mu\nu}+\delta g_{\mu\nu}\). Pensiamo al tensore
+metrico, che ha due indici, come a una matrice \(4\times4\). Usiamo il
+tempo conforme \eqref{eq:definizione-tempo-conforme}, che permette di
+mettere in evidenza il fattore di scala come in
+\eqref{eq:flrw-tempo-conforme}, e prendiamo come coordinate
+\(x^0=c\tau\) e le coordinate comoventi \(x^i\). Con \(K=0\),
+\begin{equation}
+ a^{-2}(\tau)\,g_{\mu\nu}(\tau,\boldsymbol x)
+ =\underbrace{\begin{pmatrix}
+  -1 & \boldsymbol 0^{\mathsf T}\\
+  \boldsymbol 0 & \mathbb 1_3
+ \end{pmatrix}}_{a^{-2}\bar g_{\mu\nu}}
+ +\underbrace{\begin{pmatrix}
+  -2L & \boldsymbol D^{\mathsf T}\\
+  \boldsymbol D & 2\boldsymbol S
+ \end{pmatrix}}_{a^{-2}\delta g_{\mu\nu}} .
+ \label{eq:metrica-perturbata-matrice}
+\end{equation}
+Una volta messo in evidenza il fattore di scala, la matrice di
+background non dipende da nulla: \(-1\) nella componente temporale,
+il vettore nullo nelle componenti miste, l'identità nel blocco
+spaziale. Le perturbazioni invece sono funzioni del tempo conforme e
+della posizione. I tre effetti elencati sopra corrispondono ai tre
+blocchi della perturbazione.
+
+La funzione \(L(\tau,\boldsymbol x)\) si chiama \emph{lapse}, cioè
+intervallo: dice come cambia l'intervallo di tempo segnato
+dall'orologio di un osservatore rispetto al tempo cosmico. Il segno meno
+le dà lo stesso segno del termine di background.
+
+La matrice \(\boldsymbol S(\tau,\boldsymbol x)\) si chiama \emph{strain},
+cioè deformazione. Ha due indici spaziali, ed è simmetrica perché la
+metrica è simmetrica. La metrica dice come la distanza fra due punti è
+legata alla differenza fra le coordinate scelte, e lo strain dice come
+questa relazione cambia rispetto al caso omogeneo. Gli elementi
+diagonali \(S_{11}\), \(S_{22}\), \(S_{33}\) dicono di quanto, in ogni
+singola direzione, la distanza reale differisce da quella dell'universo
+omogeneo. Gli elementi fuori diagonale sono solo tre, perché la matrice
+è simmetrica (\(S_{12}=S_{21}\) e così via), e dicono come cambiano gli
+angoli. In altre parole, la traccia \(\operatorname{Tr}\boldsymbol S\)
+dice come cambia il volume: se è positiva, il volume di un cubetto
+comovente è più grande di quello che avrebbe nell'universo omogeneo; se
+è negativa, è più piccolo. Gli elementi fuori diagonale dicono invece,
+a parità di volume, se il cubetto è ancora un cubo oppure è diventato un
+parallelepipedo allungato in una direzione.
+
+Resta il termine misto, il vettore \(\boldsymbol D(\tau,\boldsymbol x)\),
+chiamato \emph{drift}. Mescola spazio e tempo, perché sta nelle
+componenti \(0i\). Dice come cambia la sincronizzazione degli orologi da
+un punto all'altro. Detto in un altro modo: lungo la coordinata di tempo
+cosmico crescente, dice di quanto si sta spostando la coordinata
+spaziale, cioè quanto l'ipersuperficie spaziale ortogonale viene
+trascinata.
+
+Resta da spiegare il fattore \(2\) davanti a \(L\) e a
+\(\boldsymbol S\). Le perturbazioni sono lineari, e la metrica pesa il
+quadrato dei differenziali delle coordinate. Se il coefficiente di un
+intervallo di tempo passa da \(1\) a \(1+L\), il coefficiente del suo
+quadrato diventa
+\[
+ (1+L)^2=1+2L+L^2\simeq1+2L ,
+\]
+al primo ordine nello sviluppo di Taylor. Lo stesso vale per le
+distanze spaziali. L'elemento di linea perturbato è quindi
+\begin{equation}
+ \boxed{\mathrm ds^2=a^2(\tau)\Bigl[-(1+2L)\,c^2\mathrm d\tau^2
+ +2D_i\,c\,\mathrm d\tau\,\mathrm dx^i
+ +\left(\delta_{ij}+2S_{ij}\right)\mathrm dx^i\mathrm dx^j\Bigr] .}
+ \label{eq:elemento-linea-perturbato}
+\end{equation}
+Nel termine misto il fattore \(2\) viene dalla simmetria della metrica:
+\(g_{0i}\) e \(g_{i0}\) sono uguali e contribuiscono entrambi.
+
+La metrica perturbata è un tensore \(4\times4\) simmetrico, e quindi ha
+\(16-6=10\) componenti indipendenti. Sono la funzione di lapse (una
+componente), le tre componenti del drift, e le componenti dello strain,
+che sono \(3\times3=9\) ma, essendo lo strain simmetrico, si riducono a
+sei: \(1+3+6=10\).
+
+\section{La decomposizione scalare-vettore-tensore}
+\label{sec:decomposizione-svt}
+
+\subsection{Il drift}
+
+Per le perturbazioni lineari conviene scomporre ulteriormente queste
+funzioni. La funzione di lapse \(L\) è uno scalare: in ogni punto
+restituisce un numero. Ha un grado di libertà, e non serve scomporla.
+
+Il drift \(\boldsymbol D\) restituisce tre componenti: è un vettore. Lo
+si può scomporre come si fa con ogni campo vettoriale, secondo il
+teorema di Helmholtz. Come in elettromagnetismo un campo vettoriale si
+scrive con un potenziale scalare e un potenziale vettore, qui si scrive
+il drift come meno il gradiente di una funzione scalare, la
+\emph{componente longitudinale} \(D_\parallel\), più il rotore di un
+potenziale vettore, che dà la \emph{componente trasversa}:
+\begin{equation}
+ \boldsymbol D=-\boldsymbol\nabla D_\parallel
+ +\boldsymbol\nabla\times\boldsymbol D_\perp .
+ \label{eq:helmholtz-drift}
+\end{equation}
+La scomposizione non è unica, ma è un'operazione locale, e il problema
+qui non interessa. Contiamo i gradi di libertà. Il drift ne aveva tre.
+\(D_\parallel\) è una funzione scalare, quindi un grado di libertà. La
+parte trasversa ha tre componenti, ma è un rotore e quindi ha
+divergenza nulla: il vincolo toglie un grado di libertà, e ne restano
+\(3-1=2\). In tutto \(1+2=3\): la scomposizione non inventa gradi di
+libertà, li ridistribuisce soltanto.
+
+\subsection{Lo strain}
+
+Per lo strain la scomposizione è un po' più complicata. Lo strain è una
+matrice \(3\times3\), con due indici, e la scomposizione di Helmholtz si
+può fare separatamente per ciascun indice. Ognuno dei due indici può
+essere longitudinale, cioè venire da un gradiente, oppure trasverso.
+
+Il pezzo con entrambi gli indici longitudinali deve essere una matrice
+che viene da due gradienti applicati a una funzione scalare, la
+\emph{componente doppiamente longitudinale} \(S_{\parallel\parallel}\).
+I due gradienti hanno entrambi il segno meno, quindi il segno
+complessivo è più. Si ottiene la matrice delle derivate seconde, cioè
+l'hessiana di \(S_{\parallel\parallel}\),
+\(\boldsymbol\nabla\boldsymbol\nabla^{\mathsf T}S_{\parallel\parallel}\):
+come un vettore longitudinale è il gradiente di una funzione scalare,
+l'hessiana dice come cambiano in ogni punto le derivate seconde, anche
+miste, della funzione.
+
+Poi c'è un pezzo longitudinale da una parte e trasverso dall'altra. È
+essenzialmente un vettore, e si scrive come il gradiente di un vettore
+trasverso \(\boldsymbol S_{\parallel\perp}\), a divergenza nulla. La
+metrica è simmetrica, quindi il gradiente va applicato sia al primo sia
+al secondo indice: il pezzo va simmetrizzato.
+
+Restano le componenti doppiamente trasverse, che sono davvero una
+matrice. Come per il prodotto \(q^iq^j\) in
+\eqref{eq:scomposizione-qiqj}, una matrice si può sempre scrivere come
+una parte proporzionale all'identità, fissata dalla traccia, più una
+parte a traccia nulla. La parte proporzionale all'identità è una
+funzione scalare \(S_{\perp\perp}\); la parte a traccia nulla è una
+matrice \(\boldsymbol S_{\perp\perp}^{\mathrm{TT}}\), trasversa e a
+traccia nulla (\emph{transverse-traceless}). In componenti,
+\begin{equation}
+ \boxed{S_{ij}=\partial_i\partial_jS_{\parallel\parallel}
+ +\partial_{(i}S^{\parallel\perp}_{j)}
+ +S_{\perp\perp}\,\delta_{ij}
+ +S^{\mathrm{TT}}_{\perp\perp,ij} ,}
+ \label{eq:helmholtz-strain}
+\end{equation}
+dove le parentesi tonde sugli indici indicano la simmetrizzazione,
+\(\partial_{(i}V_{j)}\equiv\tfrac12(\partial_iV_j+\partial_jV_i)\), e
+valgono i vincoli
+\[
+ \partial_iS^{\parallel\perp}_i=0 ,
+ \qquad
+ \partial_iS^{\mathrm{TT}}_{\perp\perp,ij}=0 ,
+ \qquad
+ S^{\mathrm{TT}}_{\perp\perp,ii}=0 .
+\]
+
+Contiamo di nuovo i gradi di libertà. Lo strain, matrice simmetrica
+\(3\times3\), ne ha \(9-3=6\). \(S_{\parallel\parallel}\) è uno scalare,
+un grado di libertà. \(\boldsymbol S_{\parallel\perp}\) ha tre
+componenti, ma a divergenza nulla: due gradi di libertà.
+\(S_{\perp\perp}\) è uno scalare, un grado di libertà. La matrice
+\(\boldsymbol S^{\mathrm{TT}}_{\perp\perp}\) ha sei componenti, ma
+essere trasversa impone tre vincoli e avere traccia nulla un altro:
+restano due gradi di libertà, come le due polarizzazioni di un'onda
+gravitazionale. La somma è di nuovo \(1+2+1+2=6\).
+
+\subsection{Perturbazioni scalari, vettoriali e tensoriali}
+
+Raccogliendo i pezzi, le dieci componenti della metrica perturbata si
+dividono in quattro funzioni scalari, \(L\), \(D_\parallel\),
+\(S_{\parallel\parallel}\) e \(S_{\perp\perp}\); due vettori a
+divergenza nulla, \(\boldsymbol D_\perp\) e \(\boldsymbol S_{\parallel\perp}\),
+con due gradi di libertà ciascuno; e il tensore
+\(\boldsymbol S^{\mathrm{TT}}_{\perp\perp}\), con due gradi di libertà:
+\(4+4+2=10\). Questa si chiama \emph{decomposizione SVT}
+(\emph{scalar-vector-tensor}). Il nome può confondere: scalari, vettori
+e tensori non sono quadriscalari, quadrivettori e quadritensori, ma
+sono classificati soltanto rispetto agli indici spaziali.
+
+La notazione è pesante, ma la decomposizione è molto utile. Finché si
+fanno perturbazioni lineari, le equazioni che danno l'evoluzione di
+ciascun tipo sono indipendenti: si possono trattare le perturbazioni
+scalari da sole, le vettoriali da sole e le tensoriali da sole. Agli
+ordini superiori non è più vero, perché compaiono prodotti di
+perturbazioni: per esempio, contraendo due perturbazioni vettoriali si
+ottiene uno scalare, e i diversi tipi si mescolano. Le perturbazioni
+tensoriali, con le loro due polarizzazioni, descrivono le onde
+gravitazionali cosmologiche.
+
+Nel seguito ci limitiamo alle perturbazioni scalari. L'obiettivo è
+capire come si è formata la struttura cosmica su grande scala, e
+quindi parlare di fluttuazioni di densità, che sono scalari.
+
+\section{Il tensore energia-impulso perturbato}
+\label{sec:energia-impulso-perturbato}
+
+\subsection{La funzione di distribuzione perturbata}
+
+Passiamo all'altro membro delle equazioni di Einstein. Il tensore
+energia-impulso descrive il contenuto di materia ed energia
+dell'universo, e tutto discende da un solo oggetto, la funzione di
+distribuzione, attraverso l'integrale sullo spazio delle fasi
+\eqref{eq:tensore-energia-impulso-cinetico}:
+\[
+ T^{\mu\nu}=c\int\sqrt{-\det g}\;\frac{\mathrm d^3q}{|q_0|}\;q^\mu q^\nu f .
+\]
+Nel caso omogeneo e isotropo tutto era vincolato dalle simmetrie. Ora
+le perturbazioni aggiungono gradi di libertà, e possono succedere più
+cose.
+
+Prima di tutto la funzione di distribuzione. Nel background era
+funzione solo del modulo del momento e del tempo
+\eqref{eq:distribuzione-omogenea-isotropa}. Ora può dipendere anche
+dalla posizione e dalla direzione del momento:
+\begin{equation}
+ f_s(\boldsymbol q,\boldsymbol x)
+ =\bar f_s(q)+\delta f_s(\boldsymbol q,\boldsymbol x) ,
+ \label{eq:distribuzione-perturbata}
+\end{equation}
+dove la dipendenza dal tempo è sottintesa.
+
+Non cambia però solo \(f\). Nella misura di integrazione entra la
+metrica, che ora è la metrica perturbata. Nel determinante va usata la
+metrica completa \(\bar g_{\mu\nu}+\delta g_{\mu\nu}\), e l'integrale
+va sviluppato al primo ordine in tutti i termini. Anche \(q_0\) va
+ricalcolato. Il fattore \(|q_0|\) viene dal vincolo di mass shell, che
+limita l'integrale alle energie positive, e \(q_0=g_{0\alpha}q^\alpha\).
+Con la metrica di background, diagonale a blocchi, restava solo
+\(g_{00}q^0\); ora la metrica non è più diagonale a blocchi, perché il
+drift dà componenti \(\delta g_{0i}\) diverse da zero, e
+\(q_0=g_{00}q^0+g_{0i}q^i\).
+
+\subsection{Il significato delle componenti}
+
+Vediamo a parole che cosa succede alle varie componenti.
+
+La componente \(00\) era la densità di energia: la funzione di
+distribuzione, pesata con l'energia di ogni elemento dello spazio delle
+fasi, veniva integrata sui momenti. Poiché \(\bar f\) dipendeva solo
+dal modulo del momento e dal tempo, la densità di energia era una
+funzione del solo tempo. Ora la funzione di distribuzione ha una
+perturbazione. Il primo termine dà ancora la densità di energia media;
+il secondo può essere complicato a piacere, a seconda della forma di
+\(\delta f\), ma una volta integrato sui momenti resta solo la
+dipendenza dalla posizione. Si ottiene una perturbazione della densità
+di energia, funzione del tempo e dello spazio.
+
+La componente \(0i\) prima era nulla \eqref{eq:T0i-omogeneo}.
+Fisicamente, una componente non nulla avrebbe selezionato una direzione,
+cosa che l'isotropia non permette. In pratica, l'integrando conteneva
+una funzione isotropa moltiplicata per \(q^i\), cioè una funzione
+dispari in ogni direzione, che integrata dava zero. Con la
+perturbazione l'integrale non è più costretto ad annullarsi:
+\(\delta f\) può dipendere dalla direzione del momento, e la sua parte
+che dipende dalla direzione \(i\) dà un contributo diverso da zero. Il
+momento diviso per l'energia dà la velocità, quindi questa componente è
+un flusso di energia in una certa direzione: una velocità per una
+densità di energia.
+
+Le componenti \(ij\) nel caso omogeneo e isotropo erano diverse da zero
+solo per \(i=j\), per lo stesso motivo: per \(i\neq j\) l'integrando era
+dispari. Restava la pressione, uguale lungo tutta la diagonale. Ora ci
+sono più possibilità. Il termine proporzionale all'identità va con
+\(\delta f\), che dipende dalla posizione, e dà una perturbazione della
+pressione. Ma anche la parte a traccia nulla, con \(i\neq j\), non è
+più costretta a dare zero, perché \(\delta f\) può dipendere dalla
+direzione del momento. Si ottiene un contributo a traccia nulla per
+costruzione, fuori dalla diagonale: uno \emph{sforzo anisotropo}
+(\emph{anisotropic stress}).
+
+\subsection{Le componenti con un indice in alto e uno in basso}
+
+Scrivere tutto questo per esteso è più faticoso che dirlo a parole. Con
+gli indici entrambi in alto o entrambi in basso bisogna propagare la
+metrica perturbata, con lapse, drift e strain, e compaiono termini che
+accoppiano le perturbazioni del tensore energia-impulso a quelle della
+metrica. Conviene usare il tensore con un indice in alto e uno in
+basso. Nel background si ha semplicemente
+\begin{equation}
+ \bar T^\mu{}_\nu=
+ \begin{pmatrix}
+  -\bar\varepsilon & \boldsymbol 0^{\mathsf T}\\
+  \boldsymbol 0 & \bar p\,\mathbb 1_3
+ \end{pmatrix} ,
+ \label{eq:energia-impulso-misto-background}
+\end{equation}
+Qui non compare nessun fattore della metrica: rispetto a
+\eqref{eq:energia-impulso-omogeneo} cambia solo il segno della
+componente temporale. Per \eqref{eq:T00-omogeneo},
+\[
+ -\bar T^0{}_0=\bar\varepsilon=\sum_s\int\mathrm d^3q\,E_s(q)\,\bar f_s(q) ,
+\]
+e la versione perturbata è
+\begin{equation}
+ -\delta T^0{}_0=\sum_s\int\mathrm d^3q\,E_s(q)\,
+ \delta f_s(\boldsymbol q,\boldsymbol x)
+ =\delta\varepsilon(t,\boldsymbol x) .
+ \label{eq:delta-T00}
+\end{equation}
+
+Per la componente \(T^i{}_0\), nulla nel background, il calcolo
+esplicito, che non facciamo, dà
+\begin{equation}
+ \delta T^i{}_0=-\left(\bar\varepsilon+\bar p\right)\frac{v^i}c ,
+ \label{eq:delta-Ti0}
+\end{equation}
+dove \(v^i\) è la velocità peculiare del fluido nel punto considerato.
+
+Per le componenti spaziali, nel background vale
+\eqref{eq:pressione-cinetica},
+\[
+ \bar T^i{}_j=\bar p\,\delta^i{}_j
+ =\sum_sc^2\int\mathrm d^3q\,\frac{|\boldsymbol q|^2}{3E_s(q)}\,
+ \bar f_s(q)\,\delta^i{}_j .
+\]
+Si può vedere come l'ordine zero di un'espressione più generale, in
+cui al posto di \(\bar f_s\) c'è la funzione completa e al posto di
+\(|\boldsymbol q|^2\delta^i{}_j/3\) c'è il prodotto \(q^iq_j\):
+\[
+ T^i{}_j=\sum_sc^2\int\mathrm d^3q\,
+ \frac{\bar f_s(q)+\delta f_s(\boldsymbol q,\boldsymbol x)}{E_s(q)}\,
+ q^iq_j .
+\]
+Scomponiamo \(q^iq_j\) in traccia e parte a traccia nulla come in
+\eqref{eq:scomposizione-qiqj}. Con \(\bar f_s\) la parte a traccia nulla
+integra a zero, come nel caso omogeneo, e la traccia dà \(\bar p\). Al
+primo ordine restano due termini, entrambi con \(\delta f_s\):
+\begin{equation}
+ \delta T^i{}_j
+ =\underbrace{\sum_sc^2\int\mathrm d^3q\,
+ \frac{|\boldsymbol q|^2}{3E_s(q)}\,\delta f_s}_{\delta p(t,\boldsymbol x)}
+ \,\delta^i{}_j
+ +\underbrace{\sum_sc^2\int\mathrm d^3q\,
+ \frac{\delta f_s}{E_s(q)}
+ \left(q^iq_j-\frac13|\boldsymbol q|^2\delta^i{}_j\right)}_{\Pi^i{}_j} .
+ \label{eq:delta-Tij}
+\end{equation}
+Il primo è la perturbazione della pressione \(\delta p\); il secondo è
+il \emph{tensore degli sforzi anisotropi} \(\Pi^i{}_j\), a traccia nulla
+per costruzione: la traccia è tutta nel primo termine.
+
+\subsection{Riepilogo e gradi di libertà}
+
+Ricapitolando, il tensore energia-impulso perturbato è
+\begin{equation}
+ \boxed{T^0{}_0=-\bar\varepsilon-\delta\varepsilon ,
+ \qquad
+ T^i{}_0=-\left(\bar\varepsilon+\bar p\right)\frac{v^i}c ,
+ \qquad
+ T^i{}_j=\left(\bar p+\delta p\right)\delta^i{}_j+\Pi^i{}_j .}
+ \label{eq:energia-impulso-perturbato}
+\end{equation}
+La parte \(00\) dà la densità media di energia più la sua fluttuazione.
+La parte \(i0\) dà un flusso di energia, o una densità di quantità di
+moto: la densità di energia, a cui si somma la pressione, che si muove
+in una certa direzione; il segno meno viene dall'indice abbassato.
+La parte spaziale dà la pressione media più la sua fluttuazione sulla
+diagonale, e il tensore degli sforzi anisotropi, una matrice simmetrica
+a traccia nulla.
+
+Contiamo le perturbazioni. La fluttuazione di densità di energia e
+quella di pressione sono una ciascuna; la velocità ha tre componenti; il
+tensore degli sforzi anisotropi, simmetrico \(3\times3\) a traccia
+nulla, ne ha \(6-1=5\). In tutto \(1+1+3+5=10\): sono le dieci
+componenti indipendenti di un tensore simmetrico, e rispecchiano i
+dieci gradi di libertà della metrica perturbata.
+
+Anche qui ci limitiamo alle perturbazioni scalari, e non serve rifare
+tutto il discorso. Le fluttuazioni di densità e di pressione sono già
+scalari, e restano. La velocità si scompone alla Helmholtz, come il
+drift:
+\begin{equation}
+ \boldsymbol v=-\boldsymbol\nabla v+\boldsymbol v_\perp ,
+ \label{eq:helmholtz-velocita}
+\end{equation}
+con un potenziale scalare della velocità \(v\) e una parte trasversa
+\(\boldsymbol v_\perp\), a divergenza nulla, che trascuriamo. Lo stesso
+vale per il tensore degli sforzi anisotropi, come per lo strain; non
+c'è la parte proporzionale all'identità, perché \(\Pi\) ha traccia
+nulla:
+\begin{equation}
+ \Pi_{ij}=\left(\partial_i\partial_j-\frac13\,\delta_{ij}\nabla^2\right)\Pi
+ +\partial_{(i}\Pi^{\parallel\perp}_{j)}
+ +\Pi^{\mathrm{TT}}_{\perp\perp,ij} .
+ \label{eq:helmholtz-sforzi}
+\end{equation}
+Nel primo termine si è sottratta la traccia, così che anche questo pezzo
+abbia traccia nulla. Delle tre parti teniamo solo quella scalare,
+doppiamente longitudinale, data dalla funzione \(\Pi\).
+
+Abbiamo quindi perturbato la metrica, che entra nel tensore di
+Einstein, e il tensore energia-impulso. Il passo successivo è mettere
+insieme queste componenti perturbate per scrivere le equazioni di
+Einstein perturbate.
+
 
 \appendix
 \titleformat{\chapter}[display]
