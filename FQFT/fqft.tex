@@ -7455,4 +7455,956 @@ At low energy the masses cannot be neglected, and the result is not constant.
 % mean that this problem is constant ... low energies will not be const"). Il coefficiente 3 g^4 e' quello
 % degli appunti (g^4 + g^4 + g^4).
 
+%Lezione 13
+\chapter{Cross sections}
+\label{ch:cross-sections}
+
+\section{Probability with normalized states}
+\label{sec:box-probability}
+
+\paragraph{The process.}
+We take two particles in the initial state, with momenta $p_1$ and $p_2$.
+In the final state there are $n$ particles, with momenta $p'_1, \dots, p'_n$:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \draw[thick] (-1.7,0.9) node[left] {$p_1$} -- (0,0);
+    \draw[thick] (-1.7,-0.9) node[left] {$p_2$} -- (0,0);
+    \draw[thick] (0,0) -- (1.6,1.1) node[right] {$p'_1$};
+    \draw[thick] (0,0) -- (1.8,0.35) node[right] {$p'_2$};
+    \draw[thick] (0,0) -- (1.6,-1.1) node[right] {$p'_n$};
+    \node at (1.55,-0.35) {$\vdots$};
+    \filldraw[thick, fill=sagehl!25] (0,0) circle (0.45);
+    \draw[sagehl, thick] (-0.3,-0.3) -- (0.3,0.3) (-0.42,-0.1) -- (0.1,0.42) (-0.1,-0.42) -- (0.42,0.1);
+  \end{tikzpicture}
+  \label{eq:2-to-n-blob}
+\end{equation}
+The circle stands for all the diagrams of the process.
+We call $p$ the total initial four-momentum and $p'$ the total final four-momentum:
+\begin{equation}
+  p^\mu = p_1^\mu + p_2^\mu ,
+  \qquad
+  p'^\mu = \sum_{j=1}^{n} p'^\mu_j .
+\end{equation}
+By \eqref{eq:M-definition}, the amplitude is
+\begin{equation}
+  {}_{\text{out}}\braket{p'_1, \dots, p'_n}{p_1, p_2}_{\text{in}}
+  = \mathcal{M}\; (2\pi)^4\, \delta^4(p - p') .
+  \label{eq:amplitude-2-to-n}
+\end{equation}
+
+\paragraph{The square of the delta function.}
+The probability contains the absolute value squared of \eqref{eq:amplitude-2-to-n}:
+\begin{equation}
+  \abs{ {}_{\text{out}}\braket{p'_1, \dots, p'_n}{p_1, p_2}_{\text{in}} }^2
+  = \abs{\mathcal{M}}^2\, (2\pi)^8\, \delta^4(p - p')\, \delta^4(p - p') .
+\end{equation}
+The first delta function sets $p = p'$.
+So the second delta function is computed at zero, and it becomes $\delta^4(0)$:
+\begin{equation}
+  \abs{ {}_{\text{out}}\braket{p'_1, \dots, p'_n}{p_1, p_2}_{\text{in}} }^2
+  = \abs{\mathcal{M}}^2\, (2\pi)^8\, \delta^4(p - p')\, \delta^4(0) .
+  \label{eq:amplitude-squared-delta0}
+\end{equation}
+The value $\delta^4(0)$ is infinite.
+To give it a meaning, we look at the same problem in quantum mechanics.
+
+\paragraph{The delta function at zero.}
+In quantum mechanics, in one dimension, the momentum has a continuous spectrum.
+The momentum states are not normalized to one, but to a delta function:
+\begin{equation}
+  \braket{p}{p'} = \delta(p - p')
+  = \int \dd{x}\; \braket{p}{x} \braket{x}{p'}
+  = \int \frac{\dd{x}}{2\pi}\; e^{i(p - p')x} .
+\end{equation}
+If we take $p = p'$, the exponential is $1$, and the integral gives the length $L$ of the space:
+\begin{equation}
+  \braket{p}{p} = \delta(0) = \int \frac{\dd{x}}{2\pi} = \frac{L}{2\pi} .
+  \label{eq:delta-zero-1d}
+\end{equation}
+In an infinite space $L$ is infinite.
+So we put the system in a box: the space becomes compact, and $L$ is finite.
+In quantum field theory we do the same thing in space and in time.
+We take a box of volume $V$ and a finite time interval $T$.
+At the end of the computation we send $V$ and $T$ to infinity.
+In four dimensions \eqref{eq:delta-zero-1d} becomes
+\begin{equation}
+  \delta^4(0) = \int \frac{\dd[4]{x}}{(2\pi)^4} = \frac{V T}{(2\pi)^4} .
+  \label{eq:delta-zero-4d}
+\end{equation}
+We put \eqref{eq:delta-zero-4d} into \eqref{eq:amplitude-squared-delta0}.
+The factor $(2\pi)^4$ in the denominator cancels four of the eight factors $2\pi$:
+\begin{equation}
+  \abs{ {}_{\text{out}}\braket{p'_1, \dots, p'_n}{p_1, p_2}_{\text{in}} }^2
+  = \abs{\mathcal{M}}^2\, (2\pi)^4\, \delta^4(p - p')\; V T .
+  \label{eq:amplitude-squared-box}
+\end{equation}
+Here $V T$ is the volume of the space-time region of the box.
+
+\paragraph{Normalizing the states.}
+\eqref{eq:amplitude-squared-box} is not yet a probability, because the states are not normalized to one.
+To get the probability we divide by the norms of the final and of the initial state:
+\begin{equation}
+  \mathcal{P}
+  = \frac{\abs{ {}_{\text{out}}\braket{\text{out}}{\text{in}}_{\text{in}} }^2}
+  {{}_{\text{out}}\braket{\text{out}}{\text{out}}_{\text{out}}\;\; {}_{\text{in}}\braket{\text{in}}{\text{in}}_{\text{in}}} .
+  \label{eq:probability-normalized}
+\end{equation}
+The one-particle states are normalized as
+\begin{equation}
+  \braket{p}{p'} = 2E_p\, (2\pi)^3\, \delta^3(\vb p - \vb p') .
+  \label{eq:state-normalization}
+\end{equation}
+% NB (verifica): questa normalizzazione (con (2pi)^3) e' quella degli appunti. Nella dispensa
+% (eq. degli stati a n particelle, cap. LSZ) gli stati sono normalizzati con 2E_p delta^3, senza (2pi)^3, e
+% l'ampiezza ha i fattori (2pi)^{-3/2}. Le due scelte sono coerenti: togliere i fattori (2pi)^{-3/2} da
+% eq:amplitude-dirac per ottenere eq:M-definition equivale a moltiplicare ogni stato per (2pi)^{3/2}, cioe'
+% a usare eq:state-normalization. Questo collegamento e' mio, non e' detto a lezione.
+This is a three-dimensional delta function, because only the space components of the momentum appear.
+Instead, $\delta^4(p - p')$ contains the space components and also the energy.
+For $\vb p = \vb p'$ we use \eqref{eq:delta-zero-4d} in three dimensions, $\delta^3(0) = V/(2\pi)^3$:
+\begin{equation}
+  \braket{p}{p} = 2E_p\, (2\pi)^3\, \frac{V}{(2\pi)^3} = 2E_p\, V .
+\end{equation}
+The norm of a state with many particles is the product of the norms of the single particles.
+The initial state has two particles and the final state has $n$ particles.
+We put this and \eqref{eq:amplitude-squared-box} into \eqref{eq:probability-normalized}:
+\begin{equation}
+  \mathcal{P}
+  = \frac{\abs{\mathcal{M}}^2\, (2\pi)^4\, \delta^4(p - p')\; V T}
+  {\underbrace{\bigl( 2E_{p_1} V \bigr) \bigl( 2E_{p_2} V \bigr)}_{\text{in}}\;
+  \underbrace{\prod_{j=1}^{n} 2E_{p'_j} V}_{\text{out}}} .
+  \label{eq:probability-box}
+\end{equation}
+Here $E_{p'_j}$ is the energy of the $j$-th final particle.
+
+\section{The differential cross section}
+\label{sec:cross-section}
+
+\paragraph{Probability per unit time.}
+The cross section is the probability per unit time, divided by the flux of the incoming particles.
+First we divide \eqref{eq:probability-box} by the time interval $T$.
+
+\paragraph{Final momenta in a small range.}
+We prepare the initial state with momenta $p_1$ and $p_2$.
+In the final state we do not ask for exact momenta.
+We ask for the probability to find each final particle with a momentum between $\vb k$ and $\vb k + \dd{\vb k}$.
+So we must count how many states there are in this small range.
+In the box the momentum is quantized.
+In one dimension the box is a circle of length $L$, as for a particle on a circle in quantum mechanics.
+The periodic boundary conditions give
+\begin{equation}
+  k = \frac{2\pi}{L}\, n ,
+  \qquad n \text{ integer} .
+\end{equation}
+In three dimensions each component of $\vb k$ is quantized in the same way, with an integer $n_x$, $n_y$, $n_z$.
+Each state is a point with integer coordinates, so the number of states in a small region is its volume $\dd[3]{n}$.
+With $\dd{n_x} = L\, \dd{k_x}/(2\pi)$ for each component,
+\begin{equation}
+  \dd[3]{n} = \frac{L^3}{(2\pi)^3}\, \dd[3]{k} = \frac{V}{(2\pi)^3}\, \dd[3]{k} .
+\end{equation}
+So we multiply the probability by this number of states for each final particle:
+\begin{equation}
+  \frac{\mathcal{P}}{T}
+  = \frac{\abs{\mathcal{M}}^2\, (2\pi)^4\, \delta^4(p - p')\; V \hlb{T}}
+  {\hlb{T}\, \bigl( 2E_{p_1} V \bigr) \bigl( 2E_{p_2} V \bigr) \prod_{j} 2E_{p'_j} \hld{V}}
+  \prod_{j=1}^{n} \frac{\hld{V}\, \dd[3]{p'_j}}{(2\pi)^3} .
+\end{equation}
+The time $T$ cancels.
+Each final particle has one $V$ in the denominator and one $V$ from its number of states, so these volumes cancel too.
+In the initial state there are two volumes in the denominator, and one volume in the numerator.
+So one volume is left in the denominator:
+\begin{equation}
+  \frac{\mathcal{P}}{T}
+  = \frac{\abs{\mathcal{M}}^2\, (2\pi)^4\, \delta^4(p - p')}{4 E_{p_1} E_{p_2}\, V}
+  \prod_{j=1}^{n} \dd{\tilde p'_j} ,
+  \qquad
+  \dd{\tilde p'_j} = \frac{\dd[3]{p'_j}}{(2\pi)^3\, 2E_{p'_j}} .
+  \label{eq:probability-per-time}
+\end{equation}
+$\dd{\tilde p}$ is the Lorentz-invariant measure, with the factor $(2\pi)^3$ in the normalization.
+% NB (verifica): negli appunti la riga di P/T ha V al numeratore. Contando i volumi (V T sopra, V^2 dagli
+% stati iniziali e V^n dai finali sotto, V^n dal conteggio degli stati sopra) resta 1/V; anche la riga
+% successiva degli appunti (d sigma con V al denominatore) usa 1/V.
+
+\paragraph{The flux.}
+Now we divide by the flux of the incoming particles:
+\begin{equation}
+  \dd{\sigma} = \frac{\mathcal{P}}{T \cdot \text{flux}} .
+  \label{eq:dsigma-def}
+\end{equation}
+The flux is easy to compute in the laboratory frame.
+In this frame particle $2$ is at rest: it is the target.
+We throw particle $1$ against the target.
+We take one incoming particle in the volume $V$.
+So the flux is the speed of particle $1$ divided by the volume.
+The relation between speed and momentum is the relativistic one, $\abs{\vb v} = \abs{\vb p}/E$:
+\begin{equation}
+  \text{flux} = \frac{\abs{\vb v_1}}{V} = \frac{\abs{\vb p_1}_{\text{lab}}}{E_{p_1} V} .
+  \label{eq:flux-lab}
+\end{equation}
+
+\paragraph{The cross section in the laboratory frame.}
+We divide \eqref{eq:probability-per-time} by \eqref{eq:flux-lab}, that is we multiply by $E_{p_1} V / \abs{\vb p_1}_{\text{lab}}$:
+\begin{equation}
+  \dd{\sigma}
+  = \frac{\hlb{E_{p_1}}\, \hld{V}}{\abs{\vb p_1}_{\text{lab}}}\;
+  \frac{\abs{\mathcal{M}}^2\, (2\pi)^4\, \delta^4(p - p')}{4 \hlb{E_{p_1}} E_{p_2}\, \hld{V}}
+  \prod_{j=1}^{n} \dd{\tilde p'_j}
+  = \frac{\abs{\mathcal{M}}^2\, (2\pi)^4\, \delta^4(p - p')}{4 E_{p_2}\, \abs{\vb p_1}_{\text{lab}}}
+  \prod_{j=1}^{n} \dd{\tilde p'_j} .
+\end{equation}
+The energy $E_{p_1}$ cancels, and the last volume cancels too.
+In the laboratory frame particle $2$ is at rest, so $E_{p_2} = \sqrt{0 + m_2^2} = m_2$:
+\begin{equation}
+  \dd{\sigma}
+  = \frac{\abs{\mathcal{M}}^2\, (2\pi)^4\, \delta^4(p - p')}{4 m_2\, \abs{\vb p_1}_{\text{lab}}}
+  \prod_{j=1}^{n} \dd{\tilde p'_j} .
+  \label{eq:dsigma-lab}
+\end{equation}
+This is the cross section for two particles that collide and give $n$ particles, with momenta in the ranges $\dd[3]{p'_j}$.
+$\abs{\mathcal{M}}^2$, the delta function and the measures $\dd{\tilde p'_j}$ are Lorentz invariant: they do not change when we change frame.
+Instead $m_2\, \abs{\vb p_1}_{\text{lab}}$ is written in a given frame, the laboratory frame.
+If we use another frame, we must find what this factor becomes.
+
+\section{Two particles in the final state}
+\label{sec:two-body-cross-section}
+
+\paragraph{The measure.}
+Now we take only two particles in the final state, a $2 \to 2$ process.
+In this case the delta functions are strong enough to remove almost all the integrals.
+The product of the measures in \eqref{eq:dsigma-lab} is
+\begin{equation}
+  \prod_{j=1}^{2} \dd{\tilde p'_j} = \frac{\dd[3]{p'_1}\, \dd[3]{p'_2}}{(2\pi)^6\; 4 E_{p'_1} E_{p'_2}} .
+\end{equation}
+We also write the four-dimensional delta function as the product of a delta function for the energy and a delta function for the three-momentum:
+\begin{equation}
+  \delta^4(p - p') = \delta\bigl( E_{p_1} + E_{p_2} - E_{p'_1} - E_{p'_2} \bigr)\;
+  \delta^3\bigl( \vb p_1 + \vb p_2 - \vb p'_1 - \vb p'_2 \bigr) .
+\end{equation}
+
+\paragraph{The centre-of-mass frame.}
+The computation is easier in the centre-of-mass frame.
+In this frame the total three-momentum is zero:
+\begin{equation}
+  \vb p_1 + \vb p_2 = 0 .
+\end{equation}
+We recall the Mandelstam variable $s$ of \eqref{eq:mandelstam-def}.
+In the centre-of-mass frame the space part of $p_1 + p_2$ is zero, so
+\begin{equation}
+  s = (p_1 + p_2)^\mu (p_1 + p_2)_\mu
+  = \bigl( E_{p_1} + E_{p_2} \bigr)^2 - \bigl( \hlb{\vb p_1 + \vb p_2} \bigr)^2
+  = \bigl( E_{p_1} + E_{p_2} \bigr)^2 ,
+\end{equation}
+because $\hlb{\vb p_1 + \vb p_2} = 0$.
+Both energies are positive, so $E_{p_1} + E_{p_2} = \sqrt s$, and the delta function becomes
+\begin{equation}
+  \delta^4(p - p') = \delta\bigl( \sqrt s - E_{p'_1} - E_{p'_2} \bigr)\;
+  \delta^3\bigl( \vb p'_1 + \vb p'_2 \bigr) .
+\end{equation}
+In the denominator of \eqref{eq:dsigma-lab}, the factor $m_2\, \abs{\vb p_1}_{\text{lab}}$ becomes $\sqrt s\, \abs{\vb p_1}_{\text{cm}}$ in the centre-of-mass frame.
+We prove this relation in \S\ref{sec:cm-lab-momenta}, \eqref{eq:cm-lab-relation}.
+So in the centre-of-mass frame
+\begin{equation}
+  \dd{\sigma}_{2 \to 2}
+  = \frac{\abs{\mathcal{M}}^2\, (2\pi)^4}{4 \sqrt s\, \abs{\vb p_1}_{\text{cm}}}\;
+  \frac{\dd[3]{p'_1}\, \dd[3]{p'_2}}{(2\pi)^6\; 4 E_{p'_1} E_{p'_2}}\;
+  \delta\bigl( \sqrt s - E_{p'_1} - E_{p'_2} \bigr)\;
+  \delta^3\bigl( \vb p'_1 + \vb p'_2 \bigr) .
+\end{equation}
+% NB (verifica): negli appunti in questo punto il denominatore e' "4 |p_1|_cm E_{p_2}", con la domanda
+% finale "this is obtained changing E_{p_2}?". La trascrizione chiarisce: si parte dal laboratorio, dove
+% E_{p_2} = m_2, e passando al centro di massa m_2 |p_1|_lab diventa sqrt(s) |p_1|_cm. Il risultato finale
+% degli appunti (1/(64 pi^2 s)) usa gia' sqrt(s) |p_1|_cm: ho scritto sqrt(s) da qui.
+
+\paragraph{The delta function of the three-momentum.}
+The two vectors $\vb p'_1$ and $\vb p'_2$ are not independent.
+The delta function $\delta^3(\vb p'_1 + \vb p'_2)$ removes the integral over $\vb p'_2$, and sets
+\begin{equation}
+  \vb p'_2 = -\vb p'_1 .
+\end{equation}
+So the two final momenta have the same length.
+Their energies are different, because the two final particles can have different masses $m'_1$ and $m'_2$:
+\begin{equation}
+  E_{p'_1} = \sqrt{\abs{\vb p'_1}^2 + m'^2_1} ,
+  \qquad
+  E_{p'_2} = \sqrt{\abs{\vb p'_2}^2 + m'^2_2} = \sqrt{\abs{\vb p'_1}^2 + m'^2_2} .
+  \label{eq:final-energies-cm}
+\end{equation}
+The masses $m'_1, m'_2$ are the masses $\tilde m_1, \tilde m_2$ of \eqref{eq:mandelstam-sum}.
+The factors $2\pi$ give $(2\pi)^4/(2\pi)^6 = 1/(2\pi)^2$, and we are left with
+\begin{equation}
+  \dd{\sigma}_{2 \to 2}
+  = \frac{\abs{\mathcal{M}}^2}{4 \sqrt s\, \abs{\vb p_1}_{\text{cm}}\; (2\pi)^2}\;
+  \frac{\dd[3]{p'_1}}{4 E_{p'_1} E_{p'_2}}\;
+  \delta\bigl( \sqrt s - E_{p'_1} - E_{p'_2} \bigr) .
+  \label{eq:dsigma-cm-one-delta}
+\end{equation}
+
+\paragraph{Spherical coordinates.}
+The energies \eqref{eq:final-energies-cm} depend only on the length $\abs{\vb p'_1}$ of the vector, not on its direction.
+So we use spherical coordinates:
+\begin{equation}
+  \dd[3]{p'_1} = \abs{\vb p'_1}^2\, \dd{\abs{\vb p'_1}}\; \dd{\Omega} ,
+\end{equation}
+where $\dd{\Omega}$ is the measure of the solid angle.
+
+\paragraph{The delta function of the energy.}
+The remaining delta function depends on $\abs{\vb p'_1}$ through a function.
+For a function $f$ with a simple zero at $x_0$,
+\begin{equation}
+  \delta\bigl( f(x) \bigr) = \frac{\delta(x - x_0)}{\abs{f'(x_0)}} .
+  \label{eq:delta-of-function}
+\end{equation}
+Here the variable is $\abs{\vb p'_1}$, and the function is
+\begin{equation}
+  f\bigl( \abs{\vb p'_1} \bigr) = \sqrt s - E_{p'_1} - E_{p'_2} .
+\end{equation}
+For each energy, $\dd{E}/\dd{\abs{\vb p}} = \abs{\vb p}/E$, because $E = \sqrt{\abs{\vb p}^2 + m^2}$: the factor $2$ of the derivative of the square cancels the $1/2$ of the square root.
+Both energies depend on the same length $\abs{\vb p'_1}$, so
+\begin{equation}
+  f'\bigl( \abs{\vb p'_1} \bigr)
+  = -\frac{\abs{\vb p'_1}}{E_{p'_1}} - \frac{\abs{\vb p'_1}}{E_{p'_2}}
+  = -\frac{E_{p'_2} + E_{p'_1}}{E_{p'_1} E_{p'_2}}\; \abs{\vb p'_1} .
+\end{equation}
+The energies are positive, so the absolute value removes the minus sign.
+The zero of $f$ is the length $\abs{\vb p'_1}_{\text{cm}}$ that solves $\sqrt s = E_{p'_1} + E_{p'_2}$; we compute it in \S\ref{sec:cm-lab-momenta}.
+So by \eqref{eq:delta-of-function}
+\begin{equation}
+  \delta\bigl( \sqrt s - E_{p'_1} - E_{p'_2} \bigr)
+  = \frac{E_{p'_1} E_{p'_2}}{\bigl( E_{p'_1} + E_{p'_2} \bigr) \abs{\vb p'_1}}\;
+  \delta\bigl( \abs{\vb p'_1} - \abs{\vb p'_1}_{\text{cm}} \bigr) .
+\end{equation}
+% NB (verifica): negli appunti, accanto a f(p'_1), c'e' "E'_{p'_2} = sqrt((p'_1)^2 + m'_1^2)": la massa e'
+% m'_2, come nella riga precedente degli appunti (E'_{p_2} = sqrt(|p_1|^2 + m_2'^2)).
+
+\paragraph{The result.}
+We put the spherical coordinates and the delta function into \eqref{eq:dsigma-cm-one-delta}:
+\begin{equation}
+  \dd{\sigma}_{2 \to 2}
+  = \frac{\abs{\mathcal{M}}^2}{4 \cdot 4\, (2\pi)^2\, \sqrt s\, \abs{\vb p_1}_{\text{cm}}}\;
+  \frac{\hlb{\abs{\vb p'_1}^2}}{\hld{E_{p'_1} E_{p'_2}}}\;
+  \frac{\hld{E_{p'_1} E_{p'_2}}}{\bigl( E_{p'_1} + E_{p'_2} \bigr) \hlb{\abs{\vb p'_1}}}\;
+  \delta\bigl( \abs{\vb p'_1} - \abs{\vb p'_1}_{\text{cm}} \bigr)\; \dd{\abs{\vb p'_1}}\; \dd{\Omega} .
+\end{equation}
+The plum energies cancel.
+The ochre factors leave one power $\abs{\vb p'_1}$ in the numerator.
+The delta function removes the integral over $\abs{\vb p'_1}$ and sets $\abs{\vb p'_1} = \abs{\vb p'_1}_{\text{cm}}$.
+At this value $E_{p'_1} + E_{p'_2} = \sqrt s$, because in the centre-of-mass frame the total three-momentum of the final state is zero too.
+The numbers give $4 \cdot 4 \cdot (2\pi)^2 = 64\pi^2$, and $\sqrt s \cdot \sqrt s = s$:
+\begin{equation}
+  \dd{\sigma}_{2 \to 2}
+  = \frac{1}{64\pi^2\, s}\;
+  \frac{\abs{\vb p'_1}_{\text{cm}}}{\abs{\vb p_1}_{\text{cm}}}\;
+  \abs{\mathcal{M}}^2\; \dd{\Omega} .
+  \label{eq:dsigma-cm}
+\end{equation}
+This is the differential cross section of a $2 \to 2$ process in the centre-of-mass frame.
+
+\section{Momenta in the centre-of-mass and laboratory frames}
+\label{sec:cm-lab-momenta}
+
+\paragraph{What we want.}
+The definition of $s$ is the same in every frame: $s = (p_1 + p_2)^\mu (p_1 + p_2)_\mu$.
+The energies depend on the three-momenta.
+So we can write the length of the three-momentum of particle $1$ with $s$ and with the masses.
+We do it in the centre-of-mass frame and in the laboratory frame, and we compare the results.
+
+\paragraph{The centre-of-mass frame.}
+In this frame $\vb p_2 = -\vb p_1$.
+We call $p = \abs{\vb p_1}_{\text{cm}}$ the common length.
+Then $\sqrt s = E_{p_1} + E_{p_2}$ reads
+\begin{equation}
+  \sqrt s = \sqrt{p^2 + m_1^2} + \sqrt{p^2 + m_2^2} .
+\end{equation}
+We take the square of both sides:
+\begin{equation}
+  s = 2p^2 + m_1^2 + m_2^2 + 2 \sqrt{\bigl( p^2 + m_1^2 \bigr) \bigl( p^2 + m_2^2 \bigr)} .
+\end{equation}
+We keep the square root alone on the right:
+\begin{equation}
+  s - 2p^2 - \bigl( m_1^2 + m_2^2 \bigr) = 2 \sqrt{\bigl( p^2 + m_1^2 \bigr) \bigl( p^2 + m_2^2 \bigr)} .
+\end{equation}
+We take the square again:
+\begin{equation}
+  \bigl[ s - 2p^2 - \bigl( m_1^2 + m_2^2 \bigr) \bigr]^2 = 4 \bigl( p^2 + m_1^2 \bigr) \bigl( p^2 + m_2^2 \bigr) .
+\end{equation}
+We open both sides:
+\begin{equation}
+  \begin{aligned}
+    &s^2 + \hlb{4p^4} + \bigl( m_1^2 + m_2^2 \bigr)^2 - 4 s p^2 - 2 s \bigl( m_1^2 + m_2^2 \bigr) + \hld{4p^2 \bigl( m_1^2 + m_2^2 \bigr)} \\
+    &\qquad = \hlb{4p^4} + \hld{4p^2 \bigl( m_1^2 + m_2^2 \bigr)} + 4 m_1^2 m_2^2 .
+  \end{aligned}
+\end{equation}
+The ochre terms and the plum terms are equal on the two sides, and they cancel.
+In particular $p^4$ cancels, so the equation is linear in $p^2$:
+\begin{equation}
+  4 s p^2 = s^2 - 2 s \bigl( m_1^2 + m_2^2 \bigr) + \bigl( m_1^2 + m_2^2 \bigr)^2 - 4 m_1^2 m_2^2 .
+\end{equation}
+The last two terms are a square: $(m_1^2 + m_2^2)^2 - 4 m_1^2 m_2^2 = (m_1^2 - m_2^2)^2$.
+We divide by $4s$ and we take the square root:
+\begin{equation}
+  \abs{\vb p_1}_{\text{cm}} = \frac{1}{2\sqrt s} \sqrt{s^2 - 2 s \bigl( m_1^2 + m_2^2 \bigr) + \bigl( m_1^2 - m_2^2 \bigr)^2} .
+  \label{eq:p-cm}
+\end{equation}
+In the centre-of-mass frame $E_{p_1} + E_{p_2} = \sqrt s = E_{p'_1} + E_{p'_2}$, and $\vb p'_1 = -\vb p'_2$.
+So the final momentum solves the same equation, with the final masses:
+\begin{equation}
+  \abs{\vb p'_1}_{\text{cm}} = \frac{1}{2\sqrt s} \sqrt{s^2 - 2 s \bigl( m'^2_1 + m'^2_2 \bigr) + \bigl( m'^2_1 - m'^2_2 \bigr)^2} .
+  \label{eq:pprime-cm}
+\end{equation}
+This is the zero of the function $f$ used for \eqref{eq:dsigma-cm}.
+
+\paragraph{The laboratory frame.}
+In this frame particle $2$ is at rest: $\vb p_2 = 0$ and $E_{p_2} = m_2$.
+So
+\begin{equation}
+  s = (p_1 + p_2)^2 = \bigl( E_{p_1} + m_2 \bigr)^2 - \abs{\vb p_1}^2
+  = \hlc{E_{p_1}^2 - \abs{\vb p_1}^2} + m_2^2 + 2 m_2 E_{p_1}
+  = m_1^2 + m_2^2 + 2 m_2 E_{p_1} ,
+\end{equation}
+where we used the mass-shell condition $\hlc{E_{p_1}^2 - \abs{\vb p_1}^2} = m_1^2$.
+We keep $E_{p_1}$ alone and we take the square:
+\begin{equation}
+  s - m_1^2 - m_2^2 = 2 m_2 E_{p_1} ,
+  \qquad
+  \bigl( s - m_1^2 - m_2^2 \bigr)^2 = 4 m_2^2 \bigl( \abs{\vb p_1}^2 + m_1^2 \bigr) .
+\end{equation}
+So
+\begin{equation}
+  \abs{\vb p_1}^2_{\text{lab}} = \frac{1}{4 m_2^2} \Bigl[ \bigl( s - m_1^2 - m_2^2 \bigr)^2 - 4 m_1^2 m_2^2 \Bigr] .
+\end{equation}
+% NB (verifica): negli appunti il prefattore e' 1/(4 m_2): dal passaggio precedente (4 m_2^2 (p_1^2 + m_1^2))
+% e' 1/(4 m_2^2), e la riga dopo degli appunti ha infatti 1/(2 m_2).
+We open the square: $(s - m_1^2 - m_2^2)^2 = s^2 - 2s(m_1^2 + m_2^2) + (m_1^2 + m_2^2)^2$.
+With $-4m_1^2 m_2^2$, the last term becomes $(m_1^2 - m_2^2)^2$, as before:
+\begin{equation}
+  \abs{\vb p_1}_{\text{lab}} = \frac{1}{2 m_2} \sqrt{s^2 - 2 s \bigl( m_1^2 + m_2^2 \bigr) + \bigl( m_1^2 - m_2^2 \bigr)^2} .
+  \label{eq:p-lab}
+\end{equation}
+
+\paragraph{The relation between the two frames.}
+The square roots in \eqref{eq:p-cm} and \eqref{eq:p-lab} are the same.
+Only the factor in front changes: $1/(2\sqrt s)$ in the centre-of-mass frame and $1/(2m_2)$ in the laboratory frame.
+So
+\begin{equation}
+  m_2\, \abs{\vb p_1}_{\text{lab}} = \sqrt s\, \abs{\vb p_1}_{\text{cm}} .
+  \label{eq:cm-lab-relation}
+\end{equation}
+This is the relation used in \S\ref{sec:two-body-cross-section}.
+The cross section \eqref{eq:dsigma-lab} is written in the laboratory frame, where the flux is simple.
+To go to the centre-of-mass frame, we replace $m_2\, \abs{\vb p_1}_{\text{lab}}$ with $\sqrt s\, \abs{\vb p_1}_{\text{cm}}$.
+One factor $\sqrt s$ comes from here.
+The other factor $\sqrt s$ of \eqref{eq:dsigma-cm} comes from the delta function of the energy, $E_{p'_1} + E_{p'_2} = \sqrt s$.
+
+\section{The cross section as a function of \texorpdfstring{$t$}{t}}
+\label{sec:dsigma-t}
+
+\paragraph{The angles.}
+The solid angle is
+\begin{equation}
+  \dd{\Omega} = \sin\theta\, \dd{\theta}\, \dd{\varphi} .
+\end{equation}
+Here $\theta$ is the scattering angle, the angle between the incoming particle $1$ and the outgoing particle $1$.
+In a $2 \to 2$ process in the centre-of-mass frame, the four momenta lie in a plane.
+Nothing in \eqref{eq:dsigma-cm} depends on $\varphi$, so the integral over $\varphi$ gives $2\pi$:
+\begin{equation}
+  \dd{\sigma}
+  = \frac{2\pi}{64\pi^2\, s}\;
+  \frac{\abs{\vb p'_1}_{\text{cm}}}{\abs{\vb p_1}_{\text{cm}}}\;
+  \abs{\mathcal{M}}^2\; \sin\theta\, \dd{\theta}
+  = \frac{1}{32\pi\, s}\;
+  \frac{\abs{\vb p'_1}_{\text{cm}}}{\abs{\vb p_1}_{\text{cm}}}\;
+  \abs{\mathcal{M}}^2\; \sin\theta\, \dd{\theta} .
+  \label{eq:dsigma-theta}
+\end{equation}
+The angle $\theta$ goes from $0$ to $\pi$.
+
+\paragraph{The variable $t$.}
+The variable $s$ is the square of the total energy in the centre-of-mass frame.
+By \eqref{eq:mandelstam-sum}, $s + t + u$ is fixed by the masses.
+So at fixed $s$ only one more variable is independent, and we can choose $t$.
+The variable $t$ contains the scattering angle.
+In the notation of this chapter $t = (p_1 - p'_1)^2$.
+We open the square of the four-vectors, and then the scalar product $p_1 \cdot p'_1 = E_{p_1} E_{p'_1} - \abs{\vb p_1} \abs{\vb p'_1} \cos\theta$:
+\begin{equation}
+  t = (p_1 - p'_1)^2 = p_1^2 + p'^2_1 - 2\, p_1 \cdot p'_1
+  = m_1^2 + m'^2_1 - 2 E_{p_1} E_{p'_1} + 2 \abs{\vb p_1} \abs{\vb p'_1} \cos\theta .
+\end{equation}
+Here $p_1^2 = m_1^2$ and $p'^2_1 = m'^2_1$ are the mass-shell conditions of particle $1$ and particle $1'$.
+At fixed $s$, the energies and the lengths of the momenta are fixed by \eqref{eq:p-cm} and \eqref{eq:pprime-cm}.
+Only $\cos\theta$ changes, so
+\begin{equation}
+  \dd{t} = 2 \abs{\vb p_1}_{\text{cm}} \abs{\vb p'_1}_{\text{cm}}\; \dd{\cos\theta} .
+\end{equation}
+
+\paragraph{The cross section in $t$.}
+Since $\dd{\cos\theta} = -\sin\theta\, \dd{\theta}$,
+\begin{equation}
+  \sin\theta\, \dd{\theta} = -\dd{\cos\theta} = -\frac{\dd{t}}{2 \abs{\vb p_1}_{\text{cm}} \abs{\vb p'_1}_{\text{cm}}} .
+\end{equation}
+We put this into \eqref{eq:dsigma-theta}.
+The length $\abs{\vb p'_1}_{\text{cm}}$ cancels:
+\begin{equation}
+  \dd{\sigma}
+  = -\frac{1}{32\pi\, s}\;
+  \frac{\hlb{\abs{\vb p'_1}_{\text{cm}}}}{\abs{\vb p_1}_{\text{cm}}}\;
+  \abs{\mathcal{M}}^2\;
+  \frac{\dd{t}}{2 \abs{\vb p_1}_{\text{cm}} \hlb{\abs{\vb p'_1}_{\text{cm}}}}
+  = -\frac{\abs{\mathcal{M}}^2}{64\pi\, s\, \abs{\vb p_1}^2_{\text{cm}}}\; \dd{t} .
+  \label{eq:dsigma-t}
+\end{equation}
+So we can use $\theta$ or $t$ as the variable: the choice is ours.
+
+\paragraph{Same masses, and high energy.}
+In \eqref{eq:dsigma-theta} the ratio $\abs{\vb p'_1}_{\text{cm}}/\abs{\vb p_1}_{\text{cm}}$ appears.
+By \eqref{eq:p-cm} and \eqref{eq:pprime-cm}, both lengths are functions of $s$ and of the masses.
+$\abs{\vb p_1}_{\text{cm}}$ contains the masses of the initial state, and $\abs{\vb p'_1}_{\text{cm}}$ the masses of the final state.
+If the final state contains the same particles as the initial state, for example in $e^- e^- \to e^- e^-$ or $e^+ e^- \to e^+ e^-$, the masses are the same.
+The momenta can be different, but the two expressions are identical, so the ratio is $1$.
+The ratio goes to $1$ also at very high energy, when $s$ is very large and all the masses can be neglected.
+In this limit both square roots in \eqref{eq:p-cm} and \eqref{eq:pprime-cm} become $s$, so both lengths become $s/(2\sqrt s) = \sqrt s/2$.
+This is the limit where we computed $\abs{\mathcal{M}}^2$ for $e^+ e^- \to \phi\phi$ and for $e^- e^- \to e^- e^-$.
+With the ratio equal to $1$, \eqref{eq:dsigma-theta} becomes
+\begin{equation}
+  \dd{\sigma} = \frac{1}{32\pi\, s}\; \abs{\mathcal{M}}^2\; \sin\theta\, \dd{\theta} .
+  \label{eq:dsigma-high-energy}
+\end{equation}
+For example, for $e^- e^- \to e^- e^-$ we put in \eqref{eq:dsigma-high-energy} the unpolarized $\abs{\mathcal{M}}^2$ of \eqref{eq:eeee-result}.
+All the information on the interaction is in $\abs{\mathcal{M}}^2$: the couplings, the polarizations and the kind of process.
+The rest of \eqref{eq:dsigma-high-energy} is kinematics, the same for every $2 \to 2$ process.
+To get the total cross section we integrate over $\theta$ from $0$ to $\pi$.
+% NB (verifica): negli appunti l'ultima riga e' "d sigma_{e-e- -> e-e-} = 2 pi 1 |M_{e-e- -> e-e-}|^2 sin theta
+% d theta": manca 1/(64 pi^2 s) (2 pi/(64 pi^2 s) = 1/(32 pi s), come detto nella trascrizione). La
+% trascrizione dice "d cos theta" al posto di "sin theta d theta": ho seguito gli appunti.
+
+% =====================================================================
+% APPENDICI: le lezioni nuove vanno PRIMA di \appendix
+% =====================================================================
+\appendix
+
+\chapter{The other two-particle processes of the Yukawa theory}
+\label{ch:app-yukawa-processes}
+% NB: richiesta esplicita ("per favore fai i 2 scattering mancanti nelle appendici"). Tutti i conti di
+% questo capitolo sono miei: seguono passo per passo il metodo usato per e+ e- -> phi phi
+% (sec:eephiphi-amplitude ... sec:eephiphi-result) e per e- e- -> e- e- (sec:eeee-amplitude,
+% sec:eeee-result). Da far controllare.
+
+In \eqref{eq:yukawa-processes} there are four $2 \to 2$ processes.
+Process (3), $e^+ e^- \to \phi\phi$, is computed in \S\ref{sec:eephiphi-amplitude}--\S\ref{sec:eephiphi-result}.
+Process (1), $e^- e^- \to e^- e^-$, is computed in \S\ref{sec:eeee-amplitude}--\S\ref{sec:eeee-result}.
+Here we compute the other two processes, (2) and (4), with the same steps.
+For each process we write the two amplitudes, we find their relative sign, and we compute the unpolarized $\abs{\mathcal{M}}^2$ at high energy.
+We use the momenta of \eqref{eq:mandelstam-def}: $p_1, p_2$ in the initial state and $k_1, k_2$ in the final state.
+So the Mandelstam variables are $s = (p_1 + p_2)^2$, $t = (p_1 - k_1)^2$ and $u = (p_1 - k_2)^2$.
+At high energy we use \eqref{eq:mandelstam-sum-zero} and \eqref{eq:mandelstam-massless}.
+
+\section{The process \texorpdfstring{$e^- \phi \to e^- \phi$}{e- phi -> e- phi}}
+\label{sec:app-ephi}
+
+\paragraph{Momenta and diagrams.}
+The initial electron has momentum $p_1$ and polarization $s$.
+The initial scalar has momentum $p_2$.
+The final electron has momentum $k_1$ and polarization $r$.
+The final scalar has momentum $k_2$.
+The two diagrams are those of \eqref{eq:yukawa-ephi-diagrams}.
+In the first diagram the electron absorbs the scalar $p_2$ at the first vertex, so the internal electron carries $p_1 + p_2$.
+In the second diagram the electron emits the scalar $k_2$ at the first vertex, so the internal electron carries $p_1 - k_2$:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \node[l10dot] (a) at (-0.7,0) {};
+    \node[l10dot] (b) at (0.7,0) {};
+    \draw[l10fer] (-1.9,0) node[left] {$p_1$} -- (a);
+    \draw[l10fer] (a) -- node[below] {$p_1 + p_2$} (b);
+    \draw[l10fer] (b) -- (1.9,0) node[right] {$k_1$};
+    \draw[l10sca] (-1.6,1.0) node[left] {$p_2$} -- (a);
+    \draw[l10sca] (b) -- (1.6,1.0) node[right] {$k_2$};
+  \end{tikzpicture}
+  \qquad \text{and} \qquad
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \node[l10dot] (a) at (-0.7,0) {};
+    \node[l10dot] (b) at (0.7,0) {};
+    \draw[l10fer] (-1.9,0) node[left] {$p_1$} -- (a);
+    \draw[l10fer] (a) -- node[below] {$p_1 - k_2$} (b);
+    \draw[l10fer] (b) -- (1.9,0) node[right] {$k_1$};
+    \draw[l10sca] (-0.4,1.1) node[above left] {$p_2$} -- (b);
+    \draw[l10sca] (a) -- (0.4,1.1) node[above right] {$k_2$};
+  \end{tikzpicture}
+  \label{eq:app-ephi-diagrams}
+\end{equation}
+In the second diagram the conservation of the four-momentum at the second vertex gives $(p_1 - k_2) + p_2 = k_1$, which is the conservation of the total momentum.
+
+\paragraph{The amplitudes.}
+We follow the fermion line against the arrow, as in \S\ref{sec:eephiphi-amplitude}.
+We start from the final electron, with $\bar u_r(k_1)$, we go through the propagator of the internal electron, and we end at the initial electron, with $u_s(p_1)$.
+Each vertex gives $-ig$ and the propagator gives $i(\slashed{\ell} + M)/(\ell^2 - M^2)$, by \eqref{eq:dirac-propagator}.
+With $i\,(-ig)^2 = -ig^2$:
+\begin{align}
+  \mathcal{M}_1 &= \frac{-ig^2}{(p_1 + p_2)^2 - M^2}\; \bar u_r(k_1)\, \bigl( \slashed{p}_1 + \slashed{p}_2 + M \bigr)\, u_s(p_1) ,
+  \label{eq:app-ephi-m1} \\
+  \mathcal{M}_2 &= \frac{-ig^2}{(p_1 - k_2)^2 - M^2}\; \bar u_r(k_1)\, \bigl( \slashed{p}_1 - \slashed{k}_2 + M \bigr)\, u_s(p_1) .
+  \label{eq:app-ephi-m2}
+\end{align}
+The denominators are $s - M^2$ and $u - M^2$.
+The mass in the propagators is $M$, because the internal particle is the electron.
+
+\paragraph{The relative sign.}
+The initial electron gives $\bar\psi(x_1)$ and the final electron gives $\psi(y_1)$, by the rules of \S\ref{sec:lsz-dirac}.
+The two scalars give $\phi(x_2)$ and $\phi(y_2)$.
+At second order the fermion fields are $\bar\psi(x_1)$, $\psi(y_1)$ and the fields $\bar\psi(u)\psi(u)$, $\bar\psi(v)\psi(v)$ of the two vertices.
+We call $u$ the vertex where the initial electron enters.
+In both diagrams the fermion contractions are the same: $\psi(u)$ with $\bar\psi(x_1)$, $\psi(v)$ with $\bar\psi(u)$, and $\psi(y_1)$ with $\bar\psi(v)$.
+The fermion line goes from $x_1$ to $u$, from $u$ to $v$ and from $v$ to $y_1$.
+The two diagrams differ only in the scalar contractions.
+In the first diagram $\phi(x_2)$ is contracted with $\phi(u)$ and $\phi(y_2)$ with $\phi(v)$.
+In the second diagram $\phi(x_2)$ is contracted with $\phi(v)$ and $\phi(y_2)$ with $\phi(u)$.
+Scalar fields give no sign, and the fermion contractions, with their sign, are the same in the two terms.
+So the relative sign is plus, as in process (3):
+\begin{equation}
+  \mathcal{M} = \mathcal{M}_1 + \mathcal{M}_2 ,
+  \qquad
+  \abs{\mathcal{M}}^2 = \abs{\mathcal{M}_1}^2 + \abs{\mathcal{M}_2}^2 + 2\, \Re\bigl( \mathcal{M}_1 \mathcal{M}_2^\dagger \bigr) ,
+  \label{eq:app-ephi-m-total}
+\end{equation}
+up to an overall sign, which does not matter.
+
+\paragraph{Average and sum over the polarizations.}
+Only the electrons have a polarization.
+The initial electron has two polarizations, so we average over $s$ with the factor $1/2$.
+The scalar has no polarization, so there is nothing to average for it.
+We sum over the polarization $r$ of the final electron.
+So we need $\frac12 \sum_{s, r} \abs{\mathcal{M}}^2$, and both spinor sums are the ones for $u$ in \eqref{eq:spin-sums}.
+
+\paragraph{The first term.}
+The complex conjugate of \eqref{eq:app-ephi-m1} has $+ig^2$ in front, and the two spinors exchange their places:
+\begin{equation}
+  \mathcal{M}_1^\dagger = \frac{ig^2}{s - M^2}\; \bar u_s(p_1)\, \bigl( \slashed{p}_1 + \slashed{p}_2 + M \bigr)\, u_r(k_1) .
+\end{equation}
+With $(-ig^2)(ig^2) = g^4$ and indices,
+\begin{equation}
+  \sum_{s, r} \abs{\mathcal{M}_1}^2
+  = \frac{g^4}{(s - M^2)^2} \sum_{s, r}
+  \bar u_{r,\alpha}(k_1)\, \bigl( \slashed{p}_1 + \slashed{p}_2 + M \bigr)_{\alpha\beta}\, u_{s,\beta}(p_1)\;
+  \bar u_{s,\gamma}(p_1)\, \bigl( \slashed{p}_1 + \slashed{p}_2 + M \bigr)_{\gamma\delta}\, u_{r,\delta}(k_1) .
+\end{equation}
+The sum over $s$ gives $(\slashed{p}_1 + M)_{\beta\gamma}$, and the sum over $r$ gives $(\slashed{k}_1 + M)_{\delta\alpha}$.
+We start the chain from $(\slashed{k}_1 + M)_{\delta\alpha}$.
+The index $\alpha$ goes to the first propagator, $\beta$ to $(\slashed{p}_1 + M)$, $\gamma$ to the second propagator, and $\delta$ closes the chain.
+So we get one trace:
+\begin{equation}
+  \sum_{s, r} \abs{\mathcal{M}_1}^2
+  = \frac{g^4}{(s - M^2)^2}\;
+  \tr\Bigl[ \bigl( \slashed{k}_1 + M \bigr) \bigl( \slashed{p}_1 + \slashed{p}_2 + M \bigr) \bigl( \slashed{p}_1 + M \bigr) \bigl( \slashed{p}_1 + \slashed{p}_2 + M \bigr) \Bigr] .
+  \label{eq:app-ephi-m1-trace}
+\end{equation}
+It has the same form as \eqref{eq:M1-squared-trace}, with $\slashed{k}_1 + M$ in place of $\slashed{p}_2 - M$.
+
+\paragraph{The second term and the interference term.}
+For $\abs{\mathcal{M}_2}^2$ we replace $p_1 + p_2$ with $p_1 - k_2$, and $s$ with $u$:
+\begin{equation}
+  \sum_{s, r} \abs{\mathcal{M}_2}^2
+  = \frac{g^4}{(u - M^2)^2}\;
+  \tr\Bigl[ \bigl( \slashed{k}_1 + M \bigr) \bigl( \slashed{p}_1 - \slashed{k}_2 + M \bigr) \bigl( \slashed{p}_1 + M \bigr) \bigl( \slashed{p}_1 - \slashed{k}_2 + M \bigr) \Bigr] .
+  \label{eq:app-ephi-m2-trace}
+\end{equation}
+In $\mathcal{M}_1 \mathcal{M}_2^\dagger$ the first propagator comes from $\mathcal{M}_1$ and the second one from $\mathcal{M}_2^\dagger$.
+The spinors are in the same places as in $\abs{\mathcal{M}_1}^2$, so the indices form the same chain:
+\begin{equation}
+  \sum_{s, r} \mathcal{M}_1 \mathcal{M}_2^\dagger
+  = \frac{g^4}{(s - M^2)(u - M^2)}\;
+  \tr\Bigl[ \bigl( \slashed{k}_1 + M \bigr) \bigl( \slashed{p}_1 + \slashed{p}_2 + M \bigr) \bigl( \slashed{p}_1 + M \bigr) \bigl( \slashed{p}_1 - \slashed{k}_2 + M \bigr) \Bigr] .
+  \label{eq:app-ephi-m12-trace}
+\end{equation}
+By \eqref{eq:trace-odd}, \eqref{eq:trace-two} and \eqref{eq:trace-four}, this trace is a sum of scalar products of real momenta and of powers of $M$, so it is real.
+
+\paragraph{High energy: the scalar products.}
+Now we neglect all the masses.
+We call $q = p_1 + p_2$ and $\ell = p_1 - k_2$ the momenta of the two internal electrons.
+By \eqref{eq:trace-four}, a trace of the form of \eqref{eq:app-ephi-m1-trace} without masses is
+\begin{equation}
+  \tr\bigl( \slashed{k}_1\, \slashed{q}\, \slashed{p}_1\, \slashed{q} \bigr)
+  = 4 \Bigl[ 2\, (k_1 \cdot q)(p_1 \cdot q) - (k_1 \cdot p_1)\, q^2 \Bigr] ,
+\end{equation}
+as in \eqref{eq:trace-zero-masses}.
+We need the scalar products with \eqref{eq:mandelstam-massless} and $p_1^2 \simeq k_1^2 \simeq 0$:
+\begin{equation}
+  \begin{aligned}
+    q^2 &= s , \qquad
+    p_1 \cdot q = p_1^2 + p_1 \cdot p_2 \simeq \frac{s}{2} , \qquad
+    k_1 \cdot q = k_1 \cdot (k_1 + k_2) \simeq k_1 \cdot k_2 = \frac{s}{2} , \\
+    \ell^2 &= u , \qquad
+    p_1 \cdot \ell = p_1^2 - p_1 \cdot k_2 \simeq \frac{u}{2} , \qquad
+    k_1 \cdot \ell = k_1 \cdot p_1 - k_1 \cdot k_2 = -\frac{t}{2} - \frac{s}{2} = \frac{u}{2} , \\
+    k_1 \cdot p_1 &= -\frac{t}{2} .
+  \end{aligned}
+\end{equation}
+For $k_1 \cdot q$ we used $q = p_1 + p_2 = k_1 + k_2$.
+For $k_1 \cdot \ell$ we used $-(t + s) = u$, from \eqref{eq:mandelstam-sum-zero}.
+
+\paragraph{High energy: the first two terms.}
+In \eqref{eq:app-ephi-m1-trace}, without masses:
+\begin{equation}
+  \sum_{s, r} \abs{\mathcal{M}_1}^2
+  = \frac{g^4}{s^2}\; 4 \Bigl[ 2 \cdot \frac{s}{2} \cdot \frac{s}{2} - \Bigl( -\frac{t}{2} \Bigr) s \Bigr]
+  = \frac{g^4}{s^2}\; 2 s \bigl( \hlb{s + t} \bigr)
+  = \hl{-\frac{2 g^4\, u}{s}} ,
+\end{equation}
+with $\hlb{s + t} = -u$.
+In \eqref{eq:app-ephi-m2-trace} we have $\ell$ in place of $q$:
+\begin{equation}
+  \sum_{s, r} \abs{\mathcal{M}_2}^2
+  = \frac{g^4}{u^2}\; 4 \Bigl[ 2 \cdot \frac{u}{2} \cdot \frac{u}{2} - \Bigl( -\frac{t}{2} \Bigr) u \Bigr]
+  = \frac{g^4}{u^2}\; 2 u \bigl( \hlb{u + t} \bigr)
+  = \hl{-\frac{2 g^4\, s}{u}} ,
+\end{equation}
+with $\hlb{u + t} = -s$.
+The two results are exchanged by $s \leftrightarrow u$, as the two diagrams are exchanged by $p_2 \leftrightarrow -k_2$.
+Both are positive, because at high energy $s > 0$ and $u < 0$.
+
+\paragraph{High energy: the interference term.}
+By \eqref{eq:trace-four}, with the vectors $k_1, q, p_1, \ell$:
+\begin{equation}
+  \tr\bigl( \slashed{k}_1\, \slashed{q}\, \slashed{p}_1\, \slashed{\ell} \bigr)
+  = 4 \Bigl[ (k_1 \cdot q)(p_1 \cdot \ell) - (k_1 \cdot p_1)(q \cdot \ell) + (k_1 \cdot \ell)(q \cdot p_1) \Bigr] .
+\end{equation}
+The new product is
+\begin{equation}
+  q \cdot \ell = (p_1 + p_2) \cdot (p_1 - k_2)
+  = p_1^2 - p_1 \cdot k_2 + p_1 \cdot p_2 - p_2 \cdot k_2
+  \simeq \frac{u}{2} + \frac{s}{2} + \frac{t}{2} \simeq 0 .
+\end{equation}
+So the middle product vanishes, and
+\begin{equation}
+  \sum_{s, r} \mathcal{M}_1 \mathcal{M}_2^\dagger
+  = \frac{g^4}{s u}\; 4 \Bigl[ \frac{s}{2} \cdot \frac{u}{2} - 0 + \frac{u}{2} \cdot \frac{s}{2} \Bigr]
+  = \frac{g^4}{s u}\; 2 s u
+  = \hl{2 g^4} .
+\end{equation}
+
+\paragraph{The result.}
+We put the three terms into \eqref{eq:app-ephi-m-total}, with the interference term multiplied by $2$, and we divide by $2$ for the average:
+\begin{equation}
+  \frac12 \sum_{s, r} \abs{\mathcal{M}}^2
+  = \frac12 \Bigl[ \hl{-\frac{2 g^4\, u}{s}} \hl{{}- \frac{2 g^4\, s}{u}} + 2 \cdot \hl{2 g^4} \Bigr]
+  = g^4 \Bigl( 2 - \frac{u}{s} - \frac{s}{u} \Bigr) .
+  \label{eq:app-ephi-result}
+\end{equation}
+At high energy this is a function of the ratio $u/s$ only.
+
+\section{The process \texorpdfstring{$e^+ e^- \to e^+ e^-$}{e+ e- -> e+ e-}}
+\label{sec:app-epem}
+
+\paragraph{Momenta and diagrams.}
+The initial electron has momentum $p_1$ and polarization $s_1$, the initial positron has momentum $p_2$ and polarization $s_2$.
+The final electron has momentum $k_1$ and polarization $r_1$, the final positron has momentum $k_2$ and polarization $r_2$.
+By the rules of \S\ref{sec:lsz-dirac}, the spinors are $u_{s_1}(p_1)$, $\bar v_{s_2}(p_2)$, $\bar u_{r_1}(k_1)$ and $v_{r_2}(k_2)$.
+The two diagrams are those of \eqref{eq:yukawa-epem-diagrams}.
+In the first diagram the electron and the positron annihilate into a scalar with momentum $p_1 + p_2$.
+In the second diagram the electron and the positron exchange a scalar with momentum $p_1 - k_1$:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \node[l10dot, label=above:$u$] (a) at (-0.8,0) {};
+    \node[l10dot, label=above:$v$] (b) at (0.8,0) {};
+    \draw[l10fer] (-1.9,0.9) node[left] {$p_1$} -- (a);
+    \draw[l10fer] (a) -- (-1.9,-0.9) node[left] {$p_2$};
+    \draw[l10sca] (a) -- node[below] {$p_1 + p_2$} (b);
+    \draw[l10fer] (b) -- (1.9,0.9) node[right] {$k_1$};
+    \draw[l10fer] (1.9,-0.9) node[right] {$k_2$} -- (b);
+  \end{tikzpicture}
+  \qquad \text{and} \qquad
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \node[l10dot, label=above:$u$] (a) at (0,0.8) {};
+    \node[l10dot, label=below:$v$] (b) at (0,-0.8) {};
+    \draw[l10fer] (-1.6,0.8) node[left] {$p_1$} -- (a);
+    \draw[l10fer] (a) -- (1.6,0.8) node[right] {$k_1$};
+    \draw[l10fer] (1.6,-0.8) node[right] {$k_2$} -- (b);
+    \draw[l10fer] (b) -- (-1.6,-0.8) node[left] {$p_2$};
+    \draw[l10sca] (a) -- node[right] {$p_1 - k_1$} (b);
+  \end{tikzpicture}
+  \label{eq:app-epem-diagrams}
+\end{equation}
+The denominators of the scalar propagators are $s - m^2$ and $t - m^2$.
+
+\paragraph{The amplitudes.}
+In each diagram there are two fermion lines, and no fermion propagator.
+On each line we start from the end of the arrow and we go back to its beginning.
+In the first diagram the line at $u$ goes from the electron $p_1$ to the positron $p_2$, so it gives $\bar v_{s_2}(p_2)\, u_{s_1}(p_1)$.
+The line at $v$ goes from the positron $k_2$ to the electron $k_1$, so it gives $\bar u_{r_1}(k_1)\, v_{r_2}(k_2)$.
+In the second diagram the electron line gives $\bar u_{r_1}(k_1)\, u_{s_1}(p_1)$ and the positron line gives $\bar v_{s_2}(p_2)\, v_{r_2}(k_2)$.
+The scalar propagator is $i/(q^2 - m^2)$, and with $(-ig)^2\, i = -ig^2$:
+\begin{align}
+  \mathcal{M}_1 &= \frac{-ig^2}{s - m^2}\;
+  \bigl[ \bar u_{r_1}(k_1)\, v_{r_2}(k_2) \bigr]\,
+  \bigl[ \bar v_{s_2}(p_2)\, u_{s_1}(p_1) \bigr] ,
+  \label{eq:app-epem-m1} \\
+  \mathcal{M}_2 &= \frac{-ig^2}{t - m^2}\;
+  \bigl[ \bar u_{r_1}(k_1)\, u_{s_1}(p_1) \bigr]\,
+  \bigl[ \bar v_{s_2}(p_2)\, v_{r_2}(k_2) \bigr] .
+  \label{eq:app-epem-m2}
+\end{align}
+
+\paragraph{The relative sign: the Green's function.}
+By the table of \S\ref{sec:lsz-dirac}, the initial electron gives $\bar\psi(x_1)$, the initial positron $\psi(x_2)$, the final electron $\psi(x_3)$ and the final positron $\bar\psi(x_4)$.
+As for $e^- e^- \to e^- e^-$, only the order of the fermion fields matters:
+\begin{equation}
+  \bar\psi(x_1)\, \psi(x_2)\, \psi(x_3)\, \bar\psi(x_4)\;
+  \bar\psi(u)\, \psi(u)\;
+  \bar\psi(v)\, \psi(v) .
+\end{equation}
+We call $u$ the vertex where the initial electron enters, and $v$ the vertex where the final positron is attached.
+In both diagrams $\psi(u)$ is contracted with $\bar\psi(x_1)$ and $\psi(v)$ with $\bar\psi(x_4)$.
+
+\paragraph{The common sign.}
+We move $\psi(u)$ to the left of $\bar\psi(x_1)$.
+It passes $\bar\psi(u)$, $\bar\psi(x_4)$, $\psi(x_3)$, $\psi(x_2)$ and $\bar\psi(x_1)$: five fields, a minus sign.
+Then we move $\psi(v)$ to the left of $\bar\psi(x_4)$.
+It passes $\bar\psi(v)$, $\bar\psi(u)$ and $\bar\psi(x_4)$: three fields, a minus sign.
+Each contracted pair contains two fermion fields, so we can move it without signs.
+The common sign is
+\begin{equation}
+  \varepsilon = (-1)(-1) = +1 ,
+\end{equation}
+and we are left with
+\begin{equation}
+  \varepsilon\; S(u - x_1)\, S(v - x_4)\, D(u - v)\;
+  \mel{0}{T\bigl\{ \psi(x_2)\, \psi(x_3)\, \bar\psi(u)\, \bar\psi(v) \bigr\}}{0} .
+\end{equation}
+
+\paragraph{The two diagrams.}
+By \eqref{eq:dirac-four-point}, as in \S\ref{sec:eeee-amplitude}, with $\psi(x_2), \psi(x_3)$ in place of $\psi_1, \psi_2$:
+\begin{equation}
+  \mel{0}{T\bigl\{ \psi(x_2)\, \psi(x_3)\, \bar\psi(u)\, \bar\psi(v) \bigr\}}{0}
+  = \hlb{-S(x_2 - u)\, S(x_3 - v)} \hl{{}+ S(x_2 - v)\, S(x_3 - u)} .
+\end{equation}
+In the first term the initial positron $x_2$ is attached to $u$, the vertex of the initial electron.
+The final electron $x_3$ is attached to $v$, the vertex of the final positron.
+This is the annihilation diagram, the first one of \eqref{eq:app-epem-diagrams}.
+In the second term the final electron $x_3$ is attached to $u$, so the electron goes from $x_1$ to $x_3$ through $u$.
+The positron goes from $x_2$ to $x_4$ through $v$.
+This is the exchange diagram, the second one.
+The two terms have opposite signs, so the relative sign is a minus:
+\begin{equation}
+  \mathcal{M} = \mathcal{M}_1 - \mathcal{M}_2 ,
+  \qquad
+  \abs{\mathcal{M}}^2 = \abs{\mathcal{M}_1}^2 + \abs{\mathcal{M}_2}^2 - 2\, \Re\bigl( \mathcal{M}_1 \mathcal{M}_2^\dagger \bigr) ,
+  \label{eq:app-epem-m-total}
+\end{equation}
+up to an overall sign.
+
+\paragraph{Average and sum over the polarizations.}
+There are four initial combinations of $s_1, s_2$, so we average with $1/4$.
+We sum over the final polarizations $r_1, r_2$.
+We call $\sum_{\text{pol}}$ the sum over $s_1, s_2, r_1, r_2$.
+The spinors $u$ give $\slashed{p} + M$, and the spinors $v$ give $\slashed{p} - M$, by \eqref{eq:spin-sums}.
+
+\paragraph{The first term.}
+The complex conjugate of \eqref{eq:app-epem-m1} is
+\begin{equation}
+  \mathcal{M}_1^\dagger = \frac{ig^2}{s - m^2}\;
+  \bigl[ \bar v_{r_2}(k_2)\, u_{r_1}(k_1) \bigr]\,
+  \bigl[ \bar u_{s_1}(p_1)\, v_{s_2}(p_2) \bigr] .
+\end{equation}
+In $\mathcal{M}_1 \mathcal{M}_1^\dagger$ the final spinors form a closed group: $\bar u(k_1)\, v(k_2)$ with $\bar v(k_2)\, u(k_1)$.
+The initial spinors form another closed group: $\bar v(p_2)\, u(p_1)$ with $\bar u(p_1)\, v(p_2)$.
+As in \eqref{eq:eeee-m1-squared-trace}, each group gives a trace of two matrices:
+\begin{equation}
+  \frac14 \sum_{\text{pol}} \abs{\mathcal{M}_1}^2
+  = \frac{g^4}{4\, (s - m^2)^2}\;
+  \tr\bigl[ (\slashed{k}_1 + M)(\slashed{k}_2 - M) \bigr]\;
+  \tr\bigl[ (\slashed{p}_1 + M)(\slashed{p}_2 - M) \bigr] .
+  \label{eq:app-epem-m1-trace}
+\end{equation}
+
+\paragraph{The second term.}
+In $\mathcal{M}_2 \mathcal{M}_2^\dagger$ the electron spinors form one group, $\bar u(k_1)\, u(p_1)$ with $\bar u(p_1)\, u(k_1)$.
+The positron spinors form the other group, $\bar v(p_2)\, v(k_2)$ with $\bar v(k_2)\, v(p_2)$:
+\begin{equation}
+  \frac14 \sum_{\text{pol}} \abs{\mathcal{M}_2}^2
+  = \frac{g^4}{4\, (t - m^2)^2}\;
+  \tr\bigl[ (\slashed{k}_1 + M)(\slashed{p}_1 + M) \bigr]\;
+  \tr\bigl[ (\slashed{p}_2 - M)(\slashed{k}_2 - M) \bigr] .
+  \label{eq:app-epem-m2-trace}
+\end{equation}
+
+\paragraph{The interference term.}
+The complex conjugate of \eqref{eq:app-epem-m2} is
+\begin{equation}
+  \mathcal{M}_2^\dagger = \frac{ig^2}{t - m^2}\;
+  \bigl[ \bar u_{s_1}(p_1)\, u_{r_1}(k_1) \bigr]\,
+  \bigl[ \bar v_{r_2}(k_2)\, v_{s_2}(p_2) \bigr] .
+\end{equation}
+We write $\mathcal{M}_1 \mathcal{M}_2^\dagger$ with indices $\alpha, \beta$ in $\mathcal{M}_1$ and $\gamma, \delta$ in $\mathcal{M}_2^\dagger$:
+\begin{equation}
+  \begin{aligned}
+  \frac14 \sum_{\text{pol}} \mathcal{M}_1 \mathcal{M}_2^\dagger
+  &= \frac{g^4}{4\, (s - m^2)(t - m^2)} \sum_{\text{pol}}
+  \bar u_{r_1,\alpha}(k_1)\, v_{r_2,\alpha}(k_2)\;
+  \bar v_{s_2,\beta}(p_2)\, u_{s_1,\beta}(p_1) \\
+  &\qquad \times \bar u_{s_1,\gamma}(p_1)\, u_{r_1,\gamma}(k_1)\;
+  \bar v_{r_2,\delta}(k_2)\, v_{s_2,\delta}(p_2) .
+  \end{aligned}
+\end{equation}
+We group each column spinor with the row spinor of the same momentum, and we follow the indices.
+We start from $k_1$: $u_{r_1,\gamma}(k_1)\, \bar u_{r_1,\alpha}(k_1)$ gives $(\slashed{k}_1 + M)_{\gamma\alpha}$.
+The index $\alpha$ also belongs to $v_{r_2,\alpha}(k_2)$, and with $\bar v_{r_2,\delta}(k_2)$ we get $(\slashed{k}_2 - M)_{\alpha\delta}$.
+The index $\delta$ also belongs to $v_{s_2,\delta}(p_2)$, and with $\bar v_{s_2,\beta}(p_2)$ we get $(\slashed{p}_2 - M)_{\delta\beta}$.
+The index $\beta$ also belongs to $u_{s_1,\beta}(p_1)$, and with $\bar u_{s_1,\gamma}(p_1)$ we get $(\slashed{p}_1 + M)_{\beta\gamma}$.
+The last index is $\gamma$, the first one, so the chain closes into a single trace:
+\begin{equation}
+  \frac14 \sum_{\text{pol}} \mathcal{M}_1 \mathcal{M}_2^\dagger
+  = \frac{g^4}{4\, (s - m^2)(t - m^2)}\;
+  \tr\bigl[ (\slashed{k}_1 + M)(\slashed{k}_2 - M)(\slashed{p}_2 - M)(\slashed{p}_1 + M) \bigr] .
+  \label{eq:app-epem-m12-trace}
+\end{equation}
+As for the other processes, this trace is real.
+
+\paragraph{High energy: the first two terms.}
+We neglect $M$ and $m$.
+By \eqref{eq:trace-two}, $\tr(\slashed{a}\, \slashed{b}) = 4\, a \cdot b$.
+With \eqref{eq:mandelstam-massless}, $k_1 \cdot k_2 = p_1 \cdot p_2 = s/2$.
+In \eqref{eq:app-epem-m1-trace} one factor $4$ cancels the $4$ of the average:
+\begin{equation}
+  \frac14 \sum_{\text{pol}} \abs{\mathcal{M}_1}^2
+  = \frac{g^4}{4 s^2}\; 4\, (k_1 \cdot k_2)\; 4\, (p_1 \cdot p_2)
+  = \frac{g^4}{s^2}\; 4\; \frac{s}{2} \cdot \frac{s}{2}
+  = \hl{g^4} .
+\end{equation}
+In \eqref{eq:app-epem-m2-trace} the products are $k_1 \cdot p_1 = p_2 \cdot k_2 = -t/2$:
+\begin{equation}
+  \frac14 \sum_{\text{pol}} \abs{\mathcal{M}_2}^2
+  = \frac{g^4}{t^2}\; 4 \Bigl( -\frac{t}{2} \Bigr) \Bigl( -\frac{t}{2} \Bigr)
+  = \hl{g^4} .
+\end{equation}
+
+\paragraph{High energy: the interference term.}
+By \eqref{eq:trace-four}, with the vectors $k_1, k_2, p_2, p_1$:
+\begin{equation}
+  \tr\bigl( \slashed{k}_1\, \slashed{k}_2\, \slashed{p}_2\, \slashed{p}_1 \bigr)
+  = 4 \Bigl[ (k_1 \cdot k_2)(p_2 \cdot p_1) - (k_1 \cdot p_2)(k_2 \cdot p_1) + (k_1 \cdot p_1)(k_2 \cdot p_2) \Bigr] .
+\end{equation}
+With \eqref{eq:mandelstam-massless} the three products are $(s/2)^2 = s^2/4$, $(-u/2)^2 = u^2/4$ and $(-t/2)^2 = t^2/4$.
+The $4$ of the trace cancels the $4$ of the average:
+\begin{equation}
+  \frac14 \sum_{\text{pol}} \mathcal{M}_1 \mathcal{M}_2^\dagger
+  = \frac{g^4}{4 s t}\; 4 \Bigl[ \frac{s^2}{4} - \frac{u^2}{4} + \frac{t^2}{4} \Bigr]
+  = \frac{g^4}{4 s t} \bigl( s^2 + t^2 - \hlb{u^2} \bigr) .
+\end{equation}
+By \eqref{eq:mandelstam-sum-zero}, $u = -(s + t)$, so $\hlb{u^2} = s^2 + t^2 + 2\, s t$:
+\begin{equation}
+  \frac14 \sum_{\text{pol}} \mathcal{M}_1 \mathcal{M}_2^\dagger
+  = \frac{g^4}{4 s t} \bigl( s^2 + t^2 - s^2 - t^2 - 2\, s t \bigr)
+  = \hl{-\frac{g^4}{2}} .
+\end{equation}
+
+\paragraph{The result.}
+We put the three terms into \eqref{eq:app-epem-m-total}.
+The interference term enters with $-2$:
+\begin{equation}
+  \frac14 \sum_{\text{pol}} \abs{\mathcal{M}}^2
+  = \hl{g^4} + \hl{g^4} - 2 \Bigl( \hl{-\frac{g^4}{2}} \Bigr)
+  = 3 g^4 .
+  \label{eq:app-epem-result}
+\end{equation}
+At high energy this is the same constant as \eqref{eq:eeee-result} for $e^- e^- \to e^- e^-$.
+The role of $t$ and $u$ in $e^- e^- \to e^- e^-$ is taken here by $s$ and $t$: the two diagrams are the annihilation in $s$ and the exchange in $t$.
+
 \end{document}
