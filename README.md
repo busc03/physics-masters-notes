@@ -1,4 +1,4 @@
-# Appunti della magistrale in fisica teorica
+# Info 
 
 Dispense dei corsi della laurea magistrale in fisica teorica (Università di Torino), con sorgente LaTeX e PDF compilato.
 
