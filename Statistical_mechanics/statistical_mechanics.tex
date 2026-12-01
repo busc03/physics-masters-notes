@@ -4944,6 +4944,7 @@ recursion $\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$:
   \Gamma\!\left(\tfrac32\right)=\tfrac12\sqrt\pi,\qquad
   \Gamma\!\left(\tfrac52\right)=\tfrac32\Gamma\!\left(\tfrac32\right)
      =\tfrac34\sqrt\pi .
+  \label{eq:gamma-half-integers}
 \end{equation}
 The two integrals in Eq.~\eqref{eq:mb-polar-conditions} are therefore
 \begin{equation}
@@ -12224,6 +12225,846 @@ Therefore
 \end{equation}
 This is the factorization that was not possible in the canonical ensemble,
 because of the constraint in Eq.~\eqref{eq:canonical-occupation-partition}.
+
+%Lezione 20
+% Fonti: trascrizioni audio Sm18.md e SM18_2.md (ordine del testo); appunti
+% GoodNotes MS19_goodnotes.pdf (4 pagine); pagine annotate degli appunti del
+% docente "appunti prof_lez19.pdf" (pp. 252-262bis, Eqs. 993-1040, 1065) e
+% lez19.pdf, pp. 262-265 (Eqs. 1041-1057). L'inizio della registrazione cade
+% dopo la statistica di Fermi-Dirac: Eqs. 1009-1014 solo dagli appunti del docente.
+\subsection{Fermions: the grand canonical potential}
+\label{sec:fermion-grand-potential}
+
+The grand canonical potential follows from
+Eq.~\eqref{eq:grand-canonical-potential}, $\bar\Omega=-\frac1\beta\ln\mathcal Q$.
+The logarithm of the product~\eqref{eq:fermion-grand-partition} is a sum of
+logarithms:
+\begin{equation}
+  \bar\Omega_F=-\frac1\beta\sum_a\ln\big(1+e^{-\beta(\varepsilon_a-\mu)}\big) .
+\end{equation}
+The sums over $n_a=0,1$ have only two terms. So they are finite, and they do
+not need any condition of convergence. For fermions there is no condition on
+the chemical potential $\mu$.
+
+As in Sec.~\ref{sec:grand-canonical-classical-gas}, we now label the levels by
+their energy $\varepsilon$. A level can be degenerate: call $g(\varepsilon)$
+the number of states with energy $\varepsilon$. All these states give the same
+term in the sum. With the fugacity $z=e^{\beta\mu}$,
+Eq.~\eqref{eq:fugacity}, we get
+\begin{equation}
+  \boxed{\bar\Omega_F=-\frac1\beta\sum_\varepsilon g(\varepsilon)
+  \ln\big(1+e^{-\beta(\varepsilon-\mu)}\big)
+  =-\frac1\beta\sum_\varepsilon g(\varepsilon)
+  \ln\big(1+z\,e^{-\beta\varepsilon}\big) .}
+  \label{eq:fermion-grand-potential}
+\end{equation}
+
+\subsection{The Fermi--Dirac statistics}
+\label{sec:fermi-dirac-statistics}
+
+We compute the average number of components with
+Eq.~\eqref{eq:grand-canonical-number}, at fixed $T$ and $V$. We insert
+Eq.~\eqref{eq:fermion-grand-potential}. The factor $-\beta$ cancels the factor
+$-1/\beta$:
+\begin{equation}
+  \langle N\rangle_F
+  =-\beta z\,\frac{\partial\bar\Omega_F}{\partial z}\Big|_{T,V}
+  =\sum_\varepsilon g(\varepsilon)\,z\,\frac\partial{\partial z}
+   \ln\big(1+z\,e^{-\beta\varepsilon}\big)
+  =\sum_\varepsilon g(\varepsilon)\,\frac{z\,e^{-\beta\varepsilon}}{1+z\,e^{-\beta\varepsilon}}
+  =\sum_\varepsilon g(\varepsilon)\,\frac z{e^{\beta\varepsilon}+z} ,
+\end{equation}
+where in the last step we multiplied numerator and denominator by
+$e^{\beta\varepsilon}$. On the other hand, the total number of components is
+the sum of the occupation numbers of the levels. So its average is
+\begin{equation}
+  \langle N\rangle_F=\sum_\varepsilon\langle n(\varepsilon)\rangle_F .
+\end{equation}
+We compare the two sums level by level, as for the classical gas in
+Eq.~\eqref{eq:grand-canonical-classical-occupation}. This gives the average
+number of components in the level $\varepsilon$:
+\begin{equation}
+  \boxed{\langle n(\varepsilon)\rangle_F
+  =g(\varepsilon)\,\frac z{e^{\beta\varepsilon}+z}
+  =\frac{g(\varepsilon)}{\frac{e^{\beta\varepsilon}}z+1}
+  =\frac{g(\varepsilon)}{e^{\beta(\varepsilon-\mu)}+1} .}
+  \label{eq:fermi-dirac}
+\end{equation}
+In the second form we divided numerator and denominator by $z$. In the last
+form we used $z=e^{\beta\mu}$. Eq.~\eqref{eq:fermi-dirac} is the
+\emph{Fermi--Dirac statistics} (or Fermi--Dirac law).
+
+\subsection{Properties of the Fermi--Dirac statistics}
+\label{sec:fermi-dirac-properties}
+
+For simplicity we take non-degenerate levels, $g(\varepsilon)=1$.
+
+\paragraph{Occupation between $0$ and $1$.} In every microstate of a fermionic
+system the occupation number of a level is $n(\varepsilon)=0$ or $1$. So the
+average must lie between $0$ and $1$. Eq.~\eqref{eq:fermi-dirac} agrees with
+this. The exponential $e^{\beta(\varepsilon-\mu)}$ is positive. When it is very
+large, $\langle n(\varepsilon)\rangle_F$ is close to $0$. When it is very small,
+$\langle n(\varepsilon)\rangle_F$ is close to $1$. So
+\begin{equation}
+  0\le\langle n(\varepsilon)\rangle_F\le1 .
+  \label{eq:fermi-dirac-bounds}
+\end{equation}
+
+\paragraph{Zero temperature and the Fermi energy.} Now we send $T\to0$, so
+$\beta\to\infty$. The limit of the exponential depends on the sign of
+$\varepsilon-\mu$:
+\begin{equation}
+  e^{\beta(\varepsilon-\mu)}\;\xrightarrow[\beta\to\infty]{}\;
+  \begin{cases}
+    \infty & \varepsilon>\mu ,\\
+    1 & \varepsilon=\mu ,\\
+    0 & \varepsilon<\mu .
+  \end{cases}
+\end{equation}
+Here $\mu$ is the chemical potential at $T=0$. This is important if we use the
+fugacity as control variable: at fixed $z$ the chemical potential
+$\mu=kT\ln z$ changes with $T$. The value of the chemical potential at $T=0$ is
+called the \emph{Fermi energy} of the system:
+\begin{equation}
+  \varepsilon_F\equiv\mu\big|_{T=0} .
+\end{equation}
+We will see that the Fermi energy is related to the density of the system.
+We insert the limit of the exponential in Eq.~\eqref{eq:fermi-dirac}. For
+$\varepsilon>\varepsilon_F$ we get $1/\infty=0$. For $\varepsilon<\varepsilon_F$
+we get $1/(0+1)=1$. So at zero temperature the average occupation becomes a step
+function:
+\begin{equation}
+  \boxed{\langle n(\varepsilon)\rangle_F\;\xrightarrow[\beta\to\infty]{}\;
+  \theta(\varepsilon_F-\varepsilon)=
+  \begin{cases}
+    1 & \varepsilon<\varepsilon_F ,\\
+    0 & \varepsilon>\varepsilon_F ,
+  \end{cases}}
+  \label{eq:fermi-dirac-zero-T}
+\end{equation}
+where $\theta(x)$ is the Heaviside step function.
+
+Fig.~\ref{fig:fermi-dirac-occupation} shows the occupation as a function of
+the energy. At a generic temperature the curve goes from $1$ to $0$ in a
+smooth way, and it is equal to $\frac12$ at $\varepsilon=\mu$. At $T=0$ the
+curve becomes exactly the step. All the levels up to the Fermi energy are
+filled, and all the levels above the Fermi energy are empty. The reason is
+simple. At zero temperature the system wants to stay in the states with the
+lowest possible energy. But two fermions cannot occupy the same level. So the
+fermions fill the levels one by one, from the lowest level up to the Fermi
+energy. This behaviour is typical of fermions at low temperature.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(6.4,0) node[right] {$\varepsilon$};
+  \draw[->] (0,0)--(0,2.9) node[above] {$\langle n(\varepsilon)\rangle_F$};
+  \draw[dashed] (0,2)--(6,2);
+  \node[left] at (0,2) {$1$};
+  \node[left] at (0,1) {$\tfrac12$};
+  \draw (-0.08,1)--(0.08,1);
+  \draw[accent,very thick] (0,2)--(3,2)--(3,0)--(6,0);
+  \draw[ochrehl,thick,domain=0:6,samples=80]
+    plot (\x,{2/(exp((\x-3)/0.45)+1)});
+  \draw[dotted] (3,0)--(3,1);
+  \node[below] at (3,0) {$\mu\simeq\varepsilon_F$};
+  \node[accent,right] at (3.15,2.3) {$T=0$};
+  \node[ochrehl,right] at (3.6,0.75) {$T>0$};
+\end{tikzpicture}
+\caption{Fermi--Dirac occupation of a level with $g(\varepsilon)=1$. At $T=0$
+it is the step function~\eqref{eq:fermi-dirac-zero-T}; at $T>0$ the step is
+smoothed, and the curve is equal to $\frac12$ at $\varepsilon=\mu$.}
+\label{fig:fermi-dirac-occupation}
+\end{figure}
+
+\paragraph{The Fermi temperature.} A typical energy scale of the system also
+gives a typical temperature scale. We can always convert an energy into a
+temperature with the Boltzmann constant $k$. So we define the \emph{Fermi
+temperature} $T_F$ by
+\begin{equation}
+  \boxed{kT_F=\varepsilon_F .}
+  \label{eq:fermi-temperature}
+\end{equation}
+At the Fermi temperature the thermal energy is equal to the Fermi energy. We
+will see in the free Fermi gas that the Fermi energy is a fundamental quantity.
+It describes the behaviour of the system at low temperature, $T\ll T_F$.
+
+\subsection{Bosons: the grand canonical partition function}
+\label{sec:boson-grand-partition}
+
+Now we consider identical bosons, with the same set of single-component
+levels. As before, a microstate $\nu$ is specified by the occupation numbers of
+the levels, $\nu\leftrightarrow\{n(\varepsilon)\}$. Now each occupation number
+can take any value,
+\begin{equation}
+  n(\varepsilon)=0,1,2,\dots ,
+\end{equation}
+with no upper limit, because many bosons can stay in the same level. This is
+the only difference with respect to fermions. The total number of components is
+not fixed in the grand canonical ensemble, so there is no constraint on the
+sum of the $n(\varepsilon)$. The energy and the number of components of the
+microstate are
+\begin{equation}
+  E_\nu=\sum_\varepsilon n(\varepsilon)\,\varepsilon,\qquad
+  N_\nu=\sum_\varepsilon n(\varepsilon) .
+\end{equation}
+The grand canonical partition function is the sum over all the microstates,
+that is over all the sets of occupation numbers,
+Eq.~\eqref{eq:grand-canonical-probability}. The condensed notation
+$\sum_\varepsilon$ is not convenient for carrying out the sums. So we go back to
+the levels $\varepsilon_0,\varepsilon_1,\dots$, with occupation numbers
+$n_0=n(\varepsilon_0)$, $n_1=n(\varepsilon_1)$, and so on:
+\begin{equation}
+  \mathcal Q_B=\sum_\nu e^{-\beta(E_\nu-\mu N_\nu)}
+  =\sum_{n_0=0}^\infty\sum_{n_1=0}^\infty\cdots\;
+   e^{-\beta\sum_an_a(\varepsilon_a-\mu)} .
+\end{equation}
+The steps are the same as for fermions. The exponential of the sum is a product
+of exponentials. Each factor depends on only one occupation number, and the
+sums are independent. So the expression factorizes:
+\begin{align}
+  \mathcal Q_B
+  &=\sum_{n_0=0}^\infty\sum_{n_1=0}^\infty\cdots\;
+   e^{-\beta n_0(\varepsilon_0-\mu)}\,e^{-\beta n_1(\varepsilon_1-\mu)}\cdots\nonumber\\
+  &=\Big(\sum_{n_0=0}^\infty e^{-\beta n_0(\varepsilon_0-\mu)}\Big)
+    \Big(\sum_{n_1=0}^\infty e^{-\beta n_1(\varepsilon_1-\mu)}\Big)\cdots .
+\end{align}
+
+\paragraph{Convergence.} Each factor is a geometric series,
+$\sum_{n_a}\big(e^{-\beta(\varepsilon_a-\mu)}\big)^{n_a}$. A geometric series
+converges only if its ratio is smaller than $1$:
+\begin{equation}
+  e^{-\beta(\varepsilon_a-\mu)}<1
+  \quad\Longleftrightarrow\quad
+  \mu<\varepsilon_a\qquad\text{for every }a .
+  \label{eq:boson-convergence}
+\end{equation}
+This condition is true for all the levels if it is true for the lowest one, the
+ground level $\varepsilon_0$:
+\begin{equation}
+  \boxed{\mu<\varepsilon_0 .}
+  \label{eq:boson-mu-condition}
+\end{equation}
+We usually take $\varepsilon_0=0$. Then the chemical potential of a bosonic
+system is always negative. This is a limitation on the chemical potential,
+which is absent for fermions. We will come back to the role of this condition
+in Sec.~\ref{sec:bose-einstein-properties}.
+
+If the condition holds, we can sum the geometric series. Each factor gives
+$1/\big(1-e^{-\beta(\varepsilon_a-\mu)}\big)$, so
+\begin{equation}
+  \mathcal Q_B=\frac1{1-e^{-\beta(\varepsilon_0-\mu)}}\cdot
+  \frac1{1-e^{-\beta(\varepsilon_1-\mu)}}\cdots
+  \quad\Longrightarrow\quad
+  \boxed{\mathcal Q_B=\prod_a\frac1{1-e^{-\beta(\varepsilon_a-\mu)}} .}
+  \label{eq:boson-grand-partition}
+\end{equation}
+Compare with the fermionic result~\eqref{eq:fermion-grand-partition}. There the
+factor is $1+e^{-\beta(\varepsilon_a-\mu)}$, in the numerator and with a plus
+sign: it contains only the two possibilities of zero or one component in the
+level. If we expand the bosonic factor $1/(1-e^{-\beta(\varepsilon_a-\mu)})$ we
+get back the geometric series, that is the possibilities of $0,1,2,3,\dots$
+components in the level.
+
+\paragraph{The grand canonical potential.} With
+Eq.~\eqref{eq:grand-canonical-potential}, the logarithm of the product is a sum,
+and $\ln(1/x)=-\ln x$:
+\begin{equation}
+  \bar\Omega_B=-\frac1\beta\ln\mathcal Q_B
+  =\frac1\beta\sum_a\ln\big(1-e^{-\beta(\varepsilon_a-\mu)}\big) .
+\end{equation}
+Now that we have a sum, we can go back to the condensed notation
+$\sum_\varepsilon$, and take into account the degeneracy $g(\varepsilon)$ of
+each level:
+\begin{equation}
+  \boxed{\bar\Omega_B=\frac1\beta\sum_\varepsilon g(\varepsilon)
+  \ln\big(1-e^{-\beta(\varepsilon-\mu)}\big)
+  =\frac1\beta\sum_\varepsilon g(\varepsilon)
+  \ln\big(1-z\,e^{-\beta\varepsilon}\big) .}
+  \label{eq:boson-grand-potential}
+\end{equation}
+The only differences with the fermionic
+potential~\eqref{eq:fermion-grand-potential} are the two signs: the overall
+sign, and the sign inside the logarithm.
+
+\subsection{The Bose--Einstein statistics}
+\label{sec:bose-einstein-statistics}
+
+We proceed as for fermions. Eq.~\eqref{eq:grand-canonical-number}, with
+Eq.~\eqref{eq:boson-grand-potential} inserted, gives
+\begin{align}
+  \langle N\rangle_B
+  &=-\beta z\,\frac{\partial\bar\Omega_B}{\partial z}\Big|_{T,V}
+   =-\sum_\varepsilon g(\varepsilon)\,z\,\frac\partial{\partial z}
+    \ln\big(1-z\,e^{-\beta\varepsilon}\big)\nonumber\\
+  &=-\sum_\varepsilon g(\varepsilon)\,
+    \frac{z\,\big(\hlb{-}e^{-\beta\varepsilon}\big)}{1-z\,e^{-\beta\varepsilon}}
+   =\sum_\varepsilon g(\varepsilon)\,\frac{z\,e^{-\beta\varepsilon}}{1-z\,e^{-\beta\varepsilon}}
+   =\sum_\varepsilon g(\varepsilon)\,\frac z{e^{\beta\varepsilon}-z} .
+\end{align}
+The derivative of the argument of the logarithm gives a minus sign, which
+cancels the overall minus sign. In the last step we multiplied numerator and
+denominator by $e^{\beta\varepsilon}$. We compare with
+$\langle N\rangle_B=\sum_\varepsilon\langle n(\varepsilon)\rangle_B$, level by
+level, and we get the average number of components in the level $\varepsilon$:
+\begin{equation}
+  \boxed{\langle n(\varepsilon)\rangle_B
+  =g(\varepsilon)\,\frac z{e^{\beta\varepsilon}-z}
+  =\frac{g(\varepsilon)}{\frac{e^{\beta\varepsilon}}z-1}
+  =\frac{g(\varepsilon)}{e^{\beta(\varepsilon-\mu)}-1} .}
+  \label{eq:bose-einstein}
+\end{equation}
+This is the \emph{Bose--Einstein statistics} (or Bose--Einstein law). Here the
+average occupation can take any value from $0$ to $\infty$. The number of
+components in a level is not limited, and the total number of components is
+not fixed.
+
+\subsection{Properties of the Bose--Einstein statistics}
+\label{sec:bose-einstein-properties}
+
+\paragraph{The condition on $\mu$.} We saw in Eq.~\eqref{eq:boson-convergence}
+that $\mu<\varepsilon$ must hold for every level. The Bose--Einstein
+law~\eqref{eq:bose-einstein} shows why this condition is necessary. If
+$\mu>\varepsilon$, the exponential $e^{\beta(\varepsilon-\mu)}$ is smaller than
+$1$, so the denominator is negative. Then $\langle n(\varepsilon)\rangle_B$ is
+negative. This is physically absurd, because occupation numbers are $\ge0$. So
+the condition~\eqref{eq:boson-mu-condition}, $\mu<\varepsilon_0$, must hold.
+
+\paragraph{Condensation in the ground state.} The first problem appears when
+$\mu$ approaches the ground level $\varepsilon_0$ from below. Call $N_0$ the
+number of components in the ground state. When $\mu\to\varepsilon_0^-$, the
+exponential $e^{\beta(\varepsilon_0-\mu)}$ tends to $1$, the denominator of
+Eq.~\eqref{eq:bose-einstein} tends to $0$, and
+\begin{equation}
+  \boxed{\lim_{\mu\to\varepsilon_0^-}\langle n(\varepsilon_0)\rangle_B\equiv N_0=\infty .}
+  \label{eq:boson-ground-state-divergence}
+\end{equation}
+So a macroscopic fraction of the components goes to the same level, the ground
+state. This is a \emph{condensation of components in the ground state}. In the
+case of free bosons this effect is called \emph{Bose--Einstein condensation}.
+It is an important phenomenon, and today it is also observed in experiments. It
+also tells us that we must be careful when we study the statistical mechanics
+of bosons. We must treat the ground state separately from the other levels. We
+will study this in a specific model, the gas of free bosons.
+
+\subsection{Comparison of the three statistics}
+\label{sec:three-statistics}
+
+For simplicity we take again $g(\varepsilon)=1$. For a level $\varepsilon$ of a
+system treated in the classical way, Eq.~\eqref{eq:grand-canonical-classical-occupation},
+of a bosonic system, Eq.~\eqref{eq:bose-einstein}, and of a fermionic system,
+Eq.~\eqref{eq:fermi-dirac}, we found
+\begin{align}
+  \langle n(\varepsilon)\rangle_{\mathrm{cl}}
+  &=\frac1{e^{\beta(\varepsilon-\mu)}}=\frac z{e^{\beta\varepsilon}} ,\nonumber\\
+  \langle n(\varepsilon)\rangle_B
+  &=\frac1{e^{\beta(\varepsilon-\mu)}-1}=\frac z{e^{\beta\varepsilon}-z} ,
+  \label{eq:three-statistics}\\
+  \langle n(\varepsilon)\rangle_F
+  &=\frac1{e^{\beta(\varepsilon-\mu)}+1}=\frac z{e^{\beta\varepsilon}+z} .\nonumber
+\end{align}
+The three expressions differ only by a sign in the denominator.
+
+\paragraph{The classical regime.} Consider the regime of very small fugacity,
+\begin{equation}
+  z=e^{\beta\mu}\to0 .
+  \label{eq:classical-regime-z}
+\end{equation}
+This requires $\mu<0$ with $|\mu|\gg kT$. In the second forms of
+Eqs.~\eqref{eq:three-statistics}, the term $\mp z$ in the denominator becomes
+negligible with respect to $e^{\beta\varepsilon}$. So the three expressions
+coincide:
+\begin{equation}
+  \boxed{\langle n(\varepsilon)\rangle_B\simeq\langle n(\varepsilon)\rangle_F
+  \simeq\langle n(\varepsilon)\rangle_{\mathrm{cl}}=\frac z{e^{\beta\varepsilon}}
+  \qquad\text{for }z\to0 .}
+  \label{eq:classical-regime}
+\end{equation}
+Therefore $z\to0$ is the \emph{classical regime}. In this regime the
+statistical interaction, created by the indistinguishability of the
+components, is washed out or very small, and we recover the classical result.
+
+\paragraph{Graphs.} Fig.~\ref{fig:three-statistics} shows the three
+occupations as functions of $\beta(\varepsilon-\mu)=(\varepsilon-\mu)/kT$. The
+energy of the level can be larger or smaller than the chemical potential.
+The classical occupation is a decreasing exponential, and it is equal to $1$ at
+$\varepsilon=\mu$. The bosonic occupation exists only for $\varepsilon>\mu$.
+For large $\beta(\varepsilon-\mu)$ it is close to the classical one, but it
+blows up when $\beta(\varepsilon-\mu)\to0$: a bosonic level can hold as many
+components as we want. The fermionic occupation is equal to $\frac12$ at
+$\varepsilon=\mu$ and tends to $1$ for $\beta(\varepsilon-\mu)\to-\infty$. A
+fermionic level holds at most one component, so the occupation stays between
+$0$ and $1$. For large $\beta(\varepsilon-\mu)$ all three curves go to zero
+together, as in Eq.~\eqref{eq:classical-regime}.
+
+% Disegno richiesto da Lorenzo ("CLAUDE FAI IL DISEGNO"), ricostruito da p. 257
+% degli appunti del docente.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small},
+  x=0.9cm,y=1.6cm]
+  \draw[->] (-3.4,0)--(5.4,0) node[right] {$\beta(\varepsilon-\mu)=\dfrac{\varepsilon-\mu}{kT}$};
+  \draw[->] (0,0)--(0,3.2) node[above] {$\langle n(\varepsilon)\rangle$};
+  \draw[dashed,gray] (-3.4,1)--(5.2,1);
+  \node[below left] at (-0.05,1.02) {$1$};
+  \node[below left] at (0,0.5) {$\tfrac12$};
+  % classical
+  \draw[accent,thick,domain=-1.1:5.2,samples=60] plot (\x,{exp(-\x)});
+  % Bose
+  \draw[deeppurple,thick,domain=0.32:5.2,samples=60] plot (\x,{1/(exp(\x)-1)});
+  % Fermi
+  \draw[ochrehl,thick,domain=-3.4:5.2,samples=80] plot (\x,{1/(exp(\x)+1)});
+  \fill (0,1) circle (1.4pt);
+  \fill (0,0.5) circle (1.4pt);
+  \node[accent,left] at (-1.15,2.5) {classical};
+  \node[deeppurple,right] at (0.75,2.5) {Bose--Einstein};
+  \node[ochrehl] at (-2.3,0.72) {Fermi--Dirac};
+\end{tikzpicture}
+\caption{Average occupation of a level ($g(\varepsilon)=1$) in the classical,
+Bose--Einstein and Fermi--Dirac statistics, Eqs.~\eqref{eq:three-statistics}.
+The bosonic curve exists only for $\varepsilon>\mu$ and diverges at
+$\varepsilon=\mu$.}
+\label{fig:three-statistics}
+\end{figure}
+
+\section{The free Fermi gas}
+\label{sec:free-fermi-gas}
+
+\subsection{Setup}
+
+Now we consider an explicit system where we know the single-component levels:
+a gas of free fermions. With the levels we can carry out the computation to the
+end. An important example is the electrons in a metal. The conduction electrons
+in a metal are almost free. So these results are relevant for electric
+conduction. One might expect that a metal at room temperature behaves in a
+classical way. This is not true. The Fermi temperature of the free electrons in
+a metal is extremely high. So at room temperature the conduction electrons are
+in a quantum regime, and the quantum effects due to statistics determine their
+behaviour. Quantum effects of statistics are not confined to exotic systems:
+they are relevant for the normal state of the conduction electrons in metals.
+
+Consider a gas of free fermions in a volume $V$. To derive the thermodynamic
+properties we can choose the boundary conditions we prefer. We put the
+particles in a cube of side $L$, with periodic boundary conditions on the wave
+functions, as in Sec.~\ref{sec:free-particle-3d}. The energy eigenstates are
+labelled by a triplet of integers $\vec n\in\mathbb Z^3$, and the energy is
+the standard one,
+\begin{equation}
+  \varepsilon(\vec n)=\frac{\hbar^2}{2m}\Big(\frac{2\pi}L\Big)^2|\vec n|^2
+  \equiv\frac{\hbar^2}{2m}|\vec k|^2 .
+  \label{eq:ffg-spectrum}
+\end{equation}
+In the following we write $n^2=|\vec n|^2$. With
+$\beta\hbar^2/2m=\lambda_T^2/4\pi$, as in Eq.~\eqref{eq:fp-3d-partition}, we
+get
+\begin{equation}
+  \beta\,\varepsilon(\vec n)=\frac{\lambda_T^2}{4\pi}\,\frac{4\pi^2}{L^2}\,n^2
+  =\pi\Big(\frac{\lambda_T}L\Big)^2n^2 .
+  \label{eq:ffg-beta-energy}
+\end{equation}
+
+\paragraph{Spin degeneracy.} If the particles have spin $s$ (for fermions $s$
+is a half-integer, by the spin-statistics relation), each energy eigenstate has
+an additional degeneracy
+\begin{equation}
+  g_s=2s+1 .
+  \label{eq:ffg-spin-degeneracy}
+\end{equation}
+It comes from the possible values $-\hbar s,-\hbar(s-1),\dots,\hbar(s-1),\hbar s$
+of the third component $S_z$ of the spin. These $2s+1$ states have the same
+energy. All the levels have the same degeneracy $g_s$.
+
+\subsection{The grand canonical potential}
+
+We insert the levels in Eq.~\eqref{eq:fermion-grand-potential}. The
+degeneracy $g_s$ is a constant, so it comes out of the sum. The sum over the
+levels is the sum over the quantum numbers $\vec n$. With
+Eq.~\eqref{eq:ffg-beta-energy},
+\begin{equation}
+  \bar\Omega_F=-\frac{g_s}\beta\sum_{\vec n\in\mathbb Z^3}
+  \ln\big(1+z\,e^{-\beta\varepsilon(\vec n)}\big)
+  =-\frac{g_s}\beta\sum_{\vec n\in\mathbb Z^3}
+  \ln\Big(1+z\,e^{-\pi\left(\frac{\lambda_T}L\right)^2n^2}\Big) .
+  \label{eq:ffg-grand-potential-sum}
+\end{equation}
+
+\paragraph{Thermodynamic limit.} In the thermodynamic limit we replace the sum
+with an integral over $\vec n$, as in Sec.~\ref{sec:free-particle-3d}:
+\begin{equation}
+  \bar\Omega_F=-\frac{g_s}\beta\int\mathrm d^3n\;
+  \ln\Big(1+z\,e^{-\pi\left(\frac{\lambda_T}L\right)^2n^2}\Big) .
+\end{equation}
+The integrand depends only on the modulus $n=|\vec n|$. So we use polar
+coordinates in the space of the $\vec n$. The angular integral gives $4\pi$,
+and $\mathrm d^3n\to4\pi n^2\,\mathrm dn$:
+\begin{equation}
+  \bar\Omega_F=-\frac{g_s}\beta\,4\pi\int_0^\infty\mathrm dn\;n^2\,
+  \ln\Big(1+z\,e^{-\pi\left(\frac{\lambda_T}L\right)^2n^2}\Big) .
+\end{equation}
+% Calcolo rifatto in coordinate polari nello spazio degli n, come nella
+% trascrizione e negli appunti GoodNotes ("PAG 260, CONTO RIFATTO"), al posto
+% del cambio di variabile k -> energia degli appunti del docente (Eqs. 1028-1036).
+The complicated part of the integrand is a function of the exponent. So we
+introduce the dimensionless variable
+\begin{equation}
+  x=\pi\Big(\frac{\lambda_T}L\Big)^2n^2
+  \quad\Longleftrightarrow\quad
+  n=\frac L{\lambda_T}\,\frac1{\sqrt\pi}\,\sqrt x .
+\end{equation}
+Then $\mathrm dn=\frac L{\lambda_T}\frac1{\sqrt\pi}\,\frac1{2\sqrt x}\,\mathrm dx$,
+and
+\begin{equation}
+  n^2\,\mathrm dn=\Big(\frac L{\lambda_T}\Big)^3\frac1{\pi^{3/2}}\;
+  x\cdot\frac1{2\sqrt x}\,\mathrm dx
+  =\Big(\frac L{\lambda_T}\Big)^3\frac1{\pi^{3/2}}\,\frac12\,x^{1/2}\,\mathrm dx .
+\end{equation}
+The constant part gives the third power of $L/\lambda_T$, and $\mathrm dn\,n^2$
+gives $\frac12x^{1/2}\mathrm dx$. We insert this in the integral:
+\begin{equation}
+  \bar\Omega_F=-\frac{g_s}\beta\,
+  \frac{\hlb{4\pi}}{\hlb{\pi^{3/2}}}\Big(\frac L{\lambda_T}\Big)^3\,\hlb{\frac12}
+  \int_0^\infty\mathrm dx\;x^{1/2}\ln\big(1+z\,e^{-x}\big) .
+\end{equation}
+The powers of $\pi$ and of $2$ combine into
+$\frac{4\pi}{\pi^{3/2}}\cdot\frac12=\frac2{\sqrt\pi}$. Moreover
+$(L/\lambda_T)^3=V/V_T$, with the thermal volume $V_T=\lambda_T^3$,
+Eq.~\eqref{eq:thermal-volume}. So
+\begin{equation}
+  \bar\Omega_F=-\frac{g_s}\beta\,\frac V{V_T}\,\frac2{\sqrt\pi}
+  \int_0^\infty\mathrm dx\;x^{1/2}\ln\big(1+z\,e^{-x}\big) .
+  \label{eq:ffg-grand-potential-log}
+\end{equation}
+
+\paragraph{Integration by parts.} It is customary to write this integral in a
+standard form. We write $x^{1/2}\mathrm dx=\frac23\,\mathrm d\big(x^{3/2}\big)$
+and we integrate by parts. The boundary terms vanish: at $x=0$ because
+$x^{3/2}=0$, and at $x\to\infty$ because $\ln(1+z\,e^{-x})\to0$. So
+\begin{align}
+  \frac2{\sqrt\pi}\int_0^\infty\mathrm dx\;x^{1/2}\ln\big(1+z\,e^{-x}\big)
+  &=\frac2{\sqrt\pi}\,\frac23\int_0^\infty\mathrm d\big(x^{3/2}\big)\,
+    \ln\big(1+z\,e^{-x}\big)\nonumber\\
+  &=-\frac4{3\sqrt\pi}\int_0^\infty\mathrm dx\;x^{3/2}\,
+    \frac{\partial}{\partial x}\ln\big(1+z\,e^{-x}\big)\nonumber\\
+  &=-\frac4{3\sqrt\pi}\int_0^\infty\mathrm dx\;x^{3/2}\,
+    \frac{\hlb{-}z\,e^{-x}}{1+z\,e^{-x}}
+   =\frac4{3\sqrt\pi}\int_0^\infty\mathrm dx\;
+    \frac{x^{3/2}}{\frac{e^x}z+1} .
+\end{align}
+In the last step we divided numerator and denominator by $z\,e^{-x}$. The
+coefficient is the inverse of a Gamma function. With
+$\Gamma(\alpha+1)=\alpha\,\Gamma(\alpha)$ and $\Gamma(\frac12)=\sqrt\pi$,
+Eq.~\eqref{eq:gamma-half-integers},
+\begin{equation}
+  \Gamma\Big(\frac52\Big)=\frac32\cdot\frac12\,\Gamma\Big(\frac12\Big)
+  =\frac34\sqrt\pi
+  \quad\Longrightarrow\quad
+  \frac4{3\sqrt\pi}=\frac1{\Gamma(5/2)} .
+\end{equation}
+% Calcolo di Gamma(5/2) richiesto da Lorenzo ("CLAUDE SCRIVI").
+So the integral is
+\begin{equation}
+  \frac2{\sqrt\pi}\int_0^\infty\mathrm dx\;x^{1/2}\ln\big(1+z\,e^{-x}\big)
+  =\frac1{\Gamma(5/2)}\int_0^\infty\mathrm dx\;\frac{x^{3/2}}{\frac{e^x}z+1}
+  =f_{5/2}(z) ,
+\end{equation}
+where we introduced the \emph{fermionic functions}
+\begin{equation}
+  \boxed{f_\nu(z)=\frac1{\Gamma(\nu)}\int_0^\infty\mathrm dx\;
+  \frac{x^{\nu-1}}{\frac{e^x}z+1} .}
+  \label{eq:fermionic-functions}
+\end{equation}
+These integrals are special functions, and they are well known. In terms of
+them the grand canonical potential, the basic quantity from which we derive
+the thermodynamics, is simply
+\begin{equation}
+  \boxed{\bar\Omega_F=-\frac{g_s}\beta\,\frac V{V_T}\,f_{5/2}(z) .}
+  \label{eq:ffg-grand-potential}
+\end{equation}
+All the non-trivial dependence on the fugacity is hidden in the function
+$f_{5/2}(z)$. To derive the thermodynamic quantities we need the properties of
+the functions $f_\nu$. We study them now.
+
+\subsection{Properties of the fermionic functions}
+\label{sec:fermionic-functions}
+
+\paragraph{Recurrence relation.} The most important property is a differential
+recurrence relation:
+\begin{equation}
+  \boxed{z\,\frac{\partial f_\nu}{\partial z}=f_{\nu-1} .}
+  \label{eq:fermionic-recurrence}
+\end{equation}
+To prove it, we take the derivative of the
+definition~\eqref{eq:fermionic-functions}:
+\begin{equation}
+  z\,\frac{\partial f_\nu}{\partial z}=\frac1{\Gamma(\nu)}\int_0^\infty
+  \mathrm dx\;x^{\nu-1}\,z\,\frac\partial{\partial z}
+  \bigg(\frac1{\frac{e^x}z+1}\bigg) .
+\end{equation}
+The function in brackets depends on $x$ and $z$ only through the ratio
+$e^x/z$. For any function $F$ of this ratio, call $F'$ its derivative with
+respect to the argument. Then
+\begin{equation}
+  z\,\frac\partial{\partial z}F\Big(\frac{e^x}z\Big)
+  =z\,F'\Big(\frac{e^x}z\Big)\Big(-\frac{e^x}{z^2}\Big)
+  =-\frac{e^x}z\,F'\Big(\frac{e^x}z\Big)
+  =-\frac\partial{\partial x}F\Big(\frac{e^x}z\Big) .
+  \label{eq:ratio-derivative}
+\end{equation}
+This is convenient: the derivative with respect to the external variable $z$
+becomes a derivative with respect to the integration variable $x$. Now we can
+integrate by parts. The boundary terms vanish, and the derivative of
+$x^{\nu-1}$ is $(\nu-1)x^{\nu-2}$:
+\begin{align}
+  z\,\frac{\partial f_\nu}{\partial z}
+  &=-\frac1{\Gamma(\nu)}\int_0^\infty\mathrm dx\;x^{\nu-1}\,
+    \frac\partial{\partial x}\bigg(\frac1{\frac{e^x}z+1}\bigg)
+   =\frac{\nu-1}{\Gamma(\nu)}\int_0^\infty\mathrm dx\;
+    \frac{x^{\nu-2}}{\frac{e^x}z+1}\nonumber\\
+  &=\frac1{\Gamma(\nu-1)}\int_0^\infty\mathrm dx\;
+    \frac{x^{(\nu-1)-1}}{\frac{e^x}z+1}
+   =f_{\nu-1}(z) .
+\end{align}
+In the second line we used $\Gamma(\nu)=(\nu-1)\,\Gamma(\nu-1)$. Then we
+compared with the definition~\eqref{eq:fermionic-functions}: we get the same
+function with the index shifted by $-1$. In particular,
+\begin{equation}
+  z\,\frac{\partial f_{5/2}}{\partial z}=f_{3/2} .
+  \label{eq:fermionic-recurrence-52}
+\end{equation}
+
+\paragraph{Behaviour and graph.} For $z\to0$ the denominator $e^x/z+1$ blows
+up, so the integral goes to zero:
+\begin{equation}
+  f_\nu(0)=0 .
+  \label{eq:fermionic-zero}
+\end{equation}
+The functions $f_\nu(z)$ are regular, monotonically increasing functions of
+$z$. For us the functions $f_{5/2}$, $f_{3/2}$ and $f_{1/2}$ will be important.
+They can be computed numerically for any value of $\nu$.
+Fig.~\ref{fig:fermionic-functions} shows their qualitative behaviour. Remember
+that $z\to0$ is the classical regime, Eq.~\eqref{eq:classical-regime}. In this
+regime the functions $f_\nu$ also go to zero. Large values of $z$ give the
+quantum regime.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(5.6,0) node[right] {$z$};
+  \draw[->] (0,0)--(0,3.4) node[above] {$f_\nu(z)$};
+  \node[below left] at (0,0) {$0$};
+  \draw[accent,thick] (0,0) .. controls (1.2,1.6) and (2.8,2.6) .. (5,2.95)
+    node[right] {$f_{5/2}$};
+  \draw[deeppurple,thick] (0,0) .. controls (1.2,1.25) and (2.8,1.85) .. (5,2.05)
+    node[right] {$f_{3/2}$};
+  \draw[ochrehl,thick] (0,0) .. controls (1.2,0.95) and (2.8,1.25) .. (5,1.35)
+    node[right] {$f_{1/2}$};
+\end{tikzpicture}
+\caption{Qualitative behaviour of the fermionic functions $f_{5/2}$, $f_{3/2}$
+and $f_{1/2}$: they vanish at $z=0$ and increase monotonically.}
+\label{fig:fermionic-functions}
+\end{figure}
+
+\paragraph{Expansion in the classical regime.} For small $z$ the functions
+$f_\nu$ admit a series expansion:
+\begin{equation}
+  \boxed{f_\nu(z)=\sum_{l=1}^\infty(-1)^{l-1}\frac{z^l}{l^\nu}
+  =z-\frac{z^2}{2^\nu}+\frac{z^3}{3^\nu}-\dots}
+  \label{eq:fermionic-small-z}
+\end{equation}
+To obtain it, we write the integrand of Eq.~\eqref{eq:fermionic-functions}
+with $z\,e^{-x}$, multiplying numerator and denominator by $z\,e^{-x}$. For
+small $z$ we have $z\,e^{-x}<1$, so we can expand
+$1/(1+z\,e^{-x})$ in a geometric series:
+\begin{equation}
+  f_\nu(z)=\frac1{\Gamma(\nu)}\int_0^\infty\mathrm dx\;x^{\nu-1}\,
+  \frac{z\,e^{-x}}{1+z\,e^{-x}}
+  =\frac1{\Gamma(\nu)}\int_0^\infty\mathrm dx\;x^{\nu-1}\,z\,e^{-x}
+  \sum_{n=0}^\infty(-1)^n\big(z\,e^{-x}\big)^n .
+\end{equation}
+We shift the summation index, $l=n+1$, so that
+$z\,e^{-x}\,(z\,e^{-x})^n=z^l e^{-lx}$ and $(-1)^n=(-1)^{l-1}$. Then we
+exchange the integral and the sum, where the series converges:
+\begin{equation}
+  f_\nu(z)=\frac1{\Gamma(\nu)}\sum_{l=1}^\infty(-1)^{l-1}z^l
+  \int_0^\infty\mathrm dx\;x^{\nu-1}e^{-lx} .
+\end{equation}
+With $w=lx$ the integral becomes a Gamma function:
+\begin{equation}
+  f_\nu(z)=\sum_{l=1}^\infty(-1)^{l-1}\frac{z^l}{l^\nu}\,
+  \frac1{\Gamma(\nu)}\underbrace{\int_0^\infty\mathrm dw\;w^{\nu-1}e^{-w}}_{=\Gamma(\nu)}
+  =\sum_{l=1}^\infty(-1)^{l-1}\frac{z^l}{l^\nu} ,
+\end{equation}
+which is Eq.~\eqref{eq:fermionic-small-z}. So in the classical regime the
+fermionic functions are simple power series in $z$.
+
+\paragraph{Asymptotic expansion in the quantum regime.} Now we study large
+$z$. We write the definition~\eqref{eq:fermionic-functions} as
+\begin{equation}
+  f_\nu(z)=\frac1{\Gamma(\nu)}\int_0^\infty\mathrm dx\;
+  \frac{x^{\nu-1}}{e^{x-\ln z}+1} ,
+\end{equation}
+and we introduce
+\begin{equation}
+  \xi=\ln z=\beta\mu .
+\end{equation}
+For $z\to\infty$ also $\xi\to\infty$. Consider the factor
+$1/(e^{x-\xi}+1)$ for large $\xi$ (and so also large $x$). If $x>\xi$, the
+exponent is positive and large, and the factor goes to $0$. If $x=\xi$, the
+factor is exactly $\frac12$. If $x<\xi$, the exponent is negative and large,
+and the factor goes to $1$:
+\begin{equation}
+  \frac1{e^{x-\xi}+1}\;\xrightarrow[\xi\to\infty]{}\;
+  \begin{cases}
+    0 & x>\xi ,\\
+    \frac12 & x=\xi ,\\
+    1 & x<\xi .
+  \end{cases}
+\end{equation}
+Away from $x=\xi$ the factor approaches these values exponentially. So the
+graph of the factor is close to a step (Fig.~\ref{fig:fermi-factor-step}),
+like the occupation of Fig.~\ref{fig:fermi-dirac-occupation}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(6.4,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,2.7) node[above] {$\dfrac1{e^{x-\xi}+1}$};
+  \draw[dashed] (0,2)--(6,2);
+  \node[left] at (0,2) {$1$};
+  \node[left] at (0,1) {$\tfrac12$};
+  \draw (-0.08,1)--(0.08,1);
+  \draw[accent,very thick] (0,2)--(3.4,2)--(3.4,0)--(6,0);
+  \draw[ochrehl,thick,domain=0:6,samples=80]
+    plot (\x,{2/(exp((\x-3.4)/0.4)+1)});
+  \node[below] at (3.4,0) {$\xi$};
+\end{tikzpicture}
+\caption{The factor $1/(e^{x-\xi}+1)$ for large $\xi$ (qualitative) and the
+step function that replaces it at leading order.}
+\label{fig:fermi-factor-step}
+\end{figure}
+
+The leading approximation for $\xi\to\infty$ is obtained by replacing this
+factor with the step function $\theta(\xi-x)$. The step is zero for $x>\xi$, so
+it truncates the integral at $x=\xi$, and the integral becomes trivial:
+\begin{equation}
+  f_\nu(z)\simeq\frac1{\Gamma(\nu)}\int_0^\xi\mathrm dx\;x^{\nu-1}
+  =\frac1{\Gamma(\nu)}\,\frac{\xi^\nu}\nu
+  =\frac{\xi^\nu}{\Gamma(\nu+1)} ,
+\end{equation}
+where we used $\nu\,\Gamma(\nu)=\Gamma(\nu+1)$. So
+\begin{equation}
+  f_\nu\big(z=e^\xi\big)\;\underset{\xi\to\infty}{\simeq}\;
+  \frac{\xi^\nu}{\Gamma(\nu+1)}+\dots
+  \label{eq:fermionic-large-z-leading}
+\end{equation}
+The functions $f_\nu$ grow monotonically, and for $\xi\to\infty$ they diverge
+like $\xi^\nu$. The further terms can be obtained with a technique called the
+\emph{Sommerfeld lemma}. The corrections are inverse powers of $\xi$, because
+the smooth part of the step becomes less and less important for larger $\xi$.
+The first terms are
+\begin{equation}
+  \boxed{\begin{aligned}
+  f_\nu\big(z=e^\xi\big)\;\underset{\xi\to\infty}{\simeq}\;
+  \frac{\xi^\nu}{\Gamma(\nu+1)}\bigg[&1+\nu(\nu-1)\,\frac{\pi^2}6\,\xi^{-2}\\
+  &+\nu(\nu-1)(\nu-2)(\nu-3)\,\frac{7\pi^4}{360}\,\xi^{-4}+\dots\bigg] .
+  \end{aligned}}
+  \label{eq:sommerfeld-expansion}
+\end{equation}
+
+\subsection{Thermodynamics of the free Fermi gas}
+\label{sec:ffg-thermodynamics}
+
+Now we go back to physics. From the grand canonical
+potential~\eqref{eq:ffg-grand-potential} we derive the main thermodynamic
+quantities.
+
+\paragraph{Pressure.} The grand canonical potential gives directly the
+pressure, $p=-\bar\Omega/V$, Eq.~\eqref{eq:grand-canonical-derivatives}. With
+$1/\beta=kT$,
+\begin{equation}
+  \boxed{p=-\frac{\bar\Omega_F}V=g_s\,\frac{kT}{V_T}\,f_{5/2}(z) .}
+  \label{eq:ffg-pressure}
+\end{equation}
+So we know the pressure as a function of the fugacity.
+
+\paragraph{Density.} The density is a dependent variable in the grand
+canonical ensemble. We parametrize it by the average number of components per
+unit volume,
+\begin{equation}
+  \frac{\langle N\rangle_F}V=\frac1v ,
+\end{equation}
+where $v$ is the average volume per particle. We divide
+Eq.~\eqref{eq:grand-canonical-number} by $V$ and insert
+Eq.~\eqref{eq:ffg-grand-potential}. The factor $\beta$ and the volume $V$
+cancel, and the two minus signs cancel:
+\begin{equation}
+  \frac1v=-\frac1V\,\beta z\,\frac{\partial\bar\Omega_F}{\partial z}\Big|_{T,V}
+  =\frac{g_s}{V_T}\,z\,\frac{\partial f_{5/2}(z)}{\partial z} .
+\end{equation}
+Here the recurrence relation~\eqref{eq:fermionic-recurrence-52} is useful,
+because $z\,\partial f_{5/2}/\partial z$ is again a fermionic function:
+\begin{equation}
+  \boxed{\frac1v=\frac{g_s}{V_T}\,f_{3/2}(z) .}
+  \label{eq:ffg-density}
+\end{equation}
+Again the non-trivial dependence is hidden in a function of the fugacity.
+
+\paragraph{A dimensionless density.} A useful parameter related to the density
+is
+% Simbolo eta (come negli appunti GoodNotes) al posto di xi (appunti del docente,
+% Eq. 1058), perché xi = ln z è già usato in Eq. (sommerfeld-expansion).
+\begin{equation}
+  \boxed{\eta=\frac1{g_s}\,\frac{V_T}v=f_{3/2}(z) ,}
+  \label{eq:ffg-eta}
+\end{equation}
+where the second equality is Eq.~\eqref{eq:ffg-density}. The ratio $V_T/v$ is
+the number density times the thermal volume. So it is the average number of
+particles in a thermal volume. In other words: take the thermal volume of one
+particle, and count how many other particles are inside it on average. This is
+related to the probability that a statistical interaction takes place. The
+parameter $\eta$ is this number, normalized by $g_s$. It is a dimensionless
+parameter related to the density.
+
+\paragraph{Internal energy.} We compute the average energy with the general
+formula of the grand canonical ensemble, Eq.~\eqref{eq:grand-canonical-energy},
+at fixed $V$ and $z$. We insert Eq.~\eqref{eq:ffg-grand-potential}. The factor
+$\beta$ cancels $1/\beta$:
+\begin{equation}
+  \langle E\rangle=\frac\partial{\partial\beta}\big(\beta\bar\Omega_F\big)\Big|_{V,z}
+  =-g_s\,\frac\partial{\partial\beta}\Big(\frac V{V_T}\,f_{5/2}(z)\Big)\Big|_{V,z} .
+\end{equation}
+The derivative is at fixed $z$. So $f_{5/2}(z)$, which contains all the
+non-trivial part, is a constant. The only part that depends on the temperature
+is the thermal volume:
+\begin{equation}
+  \langle E\rangle=-g_s\,V\,f_{5/2}(z)\,\frac\partial{\partial\beta}\Big(\frac1{V_T}\Big) .
+  \label{eq:ffg-energy-step}
+\end{equation}
+The thermal volume is $V_T=\lambda_T^3$, and each $\lambda_T$ is proportional to
+$\beta^{1/2}$. So $1/V_T=1/\lambda_T^3\propto\beta^{-3/2}$,
+Eq.~\eqref{eq:thermal-volume-beta}. For a power $c\,\beta^\alpha$ the
+derivative is $\alpha\,c\,\beta^{\alpha-1}$, that is $\alpha/\beta$ times the
+power itself. With $\alpha=-\frac32$:
+\begin{equation}
+  \frac\partial{\partial\beta}\Big(\frac1{V_T}\Big)=-\frac32\,\frac1\beta\,\frac1{V_T} .
+\end{equation}
+We insert this in Eq.~\eqref{eq:ffg-energy-step}. The two minus signs cancel,
+and $1/\beta=kT$:
+\begin{equation}
+  \langle E\rangle=\frac32\,g_s\,V\,\frac{kT}{V_T}\,f_{5/2}(z) .
+\end{equation}
+We compare with the pressure~\eqref{eq:ffg-pressure}: the factor
+$g_s\,kT\,f_{5/2}(z)/V_T$ is exactly $p$. So
+\begin{equation}
+  \boxed{\langle E\rangle=\frac32\,pV .}
+  \label{eq:ffg-internal-energy}
+\end{equation}
+The classical relation between energy and pressure is still true for the free
+Fermi gas. The expressions~\eqref{eq:ffg-pressure}, \eqref{eq:ffg-density}
+and~\eqref{eq:ffg-internal-energy} are exact. They are written in the grand canonical
+ensemble, where the control variables are $(T,V,\mu)$, or equivalently
+$(T,V,z)$.
+
 
 
 \appendix

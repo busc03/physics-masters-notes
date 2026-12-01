@@ -7977,6 +7977,556 @@ To get the total cross section we integrate over $\theta$ from $0$ to $\pi$.
 % d theta": manca 1/(64 pi^2 s) (2 pi/(64 pi^2 s) = 1/(32 pi s), come detto nella trascrizione). La
 % trascrizione dice "d cos theta" al posto di "sin theta d theta": ho seguito gli appunti.
 
+%Lezione 14
+\chapter{Gauge symmetry and the vector field}
+\label{ch:gauge}
+
+The fundamental interactions of nature are electromagnetic, strong, weak and gravitational.
+Matter is made of spin $\tfrac12$ fields, like electrons and quarks.
+The forces between them are carried by spin $1$ fields (and by a spin $2$ field for gravity, which is not discussed here).
+These spin $1$ fields emerge from a principle.
+We start from a global symmetry, whose parameters do not depend on space and time.
+Then we make the symmetry local: the parameters become functions of $x$.
+To keep the theory invariant under the local transformations, we are forced to introduce a new field with spin $1$.
+This chapter shows how this works for the simplest case, the phase symmetry of the Dirac field.
+
+\section{The global \texorpdfstring{$U(1)$}{U(1)} symmetry and its current}
+\label{sec:global-u1}
+
+\paragraph{The symmetry.}
+Consider the Lagrangian of a free Dirac field
+\begin{equation}
+  \mathcal{L} = \bar\psi\, \bigl( i\slashed{\partial} - m \bigr)\, \psi .
+  \label{eq:gauge-dirac-L}
+\end{equation}
+This Lagrangian has a $U(1)$ symmetry.
+The transformation is a change of phase:
+\begin{equation}
+  \psi \;\to\; e^{i\alpha}\, \psi ,
+  \qquad
+  \bar\psi \;\to\; \bar\psi\, e^{-i\alpha} ,
+  \label{eq:gauge-u1}
+\end{equation}
+where $\alpha$ is a real number.
+Here $\alpha$ is \emph{global}: it is the same constant at every point of space and time.
+The field $\bar\psi$ gets the opposite phase, so in every term $\bar\psi \cdots \psi$ the two phases cancel.
+The derivative does not act on the constant $\alpha$.
+So the Lagrangian \eqref{eq:gauge-dirac-L} stays invariant.
+The group $U(1)$ is \emph{abelian}: two transformations with parameters $\alpha$ and $\beta$ commute, because $e^{i\alpha} e^{i\beta} = e^{i\beta} e^{i\alpha}$.
+
+We expand the exponential in powers of $\alpha$ and keep the first order.
+This gives the infinitesimal transformation
+\begin{equation}
+  \delta\psi = i\alpha\, \psi ,
+  \qquad
+  \delta\bar\psi = -i\alpha\, \bar\psi .
+  \label{eq:gauge-delta-psi}
+\end{equation}
+
+\paragraph{The Noether current.}
+Whenever we have a global symmetry connected to the identity, we have a conserved current (Noether's theorem).
+The current is the derivative of the Lagrangian with respect to the derivative of the field, times the variation of the field.
+We put a factor $-\alpha$ on the left side, to remove the parameter $\alpha$ from the definition:
+\begin{equation}
+  -\alpha\, j^\mu
+  = \frac{\partial \mathcal{L}}{\partial(\partial_\mu \psi)}\; \delta\psi
+  = i\bar\psi \gamma^\mu \; i\alpha\, \psi
+  = -\alpha\, \bar\psi \gamma^\mu \psi .
+\end{equation}
+In general Noether's theorem has also a term from the transformation of the point $x^\mu$ where the fields are computed.
+This term gives, for example, the energy-momentum tensor for translations.
+Here the transformation does not act on $x^\mu$: only the field changes.
+So there is no extra term, and the current is
+\begin{equation}
+  j^\mu = \bar\psi \gamma^\mu \psi .
+  \label{eq:gauge-current}
+\end{equation}
+
+\paragraph{The current is conserved.}
+We take the divergence of \eqref{eq:gauge-current}.
+The derivative acts on $\bar\psi$ and on $\psi$:
+\begin{equation}
+  \partial_\mu j^\mu = (\partial_\mu \bar\psi)\, \gamma^\mu \psi + \bar\psi \gamma^\mu\, \partial_\mu \psi .
+\end{equation}
+The fields satisfy the Dirac equations
+\begin{equation}
+  \bigl( i\slashed{\partial} - m \bigr)\, \psi = 0 ,
+  \qquad
+  \bar\psi\, \bigl( i\overleftarrow{\slashed{\partial}} + m \bigr) = 0 .
+\end{equation}
+From the first equation $\gamma^\mu \partial_\mu \psi = -im\,\psi$.
+From the second equation $(\partial_\mu \bar\psi)\gamma^\mu = im\,\bar\psi$.
+So
+\begin{equation}
+  \partial_\mu j^\mu = \hlb{im\, \bar\psi\psi} - \hlb{im\, \bar\psi\psi} = 0 .
+\end{equation}
+The Noether current is conserved \emph{on shell}, that is, when the equations of motion hold.
+
+\section{Local transformations and the gauge field}
+\label{sec:local-u1}
+
+\paragraph{A phase that depends on $x$.}
+Now we let the parameter depend on space and time: $\alpha \to \alpha(x)$.
+We can choose a different phase at every point.
+The variations \eqref{eq:gauge-delta-psi} become $\delta\psi = i\alpha(x)\psi$ and $\delta\bar\psi = -i\alpha(x)\bar\psi$.
+The variation of the Lagrangian \eqref{eq:gauge-dirac-L} is
+\begin{align}
+  \delta\mathcal{L}
+  &= \delta\bar\psi\, \bigl( i\slashed{\partial} - m \bigr) \psi
+   + \bar\psi\, \bigl( i\slashed{\partial} - m \bigr) \delta\psi
+  \nonumber\\
+  &= -i\alpha(x)\, \bar\psi\, \bigl( i\slashed{\partial} - m \bigr) \psi
+   + \bar\psi\, \bigl( i\slashed{\partial} - m \bigr) \bigl( i\alpha(x)\psi \bigr) .
+\end{align}
+We write the two pieces in full.
+In the second piece the derivative acts on the product $\alpha(x)\psi$:
+\begin{align}
+  \delta\mathcal{L}
+  &= \alpha(x)\, \bar\psi \gamma^\mu \partial_\mu \psi + \hlb{i m\, \alpha(x)\, \bar\psi\psi}
+   - \alpha(x)\, \bar\psi \gamma^\mu \partial_\mu \psi - \bar\psi\gamma^\mu \psi\, \partial_\mu \alpha(x) - \hlb{i m\, \alpha(x)\, \bar\psi\psi}
+  \nonumber\\
+  &= \hlc{\alpha(x)\, \bar\psi \gamma^\mu \partial_\mu \psi} - \hlc{\alpha(x)\, \bar\psi \gamma^\mu \partial_\mu \psi}
+   - \hl{\bar\psi\gamma^\mu \psi\, \partial_\mu \alpha(x)}
+  \nonumber\\
+  &= -\bar\psi\gamma^\mu \psi\, \partial_\mu \alpha(x)
+  = -j^\mu\, \partial_\mu \alpha(x) .
+  \label{eq:gauge-deltaL-local}
+\end{align}
+The mass terms cancel.
+The terms where the derivative acts on $\psi$ cancel too.
+Only the term where the derivative acts on $\alpha(x)$ remains.
+The parameter $\alpha$ is a number, not a spinor, so $\partial_\mu\alpha$ can be taken out of the sandwich $\bar\psi\gamma^\mu\psi$.
+The matrix $\gamma^\mu$ instead must stay between $\bar\psi$ and $\psi$.
+So $\delta\mathcal{L} \neq 0$: the free Lagrangian is not invariant under the local transformation.
+
+\paragraph{A new field.}
+Can we still make this transformation a symmetry?
+Yes, but we need extra objects.
+The extra term in \eqref{eq:gauge-deltaL-local} is proportional to the current $j^\mu$.
+So we add a term that contains $j^\mu$, contracted with a new vector $A_\mu$:
+\begin{equation}
+  \mathcal{L} = \bar\psi\, \bigl( i\slashed{\partial} - m \bigr)\, \psi + c\, A_\mu j^\mu .
+\end{equation}
+We choose the constant $c = 1$.
+The vector $A_\mu$ is the \emph{gauge field}.
+
+We must decide how $A_\mu$ transforms.
+The current $j^\mu = \bar\psi\gamma^\mu\psi$ does not change: it has no derivatives, so the two phases cancel also when $\alpha$ depends on $x$.
+So $\delta j^\mu = 0$, and with \eqref{eq:gauge-deltaL-local}
+\begin{equation}
+  \delta\mathcal{L}
+  = \delta\Bigl( \bar\psi \bigl( i\slashed{\partial} - m \bigr) \psi \Bigr) + \delta A_\mu\, j^\mu + A_\mu\, \hlb{\delta j^\mu}
+  = -j^\mu\, \partial_\mu\alpha + \delta A_\mu\, j^\mu .
+\end{equation}
+So the Lagrangian is invariant if $\delta A_\mu\, j^\mu = j^\mu\, \partial_\mu\alpha$, that is
+\begin{equation}
+  \boxed{\;\delta A_\mu = \partial_\mu \alpha(x)\;}
+  \label{eq:gauge-delta-A}
+\end{equation}
+This is the condition on the transformation of $A_\mu$.
+
+\paragraph{$A_\mu$ is a field.}
+The object $A_\mu$ cannot be a constant.
+Suppose that $A_\mu$ is a constant.
+After the transformation, $\delta A_\mu = A'_\mu - A_\mu = \partial_\mu\alpha(x)$.
+The function $\alpha(x)$ is arbitrary, so $\partial_\mu\alpha(x)$ depends on space and time.
+So $A'_\mu$ depends on $x$, and it is not a constant any more.
+So $A_\mu(x)$ is a field: four functions of the position in space and time.
+
+\paragraph{The covariant derivative.}
+Since $j^\mu = \bar\psi\gamma^\mu\psi$, the new term can be put together with the derivative term:
+\begin{equation}
+  \mathcal{L} = \bar\psi\, \Bigl( i\gamma^\mu \bigl( \partial_\mu - iA_\mu \bigr) - m \Bigr)\, \psi .
+\end{equation}
+Indeed $i\gamma^\mu(-iA_\mu) = \gamma^\mu A_\mu$, which gives $\bar\psi\gamma^\mu\psi\, A_\mu = A_\mu j^\mu$.
+The field $A_\mu$ is a bosonic field, a function and not a spinor, so it can be moved inside $\bar\psi\gamma^\mu\psi$.
+We define the \emph{covariant derivative}
+\begin{equation}
+  D_\mu = \partial_\mu - iA_\mu .
+  \label{eq:gauge-cov-der}
+\end{equation}
+It replaces the standard derivative.
+The rule is general: when we make a global symmetry local, the derivative must become a covariant derivative.
+The reason is the following.
+A derivative is the limit of the difference of the field at two nearby points, divided by the distance.
+With a local symmetry, the field at the two points can be transformed with two different phases.
+The covariant derivative removes the part of the difference that comes only from the gauge transformation.
+
+\section{The field strength}
+\label{sec:field-strength}
+
+\paragraph{A kinetic term for $A_\mu$.}
+In the Lagrangian there are no derivatives of $A_\mu$.
+So the equation of motion of $A_\mu$ is $\partial\mathcal{L}/\partial A_\mu = j^\mu = 0$: the current must vanish.
+To make $A_\mu$ a dynamical field, we need a kinetic term.
+The equations of motion must be of second order, so the Lagrangian must be quadratic in the first derivatives.
+We can write all the possible terms of this kind, for example
+\begin{equation}
+  \mathcal{L} = (\partial_\mu A^\mu)^2 + (\partial_\mu A_\nu)(\partial^\mu A^\nu) + A_\mu A^\mu ,
+\end{equation}
+each one with its own coefficient.
+All these terms are Lorentz invariant, because all the indices are contracted with the metric.
+But we also want to keep the invariance under the local transformation \eqref{eq:gauge-delta-A}.
+Otherwise all the work of Section~\ref{sec:local-u1} is lost.
+
+\paragraph{The commutator of covariant derivatives.}
+The right way to build a kinetic term is first to build an object $F_{\mu\nu}$, the \emph{field strength}.
+It is given by the commutator of two covariant derivatives \eqref{eq:gauge-cov-der}.
+We let the commutator act on a test function $\phi$.
+Each derivative acts on everything on its right, so on the field $A$ and on the test function.
+We write $\partial_\mu(A_\nu\,\cdot\,)$ when the derivative acts on $A_\nu$ and on $\phi$:
+\begin{align}
+  [D_\mu, D_\nu]\, \phi
+  &= [\partial_\mu - iA_\mu,\; \partial_\nu - iA_\nu]\, \phi
+  \nonumber\\
+  &= \Bigl[ (\partial_\mu - iA_\mu)(\partial_\nu - iA_\nu) - (\partial_\nu - iA_\nu)(\partial_\mu - iA_\mu) \Bigr] \phi
+  \nonumber\\
+  &= \Bigl[ \hlb{\partial_\mu\partial_\nu} - iA_\mu\partial_\nu - \hlc{A_\mu A_\nu} - i\partial_\mu(A_\nu\,\cdot\,)
+   - \hlb{\partial_\nu\partial_\mu} + iA_\nu\partial_\mu + \hlc{A_\nu A_\mu} + i\partial_\nu(A_\mu\,\cdot\,) \Bigr] \phi .
+\end{align}
+The two second derivatives cancel, because derivatives commute.
+The two products $A_\mu A_\nu$ cancel, because $A_\mu$ is a function.
+Now we open $\partial_\mu(A_\nu\phi) = (\partial_\mu A_\nu)\phi + A_\nu\partial_\mu\phi$, and the same for $\partial_\nu(A_\mu\phi)$:
+\begin{align}
+  [D_\mu, D_\nu]\, \phi
+  &= \Bigl[ -\hlc{iA_\mu\partial_\nu} - i(\partial_\mu A_\nu) - \hld{iA_\nu\partial_\mu}
+   + \hld{iA_\nu\partial_\mu} + i(\partial_\nu A_\mu) + \hlc{iA_\mu\partial_\nu} \Bigr] \phi
+  \nonumber\\
+  &= -i\, \bigl( \partial_\mu A_\nu - \partial_\nu A_\mu \bigr)\, \phi
+  = -i\, F_{\mu\nu}\, \phi .
+  \label{eq:gauge-commutator}
+\end{align}
+% NB (verifica): negli appunti la penultima riga e' "-i(d_mu A_nu - i d_nu A_mu)": la "i" davanti al
+% secondo termine e' un refuso, la riga sopra da' -i d_mu A_nu + i d_nu A_mu.
+All the terms with a derivative acting on $\phi$ cancel.
+So the commutator is not a differential operator: it is the multiplication by a function.
+This function defines the field strength tensor
+\begin{equation}
+  F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu .
+  \label{eq:gauge-F}
+\end{equation}
+In electromagnetism this is the Maxwell tensor.
+But the construction is more general, and it also applies to interactions that are not electromagnetic.
+So we call it the field strength.
+
+\paragraph{Properties.}
+The field strength is antisymmetric:
+\begin{equation}
+  F_{\mu\nu} = -F_{\nu\mu} .
+\end{equation}
+This is clear from \eqref{eq:gauge-commutator}, since a commutator is antisymmetric, and also from \eqref{eq:gauge-F}.
+It has two indices, so it is a tensor under Lorentz transformations.
+It is also gauge invariant.
+We use \eqref{eq:gauge-delta-A} for $\delta A_\nu$ and $\delta A_\mu$:
+\begin{equation}
+  \delta F_{\mu\nu}
+  = \partial_\mu \underbrace{(\partial_\nu\alpha)}_{\delta A_\nu} - \partial_\nu \underbrace{(\partial_\mu\alpha)}_{\delta A_\mu}
+  = 0 ,
+\end{equation}
+because derivatives commute.
+
+\paragraph{The Lagrangian.}
+With $F_{\mu\nu}$ we can build a term that is quadratic in the derivatives, Lorentz invariant and gauge invariant.
+The Lagrangian that we can build is
+\begin{equation}
+  \boxed{\;
+  \mathcal{L} = \bar\psi\, \Bigl( i\gamma^\mu \bigl( \partial_\mu - iA_\mu \bigr) - m \Bigr)\, \psi
+  - \frac14\, F_{\mu\nu} F^{\mu\nu}
+  \;}
+  \label{eq:gauge-L-full}
+\end{equation}
+The sign and the factor $\tfrac14$ are a choice.
+The minus sign is necessary to have a positive energy.
+As in mechanics, the signs in the Lagrangian are chosen so that the Hamiltonian is positive semi-definite, after we remove the zero-point energy.
+Then there is a vacuum, and energy can only be added to it.
+The factor $\tfrac14$ fixes the normalization of the propagator, so that it propagates one particle.
+It plays the same role as the factor $\tfrac12$ in front of the kinetic term of a real scalar field.
+
+\paragraph{Summary of the rules.}
+The local transformations and the objects built from them are
+\begin{equation}
+  \delta\psi = i\alpha(x)\, \psi ,
+  \qquad
+  \delta A_\mu = \partial_\mu\alpha(x) ,
+  \qquad
+  D_\mu = \partial_\mu - iA_\mu ,
+  \qquad
+  F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu .
+\end{equation}
+
+\section{Equations of motion and Maxwell's equations}
+\label{sec:gauge-eom}
+
+\paragraph{Equation for $\psi$.}
+We take the Euler--Lagrange equation for $\bar\psi$:
+\begin{equation}
+  \partial_\mu \biggl( \frac{\partial\mathcal{L}}{\partial(\partial_\mu\bar\psi)} \biggr) - \frac{\partial\mathcal{L}}{\partial\bar\psi} = 0 .
+\end{equation}
+The Lagrangian \eqref{eq:gauge-L-full} contains no derivative of $\bar\psi$, so the first term is zero.
+The second term gives
+\begin{equation}
+  -\bigl( i\slashed{D} - m \bigr)\, \psi = 0 ,
+  \qquad
+  \slashed{D} = \gamma^\mu D_\mu .
+\end{equation}
+% NB (verifica): negli appunti c'e' "-i(D-slash - m) psi = 0". La derivata di L rispetto a psi-bar da'
+% (i D-slash - m) psi, quindi ho scritto -(i D-slash - m) psi = 0 (cosi' anche nella trascrizione).
+This is the Dirac equation, with the standard derivative replaced by the covariant derivative \eqref{eq:gauge-cov-der}.
+
+\paragraph{Equation for $A_\nu$.}
+The Euler--Lagrange equation for $A_\nu$ is
+\begin{equation}
+  \partial_\mu \biggl( \frac{\partial\mathcal{L}}{\partial(\partial_\mu A_\nu)} \biggr) - \frac{\partial\mathcal{L}}{\partial A_\nu} = 0 .
+  \label{eq:gauge-EL-A}
+\end{equation}
+The field $A_\nu$ without derivatives appears only in the term $A_\mu j^\mu$, so
+\begin{equation}
+  \frac{\partial\mathcal{L}}{\partial A_\nu} = j^\nu .
+\end{equation}
+The derivatives of $A_\nu$ appear only in $-\tfrac14 F_{\mu\nu}F^{\mu\nu}$.
+We use the chain rule.
+The factor $F$ appears twice, and the two derivatives are equal, so we get a factor $2$:
+\begin{equation}
+  \frac{\partial\mathcal{L}}{\partial(\partial_\mu A_\nu)}
+  = 2 \Bigl( -\frac14 \Bigr) F^{\rho\sigma}\, \frac{\partial F_{\rho\sigma}}{\partial(\partial_\mu A_\nu)} .
+  \label{eq:gauge-dL-dA}
+\end{equation}
+
+\paragraph{The derivative of $F$.}
+First notice that
+\begin{equation}
+  F_{\mu\nu} F^{\mu\nu}
+  = F^{\mu\nu} \bigl( \partial_\mu A_\nu - \partial_\nu A_\mu \bigr)
+  = 2\, F^{\mu\nu}\, \partial_\mu A_\nu .
+\end{equation}
+In the second term we rename the indices $\mu \leftrightarrow \nu$ and use the antisymmetry of $F$:
+\begin{equation}
+  -F^{\mu\nu}\, \partial_\nu A_\mu = -F^{\nu\mu}\, \partial_\mu A_\nu = +F^{\mu\nu}\, \partial_\mu A_\nu .
+\end{equation}
+So the two terms in $F_{\rho\sigma}$ give the same contribution when they are contracted with the antisymmetric $F^{\rho\sigma}$.
+For the derivative we need one more rule.
+The derivative of $\partial_\rho A_\sigma$ with respect to $\partial_\mu A_\nu$ is $1$ if the indices are equal, and $0$ otherwise, as $\partial x^\mu/\partial x^\nu = \delta^\mu_\nu$.
+An index in the denominator counts as an index of the opposite position: a lower index below becomes an upper index.
+So
+\begin{equation}
+  F^{\rho\sigma}\, \frac{\partial F_{\rho\sigma}}{\partial(\partial_\mu A_\nu)}
+  = 2\, F^{\rho\sigma}\, \frac{\partial(\partial_\rho A_\sigma)}{\partial(\partial_\mu A_\nu)}
+  = 2\, F^{\rho\sigma}\, \delta^\mu_\rho\, \delta^\nu_\sigma
+  = 2\, F^{\mu\nu} .
+\end{equation}
+We put this into \eqref{eq:gauge-dL-dA}:
+\begin{equation}
+  \frac{\partial\mathcal{L}}{\partial(\partial_\mu A_\nu)}
+  = 2 \Bigl( -\frac14 \Bigr) \cdot 2\, F^{\mu\nu}
+  = -F^{\mu\nu} .
+\end{equation}
+
+\paragraph{Maxwell's equations with sources.}
+We put the two derivatives into \eqref{eq:gauge-EL-A}:
+\begin{equation}
+  -\partial_\mu F^{\mu\nu} - j^\nu = 0
+  \quad\Longrightarrow\quad
+  \boxed{\;\partial_\mu F^{\mu\nu} = -j^\nu\;}
+  \label{eq:gauge-maxwell-inhom}
+\end{equation}
+% NB (verifica): negli appunti c'e' "d_mu F^{mu nu} = J^nu", ma la riga prima e' -d_mu F^{mu nu} - j^nu = 0,
+% che da' il segno meno. Il segno dipende dalla scelta D = d - iA (accoppiamento +A_mu j^mu).
+The index $\nu$ takes four values, so \eqref{eq:gauge-maxwell-inhom} is four equations.
+The components $F^{0i}$ contain the electric field and the components $F^{ij}$ contain the magnetic field.
+For $\nu = 0$, the sum over $\mu$ has only the spatial terms, because $F^{00} = 0$.
+It is the divergence of the electric field equal to the charge density $j^0$ (Gauss's law).
+For $\nu = j$ spatial, we get the time derivative of $F^{0j}$, which is the time derivative of the electric field, and the spatial derivatives of $F^{ij}$, which give the curl of the magnetic field.
+Together they are equal to the current $\vb j$ (the Ampère--Maxwell law).
+So \eqref{eq:gauge-maxwell-inhom} contains the two inhomogeneous Maxwell equations.
+They are the dynamical equations: they come from the variation of the action, and they can contain sources.
+
+\paragraph{The other two equations are identities.}
+Maxwell's equations are four, but they are not all of the same kind.
+In electromagnetism we write the electric and the magnetic fields in terms of the scalar and the vector potential.
+Then the divergence of $\vb B$ is automatically zero, because $\vb B$ is the curl of a vector, and the same happens for the law with the time derivative of $\vb B$ and the curl of $\vb E$.
+These two equations carry no dynamics.
+Here they emerge from the fact that $F_{\mu\nu}$ is a commutator, by \eqref{eq:gauge-commutator}:
+\begin{equation}
+  F_{\mu\nu} = i\, [D_\mu, D_\nu] .
+\end{equation}
+Commutators satisfy the Jacobi identity:
+\begin{equation}
+  [D_\mu, \underbrace{[D_\nu, D_\rho]}_{-iF_{\nu\rho}}]
+  + [D_\rho, \underbrace{[D_\mu, D_\nu]}_{-iF_{\mu\nu}}]
+  + [D_\nu, \underbrace{[D_\rho, D_\mu]}_{-iF_{\rho\mu}}] = 0 .
+  \label{eq:gauge-jacobi}
+\end{equation}
+We compute one of the three terms, acting on a test function $\phi$.
+The derivative in $D_\mu$ acts on $F_{\nu\rho}$ and on $\phi$:
+\begin{align}
+  [D_\mu, F_{\nu\rho}]\, \phi
+  &= \bigl[ (\partial_\mu - iA_\mu) F_{\nu\rho} - F_{\nu\rho} (\partial_\mu - iA_\mu) \bigr] \phi
+  \nonumber\\
+  &= \bigl[ \partial_\mu F_{\nu\rho} + \hlb{F_{\nu\rho}\partial_\mu} - \hlc{iA_\mu F_{\nu\rho}} - \hlb{F_{\nu\rho}\partial_\mu} + \hlc{iF_{\nu\rho}A_\mu} \bigr] \phi
+  \nonumber\\
+  &= (\partial_\mu F_{\nu\rho})\, \phi .
+\end{align}
+% NB (verifica): negli appunti questo conto e' scritto con D_mu = d_mu + i A_mu; ho usato D_mu = d_mu - i A_mu
+% come in tutto il resto. I termini con A si cancellano comunque, il risultato non cambia.
+The terms with $A_\mu$ cancel because $A_\mu$ and $F_{\nu\rho}$ are functions, so they commute.
+The same holds for the other two terms.
+So \eqref{eq:gauge-jacobi}, divided by $-i$, gives the \emph{Bianchi identity}
+\begin{equation}
+  \partial_\mu F_{\nu\rho} + \partial_\rho F_{\mu\nu} + \partial_\nu F_{\rho\mu} = 0 .
+  \label{eq:gauge-bianchi}
+\end{equation}
+These are the two missing Maxwell equations, and they are identities.
+They can also be written with the totally antisymmetric tensor $\epsilon^{\mu\nu\rho\sigma}$:
+\begin{equation}
+  \epsilon^{\mu\nu\rho\sigma}\, \partial_\nu F_{\rho\sigma} = 0 .
+  \label{eq:gauge-bianchi-eps}
+\end{equation}
+
+\paragraph{The identity carries no information.}
+We check that \eqref{eq:gauge-bianchi-eps} is automatically true when we write $F$ with the gauge potential \eqref{eq:gauge-F}:
+\begin{equation}
+  \epsilon^{\mu\nu\rho\sigma}\, \partial_\nu \bigl( \partial_\rho A_\sigma - \partial_\sigma A_\rho \bigr)
+  = \epsilon^{\mu\nu\rho\sigma}\, \partial_\nu \partial_\rho A_\sigma - \epsilon^{\mu\nu\rho\sigma}\, \partial_\nu \partial_\sigma A_\rho
+  = 0 .
+\end{equation}
+In the first term $\partial_\nu\partial_\rho$ is symmetric under $\nu \leftrightarrow \rho$, while $\epsilon^{\mu\nu\rho\sigma}$ is antisymmetric under the same exchange.
+A symmetric object contracted with an antisymmetric object gives zero.
+The same happens in the second term with $\nu \leftrightarrow \sigma$.
+So \eqref{eq:gauge-bianchi-eps} carries no information, if we accept that the field strength is written with a gauge potential.
+The true equations of motion are only \eqref{eq:gauge-maxwell-inhom}.
+
+\section{Problems with the quantization of \texorpdfstring{$A_\mu$}{A}}
+\label{sec:gauge-quant-problems}
+
+We now want to quantize the system.
+The term $A_\mu j^\mu = A_\mu \bar\psi\gamma^\mu\psi$ is cubic in the fields, so it is an interaction term.
+We already know how to quantize $\psi$.
+So here we look only at the quadratic part of $A_\mu$, the term $-\tfrac14 F_{\mu\nu}F^{\mu\nu}$.
+
+\paragraph{The conjugate momentum.}
+The momentum conjugate to $A_\nu$ is the derivative of the Lagrangian with respect to the time derivative $\dot A_\nu = \partial_0 A_\nu$.
+As in \eqref{eq:gauge-dL-dA}, the two factors $F$ give a factor $2$:
+\begin{equation}
+  \Pi^\nu
+  = \frac{\partial\mathcal{L}}{\partial \dot A_\nu}
+  = \frac{\partial\mathcal{L}}{\partial(\partial_0 A_\nu)}
+  = -\frac12\, F^{\mu\rho}\, \underbrace{\frac{\partial F_{\mu\rho}}{\partial(\partial_0 A_\nu)}}_{2\,\delta^0_\mu\, \delta^\nu_\rho}
+  = -F^{0\nu} .
+  \label{eq:gauge-Pi}
+\end{equation}
+This is the same as $\partial\mathcal{L}/\partial(\partial_\mu A_\nu) = -F^{\mu\nu}$ with $\mu = 0$.
+For a spatial index, $\Pi^i = -F^{0i}$ is a component of the electric field.
+
+\paragraph{The canonical commutator.}
+To quantize, we want to impose the canonical commutation relations at equal times:
+\begin{equation}
+  \bigl[ A_\mu(x),\, \Pi_\rho(y) \bigr] = -i\, \eta_{\mu\rho}\, \delta^3(\vb x - \vb y) .
+  \label{eq:gauge-ccr}
+\end{equation}
+% NB (verifica): segno e posizione degli indici come negli appunti; non ho controllato la convenzione.
+But the momentum conjugate to $A_0$ is
+\begin{equation}
+  \Pi^0 = -F^{00} = 0 ,
+\end{equation}
+because $F$ is antisymmetric.
+A field whose conjugate momentum is identically zero cannot satisfy \eqref{eq:gauge-ccr} for $\mu = \rho = 0$.
+So no commutation relation is possible for $A_0$.
+
+\paragraph{The Green function.}
+We try now to compute the Green function.
+Without sources, the equation of motion \eqref{eq:gauge-maxwell-inhom} is $\partial_\mu F^{\mu\nu} = 0$.
+With \eqref{eq:gauge-F} it is a differential operator acting on $A$:
+\begin{equation}
+  \partial_\mu F^{\mu\nu}
+  = \partial_\mu \bigl( \partial^\mu A^\nu - \partial^\nu A^\mu \bigr)
+  = \bigl( \partial^\mu\partial_\mu\, \eta^{\nu\sigma} - \partial^\nu \partial^\sigma \bigr) A_\sigma .
+\end{equation}
+The Green function carries two indices, because it is the propagator of a vector field:
+\begin{equation}
+  G_{\rho\lambda}(x, y) = \mel{0}{T\{A_\rho(x)\, A_\lambda(y)\}}{0} .
+\end{equation}
+It satisfies the equation of motion with $A_\rho$ replaced by $G_{\rho\lambda}$, and a delta function on the right side.
+The free index on the right must be the same as on the left, so the right side carries $\delta^\sigma_\lambda$:
+\begin{equation}
+  \bigl( \partial^\mu\partial_\mu\, \eta^{\rho\sigma} - \partial^\rho \partial^\sigma \bigr)\, G_{\rho\lambda}(x, y)
+  = -i\, \delta^\sigma_\lambda\, \delta^4(x - y) .
+  \label{eq:gauge-green-x}
+\end{equation}
+% NB (verifica): negli appunti ci sono prima due versioni con gli indici sbagliati (d_mu F^{mu nu} =
+% -i eta^nu_mu delta^4, e la sua trasformata), segnate "c'e' un problema con gli indici". Ho scritto
+% solo la versione corretta, quella degli appunti con G_{rho lambda} e delta^sigma_lambda.
+
+\paragraph{Momentum space.}
+We go to momentum space with the Fourier transform
+\begin{equation}
+  A_\mu(x) = \int \frac{\dd[4]{k}}{(2\pi)^4}\; \tilde A_\mu(k)\, e^{ikx} ,
+\end{equation}
+and in the same way for $G_{\rho\lambda}$.
+Each derivative gives a factor $ik$, so $\partial^\mu\partial_\mu \to -k^2$ and $\partial^\rho\partial^\sigma \to -k^\rho k^\sigma$.
+The delta function gives a constant.
+We change the sign of both sides of \eqref{eq:gauge-green-x}:
+\begin{equation}
+  \bigl( k^2\, \eta^{\rho\sigma} - k^\rho k^\sigma \bigr)\, \tilde G_{\rho\lambda}(k) = i\, \delta^\sigma_\lambda .
+  \label{eq:gauge-green-k}
+\end{equation}
+
+\paragraph{We cannot divide.}
+For a scalar field the same equation has a number in front of $\tilde G$, and we simply divide by it, as in \eqref{eq:propagator-momentum}.
+Here the factor in front of $\tilde G$ is a tensor, a $4 \times 4$ matrix.
+So we need its inverse.
+We take $k^2$ out:
+\begin{equation}
+  k^2\, \eta^{\rho\sigma} - k^\rho k^\sigma
+  = k^2 \Bigl( \eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2} \Bigr) .
+\end{equation}
+We call $P^\rho{}_\sigma = \delta^\rho_\sigma - k^\rho k_\sigma/k^2$ the matrix in the bracket, with one index lowered.
+Let us compute its square:
+\begin{align}
+  P^\rho{}_\sigma\, P^\sigma{}_\lambda
+  &= \Bigl( \delta^\rho_\sigma - \frac{k^\rho k_\sigma}{k^2} \Bigr) \Bigl( \delta^\sigma_\lambda - \frac{k^\sigma k_\lambda}{k^2} \Bigr)
+  \nonumber\\
+  &= \delta^\rho_\lambda - \hlc{\frac{k^\rho k_\lambda}{k^2}} - \hlc{\frac{k^\rho k_\lambda}{k^2}} + \frac{k^\rho\, \hlb{k_\sigma k^\sigma}\, k_\lambda}{\hlb{k^2}\, k^2}
+  \nonumber\\
+  &= \delta^\rho_\lambda - \hlc{2\, \frac{k^\rho k_\lambda}{k^2}} + \frac{k^\rho k_\lambda}{k^2}
+  = \delta^\rho_\lambda - \frac{k^\rho k_\lambda}{k^2}
+  = P^\rho{}_\lambda .
+\end{align}
+In the last term $k_\sigma k^\sigma = k^2$ cancels one $k^2$ in the denominator.
+So $P^2 = P$.
+
+\paragraph{Projectors.}
+An operator with $P^2 = P$ is a projector.
+Apart from the identity, which is trivial, a projector has eigenvalues $0$ and $1$.
+The eigenvalue is $1$ on the vectors of the subspace $W$ where it projects, and $0$ on the vectors orthogonal to $W$.
+So the trace of a projector, the sum of its eigenvalues, is the dimension of the invariant subspace:
+\begin{equation}
+  \Tr(P) = \dim W .
+\end{equation}
+If $\dim W < \dim V$, where $V$ is the full space, the projector has eigenvalues equal to $0$.
+
+The trace is taken with one index up and one down, so that $\eta^\rho{}_\rho = \delta^\rho_\rho = 4$:
+\begin{equation}
+  \Tr\Bigl( \eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2} \Bigr)
+  = \delta^\rho_\rho - \frac{k^\rho k_\rho}{k^2}
+  = 4 - 1 = 3 .
+\end{equation}
+We are in four dimensions and the trace is $3$.
+So at least one eigenvalue is equal to $0$.
+A matrix with an eigenvalue $0$ has determinant $0$, so it is not invertible.
+
+\paragraph{The eigenvector with eigenvalue zero.}
+We can find the eigenvector with eigenvalue $0$.
+We act with the operator on the momentum $k$ itself:
+\begin{equation}
+  \Bigl( \eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2} \Bigr)\, k_\sigma
+  = k^\rho - \frac{k^\rho\, k^2}{k^2}
+  = k^\rho - k^\rho = 0 .
+\end{equation}
+So the momentum $k$ is the eigenvector of the kinetic operator with eigenvalue $0$.
+The operator in \eqref{eq:gauge-green-k} is not invertible, and we cannot define the propagator of $A_\mu$ in this way.
+This is a different form of the same problem as $\Pi^0 = 0$.
+To quantize the field $A_\mu$ we have to do something more.
+
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix
 % =====================================================================
