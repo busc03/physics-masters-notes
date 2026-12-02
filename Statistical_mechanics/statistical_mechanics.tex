@@ -155,8 +155,8 @@ If a differential form \(\delta f=\sum_i A_i(x)\,\mathrm dx_i\) is exact,
 there is a state function \(F\) with \(\delta f=\mathrm dF\). On a simply
 connected domain, the corresponding cross derivatives satisfy
 \begin{equation}
-  \frac{\partial F_i}{\partial x_j}
-  =\frac{\partial F_j}{\partial x_i},
+  \frac{\partial A_i}{\partial x_j}
+  =\frac{\partial A_j}{\partial x_i},
   \qquad \oint\mathrm dF=0.
   \label{eq:exact-differential}
 \end{equation}
@@ -168,7 +168,7 @@ between the same endpoints need not agree for different paths.
 
 We take \(\delta W\) to be work \emph{done by the system}. With one particle
 species and an additional generalized displacement \(X\), the convention
-used in the lecture is
+used here is
 \begin{equation}
   \delta W=p\,\mathrm dV-\mu\,\mathrm dN-g\,\mathrm dX.
   \label{eq:work-convention}
@@ -490,7 +490,7 @@ temperature inside the system.
 Equation~\eqref{eq:entropy-inequality} holds for every path between
 equilibrium states, hence also for every portion of such a path. Provided
 that \(S\) is defined along the path, i.e.\ the intermediate states are at
-least locally in equilibrium, it can be applied to an infinitesimal step,living \(\mathrm dS\geq\delta Q/T\). This inequality is turned into an
+least locally in equilibrium, it can be applied to an infinitesimal step, giving \(\mathrm dS\geq\delta Q/T\). This inequality is turned into an
 equality by \emph{defining} the entropy produced in the step as the
 difference between the actual entropy change and the heat term,
 \begin{equation}
@@ -537,8 +537,10 @@ It follows that \(E=E(S,V,N,X)\) has derivatives
   \label{eq:energy-derivatives}
 \end{equation}
 
-Alternatively, when \(T>0\) ($T \neq 0$ because we need to invert the function, $T >0$ for later discussions) one may regard entropy as a function of its 
-extensive variables, \(S=S(E,V,N,X)\). Solving
+Alternatively, when \(T>0\), one may regard entropy as a function of its
+extensive variables. We need \(T\neq0\) because we must invert the
+function \(E(S,V,N,X)\), and we take \(T>0\) for the later discussions.
+So \(S=S(E,V,N,X)\). Solving
 Eq.~\eqref{eq:fundamental-energy} for \(\mathrm dS\) gives
 \begin{equation}
   \mathrm dS=\frac{1}{T}\,\mathrm dE
@@ -679,7 +681,7 @@ so $T$, $p$, $\mu$ and $g$ are intensive.
 
 More generally, with $r$ extra
 extensive coordinates $X_1,\dots,X_r$, an intensive variable can depend on only $r+2$
-independent ratios. For $N>0$, we can choose $\lambda = \frac{1}{n}$ so:  
+independent ratios. For $N>0$, we can choose $\lambda=\frac1N$, so
 \begin{equation*}
   s=\frac SN,\qquad v=\frac VN,\qquad x=\frac XN,
 \end{equation*}
@@ -932,7 +934,7 @@ control variable is varied. The two variables are often conjugate, but they
 need not be. A response depends on the path or constraint used to change the
 system, so the fixed variables must always be stated. These quantities are
 experimentally accessible and can also reveal the size of equilibrium
-fluctuations, as expressed more generally by fluctuation--dissipation
+fluctuations, as expressed more generally by the fluctuation--dissipation
 theorem.
 
 \subsection{Heat capacities}
@@ -1368,19 +1370,19 @@ Eq.~\eqref{eq:gravitational-pressure-gradient} gives Stevin's law:
 \end{equation}
 Pressure increases with depth because depth corresponds to decreasing $z$.
 
-For an ideal gas at uniform $T$, we have, using the ideal gas equation, $pv=k_{\mathrm B}T$. Substitute
-$v=k_{\mathrm B}T/p$ in Eq.~\eqref{eq:gravitational-pressure-gradient}:
+For an ideal gas at uniform $T$, we have, using the ideal gas equation, $pv=kT$. Substitute
+$v=kT/p$ in Eq.~\eqref{eq:gravitational-pressure-gradient}:
 \begin{equation}
   \frac{\mathrm dp}{p}
-    =-\frac{mg}{k_{\mathrm B}T}\,\mathrm dz,
+    =-\frac{mg}{kT}\,\mathrm dz,
   \qquad
   \boxed{p(z)=p_0\exp\!\left(-\frac{mgz}
-                                      {k_{\mathrm B}T}\right).}
+                                      {kT}\right).}
   \label{eq:barometric-law}
 \end{equation}
 The number density has the same exponential dependence, since
-$n(z)=p(z)/(k_{\mathrm B}T)$. The characteristic height is
-$k_{\mathrm B}T/(mg)$: thermal energy competes with the
+$n(z)=p(z)/(kT)$. The characteristic height is
+$kT/(mg)$: thermal energy competes with the
 increase in gravitational energy with height.
 
 \section{Second-order stability of thermodynamic potentials}
@@ -1423,7 +1425,7 @@ for every exchange that is allowed. The first-order variation vanishes,
 and dividing into more regions establishes uniformity of the dependent
 intensive variables in the absence of external fields.
 
-Because $X_{i}$ are all indipendent, we can choose a single $X_{i}$ at time. Taylor expansion of the TD potential
+Because the $X_{i}$ are all independent, we can vary a single $X_{i}$ at a time. Taylor expansion of the TD potential
 to second order gives
 \begin{equation}
   \Delta\Phi^{(2)}_{\mathrm{tot}}
@@ -1834,16 +1836,16 @@ change from $\beta$ to $\alpha$. To find the heat needed for the complete
 change, integrate $\delta Q_R=T\,\mathrm dS$ from
 Eq.~\eqref{eq:entropy-definition}. Since $T=T_c$ is constant, the result is
 \begin{equation}
-  \boxed{L_{lat}=T_c\Delta S=N T_c(s_\alpha-s_\beta).}
+  \boxed{L_{\mathrm{lat}}=T_c\Delta S=N T_c(s_\alpha-s_\beta).}
   \label{eq:latent-heat-entropy}
 \end{equation}
-The heat $L_{lat}$ needed to change the whole system from one phase to the other
+The heat $L_{\mathrm{lat}}$ needed to change the whole system from one phase to the other
 is called the \emph{latent heat}. During this change, adding heat does not
 raise the temperature. It increases the amount of phase $\alpha$ and
 decreases the amount of phase $\beta$. The reverse change, from $\alpha$
 to $\beta$, releases the same amount of heat.
 
-We can also calculate $L_{lat}$ from the change in enthalpy $H$.
+We can also calculate $L_{\mathrm{lat}}$ from the change in enthalpy $H$.
 The definitions in Eqs.~\eqref{eq:enthalpy-definition} and
 \eqref{eq:gibbs-definition} give $H=G+TS$.
 At coexistence, $\mu_\alpha=\mu_\beta$. For the same number of particles
@@ -1851,7 +1853,7 @@ $N$, Eq.~\eqref{eq:phase-gibbs-per-particle} therefore gives
 $\Delta G=N(\mu_\alpha-\mu_\beta)=0$.
 The temperature also stays fixed at $T_c$. Thus,
 \begin{equation}
-  \Delta H=\Delta G+\Delta(TS)=T_c\Delta S=L_{lat}.
+  \Delta H=\Delta G+\Delta(TS)=T_c\Delta S=L_{\mathrm{lat}}.
   \label{eq:latent-heat-enthalpy}
 \end{equation}
 So the heat absorbed is equal to the increase in enthalpy.
@@ -1861,10 +1863,10 @@ relation in Eq.~\eqref{eq:heat-capacity-pressure}.
 
 \begin{remarkbox}[Units and types of latent heat]
 In Eqs.~\eqref{eq:latent-heat-entropy} and \eqref{eq:latent-heat-enthalpy},
-$L_{lat}$ is the total heat, measured in joules.
-Divide $L_{lat}$ by the total mass to get the \emph{specific latent heat},
+$L_{\mathrm{lat}}$ is the total heat, measured in joules.
+Divide $L_{\mathrm{lat}}$ by the total mass to get the \emph{specific latent heat},
 measured in $\mathrm{J\,kg^{-1}}$.
-Divide $L_{lat}$ by the number of moles to get the \emph{molar latent heat},
+Divide $L_{\mathrm{lat}}$ by the number of moles to get the \emph{molar latent heat},
 measured in $\mathrm{J\,mol^{-1}}$.
 Melting (fusion), vaporization and sublimation have different latent heats.
 For example, while ice melts, ice and liquid water can coexist.
@@ -1962,7 +1964,7 @@ Eq.~\eqref{eq:phase-chemical-potential-derivatives} then gives
   \Delta S=0,\qquad \Delta V=0.
   \label{eq:continuous-transition-jumps}
 \end{equation}
-There is no latent heat because $L=T\Delta S$, as in
+There is no latent heat because $L_{\mathrm{lat}}=T\Delta S$, as in
 Eq.~\eqref{eq:latent-heat-entropy}. The singular behaviour occurs in higher
 derivatives or in other observables.
 
@@ -1974,11 +1976,11 @@ a coexistence curve. Continuity of their first derivatives imposes
 additional conditions and selects a critical point.
 
 \section{The Clausius--Clapeyron equation}
-The Clausius--Clapyeron equation is necessary to determine the distribution of coexistence curve. To obtain it 
+The Clausius--Clapeyron equation gives the slope of the coexistence curve. To obtain it,
 consider two phases $\alpha$ and $\beta$ of the same substance, with the
 usual assumptions of Eq.~\eqref{eq:phase-equilibrium-conditions}. Their
 coexistence curve satisfies $\mu_\alpha(T,p)=\mu_\beta(T,p)$. At a nearby
-point \emph{on the same curve}, the equality must holds:
+point \emph{on the same curve}, the equality must still hold:
 \begin{align}
   \mu_\alpha+\mathrm d\mu_\alpha
     &=\mu_\beta+\mathrm d\mu_\beta,\notag\\
@@ -2042,17 +2044,17 @@ The last equality compares the two pure phases for the \emph{same} number
 $N$ of particles: $\Delta S=N\Delta s$ and $\Delta V=N\Delta v$, so $N$
 cancels.
 
-Using $L_{lat}=T\Delta S$ from Eq.~\eqref{eq:latent-heat-entropy}, evaluated at
+Using $L_{\mathrm{lat}}=T\Delta S$ from Eq.~\eqref{eq:latent-heat-entropy}, evaluated at
 the coexistence temperature, we obtain the \emph{Clausius--Clapeyron equation}:
 \begin{equation}
-  \boxed{\frac{\mathrm dp}{\mathrm dT}=\frac{L_{lat}}{T\Delta V}.}
+  \boxed{\frac{\mathrm dp}{\mathrm dT}=\frac{L_{\mathrm{lat}}}{T\Delta V}.}
   \label{eq:clausius-clapeyron}
 \end{equation}
 It determines the local slope of the coexistence curve. To obtain $p(T)$,
 one must integrate it with an initial coexistence point and the relevant
 latent heat and volume difference along the curve.
 
-Define the latent heat per particle by $\ell=L_{lat}/N$. Dividing the numerator
+Define the latent heat per particle by $\ell=L_{\mathrm{lat}}/N$. Dividing the numerator
 and denominator of Eq.~\eqref{eq:clausius-clapeyron} by $N$ gives
 \begin{equation}
   \frac{\mathrm dp}{\mathrm dT}=\frac{\ell}{T\Delta v}.
@@ -2061,7 +2063,7 @@ and denominator of Eq.~\eqref{eq:clausius-clapeyron} by $N$ gives
 If $n_{\mathrm{mol}}$ is the number of moles and $N_{\mathrm A}$ is
 Avogadro's constant, then $N=n_{\mathrm{mol}}N_{\mathrm A}$. Thus,
 \begin{equation}
-  \ell_{\mathrm{mol}}=\frac{L}{n_{\mathrm{mol}}}
+  \ell_{\mathrm{mol}}=\frac{L_{\mathrm{lat}}}{n_{\mathrm{mol}}}
     =\ell N_{\mathrm A},\qquad
   v_{\mathrm{mol}}=\frac{V}{n_{\mathrm{mol}}}.
   \label{eq:clapeyron-molar-definitions}
@@ -2069,8 +2071,8 @@ Avogadro's constant, then $N=n_{\mathrm{mol}}N_{\mathrm A}$. Thus,
 For total mass $M=n_{\mathrm{mol}}m_{\mathrm{mol}}$, where
 $m_{\mathrm{mol}}$ is the molar mass, define
 \begin{align}
-  \ell_{\mathrm{sp}}&=\frac{L}{M}
-    =\frac{L}{n_{\mathrm{mol}}m_{\mathrm{mol}}}
+  \ell_{\mathrm{sp}}&=\frac{L_{\mathrm{lat}}}{M}
+    =\frac{L_{\mathrm{lat}}}{n_{\mathrm{mol}}m_{\mathrm{mol}}}
     =\frac{\ell_{\mathrm{mol}}}{m_{\mathrm{mol}}},\notag\\
   v_{\mathrm{sp}}&=\frac{V}{M}
     =\frac{V}{n_{\mathrm{mol}}m_{\mathrm{mol}}}
@@ -2082,7 +2084,7 @@ $\mathrm{J\,kg^{-1}}$ and $\mathrm{m^3\,kg^{-1}}$. All forms of the
 coexistence slope are therefore equivalent:
 \begin{equation}
   \boxed{\frac{\mathrm dp}{\mathrm dT}
-   =\frac1T\frac{L}{\Delta V}
+   =\frac1T\frac{L_{\mathrm{lat}}}{\Delta V}
    =\frac1T\frac{\ell}{\Delta v}
    =\frac1T\frac{\ell_{\mathrm{mol}}}{\Delta v_{\mathrm{mol}}}
    =\frac1T\frac{\ell_{\mathrm{sp}}}{\Delta v_{\mathrm{sp}}}.}
@@ -2159,42 +2161,42 @@ Substitution into Eq.~\eqref{eq:clapeyron-per-particle} gives
   \frac{\mathrm dp}{\mathrm dT}\simeq\frac{\ell}{T v_{\mathrm{gas}}}.
   \label{eq:vapour-clapeyron-approximation}
 \end{equation}
-Now assume the gaseous phase obeys the ideal-gas equation. With $k_{\mathrm B}$
+Now assume the gaseous phase obeys the ideal-gas equation. With $k$
 denoting Boltzmann's constant,
 \begin{equation}
-  pV_{\mathrm{gas}}=Nk_{\mathrm B}T
+  pV_{\mathrm{gas}}=NkT
   \quad\Longrightarrow\quad
-  p v_{\mathrm{gas}}=k_{\mathrm B}T
+  p v_{\mathrm{gas}}=kT
   \quad\Longrightarrow\quad
-  v_{\mathrm{gas}}=\frac{k_{\mathrm B}T}{p}.
+  v_{\mathrm{gas}}=\frac{kT}{p}.
   \label{eq:vapour-ideal-gas}
 \end{equation}
 Replace $v_{\mathrm{gas}}$ in
 Eq.~\eqref{eq:vapour-clapeyron-approximation} by this expression:
 \begin{equation}
   \frac{\mathrm dp}{\mathrm dT}
-    \simeq\frac{\ell}{T(k_{\mathrm B}T/p)}
-    =\frac{\ell p}{k_{\mathrm B}T^2}.
+    \simeq\frac{\ell}{T(kT/p)}
+    =\frac{\ell p}{kT^2}.
   \label{eq:vapour-pressure-differential}
 \end{equation}
 If $\ell$ is also approximately constant over the temperature interval,
 take $(T_0,p_0)$ on this liquid--gas coexistence curve. Separate the
 approximate equation and integrate:
 \begin{align}
-  \frac{\mathrm dp}{p}&=\frac{\ell}{k_{\mathrm B}}\frac{\mathrm dT}{T^2},
+  \frac{\mathrm dp}{p}&=\frac{\ell}{k}\frac{\mathrm dT}{T^2},
     \notag\\
   \int_{p_0}^{p(T)}\frac{\mathrm dp'}{p'}
-    &=\frac{\ell}{k_{\mathrm B}}\int_{T_0}^{T}\frac{\mathrm dT'}{T'^2},
+    &=\frac{\ell}{k}\int_{T_0}^{T}\frac{\mathrm dT'}{T'^2},
     \notag\\
   \ln\!\frac{p(T)}{p_0}
-    &=\frac{\ell}{k_{\mathrm B}}\left[-\frac1{T'}\right]_{T_0}^{T}
-     =-\frac{\ell}{k_{\mathrm B}}\left(\frac1T-\frac1{T_0}\right).
+    &=\frac{\ell}{k}\left[-\frac1{T'}\right]_{T_0}^{T}
+     =-\frac{\ell}{k}\left(\frac1T-\frac1{T_0}\right).
   \label{eq:vapour-pressure-integrated}
 \end{align}
 Exponentiating yields
 \begin{equation}
   \boxed{p(T)\simeq p_0\exp\!\left[
-     -\frac{\ell}{k_{\mathrm B}}\left(\frac1T-\frac1{T_0}\right)
+     -\frac{\ell}{k}\left(\frac1T-\frac1{T_0}\right)
      \right].}
   \label{eq:saturated-vapour-pressure}
 \end{equation}
@@ -2630,7 +2632,7 @@ part remains outside it.}
 \label{fig:hard-core-potential}
 \end{figure}
 
-Attraction gives a tendency to form bound pairs and this lead to a pressure reduction. To picture why this
+Attraction gives a tendency to form bound pairs, and this leads to a pressure reduction. To picture why this
 can reduce the pressure, imagine particles inside a container. The
 particles strike the walls and transfer momentum to them. These impacts
 produce the pressure.
@@ -2922,7 +2924,7 @@ Within every phase,
 \end{equation}
 Thus only $c-1$ composition fractions are independent in each phase:
 $x_{c,\alpha}=1-\sum_{i=1}^{c-1}x_{i,\alpha}$.
-There are so $f(c-1)$ independent composition variables in total.
+So there are $f(c-1)$ independent composition variables in total.
 
 The temperature and pressure are common to all phases. Together with
 the compositions, they give $2+f(c-1)$ intensive variables.
@@ -2983,7 +2985,7 @@ constraints. Subtracting these from the number of variables gives
 \end{align}
 Here $d$ is the number of independent intensive parameters, or degrees
 of freedom, left at coexistence. This is \emph{Gibbs' phase rule}.
-For independent constraints we need to impose: 
+The number of independent parameters cannot be negative, so
 \begin{equation}
   d\geq0,\qquad f\leq c+2.
   \label{eq:gibbs-phase-count-bound}
@@ -3163,7 +3165,7 @@ For example, a gas initially confined to half a cylinder spreads through
 the whole cylinder when the partition is removed. Macroscopic
 thermodynamics describes relaxation to equilibrium, without an observed
 spontaneous return to the original confined state. Recurrence seems to
-suggest a return at a sufficiently late time, but experiments haven't shown this principle
+suggest a return at a sufficiently late time, but such a return has never been observed in experiments.
 
 \section{Macrostates and the aim of the statistical description}
 
@@ -3273,7 +3275,8 @@ probabilities give the same mean at different times. A changing
 distribution can change this mean, which would be inconsistent with a
 stationary equilibrium description for that observable. However, a
 changing distribution does not necessarily change every mean: different
-changes can cancel in the weighted sum, so practically is possible to have probability non stationary (CRAZY LIFE).
+changes can cancel in the weighted sum, so in practice a probability distribution can be non-stationary while some means stay constant.
+% (CRAZY LIFE)
 \end{remarkbox}
  For a sufficiently large sample, the relative frequency $n(\nu)/M$
 estimates $P(\nu)$, the probability of microstate $\nu$.
@@ -3340,7 +3343,7 @@ time derivative along a phase-space trajectory vanishes:
 This is \emph{Liouville's theorem}. The partial derivative
 $\partial\rho/\partial t$ follows the density at a fixed point in phase
 space. The total derivative follows a point moving with the Hamiltonian
-flow (we know $q(t), p(t)$ using Hamilton equation). These are different derivatives. A vanishing total derivative
+flow, whose trajectory $q(t),p(t)$ is given by Hamilton's equations. These are different derivatives. A vanishing total derivative
 therefore does not imply that the density is stationary at every fixed point.
 
 Using Eq.~\eqref{eq:microscopic-hamilton-equations},
@@ -3729,6 +3732,9 @@ This coupling forms the BBGKY hierarchy, named after Bogoliubov, Born,
 Green, Kirkwood and Yvon. We obtain it by integrating the full Liouville
 equation, rather than assuming that each marginal evolves as an isolated
 system.
+
+\chapter{Kinetic theory: from the BBGKY hierarchy to the Boltzmann equation}
+\markboth{Kinetic theory}{Kinetic theory}
 
 \section{Liouville evolution for a gas with pair interactions}
 
@@ -4882,13 +4888,13 @@ where $n$ is the particle density, the inverse of the volume per
 particle.
 
 \emph{Average kinetic energy.} The thermal equation of state of a
-monatomic ideal gas is $E=\frac32Nk_{\mathrm B}T$. The kinetic theory
+monatomic ideal gas is $E=\frac32NkT$. The kinetic theory
 interprets this internal energy as the kinetic energy of $N$
 particles. With no potential energy in the quasi-free gas, each
 particle must carry on average
 \begin{equation}
   \left\langle\frac{|\mathbf p|^2}{2m}\right\rangle
-     =\frac32k_{\mathrm B}T.
+     =\frac32kT.
   \label{eq:mb-kinetic-energy-condition}
 \end{equation}
 This is the first identification of a macroscopic quantity, the
@@ -4896,10 +4902,10 @@ temperature, with an average over the microscopic constituents. The
 average is taken with $f$ divided by its normalization $n$:
 \begin{equation}
   \frac1n\int\mathrm d^3p\,\frac{|\mathbf p|^2}{2m}f(\mathbf p)
-     =\frac32k_{\mathrm B}T
+     =\frac32kT
   \quad\Longrightarrow\quad
   \int\mathrm d^3p\,\frac{|\mathbf p|^2}{2m}f(\mathbf p)
-     =\frac32k_{\mathrm B}T\,n .
+     =\frac32kT\,n .
   \label{eq:mb-energy-integral-condition}
 \end{equation}
 
@@ -4911,7 +4917,7 @@ $4\pi$. The two conditions become
   \begin{cases}
     \displaystyle 4\pi\int_0^\infty\mathrm dp\,p^2\,A\,e^{-cp^2}=n,\\[2.4ex]
     \displaystyle 4\pi\int_0^\infty\mathrm dp\,p^2\,\frac{p^2}{2m}\,
-       A\,e^{-cp^2}=\frac32k_{\mathrm B}T\,n .
+       A\,e^{-cp^2}=\frac32kT\,n .
   \end{cases}
   \label{eq:mb-polar-conditions}
 \end{equation}
@@ -4968,21 +4974,21 @@ system reads
   \begin{cases}
     \displaystyle A\left(\frac\pi c\right)^{3/2}=n,\\[2.4ex]
     \displaystyle \frac1{2mc}\,A\left(\frac\pi c\right)^{3/2}
-       =k_{\mathrm B}T\,n .
+       =kT\,n .
   \end{cases}
   \label{eq:mb-reduced-conditions}
 \end{equation}
 Dividing the second equation by the first eliminates $A$:
 \begin{equation}
-  \frac1{2mc}=k_{\mathrm B}T
+  \frac1{2mc}=kT
   \quad\Longrightarrow\quad
-  c=\frac1{2mk_{\mathrm B}T} .
+  c=\frac1{2mkT} .
   \label{eq:mb-c-value}
 \end{equation}
 Then the first equation gives
 \begin{equation}
   A=n\left(\frac c\pi\right)^{3/2}
-   =\frac NV\left(\frac1{2\pi mk_{\mathrm B}T}\right)^{3/2}.
+   =\frac NV\left(\frac1{2\pi mkT}\right)^{3/2}.
   \label{eq:mb-a-value}
 \end{equation}
 
@@ -4991,8 +4997,8 @@ The equilibrium one-particle distribution of a quasi-free monatomic gas
 at rest is
 \begin{equation}
   \boxed{f_{\mathrm{MB}}(\mathbf p)
-     =\frac NV\left(\frac1{2\pi mk_{\mathrm B}T}\right)^{3/2}
-       \exp\!\left(-\frac{|\mathbf p|^2}{2mk_{\mathrm B}T}\right).}
+     =\frac NV\left(\frac1{2\pi mkT}\right)^{3/2}
+       \exp\!\left(-\frac{|\mathbf p|^2}{2mkT}\right).}
   \label{eq:maxwell-boltzmann-distribution}
 \end{equation}
 \end{definitionbox}
@@ -5612,8 +5618,8 @@ $S$ multiplied by the Boltzmann constant $k$ is the thermodynamic
 entropy of the system. We will see this connection in the next chapter,
 starting from Eq.~\eqref{eq:microcanonical-entropy-average}.
 
-\chapter{Gibbs statistical ensembles}
-\markboth{Gibbs statistical ensembles}{Gibbs statistical ensembles}
+\chapter{The microcanonical ensemble}
+\markboth{The microcanonical ensemble}{The microcanonical ensemble}
 
 \section{The idea of a statistical ensemble}
 
@@ -5813,8 +5819,8 @@ accessible region.
 
 The return time is typically very large. Let $\tau$ be the typical time
 between molecular collisions; it is very small. If the evolution from
-one microstate to the next has a quantity of caos, which is
-needed for thermalization, Kac's lemma says that the return time grows
+one microstate to the next is chaotic enough, as it must be for
+thermalization, Kac's lemma says that the return time grows
 exponentially with the number of components:
 \begin{equation}
   \tau_{\mathrm{ret}}\sim\tau\,e^{\alpha N},
@@ -6626,7 +6632,7 @@ constants.
 
 \subsection{Thermal equation of state}
 
-$E$ appears only in the logarithm of $E^{3/2}$, because we have products inside the logarithm argument . So
+$E$ appears only in the logarithm of $E^{3/2}$, because the argument of the logarithm is a product. So
 \begin{equation}
   \frac1T=\left(\frac{\partial S}{\partial E}\right)_{V,N}
   =kN\,\frac{\partial\ln E^{3/2}}{\partial E}
@@ -7726,6 +7732,9 @@ equilibrium value:
 It may seem paradoxical that the entropies of the two subsystems grow while
 the total entropy stays zero. 
 It's like the system is a termodinamical bath for the subsystems entropy. 
+\chapter{The canonical ensemble}
+\markboth{The canonical ensemble}{The canonical ensemble}
+
 \section{The canonical ensemble}
 \label{sec:canonical-ensemble}
 
@@ -9633,6 +9642,9 @@ computation is the one of Eq.~\eqref{eq:einstein-low-t-heat}. As discussed
 there, experimentally the heat capacity of solids goes to zero as a power of
 $T$, not exponentially, so the model is not accurate in this regime.
 
+\chapter{Quantum systems in the canonical ensemble}
+\markboth{Quantum systems in the canonical ensemble}{Quantum systems in the canonical ensemble}
+
 \section{Statistical mechanics and quantum mechanics in imaginary time}
 \label{sec:imaginary-time}
 
@@ -10900,6 +10912,9 @@ function. It is a constant of order one: $\zeta(4)=\pi^4/90\simeq1.08$. So
 Inserted in Eq.~\eqref{eq:debye-low-T-heat} it gives
 $C_{V,N}\simeq\frac{12\pi^4}5\,Nk\,(T/T_D)^3$. Also the coefficient agrees quite
 well with the experimental results for many solids.
+
+\chapter{Identical components and the grand canonical ensemble}
+\markboth{Identical components and grand canonical ensemble}{Identical components and grand canonical ensemble}
 
 \section{Systems of identical non-interacting components}
 \label{sec:identical-components}
@@ -12183,10 +12198,11 @@ level. The average occupation of a level is
 \end{equation}
 where in the last step we used $z=e^{\beta\mu}$.
 
-\section{Ideal quantum gases in the grand canonical ensemble}
+\chapter{Ideal quantum gases: Fermi--Dirac and Bose--Einstein statistics}
+\markboth{Ideal quantum gases}{Ideal quantum gases}
 \label{sec:grand-canonical-quantum-gases}
 
-\subsection{Fermions: the grand canonical partition function}
+\section{Fermions: the grand canonical partition function}
 
 For identical fermions, a microstate $\nu$ is specified by the occupation
 numbers $\{n_a\}$ with $n_a=0,1$, Eq.~\eqref{eq:id-fermion-ordering}. The
@@ -12232,7 +12248,7 @@ because of the constraint in Eq.~\eqref{eq:canonical-occupation-partition}.
 % docente "appunti prof_lez19.pdf" (pp. 252-262bis, Eqs. 993-1040, 1065) e
 % lez19.pdf, pp. 262-265 (Eqs. 1041-1057). L'inizio della registrazione cade
 % dopo la statistica di Fermi-Dirac: Eqs. 1009-1014 solo dagli appunti del docente.
-\subsection{Fermions: the grand canonical potential}
+\section{Fermions: the grand canonical potential}
 \label{sec:fermion-grand-potential}
 
 The grand canonical potential follows from
@@ -12259,7 +12275,7 @@ Eq.~\eqref{eq:fugacity}, we get
   \label{eq:fermion-grand-potential}
 \end{equation}
 
-\subsection{The Fermi--Dirac statistics}
+\section{The Fermi--Dirac statistics}
 \label{sec:fermi-dirac-statistics}
 
 We compute the average number of components with
@@ -12294,7 +12310,7 @@ In the second form we divided numerator and denominator by $z$. In the last
 form we used $z=e^{\beta\mu}$. Eq.~\eqref{eq:fermi-dirac} is the
 \emph{Fermi--Dirac statistics} (or Fermi--Dirac law).
 
-\subsection{Properties of the Fermi--Dirac statistics}
+\section{Properties of the Fermi--Dirac statistics}
 \label{sec:fermi-dirac-properties}
 
 For simplicity we take non-degenerate levels, $g(\varepsilon)=1$.
@@ -12389,7 +12405,7 @@ At the Fermi temperature the thermal energy is equal to the Fermi energy. We
 will see in the free Fermi gas that the Fermi energy is a fundamental quantity.
 It describes the behaviour of the system at low temperature, $T\ll T_F$.
 
-\subsection{Bosons: the grand canonical partition function}
+\section{Bosons: the grand canonical partition function}
 \label{sec:boson-grand-partition}
 
 Now we consider identical bosons, with the same set of single-component
@@ -12487,7 +12503,7 @@ The only differences with the fermionic
 potential~\eqref{eq:fermion-grand-potential} are the two signs: the overall
 sign, and the sign inside the logarithm.
 
-\subsection{The Bose--Einstein statistics}
+\section{The Bose--Einstein statistics}
 \label{sec:bose-einstein-statistics}
 
 We proceed as for fermions. Eq.~\eqref{eq:grand-canonical-number}, with
@@ -12519,7 +12535,7 @@ average occupation can take any value from $0$ to $\infty$. The number of
 components in a level is not limited, and the total number of components is
 not fixed.
 
-\subsection{Properties of the Bose--Einstein statistics}
+\section{Properties of the Bose--Einstein statistics}
 \label{sec:bose-einstein-properties}
 
 \paragraph{The condition on $\mu$.} We saw in Eq.~\eqref{eq:boson-convergence}
@@ -12547,7 +12563,7 @@ also tells us that we must be careful when we study the statistical mechanics
 of bosons. We must treat the ground state separately from the other levels. We
 will study this in a specific model, the gas of free bosons.
 
-\subsection{Comparison of the three statistics}
+\section{Comparison of the three statistics}
 \label{sec:three-statistics}
 
 For simplicity we take again $g(\varepsilon)=1$. For a level $\varepsilon$ of a
