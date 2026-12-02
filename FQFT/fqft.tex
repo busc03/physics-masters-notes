@@ -8527,6 +8527,503 @@ The operator in \eqref{eq:gauge-green-k} is not invertible, and we cannot define
 This is a different form of the same problem as $\Pi^0 = 0$.
 To quantize the field $A_\mu$ we have to do something more.
 
+%Lezione 15
+% NB (verifica): lezione scritta SOLO dalle foto degli appunti di un compagno (3 pagine), senza audio.
+
+\section{The energy of the electromagnetic field}
+\label{sec:gauge-em-energy}
+
+Before we solve the problems of \S\ref{sec:gauge-quant-problems}, we check the choice of the factor $-\tfrac14$ in \eqref{eq:gauge-L-full}.
+We write the Lagrangian of the free field and its Hamiltonian density with the electric and the magnetic fields.
+
+\paragraph{Components of the field strength.}
+The field strength has these components:
+\begin{equation}
+  F^{0i} = -E^i , \qquad
+  F^{i0} = E^i , \qquad
+  F^{ij} = -\epsilon^{ijk} B^k .
+  \label{eq:gauge-F-EB}
+\end{equation}
+Here $\epsilon^{ijk}$ is the totally antisymmetric symbol in three dimensions, with $\epsilon^{123} = 1$.
+The sum over the repeated index $k$ is understood.
+To lower a spatial index we multiply by $-1$.
+So $F_{0i} = -F^{0i} = E^i$, $F_{i0} = -E^i$, and $F_{ij} = (-1)^2 F^{ij} = F^{ij}$.
+
+\paragraph{The Lagrangian with $\vb E$ and $\vb B$.}
+In the sum over $\mu$ and $\nu$ we separate the terms with one index $0$ and the terms with two spatial indices.
+The term with $\mu = \nu = 0$ is zero, because $F^{00} = 0$:
+\begin{equation}
+  \mathcal{L}_{\text{em}}
+  = -\frac14 F_{\mu\nu}F^{\mu\nu}
+  = -\frac14\, \hlc{F_{0i}F^{0i}} - \frac14\, \hlc{F_{i0}F^{i0}} - \frac14\, F_{ij}F^{ij} .
+\end{equation}
+With \eqref{eq:gauge-F-EB}, $F_{0i}F^{0i} = E^i(-E^i) = -\vb E^2$, and $F_{i0}F^{i0} = (-E^i)E^i = -\vb E^2$.
+The two blue terms are equal, so
+\begin{equation}
+  \mathcal{L}_{\text{em}}
+  = -\frac14\,\bigl(\hlc{-2\,\vb E^2}\bigr) - \frac14\, F_{ij}F^{ij}
+  = \frac12\, \vb E \cdot \vb E - \frac14\, F_{ij}F^{ij} .
+\end{equation}
+For the last term we use $F_{ij} = F^{ij}$ and \eqref{eq:gauge-F-EB} two times:
+\begin{equation}
+  F_{ij}F^{ij}
+  = F^{ij}F^{ij}
+  = \bigl(-\epsilon^{ijk}B^k\bigr)\bigl(-\epsilon^{ijl}B^l\bigr)
+  = \epsilon^{ijk}\epsilon^{ijl}\, B^k B^l .
+  \label{eq:gauge-FijFij}
+\end{equation}
+We need the product of two $\epsilon$ symbols with two indices summed.
+
+\paragraph{The product of two $\epsilon$ symbols.}
+Consider first $\epsilon^{ijk}\epsilon^{ilm}$, with only the index $i$ summed.
+It is antisymmetric under $j \leftrightarrow k$ and under $l \leftrightarrow m$.
+It must be built with Kronecker deltas, because no other tensor is available.
+The only combination of two deltas with these two antisymmetries is
+\begin{equation}
+  \epsilon^{ijk}\epsilon^{ilm} = \alpha\, \bigl( \delta^{jl}\delta^{km} - \delta^{jm}\delta^{kl} \bigr) ,
+  \label{eq:gauge-eps-ansatz}
+\end{equation}
+where $\alpha$ is a constant.
+To fix $\alpha$ we contract the indices.
+First we set $l = j$ and sum over $j$.
+We use $\delta^{jj} = 3$ and $\delta^{jm}\delta^{kj} = \delta^{km}$:
+\begin{equation}
+  \epsilon^{ijk}\epsilon^{ijm}
+  = \alpha\, \bigl( \hl{3}\,\delta^{km} - \delta^{km} \bigr)
+  = 2\alpha\, \delta^{km} .
+  \label{eq:gauge-eps-two}
+\end{equation}
+Then we set $m = k$ and sum over $k$, with $\delta^{kk} = 3$:
+\begin{equation}
+  \epsilon^{ijk}\epsilon^{ijk} = 6\alpha .
+\end{equation}
+We can count the left side directly.
+It is the sum of $(\epsilon^{ijk})^2$ over all the values of $i,j,k$.
+A term is non-zero only when $(i,j,k)$ is a permutation of $(1,2,3)$, and then it is $(\pm1)^2 = 1$.
+There are $3! = 6$ permutations, so $\epsilon^{ijk}\epsilon^{ijk} = 6$.
+Then $6\alpha = 6$, and $\alpha = 1$.
+% NB (verifica): negli appunti la contrazione l = j e' scritta alfa(delta - 3 delta) = -2 alfa delta,
+% e poi -6 alfa = 6, quindi alfa = -1. Il conto corretto e' delta^{jj} delta^{km} - delta^{jm} delta^{kj}
+% = 3 delta - delta = 2 delta, quindi alfa = +1. I due segni sbagliati si compensano: il risultato
+% eps eps = 2 delta e F_ij F^ij = 2 B.B degli appunti e' giusto.
+
+\paragraph{The result.}
+We put \eqref{eq:gauge-eps-two} with $\alpha = 1$ into \eqref{eq:gauge-FijFij}:
+\begin{equation}
+  F_{ij}F^{ij} = 2\,\delta^{kl}\, B^k B^l = 2\, \vb B \cdot \vb B .
+\end{equation}
+So the Lagrangian of the free electromagnetic field is
+\begin{equation}
+  \mathcal{L}_{\text{em}} = \frac12\, \vb E^2 - \frac14\cdot 2\,\vb B^2
+  \quad\Longrightarrow\quad
+  \boxed{\;\mathcal{L}_{\text{em}} = \frac12 \bigl( \vb E^2 - \vb B^2 \bigr)\;}
+  \label{eq:gauge-L-EB}
+\end{equation}
+
+\paragraph{The Hamiltonian density.}
+The Hamiltonian density is $\mathcal{H} = \Pi^\mu \dot A_\mu - \mathcal{L}$.
+The momentum is $\Pi^\mu = -F^{0\mu}$, from \eqref{eq:gauge-Pi}.
+The term with $\mu = 0$ is zero, because $F^{00} = 0$.
+With \eqref{eq:gauge-F-EB} and \eqref{eq:gauge-L-EB}:
+\begin{equation}
+  \mathcal{H}
+  = -F^{0\mu}\dot A_\mu - \frac12\bigl(\vb E^2 - \vb B^2\bigr)
+  = -F^{0i}\dot A_i - \frac12\bigl(\vb E^2 - \vb B^2\bigr)
+  = E^i\dot A_i - \frac12\bigl(\vb E^2 - \vb B^2\bigr) .
+\end{equation}
+We need $\dot A_i$.
+The electric field is $\vb E = -\nabla A^0 - \partial_t \vb A$, and $A_i = -A^i$.
+So
+\begin{equation}
+  \dot A_i = -\partial_t A^i = E^i + \partial_i A_0 ,
+\end{equation}
+with $\partial_i = \partial/\partial x^i$ and $A_0 = A^0$.
+We insert it:
+\begin{equation}
+  \mathcal{H}
+  = \hlc{\vb E^2} + \vb E \cdot \nabla A_0 \hlc{{}- \frac12\,\vb E^2} + \frac12\,\vb B^2
+  = \frac12 \bigl( \vb E^2 + \vb B^2 \bigr) + \vb E \cdot \nabla A_0 .
+  \label{eq:gauge-H-EB}
+\end{equation}
+
+\paragraph{Meaning of the two terms.}
+The first term, $\tfrac12(\vb E^2 + \vb B^2)$, is the energy density of the field in the vacuum.
+It is positive.
+This is the reason for the factor $-\tfrac14$ in \eqref{eq:gauge-L-full}: with this factor the energy of the field is positive.
+In the Hamiltonian $H = \int \dd[3]{x}\, \mathcal{H}$ we can integrate the second term by parts.
+It becomes $-\int \dd[3]{x}\, A_0\, \nabla\cdot\vb E$, if the fields vanish at infinity.
+By \eqref{eq:gauge-maxwell-inhom} with $\nu = 0$, the divergence of $\vb E$ is non-zero only where there are charges.
+So the second term is the energy given by the charged particles in the system.
+% NB (verifica): negli appunti c'e' solo "E.grad A_0 -> (integr. per parti) divergenza di E =
+% energia data dalle particelle cariche nel sistema". Ho esplicitato l'integrazione per parti e il
+% legame con la legge di Gauss.
+
+\section{Gupta--Bleuler quantization: the gauge-fixing term}
+\label{sec:gupta-bleuler}
+
+In \S\ref{sec:gauge-quant-problems} we found two problems.
+The momentum conjugate to $A_0$ is zero, and the kinetic operator cannot be inverted.
+The Gupta--Bleuler method solves both problems.
+We start again from the beginning, from the Lagrangian of the field.
+
+\paragraph{The new Lagrangian.}
+We add to the Lagrangian a term with the divergence $\partial\cdot A = \partial_\mu A^\mu$:
+\begin{equation}
+  \mathcal{L} = -\frac14\, F_{\mu\nu}F^{\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A)^2 ,
+  \label{eq:gb-L}
+\end{equation}
+where $\lambda$ is a real parameter.
+This term is called the gauge-fixing term.
+
+\paragraph{The derivative of the Lagrangian.}
+The Euler--Lagrange equations are
+\begin{equation}
+  \partial_\mu \Bigl( \frac{\partial\mathcal{L}}{\partial(\partial_\mu A_\nu)} \Bigr) - \frac{\partial\mathcal{L}}{\partial A_\nu} = 0 .
+\end{equation}
+The Lagrangian \eqref{eq:gb-L} does not contain $A_\nu$ without derivatives, so $\partial\mathcal{L}/\partial A_\nu = 0$.
+The first term of \eqref{eq:gb-L} gives $-F^{\mu\nu}$, as in \eqref{eq:gauge-dL-dA}.
+For the second term we write $\partial\cdot A = \eta^{\rho\sigma}\partial_\rho A_\sigma$.
+The derivative of the square gives a factor $2$, which cancels the $\tfrac12$:
+\begin{equation}
+  \frac{\partial\mathcal{L}}{\partial(\partial_\mu A_\nu)}
+  = -\frac12\, F^{\rho\sigma}\, \frac{\partial F_{\rho\sigma}}{\partial(\partial_\mu A_\nu)}
+  + \lambda\, (\partial\cdot A)\, \eta^{\rho\sigma}\, \underbrace{\frac{\partial(\partial_\rho A_\sigma)}{\partial(\partial_\mu A_\nu)}}_{\delta^\mu_\rho\,\delta^\nu_\sigma}
+  = -F^{\mu\nu} + \lambda\, (\partial\cdot A)\, \eta^{\mu\nu} .
+  \label{eq:gb-dL}
+\end{equation}
+
+\paragraph{The momentum of $A_0$ is not zero.}
+The conjugate momentum is \eqref{eq:gb-dL} with $\mu = 0$:
+\begin{equation}
+  \Pi^\nu = \frac{\partial\mathcal{L}}{\partial \dot A_\nu} = -F^{0\nu} + \lambda\, (\partial\cdot A)\, \eta^{0\nu} .
+\end{equation}
+For $\nu = 0$ we have $F^{00} = 0$ and $\eta^{00} = 1$, so
+\begin{equation}
+  \Pi^0 = \lambda\, (\partial\cdot A) \neq 0 .
+  \label{eq:gb-Pi0}
+\end{equation}
+The first problem is solved: now $A_0$ has a conjugate momentum, and we can impose \eqref{eq:gauge-ccr} also for $\mu = \rho = 0$.
+
+\paragraph{The equations of motion.}
+We put \eqref{eq:gb-dL} into the Euler--Lagrange equations:
+\begin{equation}
+  -\partial_\mu F^{\mu\nu} + \lambda\, \partial^\nu (\partial\cdot A) = 0 .
+  \label{eq:gb-eom}
+\end{equation}
+We write $F^{\mu\nu} = \partial^\mu A^\nu - \partial^\nu A^\mu$ and $\Box = \partial_\mu\partial^\mu$.
+With the index $\nu$ lowered:
+\begin{align}
+  -\partial_\mu F^{\mu}{}_{\nu} + \lambda\, \partial_\nu (\partial\cdot A)
+  &= -\Box A_\nu + \hlc{\partial_\nu\partial_\mu A^\mu} + \hlc{\lambda\, \partial_\nu\partial_\mu A^\mu}
+  \nonumber\\
+  &= -\Bigl[ \Box\, \eta_{\mu\nu} - (1+\lambda)\, \partial_\nu\partial_\mu \Bigr] A^\mu
+  = 0 .
+\end{align}
+We call the operator in the square bracket $K_{\mu\nu}$:
+\begin{equation}
+  K_{\mu\nu} = \Box\, \eta_{\mu\nu} - (1+\lambda)\, \partial_\mu\partial_\nu ,
+  \qquad
+  -K_{\mu\nu} A^\mu = 0 .
+  \label{eq:gb-K}
+\end{equation}
+$K_{\mu\nu}$ is our kinetic operator.
+The Green function is its inverse.
+% NB (verifica): negli appunti la funzione di Green e' definita come inversa di K (K G = delta),
+% senza il fattore -i di eq:gauge-green-x. Ho seguito gli appunti.
+
+\paragraph{Momentum space.}
+We want $G$ such that $K^{\mu\nu} G_{\nu\rho} = \delta^\mu_\rho$.
+We go to momentum space as in \S\ref{sec:gauge-quant-problems}: each derivative gives $\partial_\mu \to i k_\mu$.
+So $\Box \to -k^2$ and $\partial_\mu\partial_\nu \to -k_\mu k_\nu$:
+\begin{equation}
+  \tilde K^{\mu\nu} = -k^2\, \eta^{\mu\nu} + (\lambda+1)\, k^\mu k^\nu .
+  \label{eq:gb-K-k}
+\end{equation}
+We have to guess the form of $\tilde G$.
+$\tilde G_{\mu\nu}$ is a symmetric tensor with two indices.
+The only symmetric tensors with two indices that we can build are $\eta_{\mu\nu}$ and $k_\mu k_\nu$.
+So
+\begin{equation}
+  \tilde G_{\mu\nu} = A\, \eta_{\mu\nu} + B\, k_\mu k_\nu ,
+  \label{eq:gb-G-ansatz}
+\end{equation}
+where $A$ and $B$ can depend only on scalars.
+The only scalar available is $k^2$.
+We find $A$ and $B$ from the condition $\tilde K^{\mu\nu}\tilde G_{\nu\rho} = \delta^\mu_\rho$.
+
+\paragraph{The coefficients $A$ and $B$.}
+We multiply \eqref{eq:gb-K-k} and \eqref{eq:gb-G-ansatz}.
+We use $\eta^{\mu\nu}\eta_{\nu\rho} = \delta^\mu_\rho$ and $k^\nu k_\nu = k^2$:
+\begin{align}
+  &\bigl[ -k^2\eta^{\mu\nu} + (\lambda+1) k^\mu k^\nu \bigr] \bigl[ A\,\eta_{\nu\rho} + B\, k_\nu k_\rho \bigr]
+  \nonumber\\
+  &\quad= -k^2 A\, \delta^\mu_\rho
+  \hlc{{}- k^2 B\, k^\mu k_\rho}
+  \hlc{{}+ (\lambda+1) A\, k^\mu k_\rho}
+  \hlc{{}+ (\lambda+1) B\, k^2\, k^\mu k_\rho}
+  \nonumber\\
+  &\quad= -k^2 A\, \delta^\mu_\rho
+  + \hlc{\bigl[ -k^2 B + (\lambda+1) A + (\lambda+1) k^2 B \bigr]}\, k^\mu k_\rho .
+\end{align}
+This must be equal to $\delta^\mu_\rho$.
+So the coefficient of $\delta^\mu_\rho$ is $1$, and the coefficient of $k^\mu k_\rho$ vanishes:
+\begin{equation}
+  -k^2 A = 1 ,
+  \qquad
+  -k^2 B + (\lambda+1) A + (\lambda+1) k^2 B = 0 .
+\end{equation}
+The first equation gives $A = -1/k^2$.
+In the second equation $-k^2 B + (\lambda+1) k^2 B = \lambda k^2 B$, so
+\begin{equation}
+  \lambda\, k^2 B = -(\lambda+1)\, A
+  \quad\Longrightarrow\quad
+  B = -\frac{(\lambda+1)}{\lambda\, k^2}\, A = \frac{\lambda+1}{\lambda}\, \frac{1}{k^4} .
+\end{equation}
+We put $A$ and $B$ into \eqref{eq:gb-G-ansatz} and take $-1/k^2$ out:
+\begin{equation}
+  \boxed{\;
+  \tilde G_{\mu\nu}
+  = -\frac{1}{k^2} \Bigl[ \eta_{\mu\nu} - \bigl(1 + \lambda^{-1}\bigr)\, \frac{k_\mu k_\nu}{k^2} \Bigr]
+  \;}
+  \label{eq:gb-G}
+\end{equation}
+With the gauge-fixing term the kinetic operator can be inverted, and the second problem is solved too.
+The coefficient $B$ needs $\lambda \neq 0$.
+For $\lambda = 0$ the gauge-fixing term disappears, and we are back to the operator of \eqref{eq:gauge-green-k}, which has no inverse.
+
+\section{Polarization vectors and the canonical quantization}
+\label{sec:gb-polarizations}
+
+\paragraph{The choice $\lambda = -1$.}
+The parameter $\lambda$ is free.
+We choose $\lambda = -1$.
+Then $1 + \lambda = 0$, and the kinetic operator \eqref{eq:gb-K} is $K_{\mu\nu} = \Box\,\eta_{\mu\nu}$.
+The equation of motion becomes
+\begin{equation}
+  \Box\, A_\mu(x) = 0 .
+\end{equation}
+Each component of $A_\mu$ obeys the wave equation of a massless field.
+So we can expand $A_\mu$ in plane waves with $k^2 = 0$ (the massless condition, $k^0 = \abs{\vb k}$).
+There are four independent directions in four dimensions, so we need a basis of four polarization vectors $\epsilon^{(\lambda)}_\mu(\vb k)$.
+From now on $\lambda = 0,1,2,3$ labels the polarization; it is no longer the gauge parameter:
+\begin{equation}
+  A_\mu(x) = \sum_{\lambda=0}^{3} \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}
+  \Bigl( \epsilon^{(\lambda)}_\mu(\vb k)\, a_\lambda(\vb k)\, e^{-ikx}
+  + \epsilon^{(\lambda)*}_\mu(\vb k)\, a^\dagger_\lambda(\vb k)\, e^{ikx} \Bigr) .
+  \label{eq:gb-modes}
+\end{equation}
+% NB (verifica): negli appunti la somma e' scritta prima da lambda = 1 a 4 e poi da 0 a 3; ho usato 0..3
+% ovunque. Lo stesso simbolo lambda indica sia il parametro di gauge sia la polarizzazione (come negli appunti).
+
+\paragraph{The polarization basis.}
+We introduce a timelike vector $n^\mu$, with $n_\mu n^\mu = +1$.
+The momentum $k^\mu$ and $n^\mu$ are independent vectors.
+Together they span a plane in the four-dimensional space.
+The vectors $\epsilon^{(1)}_\mu$ and $\epsilon^{(2)}_\mu$ span a second plane, orthogonal to the plane of $(k^\mu, n^\mu)$.
+So they satisfy the orthogonality relations
+\begin{equation}
+  \epsilon^{(i)}_\mu\, k^\mu = 0 ,
+  \qquad
+  \epsilon^{(i)}_\mu\, n^\mu = 0 ,
+  \qquad
+  \epsilon^{(i)}_\mu\, \epsilon^{(j)\mu} = -\delta^{ij} ,
+  \qquad i,j = 1,2 .
+\end{equation}
+The other two vectors lie in the plane of $(k^\mu, n^\mu)$.
+The first one is $n$ itself, and the second one is spacelike and orthogonal to it:
+\begin{equation}
+  \epsilon^{(0)}_\mu = n_\mu ,
+  \qquad
+  \epsilon^{(3)}_\mu\, \epsilon^{(0)\mu} = 0 ,
+  \qquad
+  \epsilon^{(3)}_\mu\, \epsilon^{(3)\mu} = -1 .
+\end{equation}
+
+\paragraph{Example: a wave along $z$.}
+Consider a wave that propagates along the $z$ axis.
+With this definition the natural choice for the polarization basis is
+\begin{equation}
+  k^\mu = (k, 0, 0, k) ,
+  \quad
+  \epsilon^{(0)\mu} = n^\mu = \begin{pmatrix} 1\\0\\0\\0 \end{pmatrix} ,
+  \quad
+  \epsilon^{(1)\mu} = \begin{pmatrix} 0\\1\\0\\0 \end{pmatrix} ,
+  \quad
+  \epsilon^{(2)\mu} = \begin{pmatrix} 0\\0\\1\\0 \end{pmatrix} ,
+  \quad
+  \epsilon^{(3)\mu} = \begin{pmatrix} 0\\0\\0\\1 \end{pmatrix} .
+  \label{eq:gb-pol-basis}
+\end{equation}
+The vectors $\epsilon^{(1)}$ and $\epsilon^{(2)}$ are transverse to the motion.
+$\epsilon^{(3)}$ is longitudinal (along $\vb k$), and $\epsilon^{(0)}$ is timelike (also called scalar).
+
+\paragraph{Too many polarizations.}
+We know that light has $2$ polarizations, not $4$.
+So the system is redundant: it has more degrees of freedom than the physical ones.
+We go on anyway and impose the canonical commutation relations \eqref{eq:gauge-ccr}:
+\begin{equation}
+  \bigl[ A_\mu(t, \vb x),\, \Pi_\nu(t, \vb y) \bigr] = -i\, \eta_{\mu\nu}\, \delta^3(\vb x - \vb y) .
+\end{equation}
+Now this is possible also for $\mu = \nu = 0$, because of \eqref{eq:gb-Pi0}.
+With some algebra we obtain the commutator of the operators $a_\lambda$:
+\begin{equation}
+  \bigl[ a_\lambda(\vb k),\, a^\dagger_{\lambda'}(\vb k') \bigr] = -\eta^{\lambda\lambda'}\, 2k^0\, \delta^3(\vb k - \vb k') .
+  \label{eq:gb-aa}
+\end{equation}
+% NB (verifica): il conto che porta da [A, Pi] a [a, a^dagger] non e' negli appunti ("con un po' di
+% algebra"). Negli appunti c'e' prima "-delta_{lambda lambda'}", corretto subito in "-eta^{lambda lambda'}".
+% Normalizzazione 2k^0 delta^3 come negli appunti, senza (2 pi)^3: da verificare con la misura di eq:gb-modes.
+
+\paragraph{States with negative norm.}
+We build a one-photon state $a^\dagger_\lambda(\vb k)\ket{0}$ and compute its norm.
+The annihilation operator destroys the vacuum, $a_\lambda\ket{0} = 0$, so $a_\lambda a^\dagger_\lambda\ket{0} = [a_\lambda, a^\dagger_\lambda]\ket{0}$.
+With \eqref{eq:gb-aa} at $\vb k = \vb k'$:
+\begin{equation}
+  \bigl( \bra{0} a_\lambda(\vb k) \bigr) \bigl( a^\dagger_\lambda(\vb k)\ket{0} \bigr)
+  = -\eta^{\lambda\lambda}\, 2k^0\, \delta^3(\vb 0) .
+\end{equation}
+There is no sum over $\lambda$ here.
+The delta at zero is the volume $V$ of the space, $\delta^3(\vb 0) = V/(2\pi)^3$:
+\begin{equation}
+  \norm{a^\dagger_\lambda(\vb k)\ket{0}}^2 = -\eta^{\lambda\lambda}\, 2k^0\, \frac{V}{(2\pi)^3} .
+  \label{eq:gb-norm}
+\end{equation}
+Since $\eta^{\lambda\lambda'}$ is the metric, $\eta = \operatorname{diag}(1,-1,-1,-1)$.
+For the spacelike polarizations, $\lambda = 1,2,3$, we have $-\eta^{\lambda\lambda} = +1$, and the norm is positive.
+For the timelike polarization, $\lambda = 0$, we have $-\eta^{00} = -1$, and the state has negative norm.
+So the Hilbert space has a norm that is not positive definite.
+
+\paragraph{A new problem.}
+The term $\tfrac{\lambda}{2}(\partial\cdot A)^2$ solves the problem of $\Pi^0$, but it creates another one: the states with negative norm.
+Moreover, with the new term the equations of motion \eqref{eq:gb-eom} are not Maxwell's equations \eqref{eq:gauge-maxwell-inhom}.
+They differ by the term $\lambda\,\partial^\nu(\partial\cdot A)$.
+We could impose $\partial\cdot A = 0$ as an operator equation (a gauge choice).
+But then \eqref{eq:gb-Pi0} gives again $\Pi^0 = 0$, and the old problems come back.
+So we look for a subspace of states where everything works.
+
+\section{Physical states}
+\label{sec:gb-physical-states}
+
+\paragraph{The strong condition does not work.}
+The first idea is to impose $(\partial\cdot A)\ket{\phi} = 0$ on the allowed states $\ket\phi$.
+We test it on the vacuum.
+From \eqref{eq:gb-modes}, the derivative gives $\partial_\mu e^{\mp ikx} = \mp i k_\mu e^{\mp ikx}$.
+Only the $a^\dagger$ term survives on $\ket{0}$, because $a_\lambda\ket{0} = 0$:
+\begin{equation}
+  (\partial\cdot A)\ket{0}
+  = -i \sum_{\lambda} \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}
+  \Bigl( k\cdot\epsilon^{(\lambda)}\, \hlb{a_\lambda}\, e^{-ikx} - k\cdot\epsilon^{(\lambda)*}\, a^\dagger_\lambda\, e^{ikx} \Bigr) \ket{0} .
+\end{equation}
+With the basis \eqref{eq:gb-pol-basis}, $k\cdot\epsilon^{(1)} = k\cdot\epsilon^{(2)} = 0$, $k\cdot\epsilon^{(0)} = k$ and $k\cdot\epsilon^{(3)} = -k$.
+So the condition asks that the creation terms with $\lambda = 0$ and $\lambda = 3$ give zero on the vacuum, $a^\dagger_0\ket{0} = 0$ and $a^\dagger_3\ket{0} = 0$.
+This is false: these are one-photon states, and they are not zero.
+So the vacuum would not be a physical state.
+The condition $(\partial\cdot A)\ket\phi = 0$ is too strong.
+% NB (verifica): negli appunti la conclusione e' "a_0^dagger|0> = 0 e a_3^dagger|0> = 0 => non funziona".
+% Con la base di eq:gb-pol-basis la combinazione che compare e' (a_0^dagger - a_3^dagger)|0>.
+
+\paragraph{The weak condition.}
+We impose the condition only on the expectation value (the "sandwich"):
+\begin{equation}
+  \mel{\phi}{\partial\cdot A}{\phi} = 0 .
+  \label{eq:gb-weak}
+\end{equation}
+We split the field into the part with the annihilation operators, $A^{(+)}$, and the part with the creation operators, $A^{(-)}$.
+In \eqref{eq:gb-modes}, $A^{(+)}$ is the term with $a_\lambda\, e^{-ikx}$ and $A^{(-)} = (A^{(+)})^\dagger$.
+If $\partial\cdot A^{(+)}\ket\phi = 0$, then also $\bra\phi\, \partial\cdot A^{(-)} = 0$, and the sandwich \eqref{eq:gb-weak} vanishes.
+So we impose
+\begin{equation}
+  \partial\cdot A^{(+)}\ket{\phi} = 0
+  \quad\Longleftrightarrow\quad
+  -i \sum_{\lambda=0}^{3} k_\mu\, \epsilon^{(\lambda)\mu}(\vb k)\, a_\lambda(\vb k)\, \ket\phi = 0 .
+\end{equation}
+For the wave along $z$ of \eqref{eq:gb-pol-basis}, only $\lambda = 0$ and $\lambda = 3$ contribute, with $k\cdot\epsilon^{(0)} = k$ and $k\cdot\epsilon^{(3)} = -k$.
+So the condition is
+\begin{equation}
+  \boxed{\;\bigl( a_0 - a_3 \bigr)\ket\phi = 0\;}
+  \qquad\text{and}\qquad
+  \bra\phi\bigl( a^\dagger_0 - a^\dagger_3 \bigr) = 0 .
+  \label{eq:gb-phys}
+\end{equation}
+The states that satisfy \eqref{eq:gb-phys} are the physical states.
+They are in the kernel of $\partial\cdot A^{(+)}$.
+The operator $\partial\cdot A$ itself is not identically zero.
+
+\paragraph{The Hilbert space divides.}
+We can write a physical state as a product
+\begin{equation}
+  \ket\phi = \ket{\psi_T}\, \ket{\tilde\psi} .
+\end{equation}
+$\ket{\psi_T}$ contains only transverse photons, $\lambda = 1,2$: these are the physical ones.
+$\ket{\tilde\psi}$ contains only longitudinal and scalar photons, $\lambda = 3$ and $\lambda = 0$: these are not physical.
+
+\paragraph{The number operator.}
+For the non-physical photons we consider the number operator
+\begin{equation}
+  N = \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}\, \Bigl( a^\dagger_0 a_0 - a^\dagger_3 a_3 \Bigr) .
+  \label{eq:gb-N}
+\end{equation}
+We take a basis that diagonalizes $N$:
+\begin{equation}
+  N\ket{\psi_n} = n\ket{\psi_n} .
+\end{equation}
+Any state $\ket{\tilde\psi}$ is a combination of the basis states, $\ket{\tilde\psi} = \sum_n c_n \ket{\psi_n}$.
+We compute $\mel{\psi_n}{N}{\psi_n}$ in two ways.
+From the eigenvalue equation,
+\begin{equation}
+  \mel{\psi_n}{N}{\psi_n} = n\, \braket{\psi_n}{\psi_n} .
+\end{equation}
+From \eqref{eq:gb-N}, we use the condition \eqref{eq:gb-phys} for the basis states, $a_0\ket{\psi_n} = a_3\ket{\psi_n}$ and $\bra{\psi_n}a^\dagger_0 = \bra{\psi_n}a^\dagger_3$.
+Then $\mel{\psi_n}{a^\dagger_0 a_0}{\psi_n} = \mel{\psi_n}{a^\dagger_3 a_3}{\psi_n}$, and
+\begin{equation}
+  \mel{\psi_n}{N}{\psi_n}
+  = \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}\, \Bigl( \hlb{\mel{\psi_n}{a^\dagger_0 a_0}{\psi_n}} - \hlb{\mel{\psi_n}{a^\dagger_3 a_3}{\psi_n}} \Bigr)
+  = 0 .
+\end{equation}
+We compare the two results: $n\braket{\psi_n}{\psi_n} = 0$.
+So
+\begin{equation}
+  \boxed{\;\braket{\psi_n}{\psi_n} = 0 \quad\text{for}\quad n \neq 0\;}
+\end{equation}
+Every basis state with at least one non-physical photon has zero norm.
+
+\paragraph{The energy of a physical state.}
+With \eqref{eq:gb-modes} and $\lambda = -1$, the Hamiltonian is
+\begin{equation}
+  H = -\int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}\, k^0\,
+  \Bigl( a^\dagger_0 a_0 - a^\dagger_1 a_1 - a^\dagger_2 a_2 - a^\dagger_3 a_3 \Bigr) .
+  \label{eq:gb-H}
+\end{equation}
+% NB (verifica): H scritto negli appunti senza derivazione.
+We compute its expectation value on a physical state $\ket\phi = \ket{\psi_T}\ket{\tilde\psi}$.
+The operators $a_1, a_2$ act only on $\ket{\psi_T}$, and $a_0, a_3$ act only on $\ket{\tilde\psi}$.
+We do not write the integral $\int \dd[3]{k}/((2\pi)^3\, 2k^0)\, k^0$, which is the same in all terms:
+\begin{equation}
+  \frac{\mel{\phi}{H}{\phi}}{\braket{\phi}{\phi}}
+  = \frac{\mel{\psi_T}{\bigl(a^\dagger_1 a_1 + a^\dagger_2 a_2\bigr)}{\psi_T}\, \braket{\tilde\psi}{\tilde\psi}
+  + \braket{\psi_T}{\psi_T}\, \hlb{\mel{\tilde\psi}{\bigl(-a^\dagger_0 a_0 + a^\dagger_3 a_3\bigr)}{\tilde\psi}}}
+  {\braket{\psi_T}{\psi_T}\, \braket{\tilde\psi}{\tilde\psi}} .
+\end{equation}
+The ochre term is zero, by the same argument used for $N$: on physical states $\mel{\tilde\psi}{a^\dagger_0 a_0}{\tilde\psi} = \mel{\tilde\psi}{a^\dagger_3 a_3}{\tilde\psi}$.
+So $\braket{\tilde\psi}{\tilde\psi}$ cancels between numerator and denominator:
+\begin{equation}
+  \boxed{\;
+  \frac{\mel{\phi}{H}{\phi}}{\braket{\phi}{\phi}}
+  = \frac{\mel{\psi_T}{\bigl(a^\dagger_1 a_1 + a^\dagger_2 a_2\bigr)}{\psi_T}}{\braket{\psi_T}{\psi_T}}
+  \;}
+  \label{eq:gb-H-exp}
+\end{equation}
+Only the two transverse polarizations contribute to the energy.
+
+\paragraph{Gupta--Bleuler quantization.}
+This is the Gupta--Bleuler quantization.
+For every observable, the polarizations $\lambda = 0$ and $\lambda = 3$ do not contribute.
+So we can ignore the non-physical states and the non-physical polarizations $(0)$ and $(3)$.
+
+\begin{notebox}
+The general treatment of systems with constraints, and of the order in which the constraints are imposed, is in Dirac's book on constrained systems.
+\end{notebox}
+
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix
 % =====================================================================

@@ -13082,6 +13082,604 @@ ensemble, where the control variables are $(T,V,\mu)$, or equivalently
 $(T,V,z)$.
 
 
+%Lezione 21
+% Fonti: foto degli appunti a mano di un compagno (pagine G, [senza lettera], H,
+% [senza lettera]) e appunti del docente lez19.pdf pp. 264-268, lez20.pdf
+% pp. 269-280 (Eqs. 1055-1120). Nessuna trascrizione audio.
+
+\subsection{The heat capacity}
+\label{sec:ffg-heat-capacity}
+
+The heat capacity at constant volume is defined at fixed number of particles:
+\begin{equation}
+  C_{V,N}=\frac{\partial\langle E\rangle}{\partial T}\Big|_{V,N} .
+\end{equation}
+The non-trivial part is that $N$ must stay fixed, not $z$. In
+Eq.~\eqref{eq:ffg-internal-energy} the energy is a function of $T$, $V$ and
+$z$. If we keep $\langle N\rangle$ fixed while $T$ changes, the fugacity must
+change too. So we impose
+\begin{equation}
+  \frac{\partial\langle N\rangle}{\partial T}=0 ,
+\end{equation}
+and from this condition we compute $\partial z/\partial T$, which is not zero.
+Fixing $N$ instead of $z$ is like going back to the canonical ensemble.
+
+\begin{examplebox}[Problem]
+Show that the heat capacity of the free Fermi gas at fixed $V$ and $N$ is
+\begin{equation}
+  C_{V,N}=\frac32\,\langle N\rangle k\left[\frac52\,
+  \frac{f_{5/2}(z)}{f_{3/2}(z)}-\frac32\,\frac{f_{3/2}(z)}{f_{1/2}(z)}\right] .
+  \label{eq:ffg-heat-capacity-z}
+\end{equation}
+\end{examplebox}
+% Le fonti danno solo l'enunciato e il risultato (appunti del docente Eq. 1055),
+% non la soluzione: la sottosezione con la soluzione non è stata scritta.
+
+This expression uses $z$ as a variable. It is exact, but in the canonical
+ensemble we want to use the density instead of the fugacity. We do this in the
+next section.
+
+\section{The free Fermi gas in the canonical ensemble}
+\label{sec:ffg-canonical}
+
+\subsection{Inversion of the density}
+
+In practice it is more useful to use $T$, $V$ and $N$ as control variables,
+and not $z$. The number of particles is what we fix in an experiment. To do
+this, we invert Eq.~\eqref{eq:ffg-eta}, which relates the fugacity to the
+dimensionless density $\eta$:
+\begin{equation}
+  \boxed{z=f_{3/2}^{-1}(\eta),\qquad
+  \eta=\frac1{g_s}\,\frac{V_T}v,\qquad v=\frac VN .}
+  \label{eq:ffg-z-of-eta}
+\end{equation}
+Now we write the pressure~\eqref{eq:ffg-pressure} with $\eta$. From the
+definition of $\eta$ we have $g_s/V_T=1/(\eta\,v)$. So
+\begin{equation}
+  p=kT\,\frac{g_s}{V_T}\,f_{5/2}(z)
+  =\frac{kT}v\,\frac1\eta\,f_{5/2}\big[f_{3/2}^{-1}(\eta)\big] .
+\end{equation}
+We multiply by $V$ and use $V/v=N$:
+\begin{equation}
+  \boxed{pV=NkT\,\frac1\eta\,f_{5/2}\big[f_{3/2}^{-1}(\eta)\big] .}
+  \label{eq:ffg-state-eta}
+\end{equation}
+With Eq.~\eqref{eq:ffg-internal-energy} the energy is
+\begin{equation}
+  \langle E\rangle=\frac32\,pV=\frac32\,NkT\,\frac1\eta\,
+  f_{5/2}\big[f_{3/2}^{-1}(\eta)\big] ,
+  \label{eq:ffg-energy-eta}
+\end{equation}
+and the heat capacity~\eqref{eq:ffg-heat-capacity-z} is also a function of
+$\eta$ through $z=f_{3/2}^{-1}(\eta)$. These are exact expressions in the
+canonical variables. The functions $f_\nu$ and the inverse function
+$f_{3/2}^{-1}$ can be computed numerically, so these quantities can be plotted
+for any value of $\eta$.
+
+Two regimes are interesting: the classical regime, $z\to0$, and the deep
+quantum regime, $z\to\infty$. The function $f_{3/2}$ vanishes at $z=0$,
+Eq.~\eqref{eq:fermionic-zero}, and it increases monotonically. So
+\begin{equation}
+  z\to0\;\Longleftrightarrow\;\eta\to0,\qquad
+  z\to\infty\;\Longleftrightarrow\;\eta\to\infty .
+\end{equation}
+
+\subsection{The classical regime: the virial expansion}
+\label{sec:ffg-virial}
+
+For $z\to0$ we use the series~\eqref{eq:fermionic-small-z},
+\begin{equation}
+  f_\nu(z)=z-\frac{z^2}{2^\nu}+\frac{z^3}{3^\nu}-\frac{z^4}{4^\nu}+\dots
+\end{equation}
+We need the inverse function $f_{3/2}^{-1}(\eta)$. It is defined by
+\begin{equation}
+  \eta=f_{3/2}(z)=z-\frac{z^2}{2^{3/2}}+\frac{z^3}{3^{3/2}}-\dots
+\end{equation}
+For small $\eta$ also $z$ is small. So it is legitimate to look for $z(\eta)$
+as a power series in $\eta$ (an \emph{ansatz}):
+\begin{equation}
+  z(\eta)=f_{3/2}^{-1}(\eta)=\alpha_1\eta+\alpha_2\eta^2+\alpha_3\eta^3+\dots
+\end{equation}
+We insert this series in the series of $f_{3/2}$:
+\begin{equation}
+  \eta=\big(\alpha_1\eta+\alpha_2\eta^2+\alpha_3\eta^3\big)
+  -\frac1{2^{3/2}}\big(\alpha_1\eta+\alpha_2\eta^2+\dots\big)^2
+  +\frac1{3^{3/2}}\big(\alpha_1\eta+\dots\big)^3-\dots
+\end{equation}
+Up to the third order, the square is
+$\alpha_1^2\eta^2+2\alpha_1\alpha_2\eta^3$ and the cube is $\alpha_1^3\eta^3$.
+The two sides must have the same coefficient for each power of $\eta$. On the
+left side only the power $\eta^1$ appears, with coefficient $1$. So
+\begin{align}
+  \eta^1:&\quad 1=\alpha_1 ,\nonumber\\
+  \eta^2:&\quad 0=\alpha_2-\frac1{2^{3/2}}\,\alpha_1^2
+  \;\Longrightarrow\;\alpha_2=\frac1{2^{3/2}} ,\\
+  \eta^3:&\quad 0=\alpha_3-\frac2{2^{3/2}}\,\alpha_1\alpha_2+\frac1{3^{3/2}}\,\alpha_1^3
+  \;\Longrightarrow\;\alpha_3=\frac2{2^3}-\frac1{3^{3/2}}
+  =\frac14-\frac1{3^{3/2}} .\nonumber
+\end{align}
+At each order we use the coefficients already found at the lower orders. The
+result is
+\begin{equation}
+  \boxed{z(\eta)=\eta+\frac{\eta^2}{2^{3/2}}
+  +\Big(\frac14-\frac1{3^{3/2}}\Big)\eta^3+O(\eta^4) .}
+  \label{eq:ffg-z-small-eta}
+\end{equation}
+
+\paragraph{Equation of state.} Now we insert $z(\eta)$ in
+Eq.~\eqref{eq:ffg-state-eta}. The fugacity is small, so we can use the explicit
+series~\eqref{eq:fermionic-small-z} for $f_{5/2}$:
+\begin{align}
+  pV&=NkT\,\frac1\eta\,f_{5/2}\big[z(\eta)\big]
+  =NkT\,\frac1\eta\sum_{l=1}^\infty(-1)^{l-1}\frac{[z(\eta)]^l}{l^{5/2}}\nonumber\\
+  &=NkT\,\frac1\eta\Big\{z(\eta)-\frac1{2^{5/2}}\,z(\eta)^2
+  +\frac1{3^{5/2}}\,z(\eta)^3-\dots\Big\}\nonumber\\
+  &=NkT\,\frac1\eta\Big\{\Big[\eta+\frac{\eta^2}{2^{3/2}}
+  +\Big(\frac14-\frac1{3^{3/2}}\Big)\eta^3\Big]
+  -\frac1{2^{5/2}}\big[\dots\big]^2+\frac1{3^{5/2}}\big[\dots\big]^3
+  +O(\eta^4)\Big\} .
+\end{align}
+We collect the powers of $\eta$. Up to the third order,
+$[\dots]^2=\eta^2+2\,\eta^3/2^{3/2}$ and $[\dots]^3=\eta^3$. Then we divide by
+$\eta$. The result has the form
+\begin{equation}
+  \boxed{pV=NkT\sum_{l=1}^\infty b_l\,\eta^{l-1} .}
+  \label{eq:ffg-virial}
+\end{equation}
+We can compute all the coefficients $b_l$ in this way. The first ones are
+\begin{align}
+  b_1&=1 ,\nonumber\\
+  b_2&=\frac1{2^{3/2}}-\frac1{2^{5/2}}=\frac1{2^{5/2}} ,
+  \label{eq:ffg-virial-coefficients}\\
+  b_3&=\frac14-\frac1{3^{3/2}}-\frac2{2^{3/2}\,2^{5/2}}+\frac1{3^{5/2}}
+  =\frac18-\frac1{3^{3/2}}\Big(1-\frac13\Big)
+  =\frac18-\frac2{9\sqrt3} .\nonumber
+\end{align}
+The first term, $b_1=1$, gives $pV=NkT$: this is the classical result. The
+other terms modify it with a series in powers of $\eta$, which is proportional
+to the density. These corrections come from the statistical interaction
+between identical particles. Eq.~\eqref{eq:ffg-virial} is called a
+\emph{virial expansion}. The name comes from the similar expansion for
+interacting gases. Here there is no physical interaction: the gas is free,
+and only the statistics produces the corrections.
+
+\paragraph{Heat capacity.} With Eq.~\eqref{eq:ffg-internal-energy},
+\begin{equation}
+  \langle E\rangle=\frac32\,pV=\frac32\,Nk\sum_{l=1}^\infty b_l\,T\,\eta^{l-1} .
+\end{equation}
+At fixed $V$ and $N$, the density $1/v$ is fixed. So
+$\eta=V_T/(g_s v)$ depends on $T$ only through the thermal volume, and
+$V_T\propto\beta^{3/2}\propto T^{-3/2}$, Eq.~\eqref{eq:thermal-volume-beta}.
+Then $T\eta^{l-1}\propto T^{1-\frac32(l-1)}=T^{\frac{5-3l}2}$, and
+\begin{equation}
+  \frac\partial{\partial T}\big(T\eta^{l-1}\big)\Big|_{V,N}
+  =\frac{5-3l}2\,\eta^{l-1} .
+\end{equation}
+So the heat capacity is
+\begin{equation}
+  \boxed{C_{V,N}=\frac32\,Nk\sum_{l=1}^\infty\frac{5-3l}2\,b_l\,\eta^{l-1} .}
+  \label{eq:ffg-heat-capacity-virial}
+\end{equation}
+The term $l=1$ gives the classical value $\frac32Nk$.
+
+\subsection{The quantum regime: the Fermi energy}
+\label{sec:ffg-fermi-energy}
+
+Now we consider
+\begin{equation}
+  z\gg1\;\Longleftrightarrow\;\eta\gg1 .
+\end{equation}
+Since $\eta\propto V_T/v$, a large $\eta$ means low temperature (large thermal
+volume) or large density. Here we use the asymptotic
+expansion~\eqref{eq:sommerfeld-expansion}, obtained with the Sommerfeld lemma.
+It is a series in inverse powers of $\xi=\ln z=\beta\mu$. For $\nu=\frac32$ the
+coefficient of the first correction is
+$\nu(\nu-1)\frac{\pi^2}6=\frac32\cdot\frac12\cdot\frac{\pi^2}6=\frac{\pi^2}8$. So
+\begin{equation}
+  \eta=f_{3/2}\big(z=e^{\beta\mu}\big)\simeq
+  \frac{(\beta\mu)^{3/2}}{\Gamma(5/2)}
+  \Big\{1+\frac{\pi^2}8\,(\beta\mu)^{-2}+\dots\Big\} .
+  \label{eq:ffg-eta-large}
+\end{equation}
+
+\paragraph{Leading order.} At leading order the factor
+$1/(e^{x-\xi}+1)$ is replaced by a step function
+(Fig.~\ref{fig:fermi-factor-step}). At $T=0$ the Fermi--Dirac occupation is
+exactly a step, Eq.~\eqref{eq:fermi-dirac-zero-T}. So the leading order gives
+the full result at strictly $T=0$. At $T=0$ the chemical potential is the Fermi
+energy, $\mu=\varepsilon_F$, so
+\begin{equation}
+  \Gamma(5/2)\,\eta=(\beta\mu)^{3/2}\big|_{T=0}=(\beta\varepsilon_F)^{3/2}
+  \quad\Longrightarrow\quad
+  \beta\varepsilon_F=\big[\Gamma(5/2)\,\eta\big]^{2/3} .
+  \label{eq:ffg-fermi-energy-eta}
+\end{equation}
+We insert $\Gamma(5/2)=\frac34\sqrt\pi$, $\eta=V_T/(g_s v)$ and
+$V_T=\lambda_T^3=h^3\big(\beta/2\pi m\big)^{3/2}$,
+Eq.~\eqref{eq:thermal-volume-beta}:
+\begin{align}
+  \beta\varepsilon_F
+  &=\Big(\frac34\,\frac{\sqrt\pi}{g_s}\,\frac{V_T}v\Big)^{2/3}
+  =\Big(\frac34\,\frac{\sqrt\pi}{g_s}\,\frac{\lambda_T^3}v\Big)^{2/3}
+  =\bigg[\frac34\,\frac{\sqrt\pi}{g_s}\,\frac1v
+  \Big(\frac{\beta h^2}{2\pi m}\Big)^{3/2}\bigg]^{2/3}\nonumber\\
+  &=\frac{\beta h^2}{2\pi m}\,\pi^{1/3}\Big[\frac3{4g_s}\,\frac1v\Big]^{2/3}
+  =\frac{\beta h^2}{2m}\Big[\frac3{4\pi g_s}\,\frac1v\Big]^{2/3} .
+\end{align}
+In the last step we used $\pi^{1/3}/\pi=\pi^{-2/3}$ and moved $\pi$ inside the
+bracket. The factor $\beta$ cancels on both sides. So we get the expression of
+the Fermi energy (at leading order):
+\begin{equation}
+  \boxed{\varepsilon_F=\frac{h^2}{2m}\Big[\frac3{4\pi g_s}\,\frac1v\Big]^{2/3} .}
+  \label{eq:ffg-fermi-energy}
+\end{equation}
+The Fermi energy depends only on the density $1/v$, which is a variable of
+the canonical ensemble. In the following, Eq.~\eqref{eq:ffg-fermi-energy-eta}
+defines $\beta\varepsilon_F$ for every temperature, as a function of $\eta$.
+
+\paragraph{Next order.} Now we take the first non-trivial term of
+Eq.~\eqref{eq:ffg-eta-large}. We multiply it by $\Gamma(5/2)$ and use
+Eq.~\eqref{eq:ffg-fermi-energy-eta} on the left side:
+\begin{equation}
+  (\beta\varepsilon_F)^{3/2}\simeq(\beta\mu)^{3/2}
+  \Big\{1+\frac{\pi^2}8\,(\beta\mu)^{-2}+\dots\Big\} .
+  \label{eq:ffg-mu-equation}
+\end{equation}
+We want to express $\mu$ in terms of $\varepsilon_F$, that is in terms of the
+density $1/v$, which is a variable of the canonical ensemble. The computation
+is similar to the inversion of Sec.~\ref{sec:ffg-virial}. We use the ansatz
+\begin{equation}
+  \beta\mu=\beta\varepsilon_F\big(1+a_1(\beta\varepsilon_F)^{-2}+\dots\big) .
+\end{equation}
+We insert it in Eq.~\eqref{eq:ffg-mu-equation}:
+\begin{equation}
+  (\beta\varepsilon_F)^{3/2}\simeq(\beta\varepsilon_F)^{3/2}
+  \big(1+a_1(\beta\varepsilon_F)^{-2}+\dots\big)^{3/2}
+  \Big\{1+\frac{\pi^2}8\,(\beta\varepsilon_F)^{-2}
+  \big(1+a_1(\beta\varepsilon_F)^{-2}\big)^{-2}+\dots\Big\} .
+\end{equation}
+We divide both sides by $(\beta\varepsilon_F)^{3/2}$. We expand
+$(1+a_1x)^{3/2}\simeq1+\frac32a_1x$, with $x=(\beta\varepsilon_F)^{-2}$. In
+the curly bracket the factor $(1+a_1x)^{-2}$ multiplies a term that is
+already of order $x$, so at this order we can replace it with $1$:
+\begin{equation}
+  1\simeq\Big(1+\frac32\,a_1(\beta\varepsilon_F)^{-2}+\dots\Big)
+  \Big(1+\frac{\pi^2}8\,(\beta\varepsilon_F)^{-2}+\dots\Big)
+  =1+\Big(\frac32\,a_1+\frac{\pi^2}8\Big)(\beta\varepsilon_F)^{-2}+\dots
+\end{equation}
+An equation of the form $1=1+Ax$ for every small $x$ requires $A=0$. So
+\begin{equation}
+  \frac32\,a_1+\frac{\pi^2}8=0
+  \quad\Longrightarrow\quad
+  a_1=-\frac{\pi^2}{12} .
+\end{equation}
+Therefore, in the quantum (degenerate) regime we can go to the canonical
+ensemble with
+\begin{equation}
+  \boxed{\ln z=\beta\mu=\beta\varepsilon_F
+  \Big(1-\frac{\pi^2}{12}\,(\beta\varepsilon_F)^{-2}+\dots\Big) .}
+  \label{eq:ffg-mu-low-T}
+\end{equation}
+With the Fermi temperature, Eq.~\eqref{eq:fermi-temperature}, we have
+$(\beta\varepsilon_F)^{-1}=kT/\varepsilon_F=T/T_F$. So the correction is of
+order $(T/T_F)^2$.
+
+\subsection{Thermodynamics at low temperature}
+\label{sec:ffg-low-T}
+
+\paragraph{Equation of state.} We start again from
+Eq.~\eqref{eq:ffg-state-eta},
+\begin{equation}
+  pV=NkT\,\frac1\eta\,f_{5/2}\big[z(\eta)\big] .
+\end{equation}
+For $\ln z$ we have Eq.~\eqref{eq:ffg-mu-low-T}. We also need $f_{5/2}$ as a
+function of $\ln z$ for $z\gg1$. We use again the asymptotic
+expansion~\eqref{eq:sommerfeld-expansion}, now with $\nu=\frac52$. The
+coefficient of the first correction is
+$\frac52\cdot\frac32\cdot\frac{\pi^2}6=\frac58\pi^2$:
+\begin{equation}
+  f_{5/2}(z)\underset{z\gg1}{\simeq}\frac{(\beta\mu)^{5/2}}{\Gamma(7/2)}
+  \Big\{1+\frac58\,\pi^2(\beta\mu)^{-2}+\dots\Big\} .
+\end{equation}
+From Eq.~\eqref{eq:ffg-fermi-energy-eta}, $1/\eta=\Gamma(5/2)/(\beta\varepsilon_F)^{3/2}$.
+We insert $\beta\mu$ from Eq.~\eqref{eq:ffg-mu-low-T}. In the correction term
+$(\beta\mu)^{-2}$ we can use $\beta\mu\simeq\beta\varepsilon_F$, because it is
+already of order $(\beta\varepsilon_F)^{-2}$:
+\begin{equation}
+  pV\simeq NkT\,\frac{\Gamma(5/2)}{(\beta\varepsilon_F)^{3/2}}\,
+  \frac{(\beta\varepsilon_F)^{5/2}}{\Gamma(7/2)}
+  \Big(1-\frac{\pi^2}{12}(\beta\varepsilon_F)^{-2}\Big)^{5/2}
+  \Big\{1+\frac58\,\pi^2(\beta\varepsilon_F)^{-2}\Big\} .
+\end{equation}
+Now we simplify. The powers give
+$(\beta\varepsilon_F)^{5/2}/(\beta\varepsilon_F)^{3/2}=\beta\varepsilon_F$, and
+$kT\,\beta\varepsilon_F=\varepsilon_F$. With $\Gamma(7/2)=\frac52\Gamma(5/2)$ the
+ratio of Gamma functions is $\frac25$. For the corrections,
+$(1-\frac{\pi^2}{12}x)^{5/2}\simeq1-\frac5{24}\pi^2x$, and
+\begin{equation}
+  \Big(1-\frac5{24}\,\pi^2x\Big)\Big(1+\frac{15}{24}\,\pi^2x\Big)
+  \simeq1+\frac{10}{24}\,\pi^2x=1+\frac5{12}\,\pi^2x .
+\end{equation}
+So the equation of state in the quantum regime, $T\ll T_F$, is
+\begin{equation}
+  \boxed{pV\simeq\frac25\,N\varepsilon_F\Big(1+\frac5{12}\,\pi^2
+  (\beta\varepsilon_F)^{-2}+\dots\Big)
+  =\frac25\,N\varepsilon_F\Big(1+\frac{5\pi^2}{12}\Big(\frac T{T_F}\Big)^2+\dots\Big) .}
+  \label{eq:ffg-state-low-T}
+\end{equation}
+
+\paragraph{Energy at zero temperature.} With Eq.~\eqref{eq:ffg-internal-energy},
+\begin{equation}
+  \langle E\rangle=\frac32\,pV\simeq\frac35\,N\varepsilon_F
+  \Big(1+\frac{5\pi^2}{12}\Big(\frac T{T_F}\Big)^2+\dots\Big) .
+  \label{eq:ffg-energy-low-T}
+\end{equation}
+At $T=0$ we end up with an energy and a pressure that are not zero:
+\begin{equation}
+  \boxed{\langle E\rangle(T=0)=\frac35\,N\varepsilon_F ,}\qquad
+  p(T=0)=\frac25\,\frac{N\varepsilon_F}V\neq0 .
+  \label{eq:ffg-energy-zero-T}
+\end{equation}
+This is due to the fact that the fermions must fill up all the levels up to
+$\varepsilon_F$, instead of staying all in the ground level $\varepsilon_0$.
+At $T=0$ the occupation is the step of Fig.~\ref{fig:fermi-dirac-occupation}:
+each state below $\varepsilon_F$ holds one particle for each spin state, and
+the states above $\varepsilon_F$ are empty. So we can also compute the energy
+directly, as the sum of the energies of the occupied states,
+\begin{equation}
+  \langle E\rangle=\sum_{\vec n}g_s\,\langle n(\varepsilon(\vec n))\rangle\,
+  \varepsilon(\vec n) ,
+\end{equation}
+where $\langle n\rangle$ is the occupation of a single state. In the
+thermodynamic limit the sum becomes an integral over the energy.
+
+\paragraph{Heat capacity.} We take the derivative of
+Eq.~\eqref{eq:ffg-energy-low-T} at fixed $V$ and $N$. Then $\varepsilon_F$ and
+$T_F$ are fixed, because they depend only on the density:
+\begin{equation}
+  C_{V,N}=\frac{\partial\langle E\rangle}{\partial T}\Big|_{V,N}
+  \simeq\frac35\,N\varepsilon_F\,\frac{5\pi^2}{12}\,\frac{2T}{T_F^2}+\dots
+  =\frac{\pi^2}2\,kN\,\frac T{T_F}+\dots
+  \label{eq:ffg-heat-capacity-low-T}
+\end{equation}
+In the last step we used $\varepsilon_F/T_F=k$. The heat capacity goes to zero
+linearly for $T\to0$. This agrees with the Nernst theorem,
+Sec.~\ref{sec:nernst-theorem}. At high temperature the gas becomes classical,
+and $C_{V,N}$ tends to the classical value $\frac32Nk$, the first term of
+Eq.~\eqref{eq:ffg-heat-capacity-virial}. Fig.~\ref{fig:ffg-heat-capacity}
+shows the behaviour.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(6.4,0) node[right] {$T/T_F$};
+  \draw[->] (0,0)--(0,2.8) node[above] {$C_{V,N}/Nk$};
+  \draw[dashed,gray] (0,2)--(6.1,2);
+  \node[left] at (0,2) {$\tfrac32$};
+  \node[below left] at (0,0) {$0$};
+  \draw[accent,thick,domain=0:6,samples=80]
+    plot (\x,{2*(1-exp(-0.9*\x))});
+  \draw[ochrehl,dashed] (0,0)--(1.2,2.16);
+  \node[ochrehl,right] at (1.25,2.35) {$\frac{\pi^2}2\frac T{T_F}$};
+\end{tikzpicture}
+\caption{Heat capacity of the free Fermi gas (qualitative). It grows linearly
+from zero, Eq.~\eqref{eq:ffg-heat-capacity-low-T}, and tends to the classical
+value $\frac32$ at high temperature.}
+\label{fig:ffg-heat-capacity}
+\end{figure}
+
+\section{Conduction electrons in metals}
+\label{sec:conduction-electrons}
+
+A real system that behaves like a free Fermi gas is the set of conduction
+electrons in a metal. These electrons have a high mobility, so in a first
+approximation they are free. So we treat them as a free gas of fermions with
+spin $\frac12$, and $g_s=2$. Eq.~\eqref{eq:ffg-fermi-energy} becomes
+\begin{equation}
+  \varepsilon_F=\frac{h^2}{2m_e}\Big(\frac3{8\pi}\,\frac1v\Big)^{2/3} .
+  \label{eq:electrons-fermi-energy}
+\end{equation}
+
+\paragraph{Estimate of the density.} We estimate the density $1/v$ as
+\begin{equation}
+  \frac1v=\frac{f_e\,f_a}{a^3} ,
+  \label{eq:electrons-density}
+\end{equation}
+where $f_e$ is the number of conduction electrons per atom, $f_a$ is the number
+of atoms per cell of the lattice, and $a$ is the lattice spacing. So $a^3$ is the
+volume of a cell.
+
+\begin{examplebox}[Example: sodium]
+For sodium (Na) there is one conduction electron per atom, $f_e=1$. The
+lattice is body-centred cubic, so $f_a=2$. Diffraction experiments give
+$a\simeq4.29\cdot10^{-10}\,\mathrm m$. With Eq.~\eqref{eq:electrons-density},
+\begin{equation}
+  \frac1v\simeq2.53\cdot10^{28}\,\mathrm m^{-3} .
+\end{equation}
+With the values of $m_e$ and $h$, Eq.~\eqref{eq:electrons-fermi-energy} gives
+\begin{equation}
+  \varepsilon_F(\mathrm{Na})\simeq5.03\cdot10^{-19}\,\mathrm J ,
+\end{equation}
+and the corresponding Fermi temperature, Eq.~\eqref{eq:fermi-temperature}, is
+\begin{equation}
+  T_F=\frac{\varepsilon_F}k\simeq3.6\cdot10^4\,\mathrm K .
+\end{equation}
+So at room temperature $T\ll T_F$. The conduction electrons are in the quantum
+regime.
+\end{examplebox}
+% Valori numerici: 1/v e epsilon_F letti male nelle foto (2.58e28? e 10^{-13}),
+% ricontrollati con il calcolo e con gli appunti del docente (Eqs. 1104-1106).
+
+\section{The free Bose gas}
+\label{sec:free-bose-gas}
+
+\subsection{The grand canonical potential}
+
+Many steps are very similar to the free Fermi gas, so we go faster. For
+simplicity we consider scalar particles, with spin $s=0$. Then $g_s=1$. It is
+easy to generalize the results to an integer spin $s>0$.
+
+We start from the grand canonical potential~\eqref{eq:boson-grand-potential},
+with the levels~\eqref{eq:ffg-spectrum} of a free particle. The steps are the
+same as for fermions, Eq.~\eqref{eq:ffg-grand-potential-sum}:
+\begin{equation}
+  \bar\Omega_B=\frac1\beta\sum_{\vec n\in\mathbb Z^3}
+  \ln\big(1-z\,e^{-\beta\varepsilon(\vec n)}\big) .
+\end{equation}
+The lowest level is $\varepsilon_0=\varepsilon(\vec 0)=0$. So by
+Eq.~\eqref{eq:boson-mu-condition} we have $\mu<0$, that is $z<1$.
+
+\paragraph{The ground state.} In the thermodynamic limit we replace
+$\sum_{\vec n}\to\int\mathrm d^3n$. This assigns zero measure to each single
+level $\varepsilon$. But for bosons the level $\varepsilon=0$ is special,
+because a macroscopic number of particles can fill it,
+Eq.~\eqref{eq:boson-ground-state-divergence}. So we separate the term
+$\vec n=\vec0$ before we replace the sum with the integral. For $\varepsilon=0$
+the contribution is $\ln(1-z)$. For the other levels we repeat the computation
+of Sec.~\ref{sec:free-fermi-gas}, with $1-z\,e^{-x}$ instead of
+$1+z\,e^{-x}$. The result is
+\begin{equation}
+  \bar\Omega_B=\frac1\beta\bigg[\ln(1-z)+\frac V{V_T}\,\frac2{\sqrt\pi}
+  \int_0^\infty\mathrm dx\;x^{1/2}\ln\big(1-z\,e^{-x}\big)\bigg] .
+\end{equation}
+
+\paragraph{Integration by parts.} As for fermions, we write
+$x^{1/2}\mathrm dx=\frac23\,\mathrm d(x^{3/2})$ and integrate by parts. The
+boundary terms vanish. Now the derivative of the logarithm is
+$\frac\partial{\partial x}\ln(1-z\,e^{-x})=\frac{z\,e^{-x}}{1-z\,e^{-x}}$,
+without the minus sign of the fermionic case:
+\begin{align}
+  \frac2{\sqrt\pi}\int_0^\infty\mathrm dx\;x^{1/2}\ln\big(1-z\,e^{-x}\big)
+  &=-\frac4{3\sqrt\pi}\int_0^\infty\mathrm dx\;x^{3/2}\,
+  \frac{z\,e^{-x}}{1-z\,e^{-x}}\nonumber\\
+  &=\hlb{-}\frac1{\Gamma(5/2)}\int_0^\infty\mathrm dx\;
+  \frac{x^{3/2}}{\frac{e^x}z-1}=\hlb{-}\,g_{5/2}(z) .
+\end{align}
+The sign is different from the fermionic case. Here we introduced the
+\emph{bosonic functions}
+\begin{equation}
+  \boxed{g_\nu(z)=\frac1{\Gamma(\nu)}\int_0^\infty\mathrm dx\;
+  \frac{x^{\nu-1}}{\frac{e^x}z-1} .}
+  \label{eq:bosonic-functions}
+\end{equation}
+So the grand canonical potential is
+\begin{equation}
+  \boxed{\bar\Omega_B=\frac1\beta\Big\{\ln(1-z)-\frac V{V_T}\,g_{5/2}(z)\Big\} .}
+  \label{eq:fbg-grand-potential}
+\end{equation}
+All the thermodynamics follows from this expression.
+
+\subsection{Properties of the bosonic functions}
+\label{sec:bosonic-functions}
+
+The bosonic functions have properties similar to the fermionic ones.
+
+\paragraph{Recurrence relation.} The integrand depends on $x$ and $z$ only
+through $e^x/z$. So the proof of Eq.~\eqref{eq:fermionic-recurrence} works
+also here, and
+\begin{equation}
+  \boxed{z\,\frac{\partial g_\nu}{\partial z}=g_{\nu-1}(z) .}
+  \label{eq:bosonic-recurrence}
+\end{equation}
+
+\paragraph{Behaviour.} The functions $g_\nu(z)$ are regular and monotonically
+increasing for $z\le1$. The physical range is $0\le z\le1$.
+Fig.~\ref{fig:bosonic-functions} shows their qualitative behaviour.
+
+\paragraph{Series.} We can give a series representation,
+\begin{equation}
+  \boxed{g_\nu(z)=\sum_{l=1}^\infty\frac{z^l}{l^\nu} .}
+  \label{eq:bosonic-series}
+\end{equation}
+It comes from the same expansion that we used for fermions,
+Eq.~\eqref{eq:fermionic-small-z}. The only difference is that the geometric
+series of $1/(1-z\,e^{-x})$ has no alternating sign.
+
+\paragraph{The limit $z\to1$.} At $z=1$ the series becomes
+\begin{equation}
+  \lim_{z\to1}g_\nu(z)=\sum_{l=1}^\infty\frac1{l^\nu}=\zeta(\nu) ,
+  \label{eq:bosonic-zeta}
+\end{equation}
+the Riemann zeta function of argument $\nu$ (see also Sec.~\ref{sec:debye-model}). Some values are
+\begin{equation}
+  \zeta\Big(\frac52\Big)\simeq1.34,\qquad
+  \zeta\Big(\frac32\Big)\simeq2.61 .
+\end{equation}
+Instead $\zeta(\frac12)=\sum_l1/l^{1/2}$ diverges, because the exponent is
+smaller than $1$. So $g_{1/2}(z)$ diverges for $z\to1$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(6,0) node[right] {$z$};
+  \draw[->] (0,0)--(0,3.6) node[above] {$g_\nu(z)$};
+  \node[below left] at (0,0) {$0$};
+  \draw[dashed] (4.5,0)--(4.5,3.4);
+  \node[below] at (4.5,0) {$1$};
+  \draw[ochrehl,thick] (0,0) .. controls (2.5,0.7) and (4,1.4) .. (4.45,3.3)
+    node[right] {$g_{1/2}$};
+  \draw[deeppurple,thick] (0,0) .. controls (2.5,0.6) and (4,1.1) .. (4.5,1.9)
+    node[right] {$g_{3/2}$};
+  \draw[accent,thick] (0,0) .. controls (2.5,0.5) and (4,0.85) .. (4.5,1.05)
+    node[right] {$g_{5/2}$};
+\end{tikzpicture}
+\caption{Qualitative behaviour of the bosonic functions $g_{1/2}$, $g_{3/2}$ and
+$g_{5/2}$ in the physical range $0\le z\le1$. The function $g_{1/2}$ diverges
+at $z=1$.}
+\label{fig:bosonic-functions}
+\end{figure}
+
+\subsection{Pressure and density}
+\label{sec:fbg-pressure-density}
+
+\paragraph{Pressure.} From Eq.~\eqref{eq:fbg-grand-potential}, with
+$p=-\bar\Omega_B/V$,
+\begin{equation}
+  p=-\frac{\bar\Omega_B}V=kT\Big\{-\frac1V\ln(1-z)+\frac1{V_T}\,g_{5/2}(z)\Big\} .
+  \label{eq:fbg-pressure-full}
+\end{equation}
+
+\paragraph{Density.} With $\langle N\rangle=-\beta z\,\partial\bar\Omega_B/\partial z$,
+Eq.~\eqref{eq:grand-canonical-number},
+\begin{equation}
+  \frac1v=\frac{\langle N\rangle}V=-\frac\beta V\,z\,\frac{\partial\bar\Omega_B}{\partial z}
+  =\frac1V\Big\{\frac z{1-z}+\frac V{V_T}\,z\,\frac{\partial g_{5/2}(z)}{\partial z}\Big\} .
+\end{equation}
+The derivative of $\ln(1-z)$ is $-1/(1-z)$, and the minus sign cancels the
+overall one. With the recurrence relation~\eqref{eq:bosonic-recurrence} we get
+\begin{equation}
+  \boxed{\frac1v=\frac1V\Big\{\underbrace{\frac z{1-z}}_{N_0}
+  +\underbrace{\frac V{V_T}\,g_{3/2}(z)}_{N_e}\Big\} .}
+  \label{eq:fbg-density}
+\end{equation}
+This is like the fermionic formula~\eqref{eq:ffg-density}, but with the extra
+term $z/(1-z)$. The two terms have a simple meaning. The first one is
+$N_0$, the average number of particles in the ground state $\varepsilon=0$.
+Indeed, $z/(1-z)$ is the Bose--Einstein occupation~\eqref{eq:bose-einstein} of
+the level $\varepsilon=0$. The second one is $N_e$, the average number of
+particles in the excited states $\varepsilon>0$. So
+\begin{equation}
+  \frac1v=\frac1V\big[N_0+N_e\big] .
+\end{equation}
+
+\paragraph{The ground-state term.} We can invert the relation for $N_0$:
+\begin{equation}
+  N_0=\frac z{1-z}
+  \quad\Longrightarrow\quad
+  z=\frac{N_0}{1+N_0},\qquad 1-z=\frac1{1+N_0} .
+\end{equation}
+For $z\to1$ (the condensation limit) $N_0$ diverges. But $N_0$ can grow at
+most like $N$, because $N_0\le N$.
+
+Now consider the first term in the pressure~\eqref{eq:fbg-pressure-full}. For
+$z\to1$,
+\begin{equation}
+  -\frac{kT}V\ln(1-z)=\frac{kT}V\ln(1+N_0)\lesssim\frac{kT}V\ln N .
+\end{equation}
+In the thermodynamic limit $N\to\infty$, with $V=Nv$, this term behaves like
+$\frac{kT}v\,\frac{\ln N}N\to0$. It is not an extensive contribution. So the
+ground state gives no contribution to the pressure.
+
 
 \appendix
 \chapter{The saddle-point method}
