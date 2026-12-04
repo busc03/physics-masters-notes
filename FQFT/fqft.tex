@@ -9024,6 +9024,809 @@ So we can ignore the non-physical states and the non-physical polarizations $(0)
 The general treatment of systems with constraints, and of the order in which the constraints are imposed, is in Dirac's book on constrained systems.
 \end{notebox}
 
+%Lezione 16
+\chapter{Non-abelian gauge theories}
+\label{ch:yang-mills}
+
+In Chapter~\ref{ch:gauge} the starting point was the $U(1)$ phase symmetry of one Dirac field.
+Here we start from a larger symmetry, which mixes several Dirac fields among themselves.
+The transformations are matrices that do not commute.
+We make this symmetry local, in the same way as in \S\ref{sec:local-u1}.
+The result is a theory with many gauge fields, which interact also among themselves: the Yang--Mills theory.
+At the end of the chapter we begin its quantization with the path integral.
+
+\section{The global \texorpdfstring{$SU(N)$}{SU(N)} symmetry and its currents}
+\label{sec:ym-global}
+
+\paragraph{$N$ Dirac fields with the same mass.}
+We take $N$ Dirac fields $\psi^i$, with $i = 1, \dots, N$.
+All of them have the same mass $m$.
+The free Lagrangian is the sum of $N$ Dirac Lagrangians \eqref{eq:gauge-dirac-L}:
+\begin{equation}
+  \mathcal{L} = \sum_{i=1}^{N} \bar\psi^i\, \bigl( i\slashed{\partial} - m \bigr)\, \psi^i .
+\end{equation}
+We collect the fields in a column vector with $N$ components:
+\begin{equation}
+  \Psi = \begin{pmatrix} \psi^1 \\ \vdots \\ \psi^N \end{pmatrix} .
+\end{equation}
+Each component $\psi^i$ is itself a spinor with four components.
+The index $i$ is a new index, different from the spinor index.
+Then $\bar\Psi$ is a row vector, and $\bar\Psi\,\Psi$ is the product row times column, $\sum_i \bar\psi^i \psi^i$.
+From now on we write $\psi$ for the vector $\Psi$ and we do not write the index $i$:
+\begin{equation}
+  \mathcal{L} = \bar\psi\, \bigl( i\slashed{\partial} - m \bigr)\, \psi .
+  \label{eq:ym-L-free}
+\end{equation}
+
+\paragraph{Which symmetries?}
+The Lagrangian is invariant under Lorentz transformations, $SO(1,3)$.
+It is also invariant under the phase change of each component, $\psi^i \to e^{i\alpha}\psi^i$.
+But we can do more.
+We replace the phase with an $N\times N$ matrix $U$, with constant entries, that acts on the index $i$:
+\begin{equation}
+  \psi \to U\psi ,
+  \qquad
+  \bar\psi \to \bar\psi\, U^\dagger .
+\end{equation}
+The operator $i\slashed{\partial} - m$ acts on the spinor indices, not on the index $i$.
+All the fields have the same mass, so from the point of view of the index $i$ this operator is a number.
+So the matrix $U$ commutes with $i\slashed\partial - m$, and
+\begin{equation}
+  \mathcal{L} \to \bar\psi\, U^\dagger\, \bigl( i\slashed{\partial} - m \bigr)\, U\psi
+  = \bar\psi\, U^\dagger U\, \bigl( i\slashed{\partial} - m \bigr)\, \psi .
+\end{equation}
+This is a symmetry if
+\begin{equation}
+  U^\dagger U = \mathbb{1} ,
+\end{equation}
+so the matrices must be unitary.
+The unitary $N\times N$ matrices form a group, $U(N)$.
+A matrix of $U(N)$ has $N^2$ real parameters.
+
+If the masses are different, for example $m_1\bar\psi^1\psi^1 + m_2\bar\psi^2\psi^2 + \dots$, the mass term is not a multiple of the identity in the index $i$.
+Then a matrix that mixes the components does not leave it invariant.
+Only the phase of each component can change separately.
+
+\paragraph{From $U(N)$ to $SU(N)$.}
+We can always take out an overall phase:
+\begin{equation}
+  U = e^{i\alpha}\, \tilde U .
+\end{equation}
+The phase $e^{i\alpha}$ is the $U(1)$ symmetry of Chapter~\ref{ch:gauge}, with all the components rotated by the same phase.
+We do not consider it here, because the discussion of Chapter~\ref{ch:gauge} applies to it without changes.
+The matrix $\tilde U$ has determinant $1$.
+These matrices form the group $SU(N)$, the special unitary matrices.
+This is a global symmetry with $N^2 - 1$ parameters.
+
+\paragraph{Generators.}
+We write the elements of $SU(N)$ with the exponential map:
+\begin{equation}
+  U = e^{i T^a \omega^a} ,
+  \qquad a = 1, \dots, N^2 - 1 .
+  \label{eq:ym-U}
+\end{equation}
+The numbers $\omega^a$ are the real parameters of the transformation (the ``angles'').
+The matrices $T^a$ are the \emph{generators} of the group.
+A sum over the repeated index $a$ is understood.
+The generators are hermitian and satisfy the algebra
+\begin{equation}
+  [T^a, T^b] = i f^{abc}\, T^c ,
+  \label{eq:ym-algebra}
+\end{equation}
+where the numbers $f^{abc}$ are the \emph{structure constants} of the group.
+They are completely antisymmetric.
+In particular they are invariant under a cyclic change of the indices: from $f^{bca} = -f^{bac}$ and $f^{bac} = -f^{abc}$ we get $f^{bca} = f^{abc}$.
+
+\begin{examplebox}[$SU(2)$]
+For $SU(2)$ there are $2^2 - 1 = 3$ generators, $T^a = \sigma^a/2$, where $\sigma^a$ are the Pauli matrices.
+The structure constants are $f^{abc} = \epsilon^{abc}$, and \eqref{eq:ym-algebra} is the algebra of the spin, $[\tfrac{\sigma^i}{2}, \tfrac{\sigma^j}{2}] = i\epsilon^{ijk}\tfrac{\sigma^k}{2}$.
+A rotation is $e^{i\theta^a\sigma^a/2}$, with angles $\theta^a$.
+For $SU(3)$ there are $3^2 - 1 = 8$ generators.
+\end{examplebox}
+
+\paragraph{Infinitesimal transformation.}
+For small parameters we keep the first order of the exponential, as $e^x \simeq 1 + x$:
+\begin{equation}
+  \psi \to U\psi \simeq \bigl( \mathbb{1} + iT^a\omega^a \bigr)\, \psi ,
+  \qquad
+  \delta\psi = i\omega^a T^a\, \psi = i\omega\, \psi .
+  \label{eq:ym-delta-psi}
+\end{equation}
+When we write $\omega$ without an index, we mean the matrix
+\begin{equation}
+  \omega = \omega^a T^a .
+\end{equation}
+It is a matrix built from the parameters: each parameter $\omega^a$ multiplies its generator $T^a$.
+For $SU(2)$, with $\omega^a = \theta^a$ and $T^a = \sigma^a/2$, it is
+\begin{equation}
+  \omega = \frac12 \begin{pmatrix} \theta^3 & \theta^1 - i\theta^2 \\ \theta^1 + i\theta^2 & -\theta^3 \end{pmatrix} .
+\end{equation}
+
+\paragraph{The Noether currents.}
+We compute the Noether current as in \S\ref{sec:global-u1}, with the variation \eqref{eq:ym-delta-psi}:
+\begin{equation}
+  \frac{\partial \mathcal{L}}{\partial(\partial_\mu \psi)}\; \delta\psi
+  = \bar\psi\, i\gamma^\mu\; i\omega^a T^a\, \psi
+  = -\bar\psi \gamma^\mu T^a \psi\; \omega^a .
+\end{equation}
+There is one parameter $\omega^a$ for each generator, so there is one current for each generator.
+We call the coefficient of $\omega^a$ the current:
+\begin{equation}
+  j^{\mu, a} = -\bar\psi \gamma^\mu T^a \psi ,
+  \qquad a = 1, \dots, N^2 - 1 .
+  \label{eq:ym-current}
+\end{equation}
+Here, unlike in \S\ref{sec:global-u1}, there is no extra minus sign in the definition, so the current has the opposite overall sign.
+The generator $T^a = (T^a)^i{}_j$ is a matrix in the indices $i, j$ of the fields.
+So it must stay between $\bar\psi$ and $\psi$: we cannot move it freely, as we did with the number $\alpha$.
+
+\paragraph{The currents are conserved.}
+We take the divergence of \eqref{eq:ym-current}:
+\begin{equation}
+  \partial_\mu j^{\mu, a}
+  = -(\partial_\mu\bar\psi)\, \gamma^\mu T^a \psi - \bar\psi\gamma^\mu T^a\, \partial_\mu\psi .
+\end{equation}
+On shell each component satisfies the Dirac equation with the same mass $m$.
+As in \S\ref{sec:global-u1}, this gives $\gamma^\mu\partial_\mu\psi = -im\,\psi$ and $(\partial_\mu\bar\psi)\gamma^\mu = im\,\bar\psi$.
+The matrix $T^a$ acts on the index $i$, and $\gamma^\mu$ acts on the spinor index.
+So $T^a$ and $\gamma^\mu$ commute, and we can write $\bar\psi\gamma^\mu T^a\partial_\mu\psi = \bar\psi T^a\gamma^\mu\partial_\mu\psi$.
+Then
+\begin{equation}
+  \partial_\mu j^{\mu, a}
+  = -\bigl( im\,\bar\psi \bigr)\, T^a \psi - \bar\psi\, T^a \bigl( -im\,\psi \bigr)
+  = -\hlb{im\,\bar\psi T^a\psi} + \hlb{im\,\bar\psi T^a\psi}
+  = 0 .
+\end{equation}
+The $N^2 - 1$ currents are conserved on shell.
+Here it is important that all the masses are equal: the mass is a multiple of the identity in the index $i$, so it commutes with $T^a$.
+
+\section{Local \texorpdfstring{$SU(N)$}{SU(N)} transformations and the gauge field}
+\label{sec:ym-local}
+
+\paragraph{The free Lagrangian is not invariant.}
+Now the parameters depend on the point, $\omega^a \to \omega^a(x)$, so $U \to U(x)$.
+The matrix $U(x)$ is still unitary at every point:
+\begin{equation}
+  \psi' = U(x)\,\psi ,
+  \qquad
+  \bar\psi' = \bar\psi\, U^\dagger(x) .
+\end{equation}
+The Lagrangian \eqref{eq:ym-L-free} becomes
+\begin{align}
+  \bar\psi'\, \bigl( i\slashed{\partial} - m \bigr)\, \psi'
+  &= \bar\psi\, U^\dagger(x)\, \bigl( i\gamma^\mu\partial_\mu - m \bigr)\, U(x)\, \psi(x)
+  \nonumber\\
+  &= \bar\psi\, U^\dagger(x)\, i\gamma^\mu \Bigl( \bigl( \partial_\mu U(x) \bigr)\, \psi(x) + U(x)\, \partial_\mu\psi(x) \Bigr)
+  - m\, \bar\psi\, \hlb{U^\dagger U}\, \psi
+  \nonumber\\
+  &= \mathcal{L} + i\,\bar\psi\, \gamma^\mu \bigl( U^\dagger\, \partial_\mu U \bigr)\, \psi .
+  \label{eq:ym-L-local}
+\end{align}
+The mass term is invariant, because $U^\dagger U = \mathbb{1}$ also when $U$ depends on $x$.
+In the derivative term, the part where $\partial_\mu$ acts on $\psi$ gives $U^\dagger U = \mathbb{1}$ and gives back $\mathcal{L}$.
+The part where $\partial_\mu$ acts on $U(x)$ remains.
+So the free Lagrangian is not invariant under the local transformation, as in \S\ref{sec:local-u1}.
+
+\paragraph{The gauge fields.}
+To make the Lagrangian invariant we add a term that couples the currents to new vector fields.
+We write it as
+\begin{equation}
+  \mathcal{L}' = \bar\psi\, \bigl( i\slashed{\partial} - m \bigr)\, \psi - \bar\psi\, \gamma^\mu A_\mu\, \psi ,
+  \label{eq:ym-L-coupled}
+\end{equation}
+where $A_\mu$ is an $N\times N$ matrix:
+\begin{equation}
+  A_\mu = A^a_\mu\, T^a .
+  \label{eq:ym-A-matrix}
+\end{equation}
+Now there are many currents, one for each generator.
+With \eqref{eq:ym-current} the new term is
+\begin{equation}
+  -\bar\psi\gamma^\mu A^a_\mu T^a \psi
+  = \sum_{a=1}^{N^2-1} j^{\mu, a} A^a_\mu .
+\end{equation}
+So we need one vector field $A^a_\mu$ for each current, that is $N^2 - 1$ gauge fields.
+The number of gauge fields is the number of generators of the group.
+Each $A^a_\mu$ is a field, for the same reason as in \S\ref{sec:local-u1}.
+
+\paragraph{How must $A_\mu$ transform?}
+We look for the transformation $A_\mu \to A'_\mu$ that makes \eqref{eq:ym-L-coupled} invariant, as we did for the Maxwell theory.
+With \eqref{eq:ym-L-local} for the first part:
+\begin{align}
+  &\bar\psi'\, \bigl( i\slashed{\partial} - m \bigr)\, \psi' - \bar\psi'\gamma^\mu A'_\mu\, \psi'
+  \nonumber\\
+  &\qquad= \bar\psi\, \bigl( i\slashed{\partial} - m \bigr)\, \psi
+  + i\,\bar\psi\gamma^\mu \bigl( U^\dagger\partial_\mu U \bigr)\, \psi
+  - \bar\psi\gamma^\mu\, U^\dagger A'_\mu U\, \psi .
+\end{align}
+In the last term $U^\dagger$ and $U$ do not cancel.
+In the Maxwell theory they were phases, numbers, and they cancelled.
+Here $U^\dagger$, $A'_\mu$ and $U$ are matrices, and they do not commute.
+So we must keep them in this order.
+We impose that the result is equal to the Lagrangian \eqref{eq:ym-L-coupled} before the transformation:
+\begin{equation}
+  = \bar\psi\, \bigl( i\slashed{\partial} - m \bigr)\, \psi - \bar\psi\gamma^\mu A_\mu\, \psi .
+\end{equation}
+We take the difference of the two expressions.
+The terms $\bar\psi(i\slashed\partial - m)\psi$ cancel, and we are left with
+\begin{equation}
+  \bar\psi\gamma^\mu \bigl( iU^\dagger\partial_\mu U \bigr) \psi
+  - \bar\psi\gamma^\mu \bigl( U^\dagger A'_\mu U \bigr) \psi
+  + \bar\psi\gamma^\mu A_\mu\, \psi = 0 ,
+\end{equation}
+that is
+\begin{equation}
+  \bar\psi\gamma^\mu \underbrace{\Bigl( iU^\dagger\partial_\mu U - U^\dagger A'_\mu U + A_\mu \Bigr)}_{=\,0} \psi = 0 .
+\end{equation}
+So we must impose
+\begin{equation}
+  iU^\dagger\partial_\mu U - U^\dagger A'_\mu U + A_\mu = 0
+  \quad\Longrightarrow\quad
+  U^\dagger A'_\mu U = A_\mu + iU^\dagger\partial_\mu U .
+\end{equation}
+We want $A'_\mu$ alone.
+We multiply on the left by $U$ and on the right by $U^\dagger$, and we use $UU^\dagger = \mathbb{1}$:
+\begin{equation}
+  \boxed{\; A'_\mu = U A_\mu U^\dagger + i\, (\partial_\mu U)\, U^\dagger \;}
+  \label{eq:ym-A-transf}
+\end{equation}
+If $A_\mu$ transforms in this way, the Lagrangian \eqref{eq:ym-L-coupled} is invariant under the local transformations.
+These are called \emph{non-abelian gauge transformations}, because the group is not abelian: the matrices $U$ do not commute.
+Compared with the Maxwell theory, there is still the derivative of the transformation, $i(\partial_\mu U)U^\dagger$.
+But now the field $A_\mu$ itself is also rotated, $A_\mu \to UA_\mu U^\dagger$.
+
+\paragraph{Two representations.}
+The fields $\psi$ and $A_\mu$ transform in different ways.
+The field $\psi$ is a vector: it has one index $i$, so it transforms with one matrix, $\psi \to U\psi$.
+The field $A_\mu$ is a matrix: it has two indices, one upper and one lower, $(A_\mu)^i{}_j$.
+So both indices transform, one with $U$ on the left and one with $U^\dagger$ on the right.
+We say that $\psi$ is in the \emph{fundamental representation} of the group, and that the term $UA_\mu U^\dagger$ is the transformation in the \emph{adjoint representation}.
+
+\begin{definitionbox}[Representations of a group]
+A representation of a group is a way to let the elements of the group act as matrices on a vector space.
+The product of two elements of the group must become the product of the corresponding matrices.
+The \emph{dimension} of a representation is the dimension of the vector space.
+For $SU(N)$:
+in the \emph{fundamental representation} the space is made of vectors with $N$ components, and an element acts as $\psi \to U\psi$;
+in the \emph{adjoint representation} the space is made of the matrices $X = X^a T^a$, a space of dimension $N^2 - 1$, and an element acts as $X \to UXU^\dagger$.
+\end{definitionbox}
+% NB (verifica): richiesta esplicita negli appunti ("remember the DEF CLAUDE"). La definizione
+% generale di rappresentazione e la frase sulla dimensione dell'aggiunta (N^2-1) sono mie.
+
+A group has many representations.
+We know an example from quantum mechanics, for $SU(2)$.
+We fix the eigenvalue of $L^2$, labelled by $l$.
+The states $\ket{l, m}$ with $m = -l, \dots, l$ span a space of dimension $2l + 1$.
+The operators $L_\pm$ mix these states, but they do not change $l$.
+So a rotation acts on the $2l + 1$ states among themselves: this is a representation of dimension $2l + 1$.
+In group theory a representation is named by its dimension.
+Spin $\tfrac12$ is the representation of dimension $2$: it is the fundamental representation of $SU(2)$.
+Spin $1$ is the representation of dimension $3 = 2^2 - 1$: it is the adjoint representation.
+
+\paragraph{Infinitesimal transformation.}
+We now take an infinitesimal transformation, $U = \mathbb{1} + i\omega$ with $\omega = \omega^a T^a$.
+Then $U^\dagger = \mathbb{1} - i\omega$, because the parameters $\omega^a$ are real and the generators are hermitian.
+The identity does not depend on $x$, so its derivative is zero, and
+\begin{equation}
+  \partial_\mu U = \partial_\mu \bigl( \mathbb{1} + i\omega \bigr) = i\,\partial_\mu\omega .
+\end{equation}
+We put these expressions in \eqref{eq:ym-A-transf}:
+\begin{align}
+  A'_\mu
+  &= \bigl( \mathbb{1} + i\omega \bigr)\, A_\mu\, \bigl( \mathbb{1} - i\omega \bigr)
+  + i\, \bigl( i\,\partial_\mu\omega \bigr) \bigl( \mathbb{1} - i\omega \bigr)
+  \nonumber\\
+  &= A_\mu + i\omega A_\mu - iA_\mu\omega + \hlb{\omega A_\mu \omega}
+  - \partial_\mu\omega + \hlb{i\,(\partial_\mu\omega)\,\omega} .
+\end{align}
+The ochre terms contain two powers of the parameters, so they are of second order.
+We keep only the first order:
+\begin{equation}
+  A'_\mu = A_\mu + i\bigl( \omega A_\mu - A_\mu \omega \bigr) - \partial_\mu\omega .
+\end{equation}
+So the variation $\delta A_\mu = A'_\mu - A_\mu$ is
+\begin{equation}
+  \boxed{\; \delta A_\mu = -\partial_\mu\omega + i\, [\omega, A_\mu] \;}
+  \label{eq:ym-delta-A}
+\end{equation}
+% NB (verifica): negli appunti la prima riga e' "delta A = i(d omega) + i[omega, A]"; subito dopo gli
+% appunti stessi scrivono -d omega + i[omega, A], che e' il risultato del conto con d U = i d omega.
+The first term is the derivative of the parameter, as for the Maxwell theory in \eqref{eq:gauge-delta-A}.
+Now the parameter is a matrix.
+The sign is opposite to \eqref{eq:gauge-delta-A} because here the coupling in \eqref{eq:ym-L-coupled} is $-\bar\psi\gamma^\mu A_\mu\psi$, while in \S\ref{sec:local-u1} it is $+A_\mu\bar\psi\gamma^\mu\psi$.
+The second term is new: it is the commutator of $\omega$ with $A_\mu$.
+In the Maxwell theory the variation of the potential does not depend on the potential.
+Here it depends on $A_\mu$, because the group is non-abelian.
+
+\paragraph{Summary and covariant derivative.}
+The Lagrangian \eqref{eq:ym-L-coupled} can be written with a covariant derivative:
+\begin{equation}
+  \mathcal{L} = \bar\psi\, \bigl( i\slashed{D} - m \bigr)\, \psi ,
+\end{equation}
+with
+\begin{equation}
+  \delta\psi = i\omega\,\psi ,
+  \qquad
+  \delta A_\mu = -\partial_\mu\omega + i\,[\omega, A_\mu] ,
+  \qquad
+  D_\mu = \partial_\mu + iA_\mu .
+  \label{eq:ym-cov-der}
+\end{equation}
+Indeed $i\gamma^\mu(iA_\mu) = -\gamma^\mu A_\mu$ gives the coupling term of \eqref{eq:ym-L-coupled}.
+Here $\partial_\mu$ multiplies the identity matrix, and $A_\mu$ is an $N\times N$ matrix.
+In these formulas the coupling constant is not written yet: it is introduced in \S\ref{sec:ym-field-strength}.
+% NB (verifica): negli appunti "note: this is valid only for now equals" (illeggibile). L'ho interpretato
+% come "per ora la costante di accoppiamento non c'e'" (g viene introdotta dopo).
+
+\paragraph{Transformation of the components.}
+We want the transformation of each component $A^a_\mu$.
+We write \eqref{eq:ym-delta-A} with $\delta A_\mu = \delta A^a_\mu T^a$, $\omega = \omega^b T^b$ and $A_\mu = A^c_\mu T^c$:
+\begin{equation}
+  \delta A^a_\mu\, T^a
+  = -\partial_\mu\omega^a\, T^a + i\, \bigl[ \omega^b T^b,\, A^c_\mu T^c \bigr] .
+\end{equation}
+The parameters $\omega^b$ and the components $A^c_\mu$ are numbers, so they go out of the commutator.
+With the algebra \eqref{eq:ym-algebra}, $[T^b, T^c] = i f^{bca} T^a$:
+\begin{equation}
+  i\, \omega^b A^c_\mu\, [T^b, T^c]
+  = i\, \omega^b A^c_\mu\; i f^{bca}\, T^a
+  = -f^{bca}\, \omega^b A^c_\mu\, T^a
+  = -f^{abc}\, \omega^b A^c_\mu\, T^a ,
+\end{equation}
+where in the last step we use the cyclic property $f^{bca} = f^{abc}$.
+So
+\begin{equation}
+  \delta A^a_\mu\, T^a
+  = \Bigl( -\partial_\mu\omega^a - f^{abc}\, \omega^b A^c_\mu \Bigr)\, T^a .
+\end{equation}
+This holds with the same coefficients for every $T^a$, because the generators form a basis.
+So
+\begin{equation}
+  \boxed{\; \delta A^a_\mu = -\partial_\mu\omega^a - f^{abc}\, \omega^b A^c_\mu \;}
+  \label{eq:ym-delta-A-comp}
+\end{equation}
+This is the way to compute the transformation of the components.
+It works as for a vector in a vector space.
+We fix a basis $\vb e_a$ once and for all, and we write $\vb v = v^a \vb e_a$.
+When $\vb v$ changes, the basis does not change: $\delta\vb v = \delta v^a\, \vb e_a$, and only the components change.
+Here the basis elements are matrices, the generators $T^a$.
+For example, every traceless hermitian $2\times 2$ matrix can be written as $\alpha^1\sigma^1 + \alpha^2\sigma^2 + \alpha^3\sigma^3$, with real numbers $\alpha^a$.
+
+\section{The non-abelian field strength}
+\label{sec:ym-field-strength}
+
+\paragraph{The commutator of covariant derivatives.}
+In the Lagrangian there are no derivatives of $A_\mu$, so the gauge fields have no dynamics.
+We need a kinetic part.
+We build it as for the Maxwell field in \S\ref{sec:field-strength}, from the commutator of two covariant derivatives \eqref{eq:ym-cov-der}.
+We let it act on a test function $\phi$, and we write $\partial_\mu(A_\nu\,\cdot\,)$ when the derivative acts on $A_\nu$ and on $\phi$:
+\begin{align}
+  [D_\mu, D_\nu]\,\phi
+  &= \Bigl[ (\partial_\mu + iA_\mu)(\partial_\nu + iA_\nu) - (\partial_\nu + iA_\nu)(\partial_\mu + iA_\mu) \Bigr] \phi
+  \nonumber\\
+  &= \Bigl[ \hlb{\partial_\mu\partial_\nu} + i\partial_\mu(A_\nu\,\cdot\,) + iA_\mu\partial_\nu - A_\mu A_\nu
+  \nonumber\\
+  &\qquad - \hlb{\partial_\nu\partial_\mu} - i\partial_\nu(A_\mu\,\cdot\,) - iA_\nu\partial_\mu + A_\nu A_\mu \Bigr] \phi .
+\end{align}
+The second derivatives cancel, because derivatives commute.
+Now we open $\partial_\mu(A_\nu\phi) = (\partial_\mu A_\nu)\phi + A_\nu\partial_\mu\phi$, and the same for $\partial_\nu(A_\mu\phi)$:
+\begin{align}
+  [D_\mu, D_\nu]\,\phi
+  &= \Bigl[ i(\partial_\mu A_\nu) + \hlc{iA_\nu\partial_\mu} + \hld{iA_\mu\partial_\nu} - A_\mu A_\nu
+  \nonumber\\
+  &\qquad - i(\partial_\nu A_\mu) - \hld{iA_\mu\partial_\nu} - \hlc{iA_\nu\partial_\mu} + A_\nu A_\mu \Bigr] \phi
+  \nonumber\\
+  &= \Bigl[ i\,\bigl( \partial_\mu A_\nu - \partial_\nu A_\mu \bigr) - \bigl( A_\mu A_\nu - A_\nu A_\mu \bigr) \Bigr] \phi
+  \nonumber\\
+  &= i\, \Bigl( \partial_\mu A_\nu - \partial_\nu A_\mu + i\, [A_\mu, A_\nu] \Bigr)\, \phi .
+  \label{eq:ym-DD}
+\end{align}
+The terms with a derivative acting on $\phi$ cancel, as in the abelian case.
+But the products $A_\mu A_\nu$ and $A_\nu A_\mu$ do not cancel.
+In the abelian theory they are the same number.
+Here they are matrices, and matrices do not commute.
+So their difference is a commutator.
+
+\paragraph{The field strength.}
+In the non-abelian case the field strength is
+\begin{equation}
+  \boxed{\; F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + i\, [A_\mu, A_\nu] \;}
+  \label{eq:ym-F}
+\end{equation}
+so that $[D_\mu, D_\nu] = iF_{\mu\nu}$.
+% NB (verifica): negli appunti "F = d_mu d_nu - d_nu A_mu + i[A_mu, A_nu]": il primo termine e'
+% d_mu A_nu, come nella riga finale del conto \eqref{eq:ym-DD}.
+It is again a matrix, $F_{\mu\nu} = F^a_{\mu\nu} T^a$.
+Unlike the Maxwell case \eqref{eq:gauge-F}, it is not linear in $A_\mu$: the commutator is quadratic.
+
+\paragraph{How does $F_{\mu\nu}$ transform?}
+In the Maxwell theory $F_{\mu\nu}$ is gauge invariant.
+To see what happens here, we first find how the covariant derivative transforms.
+We start from the part of the Lagrangian with the covariant derivative, which is invariant by construction:
+\begin{equation}
+  i\bar\psi\, \slashed{D}\, \psi
+  \;\to\;
+  i\bar\psi'\, \slashed{D}'\, \psi'
+  = i\bar\psi\, U^\dagger\, \slashed{D}'\, U\psi .
+\end{equation}
+This must be equal to $i\bar\psi\slashed{D}\psi$ for every $\psi$, so $U^\dagger D'_\mu U = D_\mu$.
+We multiply on the left by $U$ and on the right by $U^\dagger$:
+\begin{equation}
+  D_\mu \;\to\; D'_\mu = U D_\mu U^\dagger .
+  \label{eq:ym-D-transf}
+\end{equation}
+Here $D_\mu$ is an operator: it acts on everything on its right.
+This is why it is called covariant: it transforms with $U$ on the left and $U^\dagger$ on the right.
+Then the commutator transforms as
+\begin{align}
+  [D'_\mu, D'_\nu]
+  &= D'_\mu D'_\nu - D'_\nu D'_\mu
+  = U D_\mu \hlb{U^\dagger U} D_\nu U^\dagger - U D_\nu \hlb{U^\dagger U} D_\mu U^\dagger
+  \nonumber\\
+  &= U\, [D_\mu, D_\nu]\, U^\dagger .
+\end{align}
+With $[D_\mu, D_\nu] = iF_{\mu\nu}$ we get
+\begin{equation}
+  F_{\mu\nu} \;\to\; F'_{\mu\nu} = U F_{\mu\nu} U^\dagger .
+  \label{eq:ym-F-transf}
+\end{equation}
+So $F_{\mu\nu}$ is no longer invariant: it is covariant.
+In the abelian case the factors $U$ are phases, they commute with $F_{\mu\nu}$, and they cancel: we get back the invariance of the Maxwell tensor.
+
+\paragraph{An invariant: the trace.}
+We contract the Lorentz indices, as in the Maxwell theory.
+From \eqref{eq:ym-F-transf}
+\begin{equation}
+  F_{\mu\nu}F^{\mu\nu}
+  \;\to\;
+  U F_{\mu\nu} \hlb{U^\dagger U} F^{\mu\nu} U^\dagger
+  = U F_{\mu\nu}F^{\mu\nu} U^\dagger .
+\end{equation}
+This object is Lorentz invariant, but it is not gauge invariant, because it is a matrix.
+For the Lagrangian we need a number.
+A matrix $M$ and the matrix $UMU^{-1}$ have the same trace and the same determinant.
+For the trace this follows from the cyclic property, $\Tr(UMU^{-1}) = \Tr(U^{-1}UM) = \Tr(M)$.
+The determinant of an $N\times N$ matrix is a product of $N$ factors, so it would give terms of high order in $F_{\mu\nu}$.
+So we take the trace:
+\begin{equation}
+  \Tr\bigl( F_{\mu\nu}F^{\mu\nu} \bigr)
+  \;\to\;
+  \Tr\bigl( U F_{\mu\nu}F^{\mu\nu} U^\dagger \bigr)
+  = \Tr\bigl( F_{\mu\nu}F^{\mu\nu} \bigr) .
+\end{equation}
+This is invariant.
+
+\paragraph{The Lagrangian.}
+The Lagrangian is
+\begin{equation}
+  \mathcal{L} = \bar\psi\, \bigl( i\slashed{D} - m \bigr)\, \psi - \frac{1}{2g^2}\, \Tr\bigl( F_{\mu\nu}F^{\mu\nu} \bigr) ,
+  \label{eq:ym-L-g}
+\end{equation}
+where $g$ is a constant.
+The minus sign is needed for a positive energy, as in \eqref{eq:gauge-L-full}.
+
+\paragraph{The coupling constant $g$.}
+In the Maxwell theory we could also put a constant $g$, with a term $\frac{1}{4g^2}\, F_{\mu\nu}F^{\mu\nu}$.
+But there $F_{\mu\nu}$ is linear in $A_\mu$.
+So we can define a new field $A' = A/g$, and then $F'_{\mu\nu} = F_{\mu\nu}/g$ and $\frac{1}{4g^2}F_{\mu\nu}F^{\mu\nu} = \frac14 F'_{\mu\nu}F'^{\mu\nu}$.
+The constant $g$ disappears completely.
+In the non-abelian theory this does not work, because $F_{\mu\nu}$ in \eqref{eq:ym-F} has a term quadratic in $A_\mu$.
+We write $A_\mu = g\hat A_\mu$ in \eqref{eq:ym-F}:
+\begin{equation}
+  F_{\mu\nu}
+  = g\bigl( \partial_\mu \hat A_\nu - \partial_\nu \hat A_\mu \bigr) + i g^2\, [\hat A_\mu, \hat A_\nu]
+  = g\, \hat F_{\mu\nu} ,
+\end{equation}
+with
+\begin{equation}
+  \hat F_{\mu\nu} = \partial_\mu \hat A_\nu - \partial_\nu \hat A_\mu + ig\, [\hat A_\mu, \hat A_\nu] .
+\end{equation}
+Then the kinetic term becomes
+\begin{equation}
+  \frac{1}{2g^2}\, F_{\mu\nu}F^{\mu\nu} = \frac{g^2}{2g^2}\, \hat F_{\mu\nu}\hat F^{\mu\nu} = \frac12\, \hat F_{\mu\nu}\hat F^{\mu\nu} .
+\end{equation}
+The factor $\frac{1}{g^2}$ in front disappears, but $g$ stays inside $\hat F_{\mu\nu}$, in front of the quadratic term.
+In the coupling with the fermions, $-\bar\psi\gamma^\mu A_\mu\psi = -g\,\bar\psi\gamma^\mu \hat A_\mu\psi$, so the covariant derivative becomes $D_\mu = \partial_\mu + ig\hat A_\mu$.
+From now on we use only these fields, and we drop the hat:
+\begin{equation}
+  F_{\mu\nu} \equiv \partial_\mu A_\nu - \partial_\nu A_\mu + ig\, [A_\mu, A_\nu] .
+  \label{eq:ym-F-g}
+\end{equation}
+
+\paragraph{Why the factor $\tfrac12$.}
+The generators are normalized as
+\begin{equation}
+  \Tr\bigl( T^a T^b \bigr) = \frac12\, \delta^{ab} .
+  \label{eq:ym-norm}
+\end{equation}
+For $SU(2)$, $\Tr(\tfrac{\sigma^a}{2}\tfrac{\sigma^b}{2}) = \tfrac14\, 2\delta^{ab} = \tfrac12\delta^{ab}$.
+We write $F_{\mu\nu} = F^a_{\mu\nu}T^a$.
+The components $F^a_{\mu\nu}$ are numbers, so they go out of the trace:
+\begin{equation}
+  \Tr\bigl( F^{\mu\nu}F_{\mu\nu} \bigr)
+  = \Tr\bigl( F^{\mu\nu, a}T^a\, F^b_{\mu\nu}T^b \bigr)
+  = F^{a\,\mu\nu}F^b_{\mu\nu}\, \Tr\bigl( T^a T^b \bigr)
+  = \frac12\, F^{a\,\mu\nu}F^a_{\mu\nu} .
+\end{equation}
+So $-\frac12 \Tr(F_{\mu\nu}F^{\mu\nu}) = -\frac14 F^a_{\mu\nu}F^{a\,\mu\nu}$: the factor $\frac12$ in \eqref{eq:ym-L-g} and the normalization \eqref{eq:ym-norm} give the usual $\frac14$ of the Maxwell Lagrangian, now for each component.
+
+\section{The Yang--Mills Lagrangian and the self-interactions}
+\label{sec:ym-lagrangian}
+
+\paragraph{The components of $F_{\mu\nu}$.}
+We write \eqref{eq:ym-F-g} with $A_\mu = A^a_\mu T^a$:
+\begin{align}
+  F^a_{\mu\nu}\, T^a
+  &= \bigl( \partial_\mu A^a_\nu - \partial_\nu A^a_\mu \bigr)\, T^a + ig\, A^b_\mu A^c_\nu\, [T^b, T^c]
+  \nonumber\\
+  &= \bigl( \partial_\mu A^a_\nu - \partial_\nu A^a_\mu \bigr)\, T^a + ig\, A^b_\mu A^c_\nu\; i f^{bca}\, T^a
+  \nonumber\\
+  &= \Bigl( \underbrace{\partial_\mu A^a_\nu - \partial_\nu A^a_\mu}_{\text{as in Maxwell}} - \underbrace{g\, f^{abc} A^b_\mu A^c_\nu}_{\text{new}} \Bigr)\, T^a ,
+\end{align}
+where we use \eqref{eq:ym-algebra} and the cyclic property $f^{bca} = f^{abc}$.
+So the components are
+\begin{equation}
+  F^a_{\mu\nu} = \partial_\mu A^a_\nu - \partial_\nu A^a_\mu - g\, f^{abc}\, A^b_\mu A^c_\nu .
+  \label{eq:ym-F-comp}
+\end{equation}
+The Lagrangian of the gauge fields is
+\begin{equation}
+  \boxed{\; \mathcal{L}_{YM} = -\frac14\, F^a_{\mu\nu} F^{a\,\mu\nu} \;}
+  \label{eq:ym-L-YM}
+\end{equation}
+with $F^a_{\mu\nu}$ given by \eqref{eq:ym-F-comp}.
+
+\paragraph{The gauge fields interact among themselves.}
+In the Maxwell theory the Lagrangian $-\frac14F_{\mu\nu}F^{\mu\nu}$ is quadratic in $A_\mu$.
+A quadratic Lagrangian has no interaction terms.
+So photons do not interact with photons: they are neutral, they do not carry the charge they couple to.
+A theory with only photons is a free theory: the photons propagate and nothing else happens.
+
+In \eqref{eq:ym-L-YM} we square \eqref{eq:ym-F-comp}.
+Schematically, the result has three kinds of terms:
+\begin{equation}
+  \mathcal{L}_{YM} \sim (\partial A)^2 + g\, (\partial A)\, A^2 + g^2 A^4 .
+\end{equation}
+The first term is quadratic: it describes the propagation of the fields.
+The other two terms are cubic and quartic in the fields: they are interactions of the gauge fields with themselves.
+So the theory is not a free theory any more.
+The constant $g$ is the coupling constant: it says how strong these self-interactions are.
+In the Maxwell theory $g$ is irrelevant, because there are no self-interactions, and we can remove it.
+
+This theory is the \emph{Yang--Mills theory}.
+Its gauge fields interact with themselves through cubic and quartic vertices, and they interact with the fermions through the covariant derivative.
+In the Standard Model the weak and the strong interactions are described by theories of this kind, and their vector bosons interact among themselves.
+
+\begin{remarkbox}[Maxwell as a special case]
+For a group with only one generator, the index $a$ takes only one value.
+The generator is a number, the commutators vanish, and $f^{abc} = 0$.
+Then \eqref{eq:ym-F-comp} becomes the Maxwell tensor \eqref{eq:gauge-F}, and the Yang--Mills theory becomes the Maxwell theory.
+\end{remarkbox}
+
+\section{Quantization of the Yang--Mills theory: the gauge orbits}
+\label{sec:ym-orbits}
+
+\paragraph{The path integral is infinite.}
+We want to quantize the pure Yang--Mills theory, without fermions, with the path integral.
+Without sources it is
+\begin{equation}
+  \int \mathcal{D}A_\mu\; e^{iS_{YM}[A]} = \infty .
+  \label{eq:ym-Z-naive}
+\end{equation}
+The problem is the gauge symmetry.
+The two configurations
+\begin{equation}
+  A_\mu
+  \qquad\text{and}\qquad
+  A'_\mu = U A_\mu U^\dagger + i\, (\partial_\mu U)\, U^\dagger
+\end{equation}
+are related by \eqref{eq:ym-A-transf}, so they give the same action.
+The path integral sums over all the configurations, so it counts both of them, with the same weight.
+And the function $U(x)$ can be any function: there are infinitely many gauge transformations, not just a number of them.
+So the same value of the action is counted infinitely many times, and the integral is infinite.
+
+\paragraph{An example in one dimension.}
+The same problem appears in an ordinary integral of a periodic function, for example
+\begin{equation}
+  \int_{-\infty}^{+\infty} \dd{x}\, \sin^2 x = \infty .
+\end{equation}
+The function does not change under the shift $x \to x + \pi$.
+The integral over one period, from $0$ to $\pi$, is a finite number.
+The integral over the whole real line contains infinitely many copies of this period, so it is infinite.
+To get a meaningful result we integrate only over one period.
+
+\paragraph{Gauge orbits.}
+We look at the space of all the configurations of $A_\mu$.
+This space divides into \emph{gauge orbits}.
+All the fields on the same orbit are connected by gauge transformations.
+So they describe the same physics.
+If we move to another orbit, we change the physics.
+We want to count each orbit only once.
+So we choose a curve $G[A] = 0$ in the space of the gauge fields, which crosses each orbit only once.
+On this curve we take only one field for each orbit, a representative of the orbit.
+If we integrate only over the fields of this curve, the integral is finite.
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex, scale=1.0]
+    % orbite di gauge
+    \foreach \y in {-1.2,-0.4,0.4,1.2} {
+      \draw[thick, black!60] (-3.2,\y) .. controls (-1.5,\y+0.45) and (1.0,\y-0.35) .. (3.2,\y+0.15);
+    }
+    % curva G[A]=0
+    \draw[very thick, sagehl] (0.55,-1.9) .. controls (0.0,-0.6) and (0.9,0.6) .. (0.35,1.9)
+      node[above] {$G[A] = 0$};
+    % due configurazioni sulla stessa orbita
+    \fill[ochrehl] (-2.2,0.62) circle (2pt) node[above left] {$A_\mu$};
+    \fill[ochrehl] (-1.0,0.62) circle (2pt) node[above right] {$A'_\mu$};
+    \draw[-{Stealth[length=2mm]}, thick, ochrehl] (-2.1,0.5) .. controls (-1.7,0.3) and (-1.4,0.35) .. (-1.08,0.52)
+      node[midway, below] {$U$};
+    \node[black!70, right] at (3.2,1.35) {gauge orbit};
+    \node[black!70] at (-3.6,1.9) {$A_\mu$};
+  \end{tikzpicture}
+  \label{eq:ym-orbits-fig}
+\end{equation}
+In the figure each grey line is an orbit.
+The two points $A_\mu$ and $A'_\mu$ are on the same orbit and are connected by a gauge transformation $U$: they describe the same physics.
+The green curve $G[A] = 0$ crosses each orbit once.
+
+\section{The Faddeev--Popov procedure}
+\label{sec:ym-faddeev-popov}
+
+\paragraph{How to integrate on the curve.}
+The condition $G[A] = 0$ defines a curve in the space of the gauge fields.
+We cannot simply put this constraint by hand in the integral.
+So we write the number $1$ in a useful way:
+\begin{equation}
+  1 = \Delta[A_\mu]\; \Delta^{-1}[A_\mu] ,
+  \label{eq:fp-one}
+\end{equation}
+with
+\begin{equation}
+  \Delta^{-1}[A] = \int \dd{U}\; \delta\bigl( G[A^U_\mu] \bigr) ,
+  \qquad
+  A^U_\mu = i\, (\partial_\mu U)\, U^\dagger + U A_\mu U^\dagger .
+  \label{eq:fp-Delta-inv}
+\end{equation}
+Here $A^U_\mu$ is the gauge transform of $A_\mu$ with $U$, as in \eqref{eq:ym-A-transf}.
+The integral is over all the elements $U$ of the gauge group, and $\dd{U}$ is the integration measure on the group.
+Its explicit form is complicated, and we do not need it.
+The delta function selects, on the orbit of $A_\mu$, the configuration that lies on the curve $G = 0$.
+
+\paragraph{$\Delta$ is gauge invariant.}
+We compute $\Delta^{-1}$ for a field $A^V_\mu$, the gauge transform of $A_\mu$ with another element $V$:
+\begin{equation}
+  A^V_\mu = i\, (\partial_\mu V)\, V^\dagger + V A_\mu V^\dagger .
+\end{equation}
+From \eqref{eq:fp-Delta-inv}
+\begin{equation}
+  \Delta^{-1}[A^V] = \int \dd{U}\; \delta\Bigl( G\bigl[ (A^V)^U \bigr] \Bigr) .
+\end{equation}
+The argument is a field transformed twice: first with $V$, then with $U$.
+Two gauge transformations one after the other are one gauge transformation, with the product $UV$.
+We can check it with \eqref{eq:ym-A-transf}:
+\begin{align}
+  (A^V)^U_\mu
+  &= U\, \bigl( VA_\mu V^\dagger + i(\partial_\mu V)V^\dagger \bigr)\, U^\dagger + i(\partial_\mu U)\,U^\dagger
+  \nonumber\\
+  &= (UV)\, A_\mu\, (UV)^\dagger + \hlc{iU(\partial_\mu V)V^\dagger U^\dagger} + \hld{i(\partial_\mu U)\,U^\dagger} ,
+\end{align}
+and
+\begin{equation}
+  i\, \partial_\mu(UV)\, (UV)^\dagger
+  = i\, (\partial_\mu U)\, \hlb{VV^\dagger}\, U^\dagger + iU(\partial_\mu V)V^\dagger U^\dagger
+  = \hld{i(\partial_\mu U)\,U^\dagger} + \hlc{iU(\partial_\mu V)V^\dagger U^\dagger} .
+\end{equation}
+So $(A^V)^U = A^{UV}$.
+The elements $U$ and $V$ belong to a group, so $U' = UV$ is again an element of the group.
+We change the integration variable from $U$ to $U'$.
+The integral is over the whole group, and the measure does not change, $\dd{U'} = \dd{U}$:
+\begin{equation}
+  \Delta^{-1}[A^V] = \int \dd{U}\; \delta\bigl( G[A^{UV}] \bigr)
+  = \int \dd{U'}\; \delta\bigl( G[A^{U'}] \bigr)
+  = \Delta^{-1}[A] .
+  \label{eq:fp-Delta-inv-gauge}
+\end{equation}
+This is the crucial property: $\Delta$ is gauge invariant.
+
+\paragraph{Computing $\Delta$.}
+Recall the delta function in one dimension.
+We change variable from $x$ to $y = f(x)$, so $\dd{x} = \abs{\partial x/\partial y}\dd{y}$:
+\begin{equation}
+  \int \dd{x}\; \delta\bigl( f(x) \bigr)
+  = \int \dd{y}\; \abs{\pdv{x}{y}}\, \delta(y) .
+\end{equation}
+% NB (verifica): negli appunti lo jacobiano e' scritto |d f(x)/d y|; con y = f(x) il fattore corretto
+% e' |dx/dy|, che e' anche quello usato subito dopo negli appunti (|dU/dG|).
+In \eqref{eq:fp-Delta-inv} we do the same: instead of $U$ we use $G$ as the independent variable.
+In many dimensions the factor $\abs{\partial U/\partial G}$ is a Jacobian determinant:
+\begin{equation}
+  \Delta^{-1}[A] = \int \dd{G}\; \delta\bigl( G[A^U] \bigr)\, \abs{\pdv{U}{G}}
+  = \abs{\pdv{U}{G}}_{G=0} .
+\end{equation}
+So $\Delta$ is the inverse of this determinant:
+\begin{equation}
+  \Delta[A] = \abs{\pdv{G}{U}}_{G=0} .
+  \label{eq:fp-Delta}
+\end{equation}
+
+\paragraph{The integral factorizes.}
+We insert \eqref{eq:fp-one} in the path integral \eqref{eq:ym-Z-naive}, with $\Delta$ from \eqref{eq:fp-Delta} and $\Delta^{-1}$ from \eqref{eq:fp-Delta-inv}:
+\begin{align}
+  \int \mathcal{D}A_\mu\; e^{iS_{YM}}
+  &= \int \mathcal{D}A_\mu\; e^{iS_{YM}}\, \abs{\pdv{G}{U}}_{G=0} \int \dd{U}\; \delta\bigl( G[A^U_\mu] \bigr)
+  \nonumber\\
+  &= \int \dd{U} \int \mathcal{D}A_\mu\; e^{iS_{YM}[A]}\, \abs{\pdv{G}{U}}_{G=0}\, \delta\bigl( G[A^U_\mu] \bigr) .
+\end{align}
+In the second line we move $\int\dd{U}$ outside.
+For each $U$ we change the integration variable:
+\begin{equation}
+  A'_\mu = A^U_\mu .
+\end{equation}
+Then
+\begin{equation}
+  S_{YM}[A] = S_{YM}[A'] ,
+  \qquad
+  \Delta[A] = \Delta[A'] ,
+  \qquad
+  \mathcal{D}A_\mu = \mathcal{D}A'_\mu ,
+  \qquad
+  G[A^U] = G[A'] .
+\end{equation}
+The first three relations hold because the action, $\Delta$ (from \eqref{eq:fp-Delta-inv-gauge}) and the measure are gauge invariant.
+So after the change of variable $U$ does not appear any more in the integrand:
+\begin{equation}
+  \int \mathcal{D}A_\mu\; e^{iS_{YM}}
+  = \int \dd{U} \int \mathcal{D}A'_\mu\; e^{iS_{YM}[A']}\, \abs{\pdv{G}{U}}_{G=0}\, \delta\bigl( G[A'] \bigr) .
+\end{equation}
+The integrand is the same for every $U$: if we put in two fields that differ by a gauge transformation, we get the same expression.
+So the integral factorizes, and $\int\dd{U}$ gives a number $\mathcal{N}$, which we do not care about.
+We rename $A'_\mu \to A_\mu$ and keep
+\begin{equation}
+  \int \mathcal{D}A_\mu\; e^{iS_{YM}[A]}\, \abs{\pdv{G}{U}}_{G=0}\, \delta\bigl( G[A] \bigr) .
+  \label{eq:fp-Z-delta}
+\end{equation}
+The delta function now restricts the integral to the curve $G[A] = 0$, where each orbit is counted once.
+
+\paragraph{Average over the gauge conditions.}
+The curve $G[A] = 0$ is not the only possible choice.
+The curve $G[A] = \xi$ is the same curve, translated.
+It also crosses each orbit once, so we can use any of these curves.
+We do not fix one of them.
+We average over all of them, with a Gaussian weight $e^{i\frac{\lambda}{2}\xi^2}$:
+\begin{equation}
+  \int \dd{\xi} \int \mathcal{D}A_\mu\; e^{iS_{YM}[A]}\, \abs{\pdv{G}{U}}_{G=0}\, e^{i\frac{\lambda}{2}\xi^2}\, \delta\bigl( G[A] - \xi \bigr) .
+\end{equation}
+The delta function sets $\xi = G[A]$, so the integral over $\xi$ can be done:
+\begin{equation}
+  \boxed{\;
+  \int \mathcal{D}A_\mu\; e^{iS_{YM}[A] + i\frac{\lambda}{2}G[A]^2}\, \abs{\pdv{G}{U}}_{G=\xi}
+  \;}
+  \label{eq:fp-Z}
+\end{equation}
+Here $\xi$ and $G[A]$ are functions of the point $x$, so the integral over $\xi$ is over all the functions $\xi(x)$, and $G[A]^2$ in the exponent stands for $\int\dd[4]{x}\, G[A(x)]^2$.
+The square of the gauge condition enters the action as a new term.
+For the Maxwell field with $G = \partial\cdot A$, it is the gauge-fixing term $\frac{\lambda}{2}(\partial\cdot A)^2$ of \eqref{eq:gb-L}.
+% NB (verifica): negli appunti l'integrale su xi e' scritto "int d xi" e l'esponente "i lambda/2 xi^2";
+% la precisazione che xi e' una funzione di x (integrale funzionale, quadrato integrato su d^4x) e il
+% collegamento con eq:gb-L sono miei.
+
+\paragraph{The Lorenz condition and the determinant.}
+A common choice is $G^a[A] = \partial^\mu A^a_\mu$, one condition for each component.
+Near the identity $U = \mathbb{1} + i\omega$, so the derivative with respect to $U$ is the derivative with respect to the parameters $\omega^a$:
+\begin{equation}
+  \frac{\delta G^b}{\delta U} = \frac{\delta G^b}{\delta\omega^a} = \partial^\mu\, \frac{\delta A^b_\mu}{\delta\omega^a} .
+\end{equation}
+For the Maxwell field $\delta A_\mu = \partial_\mu\omega$, so this derivative gives the operator $\partial^\mu\partial_\mu$.
+It does not depend on $A_\mu$, so its determinant is a constant and we can move it outside the integral.
+For the non-abelian theory, the variation is \eqref{eq:ym-delta-A-comp},
+\begin{equation}
+  \delta A^a_\mu = -\partial_\mu\omega^a - f^{abc}\, \omega^b A^c_\mu ,
+\end{equation}
+which depends on $A_\mu$.
+So the determinant depends on the field and cannot be moved outside the integral.
+This determinant can be written as a path integral over Grassmann variables.
+% NB (verifica): questo paragrafo e' solo negli appunti (senza audio) ed e' un'anticipazione della
+% lezione successiva: e' scritto in modo sintetico, da completare quando il tema viene sviluppato.
+
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix
 % =====================================================================

@@ -14980,7 +14980,7 @@ valgono i vincoli
 Contiamo di nuovo i gradi di libertà. Lo strain, matrice simmetrica
 \(3\times3\), ne ha \(9-3=6\). \(S_{\parallel\parallel}\) è uno scalare,
 un grado di libertà. \(\boldsymbol S_{\parallel\perp}\) ha tre
-componenti, ma ha divergenza nulla: due gradi di libertà.
+componenti, ma h˚a divergenza nulla: due gradi di libertà.
 \(S_{\perp\perp}\) è uno scalare, un grado di libertà. La matrice
 \(\boldsymbol S^{\mathrm{TT}}_{\perp\perp}\) ha sei componenti, ma
 essere trasversa impone tre vincoli e avere traccia nulla un altro:
@@ -15212,9 +15212,919 @@ abbia traccia nulla. Delle tre parti teniamo solo quella scalare,
 doppiamente longitudinale, data dalla funzione \(\Pi\).
 
 Abbiamo quindi perturbato la metrica, che entra nel tensore di
-Einstein, e il tensore energia-impulso. Il passo successivo è mettere
-insieme queste componenti perturbate per scrivere le equazioni di
-Einstein perturbate.
+Einstein, e il tensore energia-impulso. Prima di mettere insieme queste
+componenti per scrivere le equazioni di Einstein perturbate, bisogna
+capire che cosa succede alle perturbazioni quando si cambiano le
+coordinate.
+
+
+
+\section{Cambi di coordinate e libertà di gauge}
+\label{sec:trasformazioni-gauge}
+
+\subsection{Un background scelto da noi}
+
+Finora ogni grandezza è stata divisa in due parti: il background, cioè
+l'ordine zero, che è la parte omogenea e isotropa, e la perturbazione,
+cioè l'ordine uno. Questa divisione però è una nostra scelta, del tutto
+arbitraria. In natura non c'è scritto da nessuna parte che esista un
+background fisso e immutabile. L'universo reale è uno solo, con le sue
+disomogeneità; l'universo omogeneo e isotropo con cui lo confrontiamo
+lo costruiamo noi.
+
+Il problema è molto pratico. Supponiamo di osservare una regione di
+cielo piena di galassie, come quelle misurate dalla missione Euclid, e
+di voler sapere se in un certo punto c'è una sovradensità o una
+sottodensità. Calcoliamo la densità in quel punto e le sottraiamo la
+densità media: se la differenza è positiva c'è una sovradensità, se è
+negativa una sottodensità. Ma la densità media non la fornisce nessuno.
+È la densità che avrebbe l'universo omogeneo a quell'epoca, cioè a un
+certo valore della coordinata temporale. Quale sia quel valore dipende
+da come abbiamo scelto le coordinate: per esempio dal fatto di usare il
+tempo cosmico \(t\), il tempo conforme \(\tau\) o un'altra coordinata,
+e da come la coordinata temporale viene perturbata. Bisogna quindi
+capire che cosa succede alle perturbazioni quando si cambiano le
+coordinate, e quali perturbazioni sono fisiche.
+
+\subsection{Come cambia la perturbazione di uno scalare}
+
+Facciamo un piccolo cambio di coordinate, cioè spostiamo di poco ogni
+punto della griglia delle coordinate:
+\begin{equation}
+ \check x^\lambda=x^\lambda+\delta x^\lambda ,
+ \label{eq:cambio-coordinate-infinitesimo}
+\end{equation}
+dove lo spostamento \(\delta x^\lambda\) è piccolo, dello stesso ordine
+delle perturbazioni. Il segno \(\check{\ }\) indica sempre le grandezze
+scritte nelle nuove coordinate.
+
+Gli scalari devono essere invarianti. Pensiamo alla temperatura in una
+stanza: se cambiamo il sistema di coordinate, in un dato punto della
+stanza la temperatura resta la stessa. Cambiano solo i numeri, cioè le
+coordinate, con cui indichiamo quel punto. La densità di energia è uno
+scalare dello stesso tipo e non può dipendere dalla scelta delle
+coordinate. La funzione \(\check\varepsilon\), valutata nelle nuove
+coordinate di un punto, deve quindi dare lo stesso valore che
+\(\varepsilon\) dà nelle vecchie coordinate dello stesso punto:
+\begin{equation}
+ \check\varepsilon(\check x)=\varepsilon(x) .
+ \label{eq:scalare-invariante}
+\end{equation}
+
+Nelle vecchie coordinate \(\varepsilon\) è la somma del background, che
+dipende solo dal tempo, cioè da \(x^0\), e della perturbazione. Usando
+\eqref{eq:cambio-coordinate-infinitesimo} a sinistra,
+\[
+ \check\varepsilon(x+\delta x)=\underbrace{\bar\varepsilon(x^0)
+ +\delta\varepsilon(x)}_{\varepsilon(x)} ,
+\]
+dove a destra c'è \(\varepsilon(x)\), scritto come background più
+perturbazione. A sinistra sviluppiamo in serie di Taylor attorno a
+\(x\), al primo ordine nello spostamento:
+\[
+ \check\varepsilon(x)
+ +\left.\frac{\partial\check\varepsilon}{\partial\check x^\lambda}
+ \right|_{\check x=x}\delta x^\lambda+\dots
+ =\bar\varepsilon(x^0)+\delta\varepsilon(x) .
+\]
+Anche \(\check\varepsilon\) si divide in background e perturbazione,
+\(\check\varepsilon(x)=\check{\bar\varepsilon}(x^0)+\delta\check\varepsilon(x)\).
+Nel termine con la derivata lo spostamento \(\delta x^\lambda\) è già
+del primo ordine, quindi della derivata basta tenere la parte di
+background:
+\[
+ \check{\bar\varepsilon}(x^0)+\delta\check\varepsilon(x)
+ +\delta x^\lambda\,\partial_\lambda\check{\bar\varepsilon}(x^0)+\dots
+ =\bar\varepsilon(x^0)+\delta\varepsilon(x) .
+\]
+Guardiamo ora che cosa succede ordine per ordine. All'ordine zero
+\[
+ \check{\bar\varepsilon}(x^0)=\bar\varepsilon(x^0) :
+\]
+il background non cambia con il cambio di coordinate. È corretto,
+perché per come è stato costruito il background è uno scalare anche da
+solo. All'ordine uno, sostituendo \(\check{\bar\varepsilon}=\bar\varepsilon\)
+nel termine con la derivata,
+\begin{equation}
+ \delta\check\varepsilon(x)=\delta\varepsilon(x)
+ -\delta x^\lambda\,\partial_\lambda\bar\varepsilon(x^0) .
+ \label{eq:trasformazione-perturbazione-scalare}
+\end{equation}
+Attenzione: \(\varepsilon\) è uno scalare, ma la sua perturbazione
+\(\delta\varepsilon\) non si trasforma come uno scalare. La condizione
+\eqref{eq:scalare-invariante} vale per la grandezza completa. Separando
+gli ordini, solo l'ordine zero la soddisfa da solo; la perturbazione
+riceve un termine in più.
+
+Il motivo è che le due perturbazioni vengono confrontate allo stesso
+valore numerico delle coordinate, \(\check x=x\), e non nello stesso
+punto fisico. In entrambi i sistemi la perturbazione è la differenza fra
+la grandezza vera e il background allo stesso valore delle coordinate.
+Ma lo stesso valore delle coordinate indica, nei due sistemi, due punti
+fisici spostati di \(\delta x\), e il background in quei due punti è
+diverso. Il termine \(-\delta x^\lambda\partial_\lambda\bar\varepsilon\)
+è proprio questa differenza.
+
+Il background dipende solo dal tempo, quindi nella somma su \(\lambda\)
+resta solo \(\lambda=0\). Con \(x^0=c\tau\) scriviamo la componente
+temporale dello spostamento come \(\delta x^0=c\,\delta\tau\); indichiamo
+con l'apice la derivata rispetto al tempo conforme,
+\(\bar\varepsilon'=\mathrm d\bar\varepsilon/\mathrm d\tau\). Allora
+\(\delta x^0\partial_0\bar\varepsilon
+=c\,\delta\tau\,\frac1c\,\bar\varepsilon'=\bar\varepsilon'\,\delta\tau\),
+e
+\begin{equation}
+ \delta\check\varepsilon=\delta\varepsilon-\bar\varepsilon'\,\delta\tau .
+ \label{eq:gauge-densita}
+\end{equation}
+
+\subsection{Come cambia la perturbazione di un tensore}
+
+Per un tensore il valore delle componenti nel nuovo sistema non è uguale
+a quello nel vecchio: le componenti vengono trasformate dalle matrici
+jacobiane. Un esempio banale è la velocità di un'automobile. Se il
+cambio di coordinate è il passaggio da chilometri all'ora a metri al
+secondo, nello stesso punto il valore numerico della velocità cambia,
+perché la sua componente viene riscalata dallo jacobiano. Per un tensore
+qualsiasi il discorso è lo stesso, solo più lungo da scrivere.
+
+Prendiamo un tensore con un indice in alto e uno in basso; il
+procedimento è lo stesso con quanti indici si vuole. La legge di
+trasformazione \eqref{eq:trasformazione-tensore-generale} dà
+\begin{equation}
+ \check X^\mu{}_\nu(\check x)=X^\alpha{}_\beta(x)\,
+ \frac{\partial\check x^\mu}{\partial x^\alpha}\,
+ \frac{\partial x^\beta}{\partial\check x^\nu} .
+ \label{eq:trasformazione-tensore-misto}
+\end{equation}
+Il trucco è sempre lo stesso: si sviluppa il membro di sinistra attorno
+a \(x\), si scrive ogni tensore come background più perturbazione e si
+sviluppano anche gli jacobiani. Da
+\eqref{eq:cambio-coordinate-infinitesimo},
+\[
+ \frac{\partial\check x^\mu}{\partial x^\alpha}
+ =\delta^\mu{}_\alpha+\partial_\alpha\delta x^\mu ,
+ \qquad
+ \frac{\partial x^\beta}{\partial\check x^\nu}
+ \simeq\delta^\beta{}_\nu-\partial_\nu\delta x^\beta ,
+\]
+dove la seconda relazione è l'inversa della prima al primo ordine.
+Sostituendo e tenendo solo i termini del primo ordine, a destra
+\[
+ X^\alpha{}_\beta\,
+ \bigl(\delta^\mu{}_\alpha+\partial_\alpha\delta x^\mu\bigr)
+ \bigl(\delta^\beta{}_\nu-\partial_\nu\delta x^\beta\bigr)
+ \simeq X^\mu{}_\nu(x)
+ +\bar X^\alpha{}_\nu\,\partial_\alpha\delta x^\mu
+ -\bar X^\mu{}_\alpha\,\partial_\nu\delta x^\alpha ,
+\]
+dove nei termini che contengono già \(\partial\delta x\) basta il
+background \(\bar X\). A sinistra, come per lo scalare,
+\(\check X^\mu{}_\nu(\check x)\simeq\check X^\mu{}_\nu(x)
++\delta x^\alpha\partial_\alpha\bar X^\mu{}_\nu\). Gli ordini zero sono
+uguali, e all'ordine uno resta
+\begin{equation}
+ \boxed{\delta\check X^\mu{}_\nu=\delta X^\mu{}_\nu
+ -\delta x^\alpha\,\partial_\alpha\bar X^\mu{}_\nu
+ +\bar X^\alpha{}_\nu\,\partial_\alpha\delta x^\mu
+ -\bar X^\mu{}_\alpha\,\partial_\nu\delta x^\alpha .}
+ \label{eq:trasformazione-perturbazione-tensore}
+\end{equation}
+
+Al di là della formula, cerchiamo di capire che cosa succede. La
+perturbazione nelle nuove coordinate è uguale a quella nelle vecchie,
+come se fosse un tensore, più dei pezzi in più. Il primo pezzo in più è
+il gradiente del background moltiplicato per lo spostamento delle
+coordinate: è esattamente lo stesso termine trovato per lo scalare in
+\eqref{eq:trasformazione-perturbazione-scalare}. Gli altri pezzi vanno
+come il gradiente dello spostamento, contratto con il background; ce
+n'è uno per ogni indice. Per un indice in alto (controvariante) il
+segno è più, per un indice in basso (covariante) il segno è meno. Per
+esempio, per un tensore con due indici in basso, come la metrica,
+\begin{equation}
+ \delta\check X_{\mu\nu}=\delta X_{\mu\nu}
+ -\delta x^\alpha\,\partial_\alpha\bar X_{\mu\nu}
+ -\bar X_{\alpha\nu}\,\partial_\mu\delta x^\alpha
+ -\bar X_{\mu\alpha}\,\partial_\nu\delta x^\alpha .
+ \label{eq:trasformazione-perturbazione-covariante}
+\end{equation}
+Il conto è un po' lungo e noioso, ma con questa ricetta si può applicare
+a tutte le perturbazioni introdotte finora: la metrica è un tensore di
+rango due con entrambi gli indici in basso, e il tensore energia-impulso
+\eqref{eq:energia-impulso-perturbato} è scritto con un indice in alto e
+uno in basso.
+
+\subsection{Le perturbazioni scalari sotto cambio di coordinate}
+
+Scegliamo come prima il tempo conforme e le coordinate spaziali
+comoventi, \(x^0=c\tau\) e \(x^i\). Lo spostamento delle coordinate ha
+una parte temporale e una spaziale,
+\[
+ \delta x^\lambda=\bigl(c\,\delta\tau,\ \delta\boldsymbol x\bigr) ,
+\]
+e la parte spaziale si scompone alla Helmholtz, come il drift
+\eqref{eq:helmholtz-drift}:
+\begin{equation}
+ \delta\boldsymbol x=-\boldsymbol\nabla\delta x_\parallel
+ +\boldsymbol\nabla\times\delta\boldsymbol x_\perp .
+ \label{eq:helmholtz-spostamento}
+\end{equation}
+Ci limitiamo di nuovo alle perturbazioni lineari e scalari, quindi
+teniamo solo la parte longitudinale, \(\delta x^i=-\partial_i\delta
+x_\parallel\). Indichiamo con l'apice la derivata rispetto al tempo
+conforme, anche per \(\delta\tau'\), \(\delta x_\parallel'\) e così
+via, e introduciamo il \emph{parametro di Hubble conforme}
+\begin{equation}
+ \mathcal H\equiv\frac1a\,\frac{\mathrm da}{\mathrm d\tau}
+ =\frac{a'}a .
+ \label{eq:hubble-conforme}
+\end{equation}
+
+Applichiamo \eqref{eq:trasformazione-perturbazione-covariante} alla
+metrica. Da \eqref{eq:metrica-perturbata-matrice} e
+\eqref{eq:elemento-linea-perturbato} il background è
+\(\bar g_{00}=-a^2\), \(\bar g_{0i}=0\), \(\bar g_{ij}=a^2\delta_{ij}\),
+e le perturbazioni sono \(\delta g_{00}=-2a^2L\),
+\(\delta g_{0i}=a^2D_i\), \(\delta g_{ij}=2a^2S_{ij}\). Il background
+dipende solo da \(\tau\), e
+\[
+ \delta x^0\,\partial_0\bar g_{\mu\nu}
+ =c\,\delta\tau\,\frac1c\,\frac{\mathrm d\bar g_{\mu\nu}}{\mathrm d\tau}
+ =\delta\tau\,\bar g_{\mu\nu}' ,
+ \qquad
+ (a^2)'=2aa'=2a^2\mathcal H .
+\]
+
+Per la componente \(00\), nei termini con \(\partial\delta x\) resta solo
+\(\alpha=0\), perché \(\bar g_{\alpha0}\) è diverso da zero solo per
+\(\alpha=0\):
+\[
+ \delta\check g_{00}=\delta g_{00}-\delta\tau\,(-a^2)'
+ -2\bar g_{00}\,\partial_0\delta x^0
+ =\delta g_{00}+2a^2\mathcal H\,\delta\tau+2a^2\delta\tau' ,
+\]
+dove si è usato \(\partial_0\delta x^0=\frac1c\,(c\,\delta\tau)'=\delta\tau'\).
+Con \(\delta g_{00}=-2a^2L\), dividendo per \(-2a^2\),
+\(\check L=L-\mathcal H\,\delta\tau-\delta\tau'\).
+
+Per la componente \(0i\) il termine con il gradiente del background si
+annulla, perché \(\bar g_{0i}=0\). Restano
+\[
+ \delta\check g_{0i}=\delta g_{0i}-\bar g_{ji}\,\partial_0\delta x^j
+ -\bar g_{00}\,\partial_i\delta x^0
+ =a^2D_i-\frac{a^2}c\,\delta x^{i\,\prime}+a^2c\,\partial_i\delta\tau .
+\]
+Con \(D_i=-\partial_iD_\parallel\) da \eqref{eq:helmholtz-drift} e
+\(\delta x^i=-\partial_i\delta x_\parallel\),
+\[
+ -\partial_i\check D_\parallel=-\partial_iD_\parallel
+ +\frac1c\,\partial_i\delta x_\parallel'+c\,\partial_i\delta\tau ,
+ \qquad\text{cioè}\qquad
+ \check D_\parallel=D_\parallel-c\,\delta\tau-\frac{\delta x_\parallel'}c .
+\]
+
+Per le componenti \(ij\),
+\[
+ \delta\check g_{ij}=\delta g_{ij}-\delta\tau\,(a^2)'\,\delta_{ij}
+ -\bar g_{kj}\,\partial_i\delta x^k-\bar g_{ik}\,\partial_j\delta x^k
+ =2a^2S_{ij}-2a^2\mathcal H\,\delta\tau\,\delta_{ij}
+ +2a^2\,\partial_i\partial_j\delta x_\parallel ,
+\]
+cioè \(\check S_{ij}=S_{ij}-\mathcal H\,\delta\tau\,\delta_{ij}
++\partial_i\partial_j\delta x_\parallel\). La parte scalare dello strain
+in \eqref{eq:helmholtz-strain} è
+\(\partial_i\partial_jS_{\parallel\parallel}+S_{\perp\perp}\delta_{ij}\):
+confrontando, il termine con le derivate seconde cambia
+\(S_{\parallel\parallel}\) e quello proporzionale a \(\delta_{ij}\)
+cambia \(S_{\perp\perp}\).
+
+Per il tensore energia-impulso si usa
+\eqref{eq:trasformazione-perturbazione-tensore} con il background
+\eqref{eq:energia-impulso-misto-background}, \(\bar T^0{}_0=-\bar\varepsilon\),
+\(\bar T^i{}_j=\bar p\,\delta^i{}_j\), e le perturbazioni
+\eqref{eq:energia-impulso-perturbato}. Nella componente \(00\) i due
+termini con \(\partial\delta x\) valgono
+\(\bar T^0{}_0\partial_0\delta x^0-\bar T^0{}_0\partial_0\delta x^0=0\), e
+resta \(\delta\check T^0{}_0=\delta T^0{}_0+\bar\varepsilon'\delta\tau\):
+si ritrova \eqref{eq:gauge-densita}. Nella componente \(i0\) il
+background è nullo, e
+\[
+ \delta\check T^i{}_0=\delta T^i{}_0+\bar T^0{}_0\,\partial_0\delta x^i
+ -\bar T^i{}_j\,\partial_0\delta x^j
+ =\delta T^i{}_0-\left(\bar\varepsilon+\bar p\right)\frac{\delta x^{i\,\prime}}c .
+\]
+Per \eqref{eq:delta-Ti0}, \(\check v^i=v^i+\delta x^{i\,\prime}\); con
+\eqref{eq:helmholtz-velocita}, \(\boldsymbol v=-\boldsymbol\nabla v\), e
+\(\delta x^i=-\partial_i\delta x_\parallel\), il potenziale della velocità
+diventa \(\check v=v+\delta x_\parallel'\). Nelle componenti \(ij\),
+\[
+ \delta\check T^i{}_j=\delta T^i{}_j-\bar p'\,\delta\tau\,\delta^i{}_j
+ +\bar p\,\partial_j\delta x^i-\bar p\,\partial_j\delta x^i
+ =\delta T^i{}_j-\bar p'\,\delta\tau\,\delta^i{}_j :
+\]
+cambia solo la pressione, e lo sforzo anisotropo resta lo stesso.
+
+Raccogliendo tutto, le perturbazioni scalari nelle nuove coordinate sono
+\begin{equation}
+ \boxed{\begin{aligned}
+ \check L&=L-\mathcal H\,\delta\tau-\delta\tau' ,
+ &\qquad
+ \delta\check\varepsilon&=\delta\varepsilon-\bar\varepsilon'\,\delta\tau ,\\
+ \check D_\parallel&=D_\parallel-c\,\delta\tau-\frac{\delta x_\parallel'}c ,
+ &\qquad
+ \delta\check p&=\delta p-\bar p'\,\delta\tau ,\\
+ \check S_{\parallel\parallel}&=S_{\parallel\parallel}+\delta x_\parallel ,
+ &\qquad
+ \check v&=v+\delta x_\parallel' ,\\
+ \check S_{\perp\perp}&=S_{\perp\perp}-\mathcal H\,\delta\tau ,
+ &\qquad
+ \check\Pi&=\Pi .
+ \end{aligned}}
+ \label{eq:trasformazioni-gauge}
+\end{equation}
+
+\subsection{Gradi di libertà ridondanti}
+
+Le relazioni \eqref{eq:trasformazioni-gauge} dicono che tutto dipende
+dalla scelta delle coordinate. Le perturbazioni scalari sono otto:
+dalla metrica il lapse \(L\), la parte longitudinale del drift
+\(D_\parallel\) e le due parti scalari dello strain,
+\(S_{\parallel\parallel}\) e \(S_{\perp\perp}\); dal tensore
+energia-impulso la perturbazione della densità di energia
+\(\delta\varepsilon\), quella della pressione \(\delta p\), il potenziale
+della velocità \(v\) e lo sforzo anisotropo \(\Pi\). Alcune di queste
+sono ridondanti, perché in relatività generale il cambio di coordinate
+è arbitrario. Per esempio, si possono scegliere le nuove coordinate in
+modo che lo spostamento \(\delta x_\parallel\) sia esattamente uguale e
+contrario a \(S_{\parallel\parallel}\): nelle nuove coordinate la
+perturbazione \(S_{\parallel\parallel}\) non c'è più. Oppure si può
+scegliere lo spostamento in modo da cancellare la velocità, e così via,
+con tutte le combinazioni che si vogliono.
+
+I gradi di libertà ridondanti sono due, e corrispondono alle due
+funzioni scalari dello spostamento: la scelta della coordinata temporale
+perturbata, \(\delta\tau\), e la scelta della parte longitudinale delle
+coordinate spaziali, \(\delta x_\parallel\). In cosmologia questa
+libertà si chiama \emph{libertà di gauge}, come la libertà di gauge
+della teoria dei campi.
+
+Ci sono due modi di trattarla, che non si escludono e spesso si usano
+insieme. Il primo è \emph{fissare il gauge}: si scelgono dei valori per
+i due gradi di libertà \(\delta\tau\) e \(\delta x_\parallel\) e ci si
+porta dietro la scelta, sapendo che il conto che si sta facendo vale
+per quella scelta particolare. Il secondo è costruire delle
+\emph{variabili indipendenti dal gauge}. La libertà di gauge può creare
+confusione, ma alla fine serve a rendere la vita più facile: ci sono
+molte scelte, ognuna utile in un'occasione diversa, e si può passare
+dall'una all'altra per fare i conti nel modo più semplice.
+
+\section{Fissare il gauge}
+\label{sec:scelte-gauge}
+
+\subsection{Il gauge newtoniano}
+
+Fissare il gauge vuol dire scegliere \(\delta\tau\) e
+\(\delta x_\parallel\) in modo da semplificare qualcosa. Un gauge molto
+usato è il \emph{gauge newtoniano}, detto anche \emph{longitudinale}.
+Si guarda la metrica perturbata e si scelgono \(\delta\tau\) e
+\(\delta x_\parallel\) in modo che
+\begin{equation}
+ D_\parallel=S_{\parallel\parallel}=0 .
+ \label{eq:gauge-newtoniano}
+\end{equation}
+Farlo è facile. Per \eqref{eq:trasformazioni-gauge}, la condizione
+\(\check S_{\parallel\parallel}=0\) si ottiene con
+\[
+ \delta x_\parallel=-S_{\parallel\parallel} .
+\]
+Poi la condizione \(\check D_\parallel=0\) dà
+\(c\,\delta\tau=D_\parallel-\delta x_\parallel'/c\), e sostituendo
+\(\delta x_\parallel'=-S_{\parallel\parallel}'\),
+\[
+ \delta\tau=\frac{D_\parallel}c+\frac{S_{\parallel\parallel}'}{c^2} .
+\]
+
+In questo gauge la metrica è diagonale: non c'è il termine misto, e
+nella parte spaziale resta solo \(S_{\perp\perp}\delta_{ij}\),
+proporzionale all'identità. Da qui il nome longitudinale. La metrica è
+ancora perturbata: il tempo non è più il tempo cosmico, perché c'è il
+lapse, e localmente il volume può essere diverso da quello
+dell'universo omogeneo, perché c'è \(S_{\perp\perp}\). Il perché del
+nome newtoniano si vedrà fra poco.
+
+Il gauge newtoniano usa tutta la libertà di gauge per fissare proprietà
+geometriche, cioè perturbazioni della metrica, e non tocca il tensore
+energia-impulso. Il suo vantaggio è proprio che la metrica è diagonale.
+Tutto diventa più semplice: la metrica inversa è la matrice che ha sulla
+diagonale i reciproci degli elementi, e nei prodotti non bisogna
+preoccuparsi dei termini misti.
+
+\subsection{Il gauge spazialmente piatto}
+
+Un'altra scelta è il \emph{gauge spazialmente piatto}
+(\emph{spatially flat}), che fissa la metrica spaziale uguale a quella
+dell'universo omogeneo e isotropo:
+\begin{equation}
+ S_{\parallel\parallel}=S_{\perp\perp}=0 .
+ \label{eq:gauge-spazialmente-piatto}
+\end{equation}
+Qui non lo useremo; si usa molto, per esempio, nei calcoli
+sull'inflazione.
+
+\subsection{Il gauge sincrono}
+
+Un gauge utile anche per noi è il \emph{gauge sincrono}, definito da
+\begin{equation}
+ L=D_\parallel=0 .
+ \label{eq:gauge-sincrono}
+\end{equation}
+Il nome viene da due proprietà. Non c'è più il pezzo \(0i\), quindi la
+metrica è diagonale a blocchi: la coordinata temporale è ortogonale
+alle coordinate spaziali, e prendere il tempo costante vuol dire
+guardare un'ipersuperficie spaziale. Inoltre, con \(L=0\), il tempo
+proprio di un osservatore comovente è proprio il tempo cosmico, come
+nel caso omogeneo e isotropo. Gli osservatori sono comoventi e in
+caduta libera.
+
+Il gauge sincrono non fissa tutta la libertà di gauge. Le condizioni
+\(\check L=0\) e \(\check D_\parallel=0\) fissano \(\delta\tau\) e
+\(\delta x_\parallel\). Ma in \(\check D_\parallel\) lo spostamento
+spaziale entra solo con la sua derivata temporale \(\delta x_\parallel'\).
+Quindi viene fissata solo la derivata, e resta una costante di
+integrazione: una parte di \(\delta x_\parallel\) che dipende solo dallo
+spazio, e non dal tempo, è ancora libera, perché la sua derivata
+temporale è nulla e non entra nella condizione. Questo resto di libertà
+può essere usato per altro: i gauge che non fissano tutta la libertà si
+possono combinare con altre condizioni.
+
+\subsection{Il gauge comovente}
+
+C'è poi lo \emph{slicing comovente}, cioè la scelta delle ipersuperfici
+a tempo costante che si muovono insieme al fluido. Si chiede che
+l'espansione dell'universo sia comovente con il fluido, come nel caso
+omogeneo e isotropo. Verrebbe da dire che basta chiedere che la
+velocità sia nulla, cioè che sia nullo il gradiente del potenziale della
+velocità. In realtà non basta. La condizione è
+\begin{equation}
+ \frac vc+D_\parallel=0 ,
+ \qquad\text{cioè}\qquad
+ \frac{\boldsymbol v}c+\boldsymbol D=0
+ \ \text{per le parti scalari.}
+ \label{eq:gauge-comovente}
+\end{equation}
+Per vederlo si guarda la componente \(T^0{}_i\) invece di \(T^i{}_0\).
+Scrivendola con la metrica perturbata si guadagna un termine con il
+drift, cioè con \(D_\parallel\), che entra perché la metrica ha la
+componente \(0i\). Non basta quindi chiedere che la velocità sia zero:
+si vuole che sia nulla tutta la densità di quantità di moto, e quindi
+deve essere zero anche l'altro pezzo.
+
+Anche questo è un gauge parziale. Per \eqref{eq:trasformazioni-gauge},
+la combinazione cambia come
+\[
+ \frac{\check v}c+\check D_\parallel
+ =\frac vc+\frac{\delta x_\parallel'}c
+ +D_\parallel-c\,\delta\tau-\frac{\delta x_\parallel'}c
+ =\frac vc+D_\parallel-c\,\delta\tau :
+\]
+la condizione fissa \(\delta\tau\), mentre i termini con
+\(\delta x_\parallel'\) si cancellano e \(\delta x_\parallel\) resta
+libero.
+
+\subsection{Il gauge comovente sincrono}
+
+Infine si possono combinare gli ultimi due, nel \emph{gauge comovente
+sincrono}:
+\begin{equation}
+ L=D_\parallel=v=0 .
+ \label{eq:gauge-comovente-sincrono}
+\end{equation}
+Si ha il beneficio di entrambi i gauge. Le condizioni sono tre, anche
+se i gradi di libertà di gauge sono due: è possibile perché il gauge
+sincrono lascia una parte di \(\delta x_\parallel\) libera, e questa
+parte si usa per fissare l'ultima condizione. In questo gauge le linee
+di tempo sono ortogonali alle ipersuperfici spaziali, e l'osservatore è
+comovente con l'espansione e in caduta libera.
+
+Bisogna però specificare quale velocità si annulla. La velocità entra
+nel tensore energia-impulso, che è la somma dei contributi di tutte le
+componenti. Quando si usa la libertà di gauge per fissare una
+perturbazione, bisogna decidere se si sta fissando quella totale, per
+esempio la densità di energia totale, oppure quella di una sola
+componente: la materia oscura, i barioni o la radiazione. A seconda del
+problema conviene una scelta o l'altra. Nel gauge comovente si usa
+spesso la velocità totale: non c'è flusso di quantità di moto del
+tensore energia-impulso totale. Nel gauge comovente sincrono si usa
+spesso la velocità della materia oscura. La materia oscura non
+interagisce, quindi è in caduta libera e si muove lungo le geodetiche,
+come si vuole che faccia l'osservatore. I barioni invece interagiscono
+e possono avere pressione; se si usasse la quantità di moto totale, il
+sistema di riferimento sarebbe fissato rispetto a un fluido che ha
+un'accelerazione.
+
+\section{Variabili invarianti di gauge}
+\label{sec:variabili-invarianti}
+
+\subsection{I potenziali di Bardeen}
+
+Il secondo modo di trattare la libertà di gauge è costruire variabili
+che non dipendono dal gauge. Si ottengono combinando le relazioni
+\eqref{eq:trasformazioni-gauge} in modo che i termini con \(\delta\tau\)
+e \(\delta x_\parallel\) si cancellino. Due delle combinazioni più
+importanti sono i \emph{potenziali di Bardeen}:
+\begin{equation}
+ \boxed{\begin{aligned}
+ \Psi&\equiv c^2L-\mathcal H\left(cD_\parallel+S_{\parallel\parallel}'\right)
+ -\left(cD_\parallel+S_{\parallel\parallel}'\right)' ,\\
+ \Phi&\equiv c^2S_{\perp\perp}
+ -\mathcal H\left(cD_\parallel+S_{\parallel\parallel}'\right) .
+ \end{aligned}}
+ \label{eq:potenziali-bardeen}
+\end{equation}
+La parentesi è la stessa in tutti e tre i termini. Vediamo come cambia.
+Per \eqref{eq:trasformazioni-gauge},
+\[
+ c\check D_\parallel+\check S_{\parallel\parallel}'
+ =cD_\parallel-c^2\delta\tau-\delta x_\parallel'
+ +S_{\parallel\parallel}'+\delta x_\parallel'
+ =\left(cD_\parallel+S_{\parallel\parallel}'\right)-c^2\,\delta\tau :
+\]
+i termini con \(\delta x_\parallel'\) hanno segno opposto e si
+cancellano, e resta solo un termine con \(\delta\tau\). Allora
+\[
+ \check\Phi=c^2S_{\perp\perp}-c^2\mathcal H\,\delta\tau
+ -\mathcal H\left(cD_\parallel+S_{\parallel\parallel}'\right)
+ +c^2\mathcal H\,\delta\tau=\Phi :
+\]
+il termine \(-c^2\mathcal H\delta\tau\) che viene da \(\check S_{\perp\perp}\)
+si cancella con quello che viene dalla parentesi. Allo stesso modo
+\[
+ \check\Psi=c^2L-c^2\mathcal H\,\delta\tau-c^2\delta\tau'
+ -\mathcal H\left(cD_\parallel+S_{\parallel\parallel}'\right)
+ +c^2\mathcal H\,\delta\tau
+ -\left(cD_\parallel+S_{\parallel\parallel}'\right)'+c^2\delta\tau'
+ =\Psi .
+\]
+Queste variabili quindi non dipendono dal gauge: se in un'equazione
+compare una di queste combinazioni, non bisogna preoccuparsi di quale
+gauge si sta usando.
+
+\subsection{La metrica nel gauge newtoniano}
+
+Da qui si capisce il nome del gauge newtoniano. Nei potenziali di
+Bardeen entrano \(D_\parallel\) e \(S_{\parallel\parallel}\), che il
+gauge newtoniano \eqref{eq:gauge-newtoniano} pone uguali a zero. In
+quel gauge restano quindi \(\Psi=c^2L\) e \(\Phi=c^2S_{\perp\perp}\), e
+l'elemento di linea \eqref{eq:elemento-linea-perturbato} diventa
+\begin{equation}
+ \boxed{\mathrm ds^2_{\mathrm{Newt}}=a^2(\tau)\left[
+ -\left(1+\frac{2\Psi}{c^2}\right)c^2\mathrm d\tau^2
+ +\left(1+\frac{2\Phi}{c^2}\right)\delta_{ij}\,\mathrm dx^i\mathrm dx^j
+ \right] .}
+ \label{eq:metrica-newtoniana}
+\end{equation}
+La metrica è diagonale, come già detto, e le perturbazioni che vi
+entrano sono \(\Psi\) e \(\Phi\). Se \(\Psi=-\Phi\), questa metrica
+assomiglia a quella di Schwarzschild nel limite di campo debole. E la
+perturbazione della componente \(00\) della metrica di Schwarzschild è
+proprio il potenziale gravitazionale newtoniano di una massa puntiforme
+non rotante, nel regime di campo debole, nello spazio vuoto vicino alla
+massa. Per questo \(\Psi\) ha lo stesso simbolo del potenziale
+gravitazionale \eqref{eq:potenziale-gravitazionale-gauss}.
+
+\subsection{Il contrasto di densità comovente}
+
+Un'altra variabile invariante di gauge utile è
+\begin{equation}
+ \boxed{\Delta\equiv\frac{\delta\varepsilon}{\bar\varepsilon}
+ -\frac{\bar\varepsilon'}{\bar\varepsilon}\,
+ \frac1c\left(\frac vc+D_\parallel\right) .}
+ \label{eq:contrasto-comovente}
+\end{equation}
+Per \eqref{eq:trasformazioni-gauge}, \(\delta\check\varepsilon/\bar\varepsilon
+=\delta\varepsilon/\bar\varepsilon-\bar\varepsilon'\delta\tau/\bar\varepsilon\),
+e la parentesi cambia di \(-c\,\delta\tau\), come visto per il gauge
+comovente. Il secondo termine cambia quindi di
+\(+\bar\varepsilon'\delta\tau/\bar\varepsilon\), e le due variazioni si
+cancellano.
+
+Il nome spiega il significato: \(\Delta\) è il \emph{contrasto di
+densità nel gauge comovente}. In quel gauge vale
+\eqref{eq:gauge-comovente}, cioè \(v/c+D_\parallel=0\), quindi il
+secondo termine non c'è e resta solo il contrasto di densità:
+\[
+ \Delta=\frac{\delta\varepsilon_{\mathrm{com}}}{\bar\varepsilon} .
+\]
+
+\subsection{Le perturbazioni di curvatura}
+
+Le ultime due variabili invarianti di gauge sono le
+\emph{perturbazioni di curvatura}:
+\begin{equation}
+ \boxed{\zeta\equiv-S_{\perp\perp}
+ +\mathcal H\,\frac{\delta\varepsilon}{\bar\varepsilon'} ,
+ \qquad
+ \mathcal R\equiv-S_{\perp\perp}
+ +\frac{\mathcal H}c\left(\frac vc+D_\parallel\right) .}
+ \label{eq:perturbazioni-curvatura}
+\end{equation}
+Anche qui la verifica è immediata. \(-\check S_{\perp\perp}
+=-S_{\perp\perp}+\mathcal H\,\delta\tau\); in \(\zeta\),
+\(\delta\check\varepsilon/\bar\varepsilon'=\delta\varepsilon/\bar\varepsilon'-\delta\tau\),
+che moltiplicato per \(\mathcal H\) dà \(-\mathcal H\delta\tau\); in
+\(\mathcal R\) la parentesi cambia di \(-c\,\delta\tau\), che
+moltiplicata per \(\mathcal H/c\) dà di nuovo \(-\mathcal H\delta\tau\).
+In entrambi i casi le variazioni si cancellano.
+
+\(\mathcal R\) si chiama perturbazione di curvatura nel gauge comovente,
+e \(\zeta\) perturbazione di curvatura nel gauge di \emph{densità
+uniforme} (\emph{uniform density}). In quest'ultimo si usa uno dei gradi
+di libertà di gauge per fissare
+\[
+ \delta\varepsilon=0 :
+\]
+sulle ipersuperfici a tempo costante la densità di energia è uniforme,
+uguale a quella del background. Nel gauge comovente la parentesi di
+\(\mathcal R\) è nulla, e nel gauge di densità uniforme è nullo il
+secondo termine di \(\zeta\): in entrambi i casi resta solo
+\(-S_{\perp\perp}\).
+
+Il nome di perturbazioni di curvatura viene dal fatto che sono quantità
+invarianti di gauge costruite con la parte \(ij\) della metrica, quella
+che dà la curvatura intrinseca delle ipersuperfici spaziali. Per la
+metrica omogenea e isotropa la curvatura intrinseca è lo scalare di
+Ricci della metrica spaziale indotta, calcolato insieme a
+\eqref{eq:ricci-tre-dimensionale}:
+\[
+ {}^{(3)}\bar R=\frac{6K}{a^2} .
+\]
+Calcolando lo scalare di Ricci della metrica spaziale perturbata, la sua
+perturbazione nel gauge comovente e in quello di densità uniforme
+risulta
+\begin{equation}
+ \delta\,{}^{(3)}\!R_{\mathrm{com}}=\frac4{a^2}\,\nabla^2\mathcal R ,
+ \qquad
+ \delta\,{}^{(3)}\!R_{\delta\varepsilon=0}=\frac4{a^2}\,\nabla^2\zeta .
+ \label{eq:curvatura-perturbata}
+\end{equation}
+Queste perturbazioni di curvatura sono quindi le perturbazioni della
+curvatura intrinseca. In tutti e due i casi compare \(-S_{\perp\perp}\),
+e la stessa forma vale nel gauge newtoniano, dove
+\(S_{\perp\perp}=\Phi/c^2\). Si ottiene quindi senza altri conti
+\begin{equation}
+ \delta\,{}^{(3)}\!R_{\mathrm{Newt}}
+ =-\frac4{a^2}\,\nabla^2\!\left(\frac\Phi{c^2}\right) .
+ \label{eq:curvatura-perturbata-newtoniana}
+\end{equation}
+
+\section{La prima equazione di Einstein perturbata}
+\label{sec:einstein-00-perturbata}
+
+\subsection{L'equazione di Friedmann come guida}
+
+Ora ci sono tutti gli ingredienti per calcolare le equazioni perturbate,
+cioè le equazioni che dicono come evolvono le perturbazioni sopra il
+background omogeneo e isotropo. Si tratta di scrivere
+\[
+ \delta G_{\mu\nu}=\frac{8\pi G}{c^4}\,\delta T_{\mu\nu} ,
+\]
+la parte del primo ordine di \eqref{eq:einstein-perturbate}: il
+background è già risolto, e si guarda che cosa succede con la metrica
+perturbata e con il tensore energia-impulso perturbato. Il calcolo è
+molto lungo, ma semplice. Per il background ci è voluto parecchio
+lavoro, anche se lì le uniche funzioni dipendevano solo dal tempo e lo
+spazio entrava solo attraverso \(K\); con \(K=0\) non c'era nessuna
+derivata spaziale. Ora tutte le nuove funzioni dipendono anche dallo
+spazio, e le equazioni sono piene di gradienti e laplaciani da tenere
+in conto.
+
+A rigore, guardare le equazioni componente per componente non è ben
+definito, perché le componenti dipendono da una base, e la base è
+arbitraria. Si dovrebbe scegliere un osservatore, con la sua
+quadrivelocità, e proiettare le equazioni tensoriali lungo la
+quadrivelocità oppure perpendicolarmente. Il vantaggio è che, per un
+osservatore comovente con il fluido, \(T^{00}\) è la densità di energia,
+gli elementi diagonali spaziali sono la pressione, e fuori dalla
+diagonale ci sono il flusso di energia, o densità di quantità di moto,
+e gli sforzi.
+
+Invece di fare il conto completo, proviamo a capire per analogia con
+l'equazione di Friedmann quale forma devono avere queste equazioni. Nel
+background, l'equazione di Einstein proiettata sulla quadrivelocità,
+cioè la componente temporale, diceva come cambia l'unico grado di
+libertà della metrica, il fattore di scala, dato il contenuto
+dell'universo. È la prima equazione di Friedmann
+\eqref{eq:friedmann-prima-relativistica}, con il termine di curvatura a
+sinistra:
+\[
+ H^2+\frac{Kc^2}{a^2}=\frac{8\pi G}{3c^2}\,\bar\varepsilon .
+\]
+L'espansione dell'universo, insieme alla curvatura, ha come sorgente la
+densità di energia.
+
+Partiamo dalla destra, che è la parte più facile. Proiettando il tensore
+energia-impulso perturbato sulla quadrivelocità si ottiene la densità di
+energia perturbata, quindi a destra ci aspettiamo
+\[
+ \frac{8\pi G}{3c^2}\,\delta\varepsilon .
+\]
+A sinistra dovrebbe esserci tutto \(\delta G^{\mu\nu}\) proiettato sulla
+quadrivelocità, ma alcuni pezzi li abbiamo appena visti. Il termine
+\(K/a^2\) è legato alla curvatura intrinseca delle superfici spaziali,
+\({}^{(3)}\bar R=6K/a^2\), quindi \(Kc^2/a^2=c^2\,{}^{(3)}\bar R/6\), e
+la sua perturbazione dovrebbe essere \(c^2\,\delta\,{}^{(3)}\!R/6\).
+
+\subsection{Tempo proprio e volume nel gauge newtoniano}
+
+Resta \(H\). Il parametro di Hubble è il tasso di espansione: dice di
+quanto cambia in proporzione un volume di universo nel tempo proprio
+dell'osservatore. Lo abbiamo scritto tante volte come \(\dot a/a\) che
+il suo significato può passare in secondo piano. Un volume comovente è
+proporzionale ad \(a^3\), quindi \(\mathrm d\ln V/\mathrm dt=3\dot a/a\),
+e
+\begin{equation}
+ H=\frac{\dot a}a=\frac13\,\frac{\mathrm d\ln V}{\mathrm dt} :
+ \label{eq:hubble-volume}
+\end{equation}
+è un terzo, perché siamo in tre dimensioni, della variazione relativa
+del volume. Nell'universo perturbato vale una relazione analoga, ma
+bisogna fare attenzione a che cosa si chiama \(t\). Finora \(t\) era il
+tempo cosmico, e per un osservatore comovente il tempo cosmico è il
+tempo proprio. Il tempo proprio è
+\[
+ \mathrm dt=\frac{\sqrt{-\mathrm ds^2}}c .
+\]
+In relatività generale il tempo proprio di solito si chiama \(\tau\),
+ma per noi \(\tau\) è il tempo conforme.
+
+Calcoliamo il tempo proprio e il volume con la metrica perturbata.
+Scegliamo un gauge semplice, quello newtoniano: la metrica è diagonale
+e c'è un potenziale più facile da interpretare. Per un osservatore
+comovente, \(\mathrm dx^i=0\). Nel background, cioè ponendo a zero tutte
+le perturbazioni in \eqref{eq:metrica-newtoniana},
+\(\mathrm d\bar t=\sqrt{-\mathrm d\bar s^2}/c=a\,\mathrm d\tau\), come in
+\eqref{eq:definizione-tempo-conforme}. Con le perturbazioni,
+\[
+ \mathrm dt=\frac{\sqrt{-\mathrm ds^2}}c
+ =a\left(1+\frac{2\Psi}{c^2}\right)^{1/2}\mathrm d\tau
+ \simeq a\left(1+\frac\Psi{c^2}\right)\mathrm d\tau .
+\]
+Il fattore \(2\) della metrica sparisce perché il tempo proprio è la
+radice dell'intervallo: la metrica pesa il quadrato di \(\mathrm d\tau\),
+mentre qui interessa \(\mathrm d\tau\) stesso.
+
+Per il volume vale lo stesso. Nel background l'elemento di volume
+fisico è il fattore di scala al cubo per l'elemento di volume
+comovente, \(\mathrm d\bar V=a^3\,\mathrm d^3x\). Ora ogni direzione
+comovente \(\mathrm dx\) si porta dietro, invece di \(a\), il fattore
+\(a(1+2\Phi/c^2)^{1/2}\simeq a(1+\Phi/c^2)\). Quindi
+\[
+ \mathrm dV=a^3\left(1+\frac\Phi{c^2}\right)^3\mathrm d^3x
+ \simeq a^3\left(1+\frac{3\Phi}{c^2}\right)\mathrm d^3x ,
+\]
+dove si è usato che \(\Phi/c^2\) è piccolo.
+
+\begin{remarkbox}[Il significato fisico di \(\Psi\) e \(\Phi\)]
+Al di là della matematica, i due fattori hanno un senso fisico.
+Facciamo finta che la metrica sia davvero di tipo Schwarzschild, cioè
+\(\Phi=-\Psi\), con \(\Psi\) potenziale gravitazionale. Il fattore
+\(1+\Psi/c^2\) dice che dove \(\Psi\neq0\) l'orologio di un osservatore
+comovente non segna più l'intervallo \(a\,\mathrm d\tau\) del background:
+è la dilatazione gravitazionale dei tempi, per cui gli orologi in un
+campo gravitazionale ticchettano a un ritmo diverso. Il fattore
+\(1+3\Phi/c^2\) dice che, nello stesso punto, il volume fisico di un
+cubetto comovente è diverso da quello dell'universo omogeneo: il
+potenziale gravitazionale cambia le lunghezze. Con \(\Phi=-\Psi\) i due
+effetti vanno in versi opposti: dove l'intervallo di tempo proprio si
+allunga, il volume si riduce, e viceversa.
+\end{remarkbox}
+
+\subsection{Il tasso di espansione perturbato}
+
+Mettiamo insieme i pezzi in \eqref{eq:hubble-volume}. La derivata
+rispetto al tempo proprio è \(\mathrm d/\mathrm dt
+=[a(1+\Psi/c^2)]^{-1}\,\mathrm d/\mathrm d\tau\). L'elemento
+\(\mathrm d^3x\) è comovente e non dipende dal tempo: la sua derivata è
+nulla, e nel logaritmo si separa come costante additiva. Allora
+\[
+ H_{\mathrm{pert}}=\frac13\,\frac1{a\left(1+\Psi/c^2\right)}\,
+ \frac{\mathrm d}{\mathrm d\tau}\ln\left[a^3\left(1+\frac{3\Phi}{c^2}\right)\right] .
+\]
+La derivata del logaritmo è la derivata del suo argomento divisa per
+l'argomento:
+\[
+ \frac{\mathrm d}{\mathrm d\tau}\left[a^3\left(1+3\Phi c^{-2}\right)\right]
+ =3a^2a'\left(1+3\Phi c^{-2}\right)+a^3\,3\Phi'c^{-2} .
+\]
+L'argomento, \(a^3(1+3\Phi c^{-2})\), va a denominatore insieme a
+\(a(1+\Psi c^{-2})\). Nel prodotto
+\((1+\Psi c^{-2})(1+3\Phi c^{-2})\) il termine con \(\Psi\Phi\) è del
+secondo ordine e si trascura, quindi per piccole perturbazioni
+\[
+ H_{\mathrm{pert}}\simeq\frac1{3a^4\left[1+(\Psi+3\Phi)c^{-2}\right]}
+ \left[3a^2a'\left(1+3\Phi c^{-2}\right)+3a^3\Phi'c^{-2}\right] .
+\]
+Sviluppiamo il denominatore, \(1/(1+x)\simeq1-x\), e raccogliamo
+\(a^3\) nella parentesi quadra, con \(a'=a\mathcal H\) da
+\eqref{eq:hubble-conforme}:
+\[
+ H_{\mathrm{pert}}\simeq\frac{1-(\Psi+3\Phi)c^{-2}}{3a^4}\,a^3
+ \left[3\mathcal H+9\mathcal H\Phi c^{-2}+3\Phi'c^{-2}\right] .
+\]
+Il fattore \(a^3\) si semplifica con tre dei fattori \(a\) a
+denominatore. Moltiplicando e tenendo solo il primo ordine,
+\[
+ H_{\mathrm{pert}}\simeq\frac1{3a}\Bigl[3\mathcal H
+ +9\mathcal H\Phi c^{-2}+3\Phi'c^{-2}
+ -3\mathcal H\Psi c^{-2}-9\mathcal H\Phi c^{-2}\Bigr] .
+\]
+I termini \(+9\mathcal H\Phi c^{-2}\) e \(-9\mathcal H\Phi c^{-2}\) si
+cancellano.
+
+Il primo termine è quello omogeneo e isotropo. Infatti, da
+\eqref{eq:definizione-tempo-conforme},
+\(a'=\mathrm da/\mathrm d\tau=a\,\mathrm da/\mathrm dt=a\dot a\), quindi
+\[
+ \mathcal H=\frac{a'}a=\dot a ,
+ \qquad
+ \frac{\mathcal H}a=\frac{\dot a}a=H .
+\]
+Il resto è la correzione:
+\begin{equation}
+ H_{\mathrm{pert}}\simeq H+\delta H ,
+ \qquad
+ \delta H=\frac{\Phi'-\mathcal H\Psi}{a\,c^2} .
+ \label{eq:hubble-perturbato}
+\end{equation}
+Il primo termine è il tasso di espansione omogeneo e isotropo, il
+secondo la sua perturbazione: la presenza delle perturbazioni cambia
+localmente il tasso di espansione dell'universo.
+
+\subsection{Un'equazione simile a quella di Poisson}
+
+Torniamo all'equazione di Friedmann. Al posto di \(H^2\) c'è ora
+\[
+ (H+\delta H)^2=H^2+2H\,\delta H+(\delta H)^2 ,
+\]
+e la perturbazione del primo ordine è \(\delta(H^2)=2H\,\delta H\):
+il termine \((\delta H)^2\) è del secondo ordine. Togliendo il
+background, la versione perturbata dell'equazione di Friedmann è
+\begin{equation}
+ 2H\,\delta H+\frac{c^2}6\,\delta\,{}^{(3)}\!R
+ =\frac{8\pi G}{3c^2}\,\delta\varepsilon .
+ \label{eq:friedmann-perturbata-analogia}
+\end{equation}
+Nel gauge newtoniano i due pezzi a sinistra li conosciamo. Il primo, con
+\(H=\mathcal H/a\) e \eqref{eq:hubble-perturbato}, è
+\[
+ 2H\,\delta H=2\,\frac{\mathcal H}a\,\frac{\Phi'-\mathcal H\Psi}{a\,c^2}
+ =\frac{2\mathcal H\left(\Phi'-\mathcal H\Psi\right)}{a^2c^2} .
+\]
+Il secondo viene da \eqref{eq:curvatura-perturbata-newtoniana}:
+\[
+ \frac{c^2}6\,\delta\,{}^{(3)}\!R_{\mathrm{Newt}}
+ =-\frac{c^2}6\,\frac4{a^2}\,\frac{\nabla^2\Phi}{c^2}
+ =-\frac2{3a^2}\,\nabla^2\Phi .
+\]
+Sostituendo in \eqref{eq:friedmann-perturbata-analogia},
+\[
+ \frac{2\mathcal H\left(\Phi'-\mathcal H\Psi\right)}{a^2c^2}
+ -\frac2{3a^2}\,\nabla^2\Phi=\frac{8\pi G}{3c^2}\,\delta\varepsilon .
+\]
+Moltiplichiamo tutto per \(-3a^2c^2/2\):
+\begin{equation}
+ \boxed{c^2\nabla^2\Phi-3\mathcal H\left(\Phi'-\mathcal H\Psi\right)
+ =-4\pi G\,a^2\,\delta\varepsilon_{\mathrm{Newt}} ,}
+ \label{eq:einstein-00-perturbata}
+\end{equation}
+dove \(\delta\varepsilon_{\mathrm{Newt}}\) è la perturbazione della
+densità di energia nel gauge newtoniano.
+
+Dall'equazione di Einstein proiettata sulla quadrivelocità
+dell'osservatore si ottiene quindi un'equazione che assomiglia a
+un'equazione di Poisson. Contiene il laplaciano di un potenziale della
+metrica, anche se non è ancora, per lo meno non del tutto, il potenziale
+gravitazionale, e lo uguaglia a \(4\pi G a^2\), in coordinate
+comoventi, per una densità di energia nel gauge opportuno. Per esempio,
+se \(\Phi=-\Psi\) e per la sola materia, \(\delta\varepsilon=c^2\delta\rho\),
+il primo termine e il secondo membro danno
+\(\nabla^2\Psi=4\pi G\,a^2\delta\rho\), come in
+\eqref{eq:poisson-perturbata}. C'è però un pezzo in più, il termine con
+\(\mathcal H\).
+
+Questo pezzo in più non si era mai visto perché la trattazione
+newtoniana è intrinsecamente \emph{sub-orizzonte}: vale dentro
+l'orizzonte di Hubble, cioè su distanze più piccole di \(c/H\)
+\eqref{eq:lunghezza-curvatura}. Dividendo \eqref{eq:einstein-00-perturbata}
+per \(c^2\), nel secondo termine compare \((\mathcal H/c)^2\), l'inverso
+al quadrato della distanza di Hubble in coordinate comoventi, mentre il
+laplaciano porta l'inverso al quadrato della scala della perturbazione.
+Su scale molto più piccole di \(c/\mathcal H\) il gradiente è molto più
+importante di \(\mathcal H/c\): il termine con il laplaciano è molto più
+grande dell'altro, che di fatto si può trascurare. Si ritrova così
+l'equazione di Poisson newtoniana usata finora, e si vede che la
+trattazione relativistica si ricollega ai risultati validi nel limite
+newtoniano.
 
 
 \appendix
