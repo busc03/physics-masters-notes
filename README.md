@@ -1,35 +1,35 @@
-# Info 
+# About
 
-Dispense dei corsi della laurea magistrale in fisica teorica (Università di Torino), con sorgente LaTeX e PDF compilato.
+Lecture notes for the courses of the Master's degree in Theoretical Physics (University of Turin), with LaTeX sources and compiled PDFs.
 
-Sono appunti presi in classe e rielaborati con l'aiuto dell'AI, a partire anche dalle trascrizioni audio delle lezioni. Perdonate lo slop che a volte troverete: è proprio per questo che condivido anche i file `.tex`, così potete correggerli e migliorarli.
+These are notes taken in class and reworked with the help of AI, partly starting from audio transcriptions of the lectures. Please forgive the slop you will sometimes find: that is exactly why I am sharing the `.tex` files too, so you can fix and improve them.
 
-Siete liberi di farne quello che volete. Vi chiedo solo, gentilmente, di non togliere il mio nome e di aggiungere una nota in cui esplicitate il vostro contributo. Grazie!
+You are free to do whatever you want with them. I only kindly ask that you do not remove my name and that you add a note stating your contribution. Thanks!
 
-## Dispense
+## Notes
 
-| Corso | Sorgente | PDF |
+| Course | Source | PDF |
 |---|---|---|
 | Fundamentals of Quantum Field Theory | [`FQFT/fqft.tex`](FQFT/fqft.tex) | [PDF](FQFT/build/fqft.pdf) |
 | Statistical Mechanics | [`Statistical_mechanics/statistical_mechanics.tex`](Statistical_mechanics/statistical_mechanics.tex) | [PDF](Statistical_mechanics/build/statistical_mechanics.pdf) |
-| Fisica delle Particelle 1 | [`particelle_1/particelle_1.tex`](particelle_1/particelle_1.tex) | [PDF](particelle_1/build/particelle_1.pdf) |
+| Particle Physics 1 (Fisica delle Particelle 1) | [`particelle_1/particelle_1.tex`](particelle_1/particelle_1.tex) | [PDF](particelle_1/build/particelle_1.pdf) |
 | Cosmology | [`cosmology/cosmology.tex`](cosmology/cosmology.tex) | [PDF](cosmology/build/cosmology.pdf) |
 
-## Compilare
+## Building
 
-Le dispense si compilano con **XeLaTeX** dalla cartella del corso, per esempio:
+The notes are compiled with **XeLaTeX** from the course folder, for example:
 
 ```bash
 cd cosmology
 xelatex cosmology.tex
 ```
 
-Tutte caricano lo stile condiviso `magistrale.sty` dalla cartella principale (`\input{../magistrale.sty}`), quindi mantenete la struttura delle cartelle. Servono una distribuzione TeX recente (TeX Live o MacTeX) con i font TeX Gyre Pagella e Heros, inclusi di default.
+They all load the shared style `magistrale.sty` from the root folder (`\input{../magistrale.sty}`), so keep the folder structure as it is. You need a recent TeX distribution (TeX Live or MacTeX) with the TeX Gyre Pagella and Heros fonts, which are included by default.
 
-## Licenza e citazione
+## License and citation
 
-Il materiale è distribuito con licenza [Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.it): potete copiarlo, modificarlo e ridistribuirlo per qualsiasi scopo, a patto di citare l'autore originale e di indicare le modifiche apportate.
+The material is released under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license: you may copy, modify and redistribute it for any purpose, provided that you credit the original author and indicate the changes you made.
 
-Se riusate o modificate queste dispense, aggiungete una nota del tipo:
+If you reuse or modify these notes, add a note along the lines of:
 
-> Basato sugli appunti di Lorenzo Buscemi, https://github.com/busc03/physics-masters-notes (CC BY 4.0). Modifiche di [vostro nome]: [cosa avete cambiato].
+> Based on the notes by Lorenzo Buscemi, https://github.com/busc03/physics-masters-notes (CC BY 4.0). Changes by [your name]: [what you changed].
