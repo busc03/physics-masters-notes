@@ -9152,7 +9152,7 @@ We compute the Noether current as in \S\ref{sec:global-u1}, with the variation \
 There is one parameter $\omega^a$ for each generator, so there is one current for each generator.
 We call the coefficient of $\omega^a$ the current:
 \begin{equation}
-  j^{\mu, a} = -\bar\psi \gamma^\mu T^a \psi ,
+  j^{a\,\mu} = -\bar\psi \gamma^\mu T^a \psi ,
   \qquad a = 1, \dots, N^2 - 1 .
   \label{eq:ym-current}
 \end{equation}
@@ -9163,7 +9163,7 @@ So it must stay between $\bar\psi$ and $\psi$: we cannot move it freely, as we d
 \paragraph{The currents are conserved.}
 We take the divergence of \eqref{eq:ym-current}:
 \begin{equation}
-  \partial_\mu j^{\mu, a}
+  \partial_\mu j^{a\,\mu}
   = -(\partial_\mu\bar\psi)\, \gamma^\mu T^a \psi - \bar\psi\gamma^\mu T^a\, \partial_\mu\psi .
 \end{equation}
 On shell each component satisfies the Dirac equation with the same mass $m$.
@@ -9172,7 +9172,7 @@ The matrix $T^a$ acts on the index $i$, and $\gamma^\mu$ acts on the spinor inde
 So $T^a$ and $\gamma^\mu$ commute, and we can write $\bar\psi\gamma^\mu T^a\partial_\mu\psi = \bar\psi T^a\gamma^\mu\partial_\mu\psi$.
 Then
 \begin{equation}
-  \partial_\mu j^{\mu, a}
+  \partial_\mu j^{a\,\mu}
   = -\bigl( im\,\bar\psi \bigr)\, T^a \psi - \bar\psi\, T^a \bigl( -im\,\psi \bigr)
   = -\hlb{im\,\bar\psi T^a\psi} + \hlb{im\,\bar\psi T^a\psi}
   = 0 .
@@ -9223,7 +9223,7 @@ Now there are many currents, one for each generator.
 With \eqref{eq:ym-current} the new term is
 \begin{equation}
   -\bar\psi\gamma^\mu A^a_\mu T^a \psi
-  = \sum_{a=1}^{N^2-1} j^{\mu, a} A^a_\mu .
+  = \sum_{a=1}^{N^2-1} j^{a\,\mu} A^a_\mu .
 \end{equation}
 So we need one vector field $A^a_\mu$ for each current, that is $N^2 - 1$ gauge fields.
 The number of gauge fields is the number of generators of the group.
@@ -9486,8 +9486,7 @@ This object is Lorentz invariant, but it is not gauge invariant, because it is a
 For the Lagrangian we need a number.
 A matrix $M$ and the matrix $UMU^{-1}$ have the same trace and the same determinant.
 For the trace this follows from the cyclic property, $\Tr(UMU^{-1}) = \Tr(U^{-1}UM) = \Tr(M)$.
-The determinant of an $N\times N$ matrix is a product of $N$ factors, so it would give terms of high order in $F_{\mu\nu}$.
-So we take the trace:
+So taking the trace one obtains:
 \begin{equation}
   \Tr\bigl( F_{\mu\nu}F^{\mu\nu} \bigr)
   \;\to\;
@@ -9506,12 +9505,16 @@ where $g$ is a constant.
 The minus sign is needed for a positive energy, as in \eqref{eq:gauge-L-full}.
 
 \paragraph{The coupling constant $g$.}
-In the Maxwell theory we could also put a constant $g$, with a term $\frac{1}{4g^2}\, F_{\mu\nu}F^{\mu\nu}$.
-But there $F_{\mu\nu}$ is linear in $A_\mu$.
-So we can define a new field $A' = A/g$, and then $F'_{\mu\nu} = F_{\mu\nu}/g$ and $\frac{1}{4g^2}F_{\mu\nu}F^{\mu\nu} = \frac14 F'_{\mu\nu}F'^{\mu\nu}$.
-The constant $g$ disappears completely.
-In the non-abelian theory this does not work, because $F_{\mu\nu}$ in \eqref{eq:ym-F} has a term quadratic in $A_\mu$.
-We write $A_\mu = g\hat A_\mu$ in \eqref{eq:ym-F}:
+To see what $g$ does, we rescale the field: $A_\mu = g\hat A_\mu$.
+We do it first in the Maxwell theory, where we could also write the kinetic term as $-\frac{1}{4g^2}F_{\mu\nu}F^{\mu\nu}$.
+There $F_{\mu\nu}$ is linear in $A_\mu$, so $F_{\mu\nu} = g\hat F_{\mu\nu}$, with $\hat F_{\mu\nu} = \partial_\mu\hat A_\nu - \partial_\nu\hat A_\mu$, and
+\begin{equation}
+  -\frac{1}{4g^2}\, F_{\mu\nu}F^{\mu\nu} = -\frac14\, \hat F_{\mu\nu}\hat F^{\mu\nu} .
+\end{equation}
+In the kinetic term $g$ disappears completely.
+It survives only in the coupling with the fermions, $-\bar\psi\gamma^\mu A_\mu\psi = -g\,\bar\psi\gamma^\mu\hat A_\mu\psi$.
+
+In the non-abelian theory $F_{\mu\nu}$ in \eqref{eq:ym-F} has also a term quadratic in $A_\mu$, so the two terms scale differently:
 \begin{equation}
   F_{\mu\nu}
   = g\bigl( \partial_\mu \hat A_\nu - \partial_\nu \hat A_\mu \bigr) + i g^2\, [\hat A_\mu, \hat A_\nu]
@@ -9521,17 +9524,28 @@ with
 \begin{equation}
   \hat F_{\mu\nu} = \partial_\mu \hat A_\nu - \partial_\nu \hat A_\mu + ig\, [\hat A_\mu, \hat A_\nu] .
 \end{equation}
-Then the kinetic term becomes
+The kinetic term of \eqref{eq:ym-L-g} becomes
 \begin{equation}
-  \frac{1}{2g^2}\, F_{\mu\nu}F^{\mu\nu} = \frac{g^2}{2g^2}\, \hat F_{\mu\nu}\hat F^{\mu\nu} = \frac12\, \hat F_{\mu\nu}\hat F^{\mu\nu} .
+  -\frac{1}{2g^2}\, \Tr\bigl( F_{\mu\nu}F^{\mu\nu} \bigr)
+  = -\frac{g^2}{2g^2}\, \Tr\bigl( \hat F_{\mu\nu}\hat F^{\mu\nu} \bigr)
+  = -\frac12\, \Tr\bigl( \hat F_{\mu\nu}\hat F^{\mu\nu} \bigr) .
 \end{equation}
-The factor $\frac{1}{g^2}$ in front disappears, but $g$ stays inside $\hat F_{\mu\nu}$, in front of the quadratic term.
-In the coupling with the fermions, $-\bar\psi\gamma^\mu A_\mu\psi = -g\,\bar\psi\gamma^\mu \hat A_\mu\psi$, so the covariant derivative becomes $D_\mu = \partial_\mu + ig\hat A_\mu$.
-From now on we use only these fields, and we drop the hat:
-\begin{equation}
-  F_{\mu\nu} \equiv \partial_\mu A_\nu - \partial_\nu A_\mu + ig\, [A_\mu, A_\nu] .
+The factor $\frac{1}{g^2}$ in front disappears, as in the Maxwell case.
+But here $g$ does not disappear: it moves inside $\hat F_{\mu\nu}$, in front of the commutator.
+So $g$ cannot be removed from the kinetic term: it measures the strength of the quadratic term, which gives the self-interactions of the gauge fields (\S\ref{sec:ym-lagrangian}).
+In the coupling with the fermions $g$ appears as in the Maxwell case, $-\bar\psi\gamma^\mu A_\mu\psi = -g\,\bar\psi\gamma^\mu\hat A_\mu\psi$, so the covariant derivative becomes $D_\mu = \partial_\mu + ig\hat A_\mu$.
+The same constant $g$ fixes both the coupling with the fermions and the self-interactions.
+
+From now on we use only the rescaled fields, and we drop the hat:
+\begin{gather}
+  D_\mu = \partial_\mu + igA_\mu ,
+  \qquad
+  F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + ig\, [A_\mu, A_\nu] ,
   \label{eq:ym-F-g}
-\end{equation}
+  \\
+  \mathcal{L} = \bar\psi\, \bigl( i\slashed{D} - m \bigr)\, \psi - \frac12\, \Tr\bigl( F_{\mu\nu}F^{\mu\nu} \bigr) .
+  \label{eq:ym-L-resc}
+\end{gather}
 
 \paragraph{Why the factor $\tfrac12$.}
 The generators are normalized as
@@ -9544,11 +9558,11 @@ We write $F_{\mu\nu} = F^a_{\mu\nu}T^a$.
 The components $F^a_{\mu\nu}$ are numbers, so they go out of the trace:
 \begin{equation}
   \Tr\bigl( F^{\mu\nu}F_{\mu\nu} \bigr)
-  = \Tr\bigl( F^{\mu\nu, a}T^a\, F^b_{\mu\nu}T^b \bigr)
+  = \Tr\bigl( F^{a\,\mu\nu}T^a\, F^b_{\mu\nu}T^b \bigr)
   = F^{a\,\mu\nu}F^b_{\mu\nu}\, \Tr\bigl( T^a T^b \bigr)
   = \frac12\, F^{a\,\mu\nu}F^a_{\mu\nu} .
 \end{equation}
-So $-\frac12 \Tr(F_{\mu\nu}F^{\mu\nu}) = -\frac14 F^a_{\mu\nu}F^{a\,\mu\nu}$: the factor $\frac12$ in \eqref{eq:ym-L-g} and the normalization \eqref{eq:ym-norm} give the usual $\frac14$ of the Maxwell Lagrangian, now for each component.
+So $-\frac12 \Tr(F_{\mu\nu}F^{\mu\nu}) = -\frac14 F^a_{\mu\nu}F^{a\,\mu\nu}$: the factor $\frac12$ in \eqref{eq:ym-L-resc} and the normalization \eqref{eq:ym-norm} give the usual $\frac14$ of the Maxwell Lagrangian, now for each component.
 
 \section{The Yang--Mills Lagrangian and the self-interactions}
 \label{sec:ym-lagrangian}
@@ -9579,7 +9593,7 @@ with $F^a_{\mu\nu}$ given by \eqref{eq:ym-F-comp}.
 \paragraph{The gauge fields interact among themselves.}
 In the Maxwell theory the Lagrangian $-\frac14F_{\mu\nu}F^{\mu\nu}$ is quadratic in $A_\mu$.
 A quadratic Lagrangian has no interaction terms.
-So photons do not interact with photons: they are neutral, they do not carry the charge they couple to.
+So photons do not interact with photons.
 A theory with only photons is a free theory: the photons propagate and nothing else happens.
 
 In \eqref{eq:ym-L-YM} we square \eqref{eq:ym-F-comp}.
@@ -9591,7 +9605,7 @@ The first term is quadratic: it describes the propagation of the fields.
 The other two terms are cubic and quartic in the fields: they are interactions of the gauge fields with themselves.
 So the theory is not a free theory any more.
 The constant $g$ is the coupling constant: it says how strong these self-interactions are.
-In the Maxwell theory $g$ is irrelevant, because there are no self-interactions, and we can remove it.
+In the Maxwell theory there are no self-interactions, and $g$ appears only in the coupling with the matter fields, as the electric charge.
 
 This theory is the \emph{Yang--Mills theory}.
 Its gauge fields interact with themselves through cubic and quartic vertices, and they interact with the fermions through the covariant derivative.
