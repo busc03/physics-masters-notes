@@ -9743,7 +9743,8 @@ This is the crucial property: $\Delta$ is gauge invariant.
 
 \paragraph{Computing $\Delta$.}
 Recall the delta function in one dimension.
-We change variable from $x$ to $y = f(x)$, so $\dd{x} = \abs{\partial x/\partial y}\dd{y}$:
+We make a change of integration variable, from $x$ to $y = f(x)$.
+Then $\dd{x} = \abs{\partial x/\partial y}\dd{y}$:
 \begin{equation}
   \int \dd{x}\; \delta\bigl( f(x) \bigr)
   = \int \dd{y}\; \abs{\pdv{x}{y}}\, \delta(y) .
@@ -9756,6 +9757,8 @@ In many dimensions the factor $\abs{\partial U/\partial G}$ is a Jacobian determ
   \Delta^{-1}[A] = \int \dd{G}\; \delta\bigl( G[A^U] \bigr)\, \abs{\pdv{U}{G}}
   = \abs{\pdv{U}{G}}_{G=0} .
 \end{equation}
+The determinant is evaluated at $G = 0$ because the delta function is centred at zero.
+We can write it as $\delta\bigl( G[A^U] - 0 \bigr)$: the integral over $G$ keeps only the value $G = 0$.
 So $\Delta$ is the inverse of this determinant:
 \begin{equation}
   \Delta[A] = \abs{\pdv{G}{U}}_{G=0} .
@@ -9771,6 +9774,7 @@ We insert \eqref{eq:fp-one} in the path integral \eqref{eq:ym-Z-naive}, with $\D
   &= \int \dd{U} \int \mathcal{D}A_\mu\; e^{iS_{YM}[A]}\, \abs{\pdv{G}{U}}_{G=0}\, \delta\bigl( G[A^U_\mu] \bigr) .
 \end{align}
 In the second line we move $\int\dd{U}$ outside.
+We can do it because the measure $\dd{U}$ does not depend on $A_\mu$.
 For each $U$ we change the integration variable:
 \begin{equation}
   A'_\mu = A^U_\mu .
@@ -9805,7 +9809,8 @@ The curve $G[A] = 0$ is not the only possible choice.
 The curve $G[A] = \xi$ is the same curve, translated.
 It also crosses each orbit once, so we can use any of these curves.
 We do not fix one of them.
-We average over all of them, with a Gaussian weight $e^{i\frac{\lambda}{2}\xi^2}$:
+We average over all of them, with a Gaussian weight $e^{i\frac{\lambda}{2}\xi^2}$.
+We use a Gaussian weight only because Gaussian integrals are easy to compute:
 \begin{equation}
   \int \dd{\xi} \int \mathcal{D}A_\mu\; e^{iS_{YM}[A]}\, \abs{\pdv{G}{U}}_{G=0}\, e^{i\frac{\lambda}{2}\xi^2}\, \delta\bigl( G[A] - \xi \bigr) .
 \end{equation}
@@ -9816,6 +9821,10 @@ The delta function sets $\xi = G[A]$, so the integral over $\xi$ can be done:
   \;}
   \label{eq:fp-Z}
 \end{equation}
+The determinant is now evaluated at $G = \xi$, and not at $G = 0$.
+This makes no difference.
+The value $\xi$ is a constant: it does not depend on $U$.
+So $G - \xi$ and $G$ have the same derivative with respect to $U$, and the determinant is the same in both cases.
 Here $\xi$ and $G[A]$ are functions of the point $x$, so the integral over $\xi$ is over all the functions $\xi(x)$, and $G[A]^2$ in the exponent stands for $\int\dd[4]{x}\, G[A(x)]^2$.
 The square of the gauge condition enters the action as a new term.
 For the Maxwell field with $G = \partial\cdot A$, it is the gauge-fixing term $\frac{\lambda}{2}(\partial\cdot A)^2$ of \eqref{eq:gb-L}.
@@ -9835,9 +9844,7 @@ The gauge field has one component $A^a_\mu$ for each generator $T^a$.
 So we need one gauge condition for each generator, $G^a[A]$ with $a = 1, \dots, N^2 - 1$.
 The function $\xi$ of \eqref{eq:fp-Z} has the same index, $\xi^a(x)$.
 The integral over $\xi$ is an integral over $N^2 - 1$ functions, one for each generator.
-We use the Gaussian weight $e^{i\frac{\lambda}{2}\xi^a\xi^a}$ only because we know how to integrate it.
-The determinant in \eqref{eq:fp-Z} is computed at $G = \xi$.
-This does not change it: $\xi$ does not depend on $U$, so $G - \xi$ and $G$ have the same derivative with respect to $U$.
+The Gaussian weight becomes $e^{i\frac{\lambda}{2}\xi^a\xi^a}$, summed over $a$.
 
 \paragraph{The Lorenz condition.}
 We choose
