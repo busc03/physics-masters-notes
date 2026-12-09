@@ -10908,6 +10908,7 @@ Here $\Gamma(4)=3!=6$, and $\zeta(s)=\sum_{n=1}^\infty n^{-s}$ is the Riemann ze
 function. It is a constant of order one: $\zeta(4)=\pi^4/90\simeq1.08$. So
 \begin{equation}
   D_\infty=6\,\zeta(4)=\frac{6\pi^4}{90}=\frac{\pi^4}{15} .
+  \label{eq:debye-D-infty}
 \end{equation}
 Inserted in Eq.~\eqref{eq:debye-low-T-heat} it gives
 $C_{V,N}\simeq\frac{12\pi^4}5\,Nk\,(T/T_D)^3$. Also the coefficient agrees quite
@@ -13679,6 +13680,1141 @@ $z\to1$,
 In the thermodynamic limit $N\to\infty$, with $V=Nv$, this term behaves like
 $\frac{kT}v\,\frac{\ln N}N\to0$. It is not an extensive contribution. So the
 ground state gives no contribution to the pressure.
+
+%Lezione 22
+% Fonti: appunti GoodNotes lessons20.pdf ("lex 20"; pp. 6-14 sono pagine stampate
+% di 06_Statistiche_Bosoniche_e_Fermioniche.md, pp. 35-43, annotate a mano),
+% trascrizioni Ms20_1.md e MS20_2.md, appunti del docente lez20.pdf p. 280,
+% lez21.pdf pp. 281-297 (Eqs. 1120-1215) e lez22.pdf p. 298 (Eqs. 1216-1220).
+
+\paragraph{The thermodynamic limit.} The first term of the
+pressure~\eqref{eq:fbg-pressure-full} vanishes. The second term is intensive:
+$V_T$ depends only on $T$, and $g_{5/2}(z)$ depends only on $z$. So in the
+thermodynamic limit
+\begin{equation}
+  \boxed{p=\frac{kT}{V_T}\,g_{5/2}(z) .}
+  \label{eq:fbg-pressure}
+\end{equation}
+In the density~\eqref{eq:fbg-density} instead we keep both terms:
+\begin{equation}
+  \frac1v=\frac{N_0}V+\frac{N_e}V,\qquad
+  N_0=\frac z{1-z},\qquad
+  N_e=\frac V{V_T}\,g_{3/2}(z) .
+  \label{eq:fbg-N0-Ne}
+\end{equation}
+The ground-state term $N_0$ can be negligible or not. This depends on the
+regime, and we study it in Sec.~\ref{sec:bose-einstein-condensation}.
+
+\subsection{Internal energy}
+\label{sec:fbg-internal-energy}
+
+The derivation of Eq.~\eqref{eq:ffg-internal-energy} for fermions works also
+for bosons. We use Eq.~\eqref{eq:grand-canonical-energy} at fixed $V$ and $z$,
+with the grand canonical potential~\eqref{eq:fbg-grand-potential}:
+\begin{equation}
+  \langle E\rangle=\frac\partial{\partial\beta}\big(\beta\bar\Omega_B\big)\Big|_{V,z}
+  =\frac\partial{\partial\beta}\Big(\hlb{\ln(1-z)}
+  -\frac V{V_T}\,g_{5/2}(z)\Big)\Big|_{V,z} .
+\end{equation}
+At fixed $z$ the term $\ln(1-z)$ does not depend on $\beta$, so its derivative
+is zero. Also $g_{5/2}(z)$ is a constant. Only the thermal volume depends on
+$\beta$. With Eq.~\eqref{eq:thermal-volume-beta},
+$\partial(1/V_T)/\partial\beta=-\frac32\,\frac1\beta\,\frac1{V_T}$, as in
+Eq.~\eqref{eq:ffg-energy-step}. The two minus signs cancel, and $1/\beta=kT$:
+\begin{equation}
+  \langle E\rangle=-V\,g_{5/2}(z)\,\frac\partial{\partial\beta}\Big(\frac1{V_T}\Big)
+  =\frac32\,V\,\hl{\frac{kT}{V_T}\,g_{5/2}(z)} .
+\end{equation}
+The highlighted factor is the pressure~\eqref{eq:fbg-pressure}. So
+\begin{equation}
+  \boxed{\langle E\rangle=\frac32\,pV ,}
+  \label{eq:fbg-internal-energy}
+\end{equation}
+as for the free Fermi gas.
+
+\section{Bose--Einstein condensation}
+\label{sec:bose-einstein-condensation}
+
+\subsection{The maximum number of excited particles}
+
+Look again at Fig.~\ref{fig:bosonic-functions}. The function $g_{3/2}(z)$
+increases monotonically in the physical range $0\le z\le1$, and it reaches its
+largest value at $z=1$. By Eq.~\eqref{eq:bosonic-zeta}, this value is finite:
+\begin{equation}
+  g_{3/2}(z)\le g_{3/2}(1)=\zeta\Big(\frac32\Big)\simeq2.61 .
+  \label{eq:g32-bound}
+\end{equation}
+We insert this bound in $N_e$, Eq.~\eqref{eq:fbg-N0-Ne}. So, at fixed $T$ and
+$V$, there is a \emph{maximum number of particles in the excited states}:
+\begin{equation}
+  \boxed{N_e\le\frac V{V_T}\,\zeta\Big(\frac32\Big) .}
+  \label{eq:fbg-Ne-max}
+\end{equation}
+
+Now we take the canonical point of view. We consider $N$ (or the density
+$1/v$) as the independent variable, and the fugacity $z$ as a dependent
+variable. Then the system behaves differently if $N$ is smaller or larger than
+the critical value
+\begin{equation}
+  \hat N=\frac V{V_T}\,\zeta\Big(\frac32\Big) .
+  \label{eq:bec-critical-N}
+\end{equation}
+At fixed $T$ and $V$, the excited levels can hold at most $\hat N$ particles.
+So if $N>\hat N$, all the excess particles, $N-\hat N$, must go into the ground
+state.
+
+\subsection{The critical density and the critical temperature}
+
+The critical condition is simpler if we use a dimensionless parameter for the
+density:
+\begin{equation}
+  \boxed{\eta\equiv\frac{V_T}v=\frac{V_T}V\,N .}
+  \label{eq:fbg-eta}
+\end{equation}
+This is the parameter $\eta$ of the free Fermi gas, Eq.~\eqref{eq:ffg-eta},
+with $g_s=1$. It is the average number of particles in a thermal volume. The
+parameter $\eta$ is small at low density or high temperature. It is large at
+high density or low temperature.
+
+We multiply Eq.~\eqref{eq:bec-critical-N} by $V_T/V$. The critical
+condition $N=\hat N$ becomes simply
+\begin{equation}
+  \boxed{\hat\eta=\zeta\Big(\frac32\Big) .}
+  \label{eq:bec-critical-eta}
+\end{equation}
+
+Now fix $V$ and $N$, that is, fix the density. Then the critical
+condition~\eqref{eq:bec-critical-eta} fixes a \emph{critical temperature}
+$\hat T$, such that
+\begin{equation}
+  V_{\hat T}=\frac VN\,\zeta\Big(\frac32\Big)=v\,\zeta\Big(\frac32\Big) .
+  \label{eq:bec-critical-volume}
+\end{equation}
+We write the thermal volume with the thermal wavelength,
+Eqs.~\eqref{eq:thermal-wavelength} and~\eqref{eq:thermal-volume}:
+\begin{equation}
+  \lambda_{\hat T}^3=\left(\frac{h^2}{2\pi mk\hat T}\right)^{3/2}
+  =v\,\zeta\Big(\frac32\Big) .
+\end{equation}
+We raise both sides to the power $2/3$ and solve for $\hat T$:
+\begin{equation}
+  \boxed{\hat T=\frac{h^2}{2\pi mk}\,\Big(v\,\zeta\Big(\frac32\Big)\Big)^{-2/3} .}
+  \label{eq:bec-critical-temperature}
+\end{equation}
+% Correzione: negli appunti GoodNotes (lambda_T)^3 = zeta(3/2) senza il fattore v,
+% e l'esponente finale è 3/2 invece di -2/3. Negli appunti del docente (Eq. 1130)
+% c'è lambda^{3/2} al posto di lambda^3.
+
+There are two clearly different regimes. We study them one at a time.
+
+\subsection{The usual regime}
+\label{sec:bec-usual-regime}
+
+The \emph{usual regime} is the regime of low density or high temperature,
+\begin{equation}
+  \eta<\zeta\Big(\frac32\Big) ,
+  \label{eq:bec-usual-regime}
+\end{equation}
+and, consistently, $z<1$. If we keep $T$ and $V$ fixed, the
+condition~\eqref{eq:bec-usual-regime} means $N<\hat N$. If we keep $V$ and $N$
+fixed and vary $T$, it means $T>\hat T$. Indeed $\eta=V_T/v$ and
+$V_T\propto T^{-3/2}$, Eq.~\eqref{eq:thermal-volume-beta}: the parameter $\eta$
+decreases when $T$ increases.
+
+In this regime practically all the particles are in the excited levels. So
+the total number of particles is
+\begin{equation}
+  N\simeq N_e=\frac V{V_T}\,g_{3/2}(z) .
+  \label{eq:bec-usual-N}
+\end{equation}
+The number of particles in the ground state, $N_0=z/(1-z)$, is negligible in
+the thermodynamic limit. For $z<1$ it is a finite number. It is not
+extensive: it does not grow with $V$. Instead $N_e$ grows like $V$.
+
+\paragraph{Back to the canonical variables.} All these formulas are written
+in the grand canonical setting, as functions of the fugacity. To go back to
+the canonical variables we invert Eq.~\eqref{eq:bec-usual-N}. We multiply it
+by $V_T/V$ and use the definition~\eqref{eq:fbg-eta}:
+\begin{equation}
+  \eta=g_{3/2}(z)
+  \quad\Longrightarrow\quad
+  \boxed{z=g_{3/2}^{-1}(\eta) .}
+  \label{eq:bec-usual-z}
+\end{equation}
+The function $g_{3/2}(z)$ is perfectly regular and monotonically increasing in
+the interval $0\le z\le1$, see Eq.~\eqref{eq:bosonic-functions} and
+Fig.~\ref{fig:bosonic-functions}. So the inverse function exists, and it can be
+computed numerically without problems. Fig.~\ref{fig:bec-g32-inverse} shows
+the two functions.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \begin{scope}
+    \draw[->] (0,0)--(3.6,0) node[right] {$z$};
+    \draw[->] (0,0)--(0,3.1) node[above] {$g_{3/2}(z)$};
+    \node[below left] at (0,0) {$0$};
+    \draw[dashed] (3,0)--(3,2.6);
+    \draw[dashed] (0,2.6)--(3,2.6);
+    \node[below] at (3,0) {$1$};
+    \node[left] at (0,2.6) {$\zeta(\frac32)$};
+    \draw[accent,thick] (0,0) .. controls (1.6,0.8) and (2.6,1.3) .. (3,2.6);
+  \end{scope}
+  \draw[->,thick] (4.2,1.4)--(5.2,1.4);
+  \begin{scope}[xshift=6cm]
+    \draw[->] (0,0)--(3.6,0) node[right] {$\eta$};
+    \draw[->] (0,0)--(0,3.1) node[above] {$z=g_{3/2}^{-1}(\eta)$};
+    \node[below left] at (0,0) {$0$};
+    \draw[dashed] (3,0)--(3,2.4);
+    \draw[dashed] (0,2.4)--(3,2.4);
+    \node[below] at (3,0) {$\zeta(\frac32)$};
+    \node[left] at (0,2.4) {$1$};
+    \draw[accent,thick] (0,0) .. controls (0.8,1.6) and (1.3,2.6) .. (3,2.4);
+    \draw[deeppurple,dashed] (0,0)--(0.9,1.2);
+    \node[deeppurple,right,align=left,font=\footnotesize] at (0.9,0.7)
+      {classical regime,\\ series~\eqref{eq:bec-z-small-eta}};
+  \end{scope}
+\end{tikzpicture}
+\caption{Qualitative behaviour of $g_{3/2}(z)$ (left) and of its inverse
+$z=g_{3/2}^{-1}(\eta)$ (right) in the usual regime. Near $\eta=0$ the inverse
+function is given by the series~\eqref{eq:bec-z-small-eta}, which starts with
+$z\simeq\eta$.}
+\label{fig:bec-g32-inverse}
+\end{figure}
+
+\paragraph{Inversion by series.} For $z<1$ we can use the
+series~\eqref{eq:bosonic-series}. So we can invert
+$\eta=g_{3/2}(z)$ by series, with the same procedure as for fermions,
+Sec.~\ref{sec:ffg-virial}. The only difference is that now all the signs of
+the series are positive:
+\begin{equation}
+  \eta=g_{3/2}(z)=z+\frac{z^2}{2^{3/2}}+\frac{z^3}{3^{3/2}}+\dots
+\end{equation}
+We insert the ansatz $z=\alpha_1\eta+\alpha_2\eta^2+\alpha_3\eta^3+\dots$ and
+compare the coefficients of each power of $\eta$. Up to the third order the
+square is $\alpha_1^2\eta^2+2\alpha_1\alpha_2\eta^3$ and the cube is
+$\alpha_1^3\eta^3$:
+\begin{align}
+  \eta^1:&\quad 1=\alpha_1 ,\nonumber\\
+  \eta^2:&\quad 0=\alpha_2+\frac1{2^{3/2}}\,\alpha_1^2
+  \;\Longrightarrow\;\alpha_2=-\frac1{2^{3/2}} ,\\
+  \eta^3:&\quad 0=\alpha_3+\frac2{2^{3/2}}\,\alpha_1\alpha_2+\frac1{3^{3/2}}\,\alpha_1^3
+  \;\Longrightarrow\;\alpha_3=\frac2{2^3}-\frac1{3^{3/2}}
+  =\frac14-\frac1{3^{3/2}} .\nonumber
+\end{align}
+The result is
+\begin{equation}
+  \boxed{z=g_{3/2}^{-1}(\eta)=\eta-\frac{\eta^2}{2^{3/2}}
+  +\Big(\frac14-\frac1{3^{3/2}}\Big)\eta^3+O(\eta^4) .}
+  \label{eq:bec-z-small-eta}
+\end{equation}
+Compared with the fermionic series~\eqref{eq:ffg-z-small-eta}, the sign of the
+term $\eta^2$ is opposite.
+
+\paragraph{Equation of state.} We multiply the
+pressure~\eqref{eq:fbg-pressure} by $V$. From the definition~\eqref{eq:fbg-eta},
+$V/V_T=N/\eta$. So
+\begin{equation}
+  \boxed{pV=NkT\,\frac1\eta\,g_{5/2}(z)
+  =NkT\,\frac1\eta\,g_{5/2}\big[g_{3/2}^{-1}(\eta)\big]
+  =NkT\,\frac{g_{5/2}(z)}{g_{3/2}(z)} .}
+  \label{eq:bec-usual-state}
+\end{equation}
+In the last step we used $\eta=g_{3/2}(z)$, Eq.~\eqref{eq:bec-usual-z}. Now we
+insert the series~\eqref{eq:bec-z-small-eta} in the
+series~\eqref{eq:bosonic-series} of $g_{5/2}$, as in Eq.~\eqref{eq:ffg-virial}:
+\begin{equation}
+  pV=NkT\,\frac1\eta\Big\{z(\eta)+\frac{z(\eta)^2}{2^{5/2}}
+  +\frac{z(\eta)^3}{3^{5/2}}+\dots\Big\} .
+\end{equation}
+Up to the third order, $z(\eta)^2=\eta^2-2\,\eta^3/2^{3/2}$ and
+$z(\eta)^3=\eta^3$. We collect the powers of $\eta$ and divide by $\eta$. The
+result is again a virial expansion:
+\begin{equation}
+  \boxed{pV=NkT\sum_{l=1}^\infty a_l\,\eta^{l-1} .}
+  \label{eq:bec-virial}
+\end{equation}
+The first coefficients are
+\begin{align}
+  a_1&=1 ,\nonumber\\
+  a_2&=-\frac1{2^{3/2}}+\frac1{2^{5/2}}=-\frac1{2^{5/2}}\simeq-0.177 ,\nonumber\\
+  a_3&=\frac14-\frac1{3^{3/2}}-\frac2{2^{3/2}\,2^{5/2}}+\frac1{3^{5/2}}
+  =\frac18-\frac1{3^{3/2}}\Big(1-\frac13\Big)=\frac18-\frac2{9\sqrt3}
+  \simeq-0.0033 ,
+  \label{eq:bec-virial-coefficients}\\
+  a_4&\simeq-0.0001 .\nonumber
+\end{align}
+In $a_3$ we used $2/(2^{3/2}\,2^{5/2})=2/2^4=1/8$ and $3^{3/2}=3\sqrt3$. All the
+coefficients $a_l$ with $l\ge2$ are negative. For $\eta\to0$ we get back the
+classical ideal gas, $pV=NkT$.
+
+\paragraph{Heat capacity.} With Eq.~\eqref{eq:fbg-internal-energy} the energy
+is $\langle E\rangle=\frac32pV=\frac32Nk\sum_la_l\,T\eta^{l-1}$. The derivative
+at fixed $V$ and $N$ is the same as for fermions: $\eta\propto T^{-3/2}$, so
+$\partial(T\eta^{l-1})/\partial T=\frac{5-3l}2\,\eta^{l-1}$, see
+Eq.~\eqref{eq:ffg-heat-capacity-virial}. So
+\begin{equation}
+  \boxed{C_{V,N}=\frac32\,Nk\sum_{l=1}^\infty\frac{5-3l}2\,a_l\,\eta^{l-1}
+  =\frac32\,Nk\big(1+0.0884\,\eta+0.0066\,\eta^2+\dots\big) .}
+  \label{eq:bec-usual-heat-capacity}
+\end{equation}
+For example, the coefficient of $\eta$ is $\frac{5-6}2\,a_2=-\frac12\,a_2\simeq0.0884$,
+and the coefficient of $\eta^2$ is $\frac{5-9}2\,a_3=-2\,a_3\simeq0.0066$.
+% Correzione: nella trascrizione il primo coefficiente è 0.0844; il valore
+% corretto, -a_2/2 = 1/2^{7/2}, è 0.0884 (come negli appunti del docente).
+For $l\ge2$ both $\frac{5-3l}2$ and $a_l$ are negative. So, unlike the
+fermionic case, all the virial corrections to the heat capacity are positive.
+For $\eta\to0$ we get the classical value $\frac32Nk$, as required by the
+equipartition theorem, Eq.~\eqref{eq:equipartition-heat-capacity}.
+
+At fixed density, $\eta\propto T^{-3/2}$ grows when $T$ decreases. So in this
+regime $C_{V,N}$ grows when the temperature decreases.
+% Correzione: negli appunti GoodNotes "C_{V,N} grows as the temperature increases".
+This behaviour cannot continue down to $T=0$. By the Nernst theorem,
+Sec.~\ref{sec:nernst-theorem}, the heat capacity must go to zero for $T\to0$.
+So something drastic must happen. The change happens at the critical value
+$\hat\eta$, or $\hat T$, of Eqs.~\eqref{eq:bec-critical-eta}
+and~\eqref{eq:bec-critical-temperature}. Beyond this value the system enters a
+different regime.
+
+\subsection{The condensation regime}
+\label{sec:bec-condensation-regime}
+
+The \emph{condensation regime} is the regime of high density or low
+temperature,
+\begin{equation}
+  \eta>\zeta\Big(\frac32\Big) ,
+  \label{eq:bec-condensation-regime}
+\end{equation}
+where $z=1$. The fugacity cannot grow beyond $1$, but $\eta$ can continue to
+grow. If we keep $T$ and $V$ fixed and vary $N$, the
+condition~\eqref{eq:bec-condensation-regime} means $N>\hat N$. If we keep $V$
+and $N$ fixed, so the density $1/v$ is fixed, it means $T<\hat T$.
+
+\paragraph{The two fractions.} In this regime the excited levels contain the
+maximum possible number of particles, Eq.~\eqref{eq:fbg-Ne-max}. We write it
+with $V=Nv$ and with the definition~\eqref{eq:fbg-eta}:
+\begin{equation}
+  N_e=\hat N=\frac V{V_T}\,\zeta\Big(\frac32\Big)
+  =N\,\frac v{V_T}\,\zeta\Big(\frac32\Big)
+  =\frac N\eta\,\zeta\Big(\frac32\Big) .
+  \label{eq:bec-Ne}
+\end{equation}
+Note that $N_e$ is now written only with $\eta$. It does not depend on the
+fugacity. If we increase $N$, the number $N_e$ does not increase. So the
+fraction of particles in the excited levels is
+\begin{equation}
+  \boxed{\frac{N_e}N=\frac{\zeta(3/2)}\eta=\frac{\hat\eta}\eta .}
+  \label{eq:bec-excited-fraction}
+\end{equation}
+The remaining particles \emph{condense} in the ground state:
+\begin{equation}
+  N_0=N-N_e=N-\frac N\eta\,\zeta\Big(\frac32\Big) .
+\end{equation}
+So the fraction of particles in the ground state is
+\begin{equation}
+  \boxed{\frac{N_0}N=1-\frac{\zeta(3/2)}\eta=1-\frac{\hat\eta}\eta .}
+  \label{eq:bec-ground-fraction}
+\end{equation}
+% Correzione: negli appunti GoodNotes "N_e/N = 1 - eta_hat/eta"; è N_0/N.
+In the usual regime, $\eta<\hat\eta$, we found instead, from
+Eq.~\eqref{eq:bec-usual-N},
+\begin{equation}
+  \frac{N_e}N=1\qquad(\eta<\hat\eta) .
+\end{equation}
+Fig.~\ref{fig:bec-fractions} shows the two fractions for all values of $\eta$.
+Up to $\hat\eta$ the excited fraction is $1$. Beyond $\hat\eta$ it decreases
+like the hyperbola $\hat\eta/\eta$. The ground-state fraction goes the
+opposite way: it is $0$ up to $\hat\eta$, then it grows towards $1$. The sum of
+the two fractions is always $1$. So, if we increase $\eta$ (by increasing the
+density or by lowering the temperature), we put more and more particles in the
+ground state.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(6.6,0) node[right] {$\eta$};
+  \draw[->] (0,0)--(0,3.0) node[above] {fraction};
+  \node[below left] at (0,0) {$0$};
+  \node[left] at (0,2.5) {$1$};
+  \draw[dashed] (0,2.5)--(6.3,2.5);
+  \draw[dashed] (1.96,0)--(1.96,2.7);
+  \node[below] at (1.96,0) {$\hat\eta=\zeta(\frac32)$};
+  % N_e/N: 1 fino a eta_hat, poi eta_hat/eta (x = 0.75 eta, y = 2.5 frazione)
+  \draw[accent,thick] (0,2.5)--(1.96,2.5)
+    plot[smooth,domain=1.96:6.3,samples=40] (\x,{2.5*1.959/\x});
+  % N_0/N: 0 fino a eta_hat, poi 1 - eta_hat/eta
+  \draw[deeppurple,thick] (0,0.02)--(1.96,0.02)
+    plot[smooth,domain=1.96:6.3,samples=40] (\x,{2.5*(1-1.959/\x)});
+  \node[accent,above] at (1.0,2.5) {$N_e/N$};
+  \node[accent,below] at (4.6,1.0) {$N_e/N$};
+  \node[deeppurple,above] at (4.6,1.5) {$N_0/N$};
+  \node[font=\footnotesize,align=center] at (1.0,1.2) {usual\\ regime};
+  \node[font=\footnotesize,align=center] at (4.6,2.95) {condensation regime};
+\end{tikzpicture}
+\caption{Fraction of particles in the excited levels, $N_e/N$, and in the ground
+state, $N_0/N$, as functions of $\eta$,
+Eqs.~\eqref{eq:bec-excited-fraction} and~\eqref{eq:bec-ground-fraction}.}
+\label{fig:bec-fractions}
+\end{figure}
+
+\paragraph{Two coexisting phases.} For $\eta>\hat\eta$ two different
+\emph{phases} coexist. The first one is the \emph{normal phase}. In the normal
+phase the particles are distributed among the various levels according to the
+Bose--Einstein statistics. A fraction $N_e/N$ of the particles is in this
+phase. The second one is the \emph{condensed phase}. In the condensed phase
+all the particles are in the ground state. A fraction $N_0/N$ of the particles
+is in this phase. The two phases coexist, but the condensed phase becomes more
+and more important as $\eta$ grows. This is a remarkable situation: a
+macroscopic fraction of the particles is in exactly the same quantum state,
+the ground state.
+
+\paragraph{The fugacity.} In this regime we find the fugacity by inverting
+the relation for $N_0$ in Eq.~\eqref{eq:fbg-N0-Ne}:
+\begin{equation}
+  N_0=\frac z{1-z}
+  \quad\Longrightarrow\quad
+  z=\frac{N_0}{N_0+1} .
+\end{equation}
+Now $N_0$ is a finite fraction of $N$, Eq.~\eqref{eq:bec-ground-fraction}. In
+the thermodynamic limit $N_0\to\infty$, so
+\begin{equation}
+  z\simeq1 .
+  \label{eq:bec-z-one}
+\end{equation}
+This is consistent with the starting point $z=1$. Together with
+Eq.~\eqref{eq:bec-usual-z} we get the behaviour of the fugacity in the whole
+range of $\eta$, shown in Fig.~\ref{fig:bec-fugacity}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(6.6,0) node[right] {$\eta$};
+  \draw[->] (0,0)--(0,3.1) node[above] {$z$};
+  \node[below left] at (0,0) {$0$};
+  \node[left] at (0,2.5) {$1$};
+  \draw[dashed] (0,2.5)--(1.96,2.5);
+  \draw[dashed] (1.96,0)--(1.96,2.8);
+  \node[below] at (1.96,0) {$\hat\eta$};
+  % calcolata numericamente da eta = g_{3/2}(z) (x = 0.75 eta, y = 2.5 z)
+  \draw[accent,thick] plot[smooth] coordinates {(0.000,0.000) (0.075,0.241)
+    (0.188,0.572) (0.375,1.046) (0.562,1.434) (0.750,1.747) (0.938,1.993)
+    (1.125,2.181) (1.312,2.319) (1.500,2.414) (1.650,2.463) (1.800,2.491)
+    (1.875,2.497) (1.959,2.500)} -- (6.3,2.5);
+  \node[font=\footnotesize] at (1.05,1.25) {$z=g_{3/2}^{-1}(\eta)$};
+  \node[font=\footnotesize,above] at (4.3,2.5) {$z=1$};
+\end{tikzpicture}
+\caption{The fugacity as a function of $\eta$. For $\eta<\hat\eta$ it is the
+inverse function~\eqref{eq:bec-usual-z}; for $\eta>\hat\eta$ it stays fixed at
+$z=1$. The curve for $\eta<\hat\eta$ is computed numerically.}
+\label{fig:bec-fugacity}
+\end{figure}
+
+\subsection{Equation of state and internal energy}
+
+The pressure is given by Eq.~\eqref{eq:fbg-pressure} as a function of $z$. In
+the condensation regime $z=1$, so $g_{5/2}(1)=\zeta(5/2)$ by
+Eq.~\eqref{eq:bosonic-zeta}, and
+\begin{equation}
+  p=\frac{kT}{V_T}\,\zeta\Big(\frac52\Big) .
+  \label{eq:bec-pressure}
+\end{equation}
+We multiply by $V$ and use again $V/V_T=N/\eta$:
+\begin{equation}
+  \boxed{pV=NkT\,\frac VN\,\frac1{V_T}\,\zeta\Big(\frac52\Big)
+  =NkT\,\frac1\eta\,\zeta\Big(\frac52\Big)\qquad(\eta>\hat\eta) .}
+  \label{eq:bec-state}
+\end{equation}
+So in this regime $pV/NkT$ decreases like $1/\eta$. At the critical value
+$\hat\eta=\zeta(3/2)$,
+\begin{equation}
+  pV\big|_{\hat\eta}=NkT\,\frac{\zeta(5/2)}{\zeta(3/2)}\simeq0.513\,NkT .
+  \label{eq:bec-state-critical}
+\end{equation}
+This is the same value that we get from the usual
+regime~\eqref{eq:bec-usual-state} in the limit $\eta\to\hat\eta$ from below. In
+that limit $z\to1$, so $g_{5/2}(z)/g_{3/2}(z)\to\zeta(5/2)/\zeta(3/2)$. So the
+quantity $pV/NkT$ is continuous everywhere, also at the critical point
+$\hat\eta$. Fig.~\ref{fig:bec-equation-of-state} shows its behaviour. In the
+classical regime, $\eta\to0$, it tends to $1$. In the usual regime it has the
+virial corrections~\eqref{eq:bec-virial}. Beyond $\hat\eta$ the behaviour
+changes and $pV/NkT$ decreases like $1/\eta$, but the curve is continuous.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(6.6,0) node[right] {$\eta$};
+  \draw[->] (0,0)--(0,3.6) node[above] {$\dfrac{pV}{NkT}$};
+  \node[below left] at (0,0) {$0$};
+  \draw[dashed] (0,3)--(6.3,3);
+  \node[left] at (0,3) {$1$};
+  \draw[dashed] (0,1.541)--(1.96,1.541);
+  \node[left] at (0,1.541) {$\frac{\zeta(5/2)}{\zeta(3/2)}$};
+  \draw[dashed] (1.96,0)--(1.96,3.3);
+  \node[below] at (1.96,0) {$\hat\eta=\zeta(\frac32)$};
+  % x = 0.75 eta, y = 3 pV/NkT; ramo usuale calcolato da Eq. bec-usual-state
+  \draw[accent,thick] plot[smooth] coordinates {(0.001,2.999) (0.188,2.867)
+    (0.375,2.732) (0.562,2.597) (0.750,2.459) (0.938,2.321) (1.125,2.181)
+    (1.312,2.040) (1.500,1.897) (1.688,1.753) (1.875,1.607) (1.959,1.541)};
+  \draw[accent,thick] plot[smooth] coordinates {(1.959,1.541) (2.100,1.437)
+    (2.400,1.258) (2.700,1.118) (3.000,1.006) (3.375,0.894) (3.750,0.805)
+    (4.125,0.732) (4.500,0.671) (4.875,0.619) (5.250,0.575) (5.625,0.537)
+    (6.000,0.503)};
+  \node[font=\footnotesize] at (4.6,1.0) {$\propto1/\eta$};
+  \node[font=\footnotesize,align=center] at (1.0,0.75) {virial\\ expansion};
+\end{tikzpicture}
+\caption{Equation of state of the free Bose gas, $pV/NkT$ as a function of
+$\eta$. For $\eta<\hat\eta$ the curve is computed numerically from
+Eq.~\eqref{eq:bec-usual-state}; for $\eta>\hat\eta$ it is
+Eq.~\eqref{eq:bec-state}. The curve is continuous at $\hat\eta$. The same graph,
+multiplied by $\frac32$, gives $\langle E\rangle/NkT$.}
+\label{fig:bec-equation-of-state}
+\end{figure}
+% Correzione: nel grafico stampato degli appunti l'etichetta è zeta(5/3)/zeta(3/2);
+% il valore corretto è zeta(5/2)/zeta(3/2).
+
+The same behaviour holds for the internal energy, because
+$\langle E\rangle=\frac32pV$, Eq.~\eqref{eq:fbg-internal-energy}. For
+$\eta>\hat\eta$,
+\begin{equation}
+  \langle E\rangle=\frac32\,pV=\frac32\,NkT\,\frac1\eta\,\zeta\Big(\frac52\Big) .
+  \label{eq:bec-energy}
+\end{equation}
+
+\paragraph{Only the excited particles contribute.} Why does the pressure
+decrease like $1/\eta$? From Eq.~\eqref{eq:bec-excited-fraction},
+$1/\eta=(N_e/N)/\zeta(3/2)$. We insert this in Eqs.~\eqref{eq:bec-state}
+and~\eqref{eq:bec-energy}:
+\begin{equation}
+  \boxed{pV=kT\,N_e\,\frac{\zeta(5/2)}{\zeta(3/2)},\qquad
+  \langle E\rangle=\frac32\,kT\,N_e\,\frac{\zeta(5/2)}{\zeta(3/2)} .}
+  \label{eq:bec-state-Ne}
+\end{equation}
+Only $N_e$ appears. So only the normal phase contributes to the pressure and
+to the internal energy. In the condensed phase all the particles are in the
+level $\varepsilon_0=0$: they have no energy and they do not move, so they do
+not contribute to the pressure. When $\eta$ grows, the fraction of excited
+particles decreases, and the pressure decreases too.
+
+\subsection{Heat capacity}
+
+The heat capacity is
+\begin{equation}
+  C_{V,N}=\frac{\partial\langle E\rangle}{\partial T}\Big|_{V,N} .
+\end{equation}
+We start from the energy~\eqref{eq:bec-energy} and write $1/\eta=v/V_T$:
+\begin{equation}
+  \langle E\rangle=\frac32\,NkT\,\frac1\eta\,\zeta\Big(\frac52\Big)
+  =\frac32\,Nk\,T\,\frac v{\hl{V_T}}\,\zeta\Big(\frac52\Big) .
+\end{equation}
+At fixed $V$ and $N$ also $v$ is constant. The thermal volume is
+$V_T=\lambda_T^3\propto T^{-3/2}$, Eq.~\eqref{eq:thermal-volume-beta}. So
+$1/V_T\propto T^{3/2}$, and
+\begin{equation}
+  \langle E\rangle\propto T\cdot T^{3/2}=T^{5/2} .
+\end{equation}
+For a power $T^{5/2}$ the derivative is $\frac52\,\frac1T$ times the power
+itself. Therefore
+\begin{equation}
+  \boxed{C_{V,N}=\frac52\,\frac{\langle E\rangle}T
+  =\frac32\,Nk\,\frac52\,\zeta\Big(\frac52\Big)\,\frac1\eta\qquad(\eta>\hat\eta) .}
+  \label{eq:bec-heat-capacity}
+\end{equation}
+% Correzione: negli appunti del docente (Eq. 1176) E = cost. T^{3/2}; l'esponente
+% corretto è 5/2.
+At the critical point $\eta=\hat\eta=\zeta(3/2)$ we get
+\begin{equation}
+  C_{V,N}\big|_{\hat\eta^+}=\frac32\,Nk\,\frac52\,
+  \frac{\zeta(5/2)}{\zeta(3/2)}\simeq\frac32\,Nk\times1.28 .
+  \label{eq:bec-heat-capacity-critical}
+\end{equation}
+% Correzione: nelle fonti (appunti stampati, appunti del docente, trascrizione)
+% il valore è 1.26; con zeta(5/2)/zeta(3/2) = 0.5135 si ha 5/2 * 0.5135 = 1.28.
+One can check that the usual regime gives the same value in the limit
+$\eta\to\hat\eta$ from below. So the heat capacity is continuous at the critical
+point.
+
+However, the graph of $C_{V,N}$ has a cusp at $\hat\eta$,
+Fig.~\ref{fig:bec-heat-capacity-eta}. In the usual regime all the virial
+corrections~\eqref{eq:bec-usual-heat-capacity} are positive, so $C_{V,N}$ grows
+from the classical value up to $\simeq1.28\times\frac32Nk$. Beyond $\hat\eta$ we
+are in the new regime, and $C_{V,N}$ decreases like $1/\eta$. At fixed density
+$1/\eta\propto T^{3/2}$, so $C_{V,N}$ goes to zero like $T^{3/2}$ for $T\to0$, as
+the Nernst theorem requires. The cusp at $\eta=\hat\eta$ means that the
+derivative of the heat capacity is discontinuous. So there is a phase
+transition: the heat capacity itself is continuous, but a derivative of higher
+order is discontinuous. This is the \emph{Bose--Einstein condensation
+transition}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(6.6,0) node[right] {$\eta$};
+  \draw[->] (0,0)--(0,3.8) node[above] {$\dfrac{C_{V,N}}{\frac32Nk}$};
+  \node[below left] at (0,0) {$0$};
+  \draw[dashed] (0,2.5)--(6.3,2.5);
+  \node[left] at (0,2.5) {$1$};
+  \draw[dashed] (0,3.209)--(1.96,3.209);
+  \node[left] at (0,3.209) {$1.28$};
+  \draw[dashed] (1.96,0)--(1.96,3.5);
+  \node[below] at (1.96,0) {$\hat\eta$};
+  % x = 0.75 eta, y = 2.5 C/(3/2 Nk); ramo usuale calcolato numericamente
+  \draw[accent,thick] plot[smooth] coordinates {(0.001,2.500) (0.188,2.556)
+    (0.375,2.615) (0.562,2.675) (0.750,2.738) (0.938,2.804) (1.125,2.872)
+    (1.312,2.943) (1.500,3.016) (1.688,3.093) (1.875,3.173) (1.959,3.209)};
+  \draw[accent,thick] plot[smooth] coordinates {(1.959,3.209) (2.100,2.994)
+    (2.400,2.620) (2.700,2.329) (3.000,2.096) (3.375,1.863) (3.750,1.677)
+    (4.125,1.524) (4.500,1.397) (4.875,1.290) (5.250,1.198) (5.625,1.118)
+    (6.000,1.048)};
+  \node[font=\footnotesize,align=center] at (0.95,1.5) {usual\\ regime\\ (virial\\ expansion)};
+  \node[font=\footnotesize,align=center] at (4.6,2.95) {condensation regime};
+  \node[font=\footnotesize] at (4.9,1.65) {$\propto1/\eta$};
+  \node[deeppurple,font=\footnotesize,align=left,right] at (2.9,3.75)
+    {Bose--Einstein\\ condensation transition};
+  \draw[deeppurple,->] (2.9,3.7)--(2.05,3.27);
+\end{tikzpicture}
+\caption{Heat capacity of the free Bose gas as a function of $\eta$. The curve
+is continuous at $\hat\eta$, but it has a cusp there. The branch $\eta<\hat\eta$
+is computed numerically; for $\eta>\hat\eta$ the curve is
+Eq.~\eqref{eq:bec-heat-capacity}.}
+\label{fig:bec-heat-capacity-eta}
+\end{figure}
+% Il ramo eta < eta_hat dei grafici di C_{V,N} è calcolato numericamente con la
+% formula esatta del regime usuale (appunti del docente Eq. 1143-3, non inserita
+% nella dispensa), invertendo eta = g_{3/2}(z).
+
+\subsection{Dependence on the temperature}
+\label{sec:bec-temperature}
+
+Often (also for the comparison with experimental data) we keep $V$ and $N$
+fixed, so the density $1/v$ is fixed, and we study how the thermodynamic
+quantities depend on $T$. From the definition~\eqref{eq:fbg-eta} and
+Eq.~\eqref{eq:thermal-wavelength},
+\begin{equation}
+  \eta=\frac{V_T}v=\frac{\lambda_T^3}v=c\,T^{-3/2},\qquad
+  c=\left(\frac{h^2}{2\pi mk}\right)^{3/2}\frac1v .
+  \label{eq:bec-eta-T}
+\end{equation}
+The critical value $\hat\eta$ fixes the critical temperature $\hat T$,
+Eqs.~\eqref{eq:bec-critical-eta} and~\eqref{eq:bec-critical-temperature}:
+\begin{equation}
+  \zeta\Big(\frac32\Big)=\hat\eta=c\,\hat T^{-3/2}
+  \quad\Longrightarrow\quad
+  c=\zeta\Big(\frac32\Big)\,\hat T^{3/2} .
+\end{equation}
+We insert $c$ in Eq.~\eqref{eq:bec-eta-T}:
+\begin{equation}
+  \boxed{\eta=\Big(\frac{\hat T}T\Big)^{3/2}\zeta\Big(\frac32\Big),\qquad
+  \frac\eta{\hat\eta}=\Big(\frac{\hat T}T\Big)^{3/2} .}
+  \label{eq:bec-eta-of-T}
+\end{equation}
+So $\eta$ and $T$ go in opposite directions. The classical regime, $\eta\to0$,
+is the regime of high temperature. With Eq.~\eqref{eq:bec-eta-of-T} we can
+plot all the quantities as functions of $T/\hat T$.
+
+\begin{examplebox}[Problem]
+Plot the heat capacity $C_{V,N}/Nk$ of the free Bose gas as a function of
+$T/\hat T$.
+\end{examplebox}
+
+\subsection{Solution: the heat capacity as a function of the temperature}
+% Soluzione scritta da Claude su richiesta ("CLAUDE fai il grafico"): le fonti
+% danno solo l'enunciato e il grafico qualitativo. Il ramo T > T_hat del grafico è
+% calcolato numericamente con la formula esatta del docente (Eq. 1143-3).
+
+For $T<\hat T$ we are in the condensation regime. We insert
+Eq.~\eqref{eq:bec-eta-of-T}, in the form
+$1/\eta=(T/\hat T)^{3/2}/\zeta(3/2)$, in Eq.~\eqref{eq:bec-heat-capacity}:
+\begin{equation}
+  \frac{C_{V,N}}{Nk}=\frac32\cdot\frac52\,\frac{\zeta(5/2)}{\zeta(3/2)}
+  \Big(\frac T{\hat T}\Big)^{3/2}
+  \simeq1.93\,\Big(\frac T{\hat T}\Big)^{3/2}\qquad(T<\hat T) .
+\end{equation}
+So for $T<\hat T$ the heat capacity grows like $T^{3/2}$, from $0$ at $T=0$ up to
+the maximum value $\simeq1.93$ at $T=\hat T$.
+
+For $T>\hat T$ we are in the usual regime. Now
+$\eta=\zeta(3/2)(\hat T/T)^{3/2}$ decreases when $T$ grows. The heat
+capacity~\eqref{eq:bec-usual-heat-capacity} decreases with $\eta$, so it
+decreases from $\simeq1.93$ towards the classical value $\frac32$ for
+$T\to\infty$. Fig.~\ref{fig:bec-heat-capacity-T} shows the result. The curve
+has the shape of the Greek letter $\lambda$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(6.6,0) node[right] {$T/\hat T$};
+  \draw[->] (0,0)--(0,3.7) node[above] {$\dfrac{C_{V,N}}{Nk}$};
+  \node[below left] at (0,0) {$0$};
+  \draw[dashed] (0,2.4)--(6.3,2.4);
+  \node[left] at (0,2.4) {$\frac32$};
+  \draw[dashed] (0,3.081)--(2,3.081);
+  \node[left] at (0,3.081) {$1.93$};
+  \draw[dashed] (2,0)--(2,3.3);
+  \node[below] at (2,0) {$1$};
+  \node[below] at (4,0) {$2$};
+  \node[below] at (6,0) {$3$};
+  % x = 2 T/T_hat, y = 1.6 C/Nk
+  \draw[accent,thick] plot[smooth] coordinates {(0.000,0.000) (0.200,0.097)
+    (0.400,0.276) (0.600,0.506) (0.800,0.779) (1.000,1.089) (1.200,1.432)
+    (1.400,1.804) (1.600,2.205) (1.800,2.631) (2.000,3.081)};
+  \draw[accent,thick] plot[smooth] coordinates {(2.000,3.081) (2.100,3.023)
+    (2.200,2.974) (2.400,2.892) (2.600,2.829) (2.900,2.756) (3.200,2.702)
+    (3.600,2.649) (4.000,2.610) (4.500,2.574) (5.000,2.547) (5.500,2.527)
+    (6.000,2.511)};
+  \node[font=\footnotesize] at (1.55,1.2) {$\propto T^{3/2}$};
+\end{tikzpicture}
+\caption{Heat capacity of the free Bose gas at fixed density, as a function of
+$T/\hat T$. For $T<\hat T$ it is $C_{V,N}\propto T^{3/2}$; for $T>\hat T$ the curve
+is computed numerically and tends to the classical value $\frac32Nk$.}
+\label{fig:bec-heat-capacity-T}
+\end{figure}
+
+\subsection{Liquid helium}
+
+This $\lambda$-shaped curve is qualitatively very similar to the graph of the
+specific heat of liquid ${}^4\mathrm{He}$, which has a peak at
+$T\simeq2.19\,\mathrm K$ (Pathria, Fig.~7.5). See
+Fig.~\ref{fig:helium-specific-heat}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(5.6,0) node[right] {$T\,(\mathrm K)$};
+  \draw[->] (0,0)--(0,3.4) node[above] {$C$};
+  \node[below left] at (0,0) {$0$};
+  \draw[dashed] (2.4,0)--(2.4,3.0);
+  \node[below] at (2.4,0) {$2.19$};
+  \draw[accent,thick] (0,0) .. controls (1.4,0.4) and (2.2,1.6) .. (2.4,3.0);
+  \draw[accent,thick] (2.4,3.0) .. controls (2.55,1.9) and (3.2,1.5) .. (5.3,1.4);
+  \node[font=\footnotesize] at (4.5,2.6) {${}^4\mathrm{He}$};
+\end{tikzpicture}
+\caption{Specific heat of liquid ${}^4\mathrm{He}$ as a function of the
+temperature. The graph is only qualitative.}
+\label{fig:helium-specific-heat}
+\end{figure}
+
+In 1938 London suggested that this singularity at $2.19\,\mathrm K$ can be
+explained by Bose--Einstein condensation. Indeed, we can insert the values of
+${}^4\mathrm{He}$,
+\begin{equation}
+  m=6.65\times10^{-24}\,\mathrm g,\qquad
+  V_{\mathrm{mol}}=27.6\,\mathrm{cm^3/mole},
+\end{equation}
+in Eq.~\eqref{eq:bec-critical-temperature}, with $v=V_{\mathrm{mol}}/N_A$, the
+volume per atom. The result is
+\begin{equation}
+  \hat T=\frac{h^2}{2\pi mk}\,\Big(v\,\zeta\Big(\frac32\Big)\Big)^{-2/3}
+  \simeq3.13\,\mathrm K ,
+\end{equation}
+which is not very far from $2.19\,\mathrm K$.
+% Parte sull'elio ridotta su richiesta ("CLAUDE riduci di molto"); omesso il
+% paragrafo sul modello di Tisza, cancellato negli appunti.
+
+\section{The photon gas and black-body radiation}
+\label{sec:photon-gas}
+
+\subsection{Photons in a cavity}
+
+Consider a cavity of volume $V$. Its walls are kept at temperature $T$. Inside
+the cavity there is electromagnetic radiation in equilibrium with the walls,
+Fig.~\ref{fig:photon-cavity}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \fill[softgray] (0,0) rectangle (5,3.2);
+  \draw[thick] (0,0) rectangle (5,3.2);
+  \fill[white] (0.4,0.4) rectangle (4.6,2.8);
+  \draw (0.4,0.4) rectangle (4.6,2.8);
+  \draw (0,0)--(0.4,0.4) (5,0)--(4.6,0.4) (0,3.2)--(0.4,2.8) (5,3.2)--(4.6,2.8);
+  \node at (1.0,2.3) {$V$};
+  \node at (4.8,1.6) {$T$};
+  \draw[accent,thick] plot[smooth,domain=0.8:2.6,samples=40]
+    (\x,{1.5+0.18*sin(\x*720)});
+  \draw[accent,thick] plot[smooth,domain=2.4:4.2,samples=40]
+    (\x,{0.9+0.12*sin(\x*900)});
+  \node[align=center,font=\footnotesize] at (3.3,2.25) {e.m.\ radiation\\ in equilibrium};
+\end{tikzpicture}
+\caption{A cavity of volume $V$ with walls at temperature $T$, filled with
+electromagnetic radiation in equilibrium.}
+\label{fig:photon-cavity}
+\end{figure}
+
+Photons have no mass. So the situation is different from the free bosons of
+Sec.~\ref{sec:free-bose-gas}, and there is no Bose--Einstein condensation.
+
+In quantum electrodynamics the radiation is a gas of quanta of the
+electromagnetic field, the \emph{photons}. The photons can be created or
+annihilated in the interactions with the matter of the walls. So their number
+is not fixed, and there is no energy cost to change it. Therefore the chemical
+potential is zero:
+\begin{equation}
+  \boxed{\mu=0 ,}\qquad z=1 .
+  \label{eq:photon-mu}
+\end{equation}
+Moreover, by the wave--particle duality, a photon with energy
+\begin{equation}
+  \varepsilon=\hbar\omega
+  \label{eq:photon-energy}
+\end{equation}
+corresponds to a wave with velocity $c$, angular frequency $\omega$ and wave
+vector $\vec k$. The dispersion relation is
+\begin{equation}
+  \omega=c\,|\vec k|=ck .
+  \label{eq:photon-dispersion}
+\end{equation}
+The photon also has two states of \emph{helicity}, $\pm\hbar$. They correspond to
+the two independent transverse polarizations of the electromagnetic waves. So
+$g=2$.
+
+\paragraph{The degeneracy.} The degeneracy of the photons with the same
+energy $\hbar\omega$ is
+\begin{equation}
+  \boxed{g(\omega)=2\cdot\frac V{2\pi^2c^3}\,\omega^2=\frac V{\pi^2c^3}\,\omega^2 .}
+  \label{eq:photon-g}
+\end{equation}
+The derivation is the same as for the Debye model, Eq.~\eqref{eq:debye-one-type},
+with the velocity $v\to c$. The factor $2$ comes from the two polarizations.
+
+There is another difference with the Debye model. The electromagnetic waves
+propagate in vacuum: they are not excitations of a lattice. So there is no
+minimal wavelength, and there is no maximum frequency analogous to the Debye
+frequency, Eq.~\eqref{eq:debye-g}.
+
+\subsection{The grand canonical potential}
+
+In the Debye model we used the formulas of the canonical ensemble. Here instead
+we use the grand canonical ensemble, because the photons are indistinguishable
+bosons, and we must take the statistics into account. We start from the
+general grand canonical potential of an ideal Bose gas,
+Eq.~\eqref{eq:boson-grand-potential}. We set $z=1$, Eq.~\eqref{eq:photon-mu},
+and $\varepsilon=\hbar\omega$. Then we replace the sum over the levels with an
+integral over $\omega$, with the degeneracy~\eqref{eq:photon-g}:
+\begin{equation}
+  \boxed{\bar\Omega=kT\int_0^\infty\mathrm d\omega\;g(\omega)
+  \ln\big(1-e^{-\beta\hbar\omega}\big)
+  =\frac{kTV}{\pi^2c^3}\int_0^\infty\mathrm d\omega\;\omega^2
+  \ln\big(1-e^{-\beta\hbar\omega}\big) .}
+  \label{eq:photon-grand-potential}
+\end{equation}
+All the thermodynamics of the black body follows from this potential.
+
+\subsection{Radiation pressure}
+
+The pressure is $p=-\bar\Omega/V$, Eq.~\eqref{eq:grand-canonical-derivatives}:
+\begin{equation}
+  p=-\frac{\bar\Omega}V=-\frac{kT}{\pi^2c^3}\int_0^\infty\mathrm d\omega\;\omega^2
+  \ln\big(1-e^{-\beta\hbar\omega}\big) .
+\end{equation}
+We integrate by parts, with $\omega^2\,\mathrm d\omega=\mathrm d(\omega^3/3)$.
+The boundary terms vanish: at $\omega=0$ because of the factor $\omega^3$, and
+at $\omega\to\infty$ because the logarithm goes to zero exponentially. The
+derivative of the logarithm is
+\begin{equation}
+  \frac\partial{\partial\omega}\ln\big(1-e^{-\beta\hbar\omega}\big)
+  =\frac{\beta\hbar\,e^{-\beta\hbar\omega}}{1-e^{-\beta\hbar\omega}} .
+\end{equation}
+The minus sign of the integration by parts cancels the minus sign in front of
+the integral:
+\begin{equation}
+  p=-\frac{kT}{\pi^2c^3}\int_0^\infty\mathrm d\Big(\frac{\omega^3}3\Big)
+  \ln\big(1-e^{-\beta\hbar\omega}\big)
+  =\frac{kT}{\pi^2c^3}\,\frac13\int_0^\infty\mathrm d\omega\;\omega^3\,
+  \frac{\beta\hbar\,e^{-\beta\hbar\omega}}{1-e^{-\beta\hbar\omega}} .
+  \label{eq:photon-pressure-parts}
+\end{equation}
+Now we change variable to
+\begin{equation}
+  x=\beta\hbar\omega,\qquad
+  \omega=\frac{kT}\hbar\,x,\qquad
+  \omega^3\,\mathrm d\omega=\Big(\frac{kT}\hbar\Big)^4x^3\,\mathrm dx .
+\end{equation}
+The prefactor becomes
+$kT\cdot\big(\frac{kT}\hbar\big)^4\cdot\beta\hbar=\frac{(kT)^4}{\hbar^3}$, because
+$\beta\hbar=\hbar/kT$. So
+\begin{equation}
+  p=\frac{k^4T^4}{3\pi^2c^3\hbar^3}\underbrace{\int_0^\infty\mathrm dx\;
+  \frac{x^3e^{-x}}{1-e^{-x}}}_{\mathcal D} .
+  \label{eq:photon-pressure-D}
+\end{equation}
+The integral $\mathcal D$ is the same constant $D_\infty$ that we evaluated in
+the Debye model, Eq.~\eqref{eq:debye-D-infty}, because
+$e^{-x}/(1-e^{-x})=1/(e^x-1)$. We can also write it with the bosonic
+functions~\eqref{eq:bosonic-functions} at $z=1$, with $\nu=4$, and use
+Eq.~\eqref{eq:bosonic-zeta}:
+\begin{equation}
+  \mathcal D=\int_0^\infty\mathrm dx\;\frac{x^3}{e^x-1}
+  =\Gamma(4)\,\frac1{\Gamma(4)}\int_0^\infty\mathrm dx\;\frac{x^{4-1}}{e^x-1}
+  =\Gamma(4)\,g_4(1)=\Gamma(4)\,\zeta(4)=6\cdot\frac{\pi^4}{90}=\frac{\pi^4}{15} .
+  \label{eq:photon-D}
+\end{equation}
+In the end, the pressure inside the cavity, that is, inside the black body, is
+\begin{equation}
+  \boxed{p=\frac{\pi^2k^4}{45\,c^3\hbar^3}\,T^4 .}
+  \label{eq:photon-pressure}
+\end{equation}
+The pressure grows like $T^4$. The constant of proportionality contains the
+universal constants of nature $c$, $\hbar$ and $k$. It is usually written as
+\begin{equation}
+  p=\frac4{3c}\,\sigma T^4 ,
+  \label{eq:photon-pressure-sigma}
+\end{equation}
+where $\sigma$ is the \emph{Stefan--Boltzmann constant}:
+\begin{equation}
+  \boxed{\sigma=\frac{\pi^2k^4}{60\,\hbar^3c^2}
+  =5.670\times10^{-8}\,\mathrm{J\,m^{-2}\,s^{-1}\,K^{-4}} .}
+  \label{eq:stefan-boltzmann-constant}
+\end{equation}
+Indeed $\frac4{3c}\,\sigma=\frac{4\pi^2k^4}{180\,\hbar^3c^3}
+=\frac{\pi^2k^4}{45\,\hbar^3c^3}$, which is Eq.~\eqref{eq:photon-pressure}.
+
+\subsection{Internal energy}
+
+We use Eq.~\eqref{eq:grand-canonical-energy}, at fixed $V$ and $z=1$
+(that is, $\mu=0$):
+\begin{equation}
+  \langle E\rangle=\frac\partial{\partial\beta}\big(\beta\bar\Omega\big)\Big|_{V,z} .
+\end{equation}
+In $\beta\bar\Omega$ the factor $\beta$ cancels the factor $kT$ of
+Eq.~\eqref{eq:photon-grand-potential}:
+\begin{equation}
+  \beta\bar\Omega=\frac V{\pi^2c^3}\int_0^\infty\mathrm d\omega\;\omega^2
+  \ln\big(1-e^{-\beta\hbar\omega}\big) .
+\end{equation}
+So $\beta$ appears only inside the logarithm, and there is no product to
+differentiate. (The derivative of the product $\beta\bar\Omega$ was already
+used to obtain Eq.~\eqref{eq:grand-canonical-energy}.) The derivative of the
+logarithm with respect to $\beta$ is
+$\hbar\omega\,e^{-\beta\hbar\omega}/(1-e^{-\beta\hbar\omega})$. So
+\begin{equation}
+  \langle E\rangle=\frac V{\pi^2c^3}\int_0^\infty\mathrm d\omega\;\omega^2\,
+  \frac\partial{\partial\beta}\ln\big(1-e^{-\beta\hbar\omega}\big)
+  =\frac V{\pi^2c^3}\int_0^\infty\mathrm d\omega\;\omega^2\,\hbar\omega\,
+  \frac{e^{-\beta\hbar\omega}}{1-e^{-\beta\hbar\omega}} .
+  \label{eq:photon-energy-integral}
+\end{equation}
+% Risposta alla domanda negli appunti ("non manca il prodotto?") inserita come
+% frase tra parentesi.
+We compare with the pressure~\eqref{eq:photon-pressure-parts}, multiplied by
+$V$. There $kT\,\beta=1$, so
+\begin{equation}
+  pV=\frac13\,\frac V{\pi^2c^3}\int_0^\infty\mathrm d\omega\;\omega^3\,\hbar\,
+  \frac{e^{-\beta\hbar\omega}}{1-e^{-\beta\hbar\omega}} .
+\end{equation}
+This is the same integral as in Eq.~\eqref{eq:photon-energy-integral}, with an
+extra factor $\frac13$. So
+\begin{equation}
+  \boxed{\langle E\rangle=3\,pV .}
+  \label{eq:photon-E-3pV}
+\end{equation}
+We no longer have $\langle E\rangle=\frac32pV$, as in
+Eqs.~\eqref{eq:ffg-internal-energy} and~\eqref{eq:fbg-internal-energy}. The
+reason is that photons are relativistic particles. For the massive particles we
+used the non-relativistic energy levels~\eqref{eq:ffg-spectrum}, with
+$\varepsilon\propto k^2$. For photons the relation between energy and momentum
+is relativistic: by Eqs.~\eqref{eq:photon-energy} and~\eqref{eq:photon-dispersion},
+$\varepsilon=\hbar ck\propto k$.
+
+Therefore the energy density inside the cavity is, by
+Eq.~\eqref{eq:photon-pressure-sigma},
+\begin{equation}
+  \boxed{\frac{\langle E\rangle}V=3p=\frac4c\,\sigma T^4 .}
+  \label{eq:photon-energy-density}
+\end{equation}
+
+\subsection{Planck's law}
+
+We can also write the total energy density as a sum of the contributions of
+all the frequencies:
+\begin{equation}
+  \frac{\langle E\rangle}V=\int_0^\infty\mathrm d\omega\;\rho(\omega) .
+  \label{eq:photon-energy-spectrum}
+\end{equation}
+We compare with Eq.~\eqref{eq:photon-energy-integral} and use
+$e^{-\beta\hbar\omega}/(1-e^{-\beta\hbar\omega})=1/(e^{\beta\hbar\omega}-1)$:
+\begin{equation}
+  \boxed{\rho(\omega)=\frac{\omega^2}{\pi^2c^3}\,
+  \frac{\hbar\omega}{e^{\beta\hbar\omega}-1} .}
+  \label{eq:planck-law}
+\end{equation}
+Here $\rho(\omega)$ is the energy density per unit frequency:
+$\rho(\omega)\,\mathrm d\omega$ is the energy density in the cavity due to the
+photons with frequency in the interval $(\omega,\omega+\mathrm d\omega)$.
+Eq.~\eqref{eq:planck-law} is called \emph{Planck's law of radiation}. It
+contains a geometric factor $\omega^2$, which comes from the
+degeneracy~\eqref{eq:photon-g}. It also contains a statistical factor
+$1/(e^{\beta\hbar\omega}-1)$, which makes the waves with very high energy much
+less frequent.
+
+\subsection{Emissivity}
+
+In practice we do not measure directly the energy density inside the black
+body. We look at the radiation emitted by the black body. We make a small hole
+in one of the walls, so that some radiation can escape without disturbing too
+much the equilibrium inside. One can show that the flux of energy per unit
+frequency and per unit area of the hole is
+\begin{equation}
+  I(\omega)=\frac c4\,\rho(\omega) .
+  \label{eq:photon-flux}
+\end{equation}
+The energy propagates with velocity $c$, and one must integrate over all the
+possible directions of exit.
+
+\paragraph{Stefan's law.} The \emph{emissivity} is the total energy emitted per
+unit time and per unit area of the hole. We integrate $I(\omega)$ over all the
+frequencies and use Eqs.~\eqref{eq:photon-energy-spectrum}
+and~\eqref{eq:photon-energy-density}:
+\begin{equation}
+  \boxed{\mathcal E=\int_0^\infty\mathrm d\omega\;I(\omega)
+  =\frac c4\int_0^\infty\mathrm d\omega\;\rho(\omega)
+  =\frac c4\,\frac{\langle E\rangle}V
+  =\frac c4\cdot\frac4c\,\sigma T^4=\sigma T^4 .}
+  \label{eq:stefan-law}
+\end{equation}
+This explains the factor $\frac4{3c}$ in Eq.~\eqref{eq:photon-pressure-sigma}:
+with this choice the Stefan--Boltzmann constant appears directly in the
+emissivity. A measurement of $\mathcal E$ gives the constant $\sigma$.
+
+\subsection{Average number of photons}
+
+The number of photons can vary. So we can ask what is the average number of
+photons $\langle N\rangle$. We sum the Bose--Einstein
+statistics~\eqref{eq:bose-einstein} over all the levels, with $z=1$ because
+$\mu=0$: $\langle N\rangle=\sum_\varepsilon g(\varepsilon)/(e^{\beta\varepsilon}-1)$.
+With the degeneracy~\eqref{eq:photon-g},
+\begin{equation}
+  \langle N\rangle=\frac V{\pi^2c^3}\int_0^\infty\mathrm d\omega\;\omega^2\,
+  \frac1{e^{\beta\hbar\omega}-1}=V\int_0^\infty\mathrm d\omega\;u(\omega) ,
+  \label{eq:photon-number}
+\end{equation}
+where $u(\omega)$ is the density of photons per unit frequency:
+\begin{equation}
+  u(\omega)=\frac1{\pi^2c^3}\,\frac{\omega^2}{e^{\beta\hbar\omega}-1} .
+  \label{eq:photon-number-spectrum}
+\end{equation}
+We compare with the energy density per unit frequency,
+Eq.~\eqref{eq:planck-law}:
+\begin{equation}
+  \rho(\omega)=\hbar\omega\,u(\omega) .
+\end{equation}
+This is how it must be: every photon carries a quantum of energy $\hbar\omega$.
+So the energy density is the density of photons times $\hbar\omega$.
+
+\paragraph{The density of photons.} In Eq.~\eqref{eq:photon-number} we change
+variable to $x=\beta\hbar\omega$, with
+$\omega^2\,\mathrm d\omega=(kT/\hbar)^3x^2\,\mathrm dx$:
+\begin{equation}
+  \frac{\langle N\rangle}V=\frac{k^3T^3}{\pi^2c^3\hbar^3}
+  \underbrace{\int_0^\infty\mathrm dx\;\frac{x^2}{e^x-1}}_{\mathcal J} .
+\end{equation}
+The integral $\mathcal J$ is computed as $\mathcal D$ in Eq.~\eqref{eq:photon-D},
+now with $\nu=3$:
+\begin{equation}
+  \mathcal J=\Gamma(3)\,\frac1{\Gamma(3)}\int_0^\infty\mathrm dx\;
+  \frac{x^{3-1}}{e^x-1}=\Gamma(3)\,g_3(1)=\Gamma(3)\,\zeta(3)=2\,\zeta(3)
+  \simeq2.404 .
+  \label{eq:photon-J}
+\end{equation}
+So the average density of photons is
+\begin{equation}
+  \boxed{\frac{\langle N\rangle}V=\frac{2\,\zeta(3)\,k^3}{\pi^2c^3\hbar^3}\,T^3 .}
+  \label{eq:photon-density}
+\end{equation}
+
+\paragraph{Equation of state.} We take the ratio of the
+pressure~\eqref{eq:photon-pressure-D} and of $\langle N\rangle kT/V$ from
+Eq.~\eqref{eq:photon-density}. The factor $k^4T^4/(\pi^2c^3\hbar^3)$ cancels:
+\begin{equation}
+  \frac{pV}{\langle N\rangle kT}=\frac{\mathcal D}{3\,\mathcal J}
+  =\frac{\Gamma(4)\,\zeta(4)}{3\,\Gamma(3)\,\zeta(3)}=\frac{\zeta(4)}{\zeta(3)} ,
+\end{equation}
+because $\Gamma(4)=3\,\Gamma(3)$. So the mechanical equation of state of the
+photon gas is
+\begin{equation}
+  \boxed{pV=\frac{\zeta(4)}{\zeta(3)}\,\langle N\rangle kT\simeq0.900\,\langle N\rangle kT .}
+  \label{eq:photon-state}
+\end{equation}
+This is not the classical equation of state: it is corrected by a factor
+$\zeta(4)/\zeta(3)\simeq0.900$.
+
+\chapter{The interacting classical gas}
+\markboth{The interacting classical gas}{The interacting classical gas}
+
+\section{A perturbative treatment of the interactions}
+\label{sec:interacting-gas}
+
+So far we considered only non-interacting systems, where the energy is the sum
+of the contributions of the various components. In quantum systems we found
+effective interactions of statistical type. They come from the
+indistinguishability of identical components. But we never considered
+interaction terms present from the beginning in the microscopic Hamiltonian.
+Real systems have such interactions.
+
+In many situations the interaction terms are small. This is the case, for
+example, in a gas at high temperature and low density. Then we can include
+their effect systematically with a perturbative expansion. The expansion is
+similar, in spirit and in practice, to the perturbative expansion of quantum
+field theory. Historically this method comes before quantum field theory. It
+is called the \emph{cluster expansion} (Mayer et al., 1937--38). Here we stop
+at the first non-trivial term of the expansion.
+
+\begin{notebox}
+We consider a classical gas. In this way we can concentrate on the interaction,
+without considerations about the quantum indistinguishability.
+\end{notebox}
+
+\subsection{The configuration integral}
+
+Consider a system of $N$ identical particles of mass $m$, with Hamiltonian
+\begin{equation}
+  H=\sum_{i=1}^N\frac{|\vec p_i|^2}{2m}+\sum_{i<j}u_{ij} .
+  \label{eq:interacting-hamiltonian}
+\end{equation}
+We want a perturbative treatment. So we assume that the interactions are
+small with respect to the thermal energy $kT$. We also assume that the
+interaction potential $u_{ij}$ depends only on the modulus of the distance
+between the two particles,
+\begin{equation}
+  r_{ij}=|\vec q_i-\vec q_j| .
+  \label{eq:interacting-distance}
+\end{equation}
+
+We treat this system classically. The canonical partition function is
+\begin{equation}
+  Z_{(N)}=\frac1{N!}\int\frac{\mathrm d^{3N}p\,\mathrm d^{3N}q}{h^{3N}}\,e^{-\beta H}
+  =\frac1{N!}\underbrace{\int\frac{\mathrm d^{3N}p}{h^{3N}}\,
+  e^{-\beta\sum_i\frac{|\vec p_i|^2}{2m}}}_{\mathcal P(N)}\;
+  \underbrace{\int\mathrm d^{3N}q\;e^{-\beta\sum_{i<j}u_{ij}}}_{\mathcal C(N)} .
+  \label{eq:interacting-partition}
+\end{equation}
+The factor $1/N!$ is the Gibbs factor for indistinguishable particles, as in
+Eq.~\eqref{eq:ideal-gas-partition-function}. The sum over the configurations
+becomes an integral over the phase space. The interaction potential depends
+only on the positions, not on the momenta. So the exponential $e^{-\beta H}$ is
+a product of a function of the momenta and a function of the positions, and
+the integral splits into two integrals.
+
+The integral over the momenta factorizes into $N$ equal integrals, one for each
+particle. Each of them is the one already computed for the ideal gas:
+$\int\mathrm d^3p\,e^{-\beta\vec p^{\,2}/2m}/h^3=(2\pi mkT)^{3/2}/h^3=1/V_T$, by
+Eqs.~\eqref{eq:ideal-gas-single-particle-partition},
+\eqref{eq:thermal-wavelength} and~\eqref{eq:thermal-volume}. (There the extra
+factor $V$ came from the integral over the position.) So
+\begin{equation}
+  \boxed{\mathcal P(N)=\int\frac{\mathrm d^{3N}p}{h^{3N}}\,
+  e^{-\beta\sum_i\frac{|\vec p_i|^2}{2m}}=\Big(\frac1{V_T}\Big)^N .}
+  \label{eq:interacting-momentum-integral}
+\end{equation}
+The integral over the positions is called the \emph{configuration integral} of
+$N$ objects:
+\begin{equation}
+  \boxed{\mathcal C(N)\equiv\int\mathrm d^{3N}q\;e^{-\beta\sum_{i<j}u_{ij}}
+  =\int\mathrm d^{3N}q\prod_{i<j}e^{-\beta u_{ij}} .}
+  \label{eq:configuration-integral}
+\end{equation}
+In the last step we wrote the exponential of a sum as a product of
+exponentials.
 
 
 \appendix

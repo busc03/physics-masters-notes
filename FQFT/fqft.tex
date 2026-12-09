@@ -9823,23 +9823,671 @@ For the Maxwell field with $G = \partial\cdot A$, it is the gauge-fixing term $\
 % la precisazione che xi e' una funzione di x (integrale funzionale, quadrato integrato su d^4x) e il
 % collegamento con eq:gb-L sono miei.
 
-\paragraph{The Lorenz condition and the determinant.}
-A common choice is $G^a[A] = \partial^\mu A^a_\mu$, one condition for each component.
-Near the identity $U = \mathbb{1} + i\omega$, so the derivative with respect to $U$ is the derivative with respect to the parameters $\omega^a$:
+% NB (verifica): qui c'era un paragrafo di anticipazione ("The Lorenz condition and the determinant"),
+% scritto solo dagli appunti della lezione 16; e' stato sostituito dallo sviluppo completo in sec:fp-determinant.
+
+%Lezione 17
+\section{The Faddeev--Popov determinant}
+\label{sec:fp-determinant}
+
+\paragraph{One condition for each generator.}
+The gauge field has one component $A^a_\mu$ for each generator $T^a$.
+So we need one gauge condition for each generator, $G^a[A]$ with $a = 1, \dots, N^2 - 1$.
+The function $\xi$ of \eqref{eq:fp-Z} has the same index, $\xi^a(x)$.
+The integral over $\xi$ is an integral over $N^2 - 1$ functions, one for each generator.
+We use the Gaussian weight $e^{i\frac{\lambda}{2}\xi^a\xi^a}$ only because we know how to integrate it.
+The determinant in \eqref{eq:fp-Z} is computed at $G = \xi$.
+This does not change it: $\xi$ does not depend on $U$, so $G - \xi$ and $G$ have the same derivative with respect to $U$.
+
+\paragraph{The Lorenz condition.}
+We choose
 \begin{equation}
-  \frac{\delta G^b}{\delta U} = \frac{\delta G^b}{\delta\omega^a} = \partial^\mu\, \frac{\delta A^b_\mu}{\delta\omega^a} .
+  G^a[A] = \partial^\mu A^a_\mu .
+  \label{eq:fp-lorenz}
 \end{equation}
-For the Maxwell field $\delta A_\mu = \partial_\mu\omega$, so this derivative gives the operator $\partial^\mu\partial_\mu$.
-It does not depend on $A_\mu$, so its determinant is a constant and we can move it outside the integral.
-For the non-abelian theory, the variation is \eqref{eq:ym-delta-A-comp},
+This condition has the same form in every inertial frame, so Lorentz invariance stays manifest.
+With this choice the term $\frac{\lambda}{2}G^aG^a$ in \eqref{eq:fp-Z} is $\frac{\lambda}{2}(\partial\cdot A^a)(\partial\cdot A^a)$.
+
+\paragraph{Derivative with respect to $U$.}
+We need the derivative $\partial G/\partial U$ in \eqref{eq:fp-Z}.
+A derivative measures how a function changes when we change its variable by a small amount.
+For a function $f(x)$ we move from $x$ to $x + \dd{x}$ and we take the limit of the ratio of the increments.
+Here the variable is the group element $U(x)$.
+A small change of $U$ is an infinitesimal gauge transformation.
+Near the identity, $U = e^{i\alpha^a T^a}$ with small parameters $\alpha^a(x)$.
+The generators $T^a$ are fixed matrices, so $U$ changes only when the parameters change.
+So the derivative with respect to $U$ is the derivative with respect to the parameters:
 \begin{equation}
-  \delta A^a_\mu = -\partial_\mu\omega^a - f^{abc}\, \omega^b A^c_\mu ,
+  \pdv{G}{U} \;\longrightarrow\; \frac{\delta G}{\delta\alpha} .
 \end{equation}
-which depends on $A_\mu$.
-So the determinant depends on the field and cannot be moved outside the integral.
-This determinant can be written as a path integral over Grassmann variables.
-% NB (verifica): questo paragrafo e' solo negli appunti (senza audio) ed e' un'anticipazione della
-% lezione successiva: e' scritto in modo sintetico, da completare quando il tema viene sviluppato.
+In practice we compute how the gauge condition $G$ changes under an infinitesimal gauge transformation, and then we differentiate with respect to $\alpha$.
+
+\subsection{The abelian case}
+
+For the Maxwell field the gauge transformation is \eqref{eq:gauge-delta-A}, $\delta A_\mu = \partial_\mu\alpha$.
+The condition is $G = \partial^\mu A_\mu$.
+So the variation of $G$ is
+\begin{equation}
+  \delta G = \partial^\mu\, \delta A_\mu = \partial^\mu\partial_\mu\, \alpha ,
+\end{equation}
+and its derivative with respect to the parameter is
+\begin{equation}
+  \frac{\delta G}{\delta\alpha} = \frac{\delta\, (\partial^\mu\partial_\mu\alpha)}{\delta\alpha} = \partial^\mu\partial_\mu .
+  \label{eq:fp-dG-abelian}
+\end{equation}
+The result is an operator, a matrix with continuous indices.
+Its Jacobian determinant is $\det(\partial^\mu\partial_\mu)$.
+We could compute it: we diagonalize the operator and take the product of its eigenvalues, with the methods of functional analysis.
+But we do not need it.
+In \eqref{eq:fp-dG-abelian} there is no $A_\mu$, because $\delta A_\mu = \partial_\mu\alpha$ does not depend on $A_\mu$.
+So $\det(\partial^\mu\partial_\mu)$ is a number, the same for every configuration of the field.
+We move it outside the path integral \eqref{eq:fp-Z}, and it goes into the normalization.
+What remains is
+\begin{equation}
+  \int \mathcal{D}A_\mu\; \exp\Bigl\{ i\int\dd[4]{x}\, \Bigl( -\frac14\, F_{\mu\nu}F^{\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A)^2 \Bigr) \Bigr\} .
+  \label{eq:fp-Z-abelian}
+\end{equation}
+The exponent contains the Lagrangian \eqref{eq:gb-L}.
+In \S\ref{sec:gupta-bleuler} we added the gauge-fixing term by hand.
+Here it comes out of the Faddeev--Popov procedure.
+
+\subsection{The non-abelian case}
+
+\paragraph{The variation of the gauge field.}
+In the non-abelian theory we use the parameters $\alpha^a = -\omega^a$, with $\omega^a$ the parameters of \eqref{eq:ym-delta-A}.
+We set the coupling constant to $g = 1$, as in \eqref{eq:ym-delta-A}.
+Then \eqref{eq:ym-delta-A} becomes
+\begin{equation}
+  \delta A_\mu = \partial_\mu\alpha + i\, [A_\mu, \alpha] = D_\mu\alpha .
+  \label{eq:fp-delta-A-alpha}
+\end{equation}
+The gauge variation is the covariant derivative of the parameter.
+% NB (verifica): negli appunti delta A = D alpha = d alpha + i[alpha, A]. Con D = d + iA di eq:ym-cov-der e
+% con eq:ym-delta-A (delta A = -d omega + i[omega, A], quindi alpha = -omega) il commutatore e' [A, alpha]:
+% ho invertito l'ordine. Di conseguenza cambia il segno del termine con f in delta A^a, in O^{ad} e nel
+% vertice dei ghost (vedi sotto). Gli appunti sono coerenti con la convenzione D = d - iA del cap. 6.
+We write it in components, with $\alpha = \alpha^b T^b$ and $A_\mu = A^c_\mu T^c$.
+With the algebra \eqref{eq:ym-algebra}, $[T^c, T^b] = i f^{cba}T^a$:
+\begin{equation}
+  i\, [A_\mu, \alpha]
+  = i\, A^c_\mu\, \alpha^b\, [T^c, T^b]
+  = i\cdot i f^{cba}\, A^c_\mu\, \alpha^b\, T^a
+  = -f^{cba}\, \alpha^b A^c_\mu\, T^a
+  = f^{abc}\, \alpha^b A^c_\mu\, T^a ,
+\end{equation}
+where we use $f^{cba} = -f^{bca} = -f^{abc}$.
+So
+\begin{equation}
+  \delta A^a_\mu = \partial_\mu\alpha^a + f^{abc}\, \alpha^b A^c_\mu .
+  \label{eq:fp-delta-A-comp}
+\end{equation}
+This is \eqref{eq:ym-delta-A-comp} with $\omega^a = -\alpha^a$.
+All the information about the group is in the structure constants $f^{abc}$.
+For $SU(2)$ they are $\epsilon^{abc}$, for $SU(3)$ they are other numbers.
+If the group is abelian, $f^{abc} = 0$ and we get back $\delta A_\mu = \partial_\mu\alpha$.
+
+\paragraph{The variation of the gauge condition.}
+We take the divergence of \eqref{eq:fp-delta-A-comp}:
+\begin{align}
+  \delta G^a = \partial^\mu\, \delta A^a_\mu
+  &= \partial^\mu\partial_\mu\, \alpha^a + f^{abc}\, \partial^\mu\bigl( \alpha^b A^c_\mu \bigr)
+  \nonumber\\
+  &= \Bigl( \partial^\mu\partial_\mu\, \delta^{ab} + f^{abc}\, \partial^\mu\bigl( A^c_\mu\; \cdot\; \bigr) \Bigr)\, \alpha^b .
+\end{align}
+In the second line we write $\alpha^a = \delta^{ab}\alpha^b$, and we take $\alpha^b$ outside.
+The dot means that the derivative $\partial^\mu$ acts on the product of $A^c_\mu$ and the function on the right, here $\alpha^b$.
+Now we differentiate with respect to $\alpha^d$.
+The only dependence on $\alpha$ is in $\alpha^b$, and $\delta\alpha^b/\delta\alpha^d = \delta^{bd}$.
+So the index $b$ becomes $d$:
+\begin{equation}
+  \frac{\delta G^a}{\delta\alpha^d}
+  = \partial^\mu\partial_\mu\, \delta^{ad} + f^{adc}\, \partial^\mu\bigl( A^c_\mu\; \cdot\; \bigr)
+  = \partial^\mu\partial_\mu\, \delta^{ad} + f^{dca}\, \partial^\mu\bigl( A^c_\mu\; \cdot\; \bigr)
+  \equiv O^{ad} .
+  \label{eq:fp-O}
+\end{equation}
+In the second step we use the cyclic property $f^{adc} = f^{dca}$.
+% NB (verifica): negli appunti O^{ad} = d d delta^{ad} - f^{dca} d(A^c .). Il segno + segue dal commutatore
+% corretto in eq:fp-delta-A-alpha. Con la convenzione degli appunti (D = d - iA) il segno sarebbe -.
+$O^{ad}$ is an operator with two group indices, $a$ and $d$.
+
+\paragraph{The determinant depends on the field.}
+The problem is that the gauge fields are not abelian.
+So the gauge variation is the covariant derivative \eqref{eq:fp-delta-A-alpha} of the parameter, not the ordinary derivative.
+The covariant derivative contains $A_\mu$, so the operator $O^{ad}$ depends on $A_\mu$.
+Then also its determinant depends on $A_\mu$.
+We cannot move it outside the integral and forget it.
+The path integral \eqref{eq:fp-Z} with the Lorenz condition is
+\begin{equation}
+  \int \mathcal{D}A_\mu\;
+  \exp\Bigl\{ i\int\dd[4]{x}\, \Bigl( -\frac14\, F^a_{\mu\nu}F^{a\,\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A^a)(\partial\cdot A^a) \Bigr) \Bigr\}\;
+  \det\Bigl( \partial^\mu\partial_\mu\, \delta^{ad} + f^{dca}\, \partial^\mu\bigl( A^c_\mu\; \cdot\; \bigr) \Bigr) .
+  \label{eq:fp-Z-det}
+\end{equation}
+We have to find a way to compute this determinant.
+
+\section{The ghost fields}
+\label{sec:ghosts}
+
+\paragraph{Determinants from Gaussian integrals.}
+Consider $n$ complex variables $z_i$ and a matrix $A$.
+The Gaussian integral gives the determinant in the denominator:
+\begin{equation}
+  \int \dd[n]{z}\, \dd[n]{\bar z}\; e^{-\bar z A z} = \frac{1}{\det A} ,
+  \label{eq:gauss-complex}
+\end{equation}
+up to constant factors.
+For real variables the result is $1/\sqrt{\det A}$.
+Now take Grassmann variables $\eta_i$ and $\bar\eta_i$, which anticommute.
+For them the determinant is in the numerator:
+\begin{equation}
+  \int \dd[n]{\eta}\, \dd[n]{\bar\eta}\; e^{-\bar\eta A \eta} = \det A ,
+  \label{eq:gauss-grassmann-complex}
+\end{equation}
+again up to constant factors.
+This is the complex version of \eqref{eq:grassmann-gauss-2n}.
+In a path integral the exponent has a factor $i$ in place of $-1$.
+This changes only the constant factors, and we put them in the normalization.
+
+\paragraph{The ghost fields.}
+So we can write the determinant in \eqref{eq:fp-Z-det} as an integral over anticommuting fields.
+We introduce two independent fields $c^a(x)$ and $\bar c^a(x)$, with one component for each generator.
+They are Grassmann variables.
+With \eqref{eq:gauss-grassmann-complex}
+\begin{equation}
+  \det O = \int \mathcal{D}c^a\, \mathcal{D}\bar c^a\; \exp\Bigl\{ i\int\dd[4]{x}\; \bar c^a\, O^{ad}\, c^d \Bigr\} .
+\end{equation}
+We put this in \eqref{eq:fp-Z-det}.
+The generating functional of the Yang--Mills theory becomes
+\begin{equation}
+  \begin{aligned}
+  Z = \int \mathcal{D}A_\mu\, \mathcal{D}c^a\, \mathcal{D}\bar c^a\;
+  \exp\Bigl\{ i\int\dd[4]{x}\, \Bigl( &-\frac14\, F^a_{\mu\nu}F^{a\,\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A^a)(\partial\cdot A^a) \\
+  &+ \bar c^a\, \underbrace{\Bigl( \partial^\mu\partial_\mu\, \delta^{ad} + f^{dca}\, \partial_\mu\bigl( A^{c\,\mu}\; \cdot\; \bigr) \Bigr)}_{O^{ad}}\, c^d \Bigr) \Bigr\} .
+  \end{aligned}
+  \label{eq:fp-Z-ghost}
+\end{equation}
+Now the determinant is part of the action.
+
+\paragraph{Integration by parts.}
+In the ghost term both derivatives act on the fields on the right.
+We integrate by parts once, and we drop the boundary terms.
+In the first term the derivative $\partial^\mu$ moves from $\partial_\mu c^a$ to $\bar c^a$ and gives a minus sign:
+\begin{equation}
+  \int\dd[4]{x}\; \bar c^a\, \partial^\mu\partial_\mu c^a = -\int\dd[4]{x}\; \partial^\mu\bar c^a\, \partial_\mu c^a .
+\end{equation}
+In the second term the derivative acts on the product $A^{c\,\mu} c^d$, and we move it in the same way to $\bar c^a$:
+\begin{equation}
+  \int\dd[4]{x}\; \bar c^a\, f^{dca}\, \partial_\mu\bigl( A^{c\,\mu} c^d \bigr) = -\int\dd[4]{x}\; f^{dca}\, \partial_\mu\bar c^a\; c^d A^{c\,\mu} .
+\end{equation}
+The structure constants are numbers, so they do not change.
+The exponent of \eqref{eq:fp-Z-ghost} becomes
+\begin{equation}
+  i\int\dd[4]{x}\, \Bigl( -\frac14\, F^a_{\mu\nu}F^{a\,\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A^a)(\partial\cdot A^a)
+  \;\hl{-\; \partial_\mu\bar c^a\, \partial^\mu c^a}
+  \;\hlc{-\; f^{dca}\, \partial_\mu\bar c^a\; c^d A^{c\,\mu}} \Bigr) .
+  \label{eq:ghost-L}
+\end{equation}
+% NB (verifica): negli appunti l'ultimo termine e' "+ d c-bar^a c^d f^{dca} A^{c mu}". Il segno - segue dal
+% segno + in eq:fp-O (vedi NB sopra). Da chiarire con il docente quale convenzione usare.
+The green term is the kinetic term of the fields $c$ and $\bar c$.
+The blue term is an interaction between the fields $c$, $\bar c$ and the gauge field.
+
+\paragraph{The ghosts are not physical.}
+The fields $c^a$ and $\bar c^a$ have no Lorentz index.
+They carry only the group index $a$, so they are scalar fields.
+But they are Grassmann fields, so they have the wrong statistics for scalar fields.
+They also have the wrong sign in the kinetic term.
+The action of a complex scalar field, which is bosonic, contains $+\partial_\mu\phi^*\partial^\mu\phi$.
+In \eqref{eq:ghost-L} the kinetic term is $-\partial_\mu\bar c^a\partial^\mu c^a$.
+These fields are called \emph{ghosts}, or Faddeev--Popov ghosts.
+They are not physical.
+There is no experiment that can detect them.
+So they never appear as asymptotic states: they are never external particles of a scattering process.
+They appear only inside loops.
+Their job is to cancel, in every loop, the contributions of the non-physical polarizations of the gauge field, the scalar and the longitudinal ones.
+% NB (verifica): negli appunti "they cancel the transverse part". La trascrizione (e la pagina dopo degli
+% appunti, "we obtain only the transverse part") dice che cancellano le polarizzazioni scalare e
+% longitudinale: ho corretto.
+
+\paragraph{Why all the polarizations run in the loops.}
+At the free level a massless vector field describes two degrees of freedom in four dimensions: the two transverse polarizations.
+But $A^a_\mu$ has four components $A^a_0, \dots, A^a_3$ for each index $a$.
+So the description is redundant.
+The equations of motion remove one component and the gauge fixing removes another one.
+If we want to keep Lorentz and gauge invariance manifest, we cannot use only the two transverse polarizations.
+We have to use all four components, also the non-physical ones.
+So the description uses more components than there are physical states, and the gauge redundancy is the price of this choice.
+The physical states have only transverse polarizations.
+But inside the loops all the components run, and the ghosts are there to cancel the scalar and the longitudinal contributions.
+
+\section{The sign of the loops and the role of the ghosts}
+\label{sec:ghost-loops}
+
+\paragraph{A fermion loop in the Yukawa theory.}
+To see how the ghosts cancel something, we first look at a loop of anticommuting fields.
+Take the Yukawa theory \eqref{eq:yukawa-action} and the Green's function of $n$ scalar fields at one loop.
+The $n$ external scalars are attached to a closed fermion loop:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex, dot/.style={circle, fill, inner sep=1.1pt},
+      fer/.style={thick, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}}]
+    \def\R{1.1}
+    \foreach \ang/\lab [count=\i] in {90/y_1, 30/y_2, -30/y_3, -150/y_{n-1}, 150/y_n} {
+      \node[dot] (v\i) at (\ang:\R) {};
+      \node at (\ang:{\R-0.42}) {\scriptsize$\lab$};
+      \draw[thick, dashed] (v\i) -- (\ang:2.2);
+    }
+    \draw[fer] (v2) arc (30:90:\R);
+    \draw[fer] (v3) arc (-30:30:\R);
+    \draw[thick, dotted] (v4) arc (-150:-30:\R);
+    \draw[fer] (v5) arc (150:210:\R);
+    \draw[fer] (v1) arc (90:150:\R);
+    \node at (90:2.45) {\scriptsize$x_1$};
+    \node at (30:2.5) {\scriptsize$x_2$};
+    \node at (150:2.5) {\scriptsize$x_n$};
+  \end{tikzpicture}
+  \label{eq:ghost-yukawa-loop}
+\end{equation}
+The interaction term of \eqref{eq:yukawa-action} is $-g\,\phi\bar\psi\psi$, so we need the term of order $n$ of the exponential $T\exp\{-ig\int\dd[4]{y}\,\phi\bar\psi\psi\}$:
+\begin{equation}
+  \begin{aligned}
+  \frac{(-ig)^n}{n!}\, \prod_{i=1}^{n} \int\dd[4]{y_i}\;
+  \bra{0} T\bigl\{ &\phi_1\, \phi_2 \cdots \phi_n \\
+  &\phi(y_1)\bar\psi(y_1)\psi(y_1)\; \phi(y_2)\bar\psi(y_2)\psi(y_2) \cdots \phi(y_n)\bar\psi(y_n)\psi(y_n) \bigr\} \ket{0} ,
+  \end{aligned}
+\end{equation}
+with $\phi_i = \phi(x_i)$.
+There are $n$ vertices, at the points $y_1, \dots, y_n$.
+
+\paragraph{The scalar contractions.}
+For this diagram $\phi_1$ is contracted with $\phi(y_1)$, $\phi_2$ with $\phi(y_2)$, and so on.
+The scalar fields are bosonic, so we can move them freely.
+We bring $\phi(y_i)$ next to $\phi_i$, and each pair gives a scalar propagator $D(x_i - y_i)$.
+No sign appears.
+
+\paragraph{The fermion contractions.}
+Now we close the loop.
+We contract $\psi(y_1)$ with $\bar\psi(y_2)$, $\psi(y_2)$ with $\bar\psi(y_3)$, and so on.
+Each contraction $\psi(y_i)\bar\psi(y_{i+1})$ gives the propagator $S(y_i - y_{i+1})$.
+In the string of fields these pairs are already next to each other, and in the right order, with $\psi$ on the left and $\bar\psi$ on the right.
+So they give the propagators without any sign.
+The last contraction is between $\psi(y_n)$ and $\bar\psi(y_1)$:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex, f/.style={inner sep=1.5pt, anchor=base}]
+    \foreach \lab/\nm [count=\i] in {
+      {\bar\psi_{y_1}}/a, {\psi_{y_1}}/b, {\bar\psi_{y_2}}/c, {\psi_{y_2}}/d, {\bar\psi_{y_3}}/e,
+      {\cdots}/f, {\psi_{y_{n-1}}}/g, {\bar\psi_{y_n}}/h, {\psi_{y_n}}/i}
+      \node[f] (\nm) at (1.1*\i,0) {$\lab$};
+    \draw[bluehl, thick] (b.north) -- ++(0,0.3) -| (c.north);
+    \draw[plumhl, thick] (d.north) -- ++(0,0.3) -| (e.north);
+    \draw[bluehl, thick] (g.north) -- ++(0,0.3) -| (h.north);
+    \draw[ochrehl, thick] (a.south) -- ++(0,-0.3) -| (i.south);
+  \end{tikzpicture}
+\end{equation}
+All the fields between $\bar\psi(y_1)$ and $\psi(y_n)$ are already contracted.
+Each contracted pair contains two Grassmann fields, so it behaves as a commuting number.
+So we are left with the pair $\bar\psi(y_1)\,\psi(y_n)$.
+This is the wrong order for a propagator.
+We exchange the two fields, and we get a minus sign:
+\begin{equation}
+  \bar\psi(y_1)\,\psi(y_n) \;\to\; -\,\psi(y_n)\,\bar\psi(y_1) \;\to\; -\,S(y_n - y_1) .
+\end{equation}
+So every closed loop of anticommuting fields comes with a minus sign.
+In a $\phi^3$ theory with only scalar lines inside the loop, the same contractions give no sign, because scalar fields commute.
+
+\paragraph{The Yang--Mills vertices.}
+Now we go back to the Yang--Mills theory, with ghosts and gauge fields.
+The field strength is \eqref{eq:ym-F-comp} with $g = 1$:
+\begin{equation}
+  F^a_{\mu\nu} = \partial_\mu A^a_\nu - \partial_\nu A^a_\mu - f^{abc}\, A^b_\mu A^c_\nu .
+\end{equation}
+When we square it in $-\frac14F^a_{\mu\nu}F^{a\,\mu\nu}$, we get a term with one derivative and three gauge fields, of the form $f\,(\partial A)\, A A$.
+This gives a vertex with three gauge fields.
+The ghost term of \eqref{eq:ghost-L} has the form $f\,(\partial\bar c)\, c\, A$.
+This gives a vertex with a ghost, an antighost and one gauge field.
+The two vertices have a similar structure: one derivative, one structure constant and three fields.
+We draw the gauge fields as wavy lines and the ghosts as dotted lines with an arrow:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}},
+      gh/.style={thick, dotted, postaction={decorate}, decoration={markings, mark=at position 0.6 with {\arrow{Stealth[length=5pt]}}}}]
+    \coordinate (o) at (0,0);
+    \draw[gl] (-1.4,0) -- (o);
+    \draw[gl] (o) -- (0.9,0.9);
+    \draw[gl] (o) -- (0.9,-0.9);
+    \node at (0,-1.4) {\small$f\,(\partial A)\,AA$};
+  \end{tikzpicture}
+  \qquad\qquad
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}},
+      gh/.style={thick, dotted, postaction={decorate}, decoration={markings, mark=at position 0.6 with {\arrow{Stealth[length=5pt]}}}}]
+    \coordinate (o) at (0,0);
+    \draw[gl] (-1.4,0) -- (o);
+    \draw[gh] (0.9,0.9) -- (o);
+    \draw[gh] (o) -- (0.9,-0.9);
+    \node at (0,-1.4) {\small$f\,(\partial\bar c)\,c\,A$};
+  \end{tikzpicture}
+  \label{eq:ghost-vertices}
+\end{equation}
+
+\paragraph{The two-point function of the gauge field.}
+We compute the two-point function of the gauge field at one loop with these vertices.
+There are two diagrams.
+In the first one a loop of gauge fields runs inside.
+In the second one a loop of ghosts runs inside:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}},
+      gh/.style={thick, dotted, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=5pt]}}}}]
+    \draw[gl] (-2.0,0) -- (-0.7,0);
+    \draw[gl] (0.7,0) -- (2.0,0);
+    \draw[gl] (-0.7,0) arc (180:0:0.7);
+    \draw[gl] (0.7,0) arc (0:-180:0.7);
+    \node at (0,0) {$+$};
+  \end{tikzpicture}
+  \qquad\qquad
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}},
+      gh/.style={thick, dotted, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=5pt]}}}}]
+    \draw[gl] (-2.0,0) -- (-0.7,0);
+    \draw[gl] (0.7,0) -- (2.0,0);
+    \draw[gh] (-0.7,0) arc (180:0:0.7);
+    \draw[gh] (0.7,0) arc (0:-180:0.7);
+    \node at (0,0) {$-$};
+  \end{tikzpicture}
+  \label{eq:ghost-self-energy}
+\end{equation}
+In the loop of the first diagram the gauge fields are virtual.
+So all their polarizations run in the loop, also the scalar and the longitudinal ones.
+The ghosts are anticommuting fields.
+So, as for the fermion loop \eqref{eq:ghost-yukawa-loop}, the ghost loop comes with a minus sign, while the loop of gauge fields comes with a plus sign.
+The job of the ghost loop is to cancel the unwanted contributions of the first loop, the ones of the non-physical polarizations.
+After the cancellation only the transverse part remains.
+
+\paragraph{Counting the degrees of freedom.}
+For each index $a$ the real field $A^a_\mu$ has four components.
+Two of them are transverse, one is scalar and one is longitudinal.
+The ghost $c^a$ is a complex field, so it has two degrees of freedom.
+These two degrees of freedom cancel the scalar and the longitudinal components.
+The ghosts can never appear as external states, so they never enter an asymptotic state.
+
+\chapter{Quantum electrodynamics}
+\label{ch:qed}
+
+\section{The QED Lagrangian}
+\label{sec:qed-lagrangian}
+
+\paragraph{The theory.}
+We go back to the abelian theory of chapter~\ref{ch:gauge}, the Dirac field coupled to the gauge field $A_\mu$.
+For the Maxwell field the Faddeev--Popov determinant is a constant, as in \eqref{eq:fp-Z-abelian}.
+So no ghosts are needed, and we only add the gauge-fixing term.
+The Lagrangian of quantum electrodynamics (QED) is
+\begin{equation}
+  \mathcal{L}_{QED} = -\frac14\, F_{\mu\nu}F^{\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A)^2 + \bar\psi\, \bigl( i\slashed{D} - m \bigr)\, \psi ,
+  \label{eq:qed-L}
+\end{equation}
+with the covariant derivative \eqref{eq:gauge-cov-der}, $D_\mu = \partial_\mu - iA_\mu$.
+% NB (verifica): negli appunti il termine di gauge fixing e' -lambda/2 (d.A)^2, e anche nel conto della pagina
+% dopo. Con -lambda/2 il conto darebbe k^2 eta - (1-lambda) k k, mentre gli appunti scrivono (1+lambda):
+% il segno coerente con K^{mu nu}, con eq:gb-L e con eq:fp-Z e' +lambda/2. Ho corretto ovunque.
+We use it to describe electrons and photons.
+The photon is the particle associated to the field $A_\mu$.
+Since $i\gamma^\mu(-iA_\mu) = \gamma^\mu A_\mu$, the fermion term splits into two parts:
+\begin{equation}
+  \bar\psi\, \bigl( i\slashed{D} - m \bigr)\, \psi
+  = \underbrace{\bar\psi\, \bigl( i\slashed{\partial} - m \bigr)\, \psi}_{\text{free Dirac}}
+  + \underbrace{A_\mu\, \bar\psi\gamma^\mu\psi}_{\text{e.m.\ interaction}} .
+  \label{eq:qed-L-split}
+\end{equation}
+The first two terms of \eqref{eq:qed-L} are quadratic in the field $A_\mu$: they describe the free Maxwell theory.
+The free Dirac term is quadratic in the fields $\psi$, $\bar\psi$: it describes the free electrons.
+The last term, $A_\mu\bar\psi\gamma^\mu\psi$, is cubic in the fields, so it describes the interaction between electrons and radiation.
+As usual, we start from the free theory and define the propagators.
+Then we add the interactions.
+
+\paragraph{The propagators of the free theory.}
+For the Dirac field we already know the propagator \eqref{eq:dirac-propagator}.
+In momentum space, with mass $m$, it is
+\begin{equation}
+  S_{\alpha\beta}(p) = i\, \bigl( \slashed{p} - m \bigr)^{-1}_{\alpha\beta} = \frac{i\, \bigl( \slashed{p} + m \bigr)_{\alpha\beta}}{p^2 - m^2} ,
+\end{equation}
+where $\alpha$ and $\beta$ are the indices of the Dirac matrices.
+For the gauge field we found the inverse of the kinetic operator in \S\ref{sec:gupta-bleuler}, \eqref{eq:gb-G}, with the canonical approach, from the equations of motion.
+Now we derive the propagator of $A_\mu$ with the path integral.
+
+\section{The generating functional of the photon in momentum space}
+\label{sec:qed-photon-Z}
+
+\paragraph{The generating functional.}
+We add a source $J_\mu$ for the field $A_\mu$, so that we can compute the correlation functions by differentiating with respect to $J_\mu$.
+With the free part of \eqref{eq:qed-L}
+\begin{equation}
+  Z[J] = \int \mathcal{D}A_\mu\; \exp\Bigl\{ i\int\dd[4]{x}\, \Bigl( -\frac14\, F_{\mu\nu}F^{\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A)^2 + J_\mu A^\mu \Bigr) \Bigr\} .
+\end{equation}
+$F_{\mu\nu}$ is antisymmetric, so
+\begin{equation}
+  -\frac14\, F_{\mu\nu}F^{\mu\nu}
+  = -\frac14\, F_{\mu\nu}\, \bigl( \partial^\mu A^\nu - \partial^\nu A^\mu \bigr)
+  = -\frac14\, F_{\mu\nu}\, \partial^\mu A^\nu - \frac14\, F_{\nu\mu}\, \partial^\mu A^\nu
+  = -\frac12\, F_{\mu\nu}\, \partial^\mu A^\nu .
+\end{equation}
+In the second term we use $F_{\mu\nu} = -F_{\nu\mu}$ and then we rename $\mu \leftrightarrow \nu$.
+So
+\begin{equation}
+  Z[J] = \int \mathcal{D}A_\mu\; \exp\Bigl\{ i\int\dd[4]{x}\, \Bigl( -\frac12\, F_{\mu\nu}\, \partial^\mu A^\nu + \frac{\lambda}{2}\, (\partial\cdot A)^2 + J_\mu A^\mu \Bigr) \Bigr\} .
+  \label{eq:qed-Z-x}
+\end{equation}
+
+\paragraph{Fourier transform.}
+We go to momentum space with
+\begin{equation}
+  A_\mu(x) = \int \frac{\dd[4]{k}}{(2\pi)^2}\; e^{-ikx}\, \tilde A_\mu(k) ,
+  \label{eq:qed-fourier}
+\end{equation}
+and in the same way for the source $J_\mu$.
+With this normalization each field carries a factor $1/(2\pi)^2$.
+Each term of the exponent contains two fields, so it has two momentum integrals.
+In $F_{\mu\nu}\partial^\mu A^\nu$ we call $k'$ the momentum of the field in $F_{\mu\nu}$ and $k$ the momentum of the field in $\partial^\mu A^\nu$.
+This is only a choice of labels.
+A derivative acting on $e^{-ik'x}$ brings down a factor $-ik'$:
+\begin{equation}
+  F_{\mu\nu} \to -ik'_\mu\, \tilde A_\nu(k') + ik'_\nu\, \tilde A_\mu(k') ,
+  \qquad
+  \partial^\mu A^\nu \to -ik^\mu\, \tilde A^\nu(k) .
+\end{equation}
+In the same way $\partial\cdot A \to -ik'_\mu\tilde A^\mu(k')$ for the first factor and $-ik_\nu\tilde A^\nu(k)$ for the second one.
+The source term has no derivatives.
+We write it in a symmetric way, as one half of two equal terms:
+\begin{equation}
+  J_\mu A^\mu = \frac12\, \bigl( J_\mu A^\mu + A^\mu J_\mu \bigr) \to \frac12\, \Bigl( \tilde J_\mu(k')\, \tilde A^\mu(k) + \tilde A^\mu(k')\, \tilde J_\mu(k) \Bigr) .
+\end{equation}
+We collect the factors $(2\pi)^2$ of the two fields in front of the $x$ integral.
+The exponent of \eqref{eq:qed-Z-x}, without the factor $i$, becomes
+\begin{align}
+  &\int\frac{\dd[4]{x}}{(2\pi)^4} \int\dd[4]{k} \int\dd[4]{k'}\; e^{-ikx - ik'x}\,
+  \Bigl[ -\frac12\, \bigl( -ik'_\mu\, \tilde A_\nu(k') + ik'_\nu\, \tilde A_\mu(k') \bigr)\, \bigl( -ik^\mu\, \tilde A^\nu(k) \bigr)
+  \nonumber\\
+  &\qquad
+  + \frac{\lambda}{2}\, \bigl( -ik'_\mu\, \tilde A^\mu(k') \bigr) \bigl( -ik_\nu\, \tilde A^\nu(k) \bigr)
+  + \frac12\, \Bigl( \tilde J_\mu(k')\, \tilde A^\mu(k) + \tilde A^\mu(k')\, \tilde J_\mu(k) \Bigr) \Bigr] .
+\end{align}
+
+\paragraph{The integral over $x$.}
+Inside the square bracket nothing depends on $x$.
+So the only $x$ dependence is in the exponential, and the $x$ integral gives a delta function:
+\begin{equation}
+  \int\frac{\dd[4]{x}}{(2\pi)^4}\; e^{-i(k + k')x} = \delta^4(k + k') .
+\end{equation}
+The delta function removes the integral over $k'$ and sets $k' = -k$.
+Then $-ik'_\mu = ik_\mu$, and every field with $k'$ becomes a field with $-k$:
+\begin{equation}
+  \begin{aligned}
+  \int\dd[4]{k}\, \Bigl[ &-\frac12\, \bigl( ik_\mu\, \tilde A_\nu(-k) - ik_\nu\, \tilde A_\mu(-k) \bigr)\, \bigl( -ik^\mu\, \tilde A^\nu(k) \bigr)
+  + \frac{\lambda}{2}\, \bigl( ik_\mu\, \tilde A^\mu(-k) \bigr) \bigl( -ik_\nu\, \tilde A^\nu(k) \bigr) \\
+  &+ \frac12\, \Bigl( \tilde J_\mu(-k)\, \tilde A^\mu(k) + \tilde A^\mu(-k)\, \tilde J_\mu(k) \Bigr) \Bigr] .
+  \end{aligned}
+\end{equation}
+
+\paragraph{The kinetic operator.}
+We multiply the factors, with $(i)(-i) = 1$.
+The first term gives
+\begin{equation}
+  -\frac12\, \Bigl( k^2\, \tilde A_\nu(-k)\, \tilde A^\nu(k) - k_\nu k^\mu\, \tilde A_\mu(-k)\, \tilde A^\nu(k) \Bigr)
+  = -\frac12\, \tilde A_\mu(-k)\, \bigl( \hlc{k^2\, \eta^{\mu\nu}} - \hld{k^\mu k^\nu} \bigr)\, \tilde A_\nu(k) .
+\end{equation}
+In the first piece $k_\mu k^\mu = k^2$, and we write $\tilde A_\nu(-k)\tilde A^\nu(k) = \tilde A_\mu(-k)\,\eta^{\mu\nu}\tilde A_\nu(k)$.
+In the second piece we rename the indices so that the fields carry $\mu$ and $\nu$.
+The gauge-fixing term gives
+\begin{equation}
+  \frac{\lambda}{2}\, k_\mu k_\nu\, \tilde A^\mu(-k)\, \tilde A^\nu(k)
+  = -\frac12\, \tilde A_\mu(-k)\, \bigl( \hld{-\lambda\, k^\mu k^\nu} \bigr)\, \tilde A_\nu(k) .
+\end{equation}
+We take $-\frac12$ out of the whole bracket.
+The two plum terms add up to $-(1 + \lambda)\, k^\mu k^\nu$:
+\begin{equation}
+  -\frac12 \int\dd[4]{k}\, \Bigl[ \tilde A_\mu(-k)\, \underbrace{\bigl( k^2\, \eta^{\mu\nu} - (1 + \lambda)\, k^\mu k^\nu \bigr)}_{K^{\mu\nu}}\, \tilde A_\nu(k)
+  - \tilde J_\mu(-k)\, \tilde A^\mu(k) - \tilde A_\mu(-k)\, \tilde J^\mu(k) \Bigr] .
+  \label{eq:qed-exponent-k}
+\end{equation}
+We call $K^{\mu\nu}$ this matrix operator:
+\begin{equation}
+  K^{\mu\nu}(k) = k^2\, \eta^{\mu\nu} - (1 + \lambda)\, k^\mu k^\nu .
+  \label{eq:qed-K}
+\end{equation}
+$K^{\mu\nu}$ is symmetric in $\mu\nu$ and it does not change under $k \to -k$.
+
+\paragraph{Completing the square.}
+We assume that the inverse $K^{-1}$ exists, and we check it below.
+Then we complete the square, as for the scalar field:
+\begin{align}
+  &\tilde A_\mu(-k)\, K^{\mu\nu}\, \tilde A_\nu(k) - \tilde J_\mu(-k)\, \tilde A^\mu(k) - \tilde A_\mu(-k)\, \tilde J^\mu(k)
+  \nonumber\\
+  &\quad= \Bigl( \tilde A_\mu(-k) - \tilde J_\rho(-k)\, (K^{-1})^\rho{}_\mu \Bigr)\, K^{\mu\nu}\, \Bigl( \tilde A_\nu(k) - (K^{-1})_\nu{}^\sigma\, \tilde J_\sigma(k) \Bigr)
+  - \tilde J_\rho(-k)\, (K^{-1})^{\rho\sigma}\, \tilde J_\sigma(k) .
+  \label{eq:qed-square}
+\end{align}
+We check it by expanding the product.
+The term $\tilde A K \tilde A$ reproduces the first term.
+The term $-\tilde A_\mu(-k)\, K^{\mu\nu} (K^{-1})_\nu{}^\sigma\, \tilde J_\sigma(k)$ contains $K K^{-1} = \mathbb{1}$, so it gives $-\tilde A_\mu(-k)\tilde J^\mu(k)$.
+In the same way the other mixed term gives $-\tilde J_\mu(-k)\tilde A^\mu(k)$.
+The last term of the product is $\tilde J K^{-1} K K^{-1} \tilde J = \tilde J K^{-1} \tilde J$.
+This term is too much, and the last term of \eqref{eq:qed-square} removes it.
+We will see that $K^{-1}$ is the propagator, as $(k^2 - m^2)^{-1}$ for the scalar field in \eqref{eq:Z0-momentum}.
+
+\section{The photon propagator}
+\label{sec:qed-photon-propagator}
+
+\paragraph{The form of the inverse.}
+We need the inverse of \eqref{eq:qed-K}.
+We lower the indices:
+\begin{equation}
+  K_{\mu\nu} = k^2\, \eta_{\mu\nu} - (1 + \lambda)\, k_\mu k_\nu .
+\end{equation}
+The inverse $(K^{-1})^{\rho\sigma}$ is a tensor with two indices, symmetric like $K$.
+With the vector $k$ we can build only two symmetric tensors with two indices: $\eta^{\rho\sigma}$ and $k^\rho k^\sigma$, as in \eqref{eq:gb-G-ansatz}.
+The coefficients can be any scalar functions of $k$, so they depend only on $k^2$:
+\begin{equation}
+  (K^{-1})^{\rho\sigma} = A(k^2)\, \eta^{\rho\sigma} + B(k^2)\, k^\rho k^\sigma .
+  \label{eq:qed-Kinv-ansatz}
+\end{equation}
+We find $A$ and $B$ from the definition of the inverse:
+\begin{equation}
+  K_{\mu\nu}\, (K^{-1})^{\nu\sigma} = \delta_\mu^\sigma .
+\end{equation}
+% NB (verifica): negli appunti "K_{mu nu} (K^-1)^{rho sigma}": l'indice sommato deve essere nu, ho scritto nu.
+
+\paragraph{The coefficients $A$ and $B$.}
+We multiply the two tensors.
+We use $\eta_{\mu\nu}\eta^{\nu\sigma} = \delta_\mu^\sigma$ and $k_\nu k^\nu = k^2$:
+\begin{align}
+  &\bigl( k^2\, \eta_{\mu\nu} - (1 + \lambda)\, k_\mu k_\nu \bigr) \bigl( A\, \eta^{\nu\sigma} + B\, k^\nu k^\sigma \bigr)
+  \nonumber\\
+  &\quad= k^2 A\, \delta_\mu^\sigma
+  \hlc{{}+ B k^2\, k_\mu k^\sigma}
+  \hlc{{}- (1 + \lambda) A\, k_\mu k^\sigma}
+  \hlc{{}- (1 + \lambda) B k^2\, k_\mu k^\sigma}
+  = \delta_\mu^\sigma .
+\end{align}
+The equality must hold separately for each tensor structure.
+On the right side there is only $\delta_\mu^\sigma$.
+So the coefficient of $\delta_\mu^\sigma$ is $1$, and the sum of the blue terms, all proportional to $k_\mu k^\sigma$, is zero:
+\begin{equation}
+  k^2 A = 1 ,
+  \qquad
+  B k^2 - (1 + \lambda) A - (1 + \lambda) B k^2 = 0 .
+\end{equation}
+The first equation gives
+\begin{equation}
+  A = \frac{1}{k^2} .
+\end{equation}
+In the second equation we collect $B k^2$ and we put $A = 1/k^2$:
+\begin{equation}
+  B k^2\, \bigl( 1 - 1 - \lambda \bigr) = (1 + \lambda)\, \frac{1}{k^2}
+  \quad\Longrightarrow\quad
+  B = -\frac{1 + \lambda}{\lambda}\, \frac{1}{k^4} = -\bigl( 1 + \lambda^{-1} \bigr)\, \frac{1}{k^4} .
+\end{equation}
+As in \eqref{eq:gb-G}, $B$ exists only for $\lambda \neq 0$.
+
+\paragraph{The propagator.}
+We put $A$ and $B$ into \eqref{eq:qed-Kinv-ansatz} and take $1/k^2$ out.
+The propagator of the photon in momentum space is
+\begin{equation}
+  \boxed{\;
+  D_{\mu\nu}(k) = (K^{-1})_{\mu\nu} = \frac{1}{k^2} \Bigl( \eta_{\mu\nu} - \bigl( 1 + \lambda^{-1} \bigr)\, \frac{k_\mu k_\nu}{k^2} \Bigr)
+  \;}
+  \label{eq:qed-propagator}
+\end{equation}
+This is \eqref{eq:gb-G} with the opposite sign.
+The sign is different because the operator \eqref{eq:qed-K} is $-\tilde K^{\mu\nu}$ of \eqref{eq:gb-K-k}: there the operator comes from the equations of motion, here from the action.
+So the two inverses differ by a sign.
+% NB (verifica): il confronto con eq:gb-G (stesso risultato a meno del segno) e' mio, non e' nelle fonti.
+
+\paragraph{The generating functional.}
+We put \eqref{eq:qed-square} into the exponent \eqref{eq:qed-exponent-k}, with the factor $i$ in front:
+\begin{equation}
+  \begin{aligned}
+  Z[J] = \int \mathcal{D}A_\mu\; \exp\Bigl\{ -\frac{i}{2} \int\dd[4]{k}\, \Bigl[ &\Bigl( \tilde A_\mu(-k) - \tilde J_\rho(-k)\, D^\rho{}_\mu \Bigr)\, K^{\mu\nu}\, \Bigl( \tilde A_\nu(k) - D_\nu{}^\sigma\, \tilde J_\sigma(k) \Bigr) \\
+  &- \tilde J_\rho(-k)\, D^{\rho\sigma}(k)\, \tilde J_\sigma(k) \Bigr] \Bigr\} .
+  \end{aligned}
+\end{equation}
+We change the integration variable:
+\begin{equation}
+  \tilde A'_\nu(k) = \tilde A_\nu(k) - D_\nu{}^\sigma(k)\, \tilde J_\sigma(k) .
+\end{equation}
+This is a shift by a quantity that does not depend on the field, so $\mathcal{D}A'_\mu = \mathcal{D}A_\mu$.
+The term with $\tilde J D \tilde J$ does not depend on the field, so it goes out of the integral:
+\begin{equation}
+  Z[J] = \underbrace{\int \mathcal{D}A'_\mu\; \exp\Bigl\{ -\frac{i}{2} \int\dd[4]{k}\; \tilde A'_\mu(-k)\, K^{\mu\nu}\, \tilde A'_\nu(k) \Bigr\}}_{Z[0]}\;
+  \exp\Bigl\{ \frac{i}{2} \int\dd[4]{k}\; \tilde J_\rho(-k)\, D^{\rho\sigma}(k)\, \tilde J_\sigma(k) \Bigr\} .
+\end{equation}
+The first factor is the path integral without source, $Z[0]$.
+We divide by it, as for the scalar field:
+\begin{equation}
+  \frac{Z[J]}{Z[0]} = \exp\Bigl\{ \frac{i}{2} \int\dd[4]{k}\; \tilde J_\mu(-k)\, D^{\mu\nu}(k)\, \tilde J_\nu(k) \Bigr\} .
+  \label{eq:qed-Z-k}
+\end{equation}
+
+\paragraph{Back to position space.}
+The inverse of \eqref{eq:qed-fourier} is
+\begin{equation}
+  \tilde J_\mu(k) = \int\frac{\dd[4]{y}}{(2\pi)^2}\; e^{iky}\, J_\mu(y) ,
+  \qquad
+  \tilde J_\mu(-k) = \int\frac{\dd[4]{x}}{(2\pi)^2}\; e^{-ikx}\, J_\mu(x) .
+\end{equation}
+We put them into \eqref{eq:qed-Z-k}.
+The two exponentials combine into $e^{-ik(x-y)}$, and the two factors $(2\pi)^2$ give $(2\pi)^4$:
+\begin{equation}
+  \begin{gathered}
+  \frac{Z[J]}{Z[0]} = \exp\Bigl\{ \frac{i}{2} \int\dd[4]{x}\, \dd[4]{y}\; J_\mu(x)\, D^{\mu\nu}(x - y)\, J_\nu(y) \Bigr\} ,
+  \\
+  D^{\mu\nu}(x - y) = \int\frac{\dd[4]{k}}{(2\pi)^4}\; e^{-ik(x-y)}\, D^{\mu\nu}(k) .
+  \end{gathered}
+  \label{eq:qed-Z-x-result}
+\end{equation}
+The propagator of the photon in position space is the Fourier transform of \eqref{eq:qed-propagator}.
+% NB (verifica): la pagina finale degli appunti dice "put it in the exponential we obtain: CLAUDE METTI".
+% Il conto da qui (sostituzione di K^-1, cambio di variabile, Z[0], ritorno nello spazio delle posizioni) e'
+% mio, su richiesta: nella trascrizione e' lasciato come esercizio.
 
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix
