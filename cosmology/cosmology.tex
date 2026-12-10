@@ -16127,6 +16127,726 @@ trattazione relativistica si ricollega ai risultati validi nel limite
 newtoniano.
 
 
+\section{Le altre equazioni di Einstein perturbate}
+\label{sec:einstein-perturbate-altre}
+
+\subsection{La componente \(0i\)}
+
+Ricapitoliamo il punto di partenza. Abbiamo due gradi di libertà di
+gauge, lo spostamento lungo il tempo conforme \(c\,\delta\tau\) e lo
+spostamento spaziale, che per le perturbazioni scalari è il gradiente
+di una sola funzione \(\delta x_\parallel\). Le equazioni di Einstein
+perturbate sono
+\[
+ \delta G_{\mu\nu}=\frac{8\pi G}{c^4}\,\delta T_{\mu\nu} ,
+\]
+e nel gauge newtoniano, con la metrica \eqref{eq:metrica-newtoniana},
+la proiezione di entrambi gli indici sulla quadrivelocità ha dato
+l'equazione simile a quella di Poisson \eqref{eq:einstein-00-perturbata}.
+Rispetto all'equazione di Poisson newtoniana ci sono un segno meno e un
+termine in più, quello con \(\mathcal H\).
+
+Le altre equazioni si ottengono con la stessa procedura: si calcolano
+tutti i simboli di Christoffel della metrica perturbata, poi il tensore
+di Ricci e il tensore di Einstein. È un conto molto lungo, ma non ha
+niente di concettualmente nuovo, e qui ne riportiamo solo i risultati.
+
+Proiettando un indice sulla quadrivelocità e l'altro ortogonalmente,
+cioè guardando la componente \(i0\), ci aspettiamo come sorgente la
+parte fuori diagonale \(\delta T^i{}_0\) del tensore energia-impulso
+perturbato \eqref{eq:delta-Ti0}, che è un flusso di energia o, che è lo
+stesso, una densità di quantità di moto, proporzionale a
+\(\bar\varepsilon+\bar p\). L'equazione sarebbe vettoriale, perché ha un
+indice libero \(i\). Per le perturbazioni scalari, però, entrambi i
+membri sono il gradiente di qualcosa, e si può integrare: al posto della
+velocità resta il suo potenziale \(v\) \eqref{eq:helmholtz-velocita},
+calcolato anche lui nel gauge newtoniano. Il risultato è
+\begin{equation}
+ \boxed{\Phi'-\mathcal H\Psi
+ =-4\pi G\,a^2\left(\bar\varepsilon+\bar p\right)\frac{v_{\mathrm{Newt}}}{c^2} .}
+ \label{eq:einstein-0i-perturbata}
+\end{equation}
+A sinistra compare proprio la combinazione di potenziali che nella
+\eqref{eq:einstein-00-perturbata} era il pezzo in più. La struttura è
+quindi simile a quella della componente \(00\): il potenziale del flusso
+di energia, o della densità di quantità di moto, è la sorgente di
+\(\Phi'-\mathcal H\Psi\).
+
+\subsection{La parte spaziale: traccia}
+
+Resta la parte puramente spaziale, cioè la proiezione di entrambi gli
+indici ortogonalmente alla quadrivelocità. Come sorgente ci aspettiamo le
+perturbazioni della parte spaziale del tensore energia-impulso
+\eqref{eq:delta-Tij}. Sulla diagonale c'è la perturbazione della
+pressione isotropa: invece della sola pressione media \(\bar p\) c'è
+anche \(\delta p\), che dipende dal tempo e dalla posizione. Fuori dalla
+diagonale c'è lo sforzo anisotropo, che descrive gli stiramenti di una
+cella di fluido nelle varie direzioni, anche in senso tangenziale.
+Matematicamente i due effetti sono codificati nella traccia di
+\(\delta T^i{}_j\) e nella sua parte simmetrica a traccia nulla.
+
+Invece di scrivere un'unica equazione per la componente \(ij\),
+conviene quindi dividerla in due: la traccia e la parte a traccia nulla.
+Della traccia ci aspettiamo che sia sorgente la perturbazione di
+pressione nel gauge newtoniano. Il membro di sinistra ha molti termini,
+perché nella parte spaziale entrano molti contributi:
+\begin{equation}
+ \boxed{\Phi''-\mathcal H\Psi'+2\mathcal H\Phi'
+ -\frac{c^2}3\,\nabla^2\left(\Phi+\Psi\right)
+ -\left(2\mathcal H'+\mathcal H^2\right)\Psi
+ =-4\pi G\,a^2\,\delta p_{\mathrm{Newt}} .}
+ \label{eq:einstein-ij-traccia}
+\end{equation}
+Ci sono molti termini che coinvolgono entrambi i potenziali. Le unità di
+misura tornano perché ogni derivata rispetto al tempo conforme porta un
+fattore inverso di un tempo, come \(\mathcal H\): per esempio
+\(\Phi''\) e \(\mathcal H\Phi'\) hanno le stesse dimensioni.
+
+\subsection{La parte spaziale: parte a traccia nulla}
+
+La parte fuori dalla traccia è molto più semplice, ma contiene
+un'informazione importante. È legata al tensore degli sforzi
+anisotropi, una matrice \(3\times3\) a traccia nulla. Come per la
+componente \(0i\), l'equazione scritta per la sola parte scalare è già
+il risultato dell'operazione inversa delle derivate
+\eqref{eq:helmholtz-sforzi}: invece dei due indici compare la funzione
+\(\Pi\) da cui gli indici arrivano come derivate. Si ottiene
+\begin{equation}
+ \boxed{c^2\,\frac{\Psi+\Phi}2=-4\pi G\,a^2\,\Pi .}
+ \label{eq:einstein-ij-senza-traccia}
+\end{equation}
+A destra c'è la sorgente che ci si aspettava. A sinistra c'è la media
+dei due potenziali della metrica. Conviene tenere questa equazione
+separata dalle altre, perché dice esattamente di che cosa è sorgente lo
+sforzo anisotropo: della media dei potenziali.
+
+Se lo sforzo anisotropo è nullo, o trascurabile,
+\begin{equation}
+ \Pi\simeq0
+ \quad\Longrightarrow\quad
+ \Phi=-\Psi .
+ \label{eq:potenziali-senza-sforzi}
+\end{equation}
+In assenza di sforzi anisotropi succede quindi quello che si era
+intravisto guardando la metrica perturbata \eqref{eq:metrica-newtoniana}:
+la metrica ha la forma di quella di Schwarzschild in campo debole. Ha
+un senso fisico. Le perturbazioni si possono pensare come tanti piccoli
+grumi in uno spazio-tempo altrimenti omogeneo e isotropo. Un singolo
+grumo isolato, con massa sferica, non rotante e senza carica, in
+relatività generale è descritto dalla metrica di Schwarzschild.
+L'universo perturbato si può allora immaginare come tante metriche di
+Schwarzschild raccordate fra loro: dove non c'è niente la metrica è
+piatta, e dove c'è un grumo c'è una buca di potenziale. Una zona
+rarefatta si comporta, in un certo senso, al contrario.
+Se invece \(\Pi\neq0\), i due potenziali sono diversi.
+
+\section{Lo sforzo anisotropo e il quadrupolo della distribuzione}
+\label{sec:sforzo-anisotropo-quadrupolo}
+
+\subsection{Il polinomio di Legendre di ordine due}
+
+Vediamo da dove viene davvero lo sforzo anisotropo. Le componenti
+spaziali del tensore energia-impulso sono
+\[
+ T^i{}_j=\sum_sc^2\int\mathrm d^3q\,
+ \frac{q^iq_j}{E_s(q)}\left[\bar f_s(q)
+ +\delta f_s(\boldsymbol q,\boldsymbol x)\right] ,
+\]
+e la loro forma esplicita al primo ordine è \eqref{eq:delta-Tij}. Nel
+caso omogeneo e isotropo c'è solo \(\bar f_s\), che non dipende dalla
+direzione del momento. Per \(i\neq j\) l'integrando è dispari nelle
+componenti del momento, e integrando su uno spazio simmetrico dà zero.
+Per \(i=j\) l'integrale non si annulla, e prendendo la traccia si ottiene
+la pressione. Nel caso perturbato la traccia dà \(\delta p\), mentre
+\(\Pi\) è la parte con \(i\neq j\). È quindi un pezzo puramente
+perturbativo, che può venire solo da \(\delta f_s\).
+
+La parte a traccia nulla di \(q^iq_j\) è, come in
+\eqref{eq:scomposizione-qiqj},
+\[
+ q^iq_j-\frac13\,\delta^i{}_j\,|\boldsymbol q|^2 ,
+\]
+dove si è tolta la traccia: il fattore \(1/3\) viene dal fatto che
+\(\delta^i{}_i=3\). Proviamo a estrarre questa combinazione con un
+operatore. Se \(\hat e\) è il versore di una direzione, applicato a
+\(\boldsymbol q\) dà la componente di \(\boldsymbol q\) lungo quella
+direzione. Definiamo allora il proiettore
+\begin{equation}
+ P_i{}^j\equiv\hat e_i\,\hat e^j-\frac13\,\delta_i{}^j .
+ \label{eq:proiettore-quadrupolo}
+\end{equation}
+Applicandolo a \(q^iq_j\),
+\[
+ P_j{}^i\,q^iq_j
+ =\hat e_iq^i\,\hat e^jq_j-\frac13\,\delta_i{}^j\,q^iq_j
+ =\left(\hat e\cdot\boldsymbol q\right)^2-\frac13\,|\boldsymbol q|^2 .
+\]
+Nel primo termine i due indici si contraggono separatamente, e si
+ottiene due volte la stessa cosa: la proiezione di \(\boldsymbol q\)
+lungo \(\hat e\). Il prodotto scalare è il prodotto dei moduli per il
+coseno dell'angolo fra i due vettori, e il modulo del versore è \(1\).
+Chiamando \(\mu\equiv\cos\theta\) il coseno dell'angolo fra
+\(\boldsymbol q\) e \(\hat e\), e \(q=|\boldsymbol q|\),
+\begin{equation}
+ P_j{}^i\,q^iq_j
+ =q^2\mu^2-\frac13\,q^2
+ =q^2\left(\mu^2-\frac13\right)
+ =\frac23\,q^2\,\mathcal L_2(\mu) ,
+ \label{eq:quadrupolo-legendre}
+\end{equation}
+dove \(\mathcal L_2(\mu)=(3\mu^2-1)/2\) è il polinomio di Legendre di
+grado \(2\).
+
+I polinomi di Legendre, integrati sugli angoli, estraggono i momenti
+angolari di una funzione. \(\mathcal L_0\) dà il monopolo, cioè la media
+angolare. \(\mathcal L_1\) dà il dipolo, un'anisotropia dispari, che
+cambia segno se si scambiano i due versi di una direzione.
+\(\mathcal L_2\) dà il quadrupolo: un'anisotropia che non cambia se si
+capovolge la direzione, ma cambia se si ruota di \(90^\circ\).
+
+\subsection{Il quadrupolo come sorgente}
+
+Lo sforzo anisotropo è l'integrale sui momenti di questa combinazione,
+moltiplicata per \(\delta f_s\) e divisa per l'energia
+\eqref{eq:delta-Tij}. Il polinomio \(\mathcal L_2(\mu)\), integrato
+sugli angoli, estrae il quadrupolo della distribuzione \(\delta f_s\).
+In altre parole, la sorgente dello sforzo anisotropo è il quadrupolo
+della distribuzione dei momenti.
+
+Fisicamente, \(\mathcal L_2\) dice se lungo la direzione \(\mu\) c'è
+un'anisotropia, cioè se c'è più quantità di moto trasportata lungo
+quella direzione, in avanti o indietro, rispetto alle direzioni
+ortogonali. In quel caso l'integrale non è nullo. Immaginiamo di stare
+in un punto e di vedere particelle tutto intorno. Se la distribuzione è
+la stessa in ogni direzione, comunque ci si giri non cambia niente: è la
+parte omogenea e isotropa. Delle parti anisotrope, quella che conta per
+lo sforzo anisotropo dice se lungo una direzione arriva, o se ne va,
+più quantità di moto che lungo le direzioni ortogonali. Il segno non
+conta. Poiché l'integrale è su tutti gli angoli, \(\Pi\) tiene conto di
+tutta l'anisotropia quadrupolare della distribuzione dei momenti, e non
+di quanto la distribuzione è non uniforme in generale.
+
+Questo interessa perché, per \eqref{eq:einstein-ij-senza-traccia},
+se il quadrupolo è diverso da zero allora \(\Pi\neq0\) e i due
+potenziali si comportano in modo diverso. Se invece è nullo, i
+potenziali sono proprio quelli di Schwarzschild.
+
+\subsection{Chi genera lo sforzo anisotropo}
+
+Un quadrupolo può svilupparsi solo se la funzione di distribuzione
+perturbata non è omogenea e isotropa. Ma nell'integrale
+\eqref{eq:delta-Tij} il prodotto \(q^iq_j\) è diviso per tutta
+l'energia. Quindi non tutte le componenti dell'universo possono
+generare uno sforzo anisotropo apprezzabile.
+
+Il contenuto dell'universo si divide in due grandi categorie, i due
+estremi ultrarelativistico e non relativistico. Per la materia, cioè per
+le specie non relativistiche, l'energia è sostanzialmente \(mc^2\), molto
+maggiore di \(qc\). L'integrale è allora fortemente soppresso: la
+distribuzione può anche essere anisotropa, ma è pesata da un numero
+molto piccolo. È la stessa ragione per cui la pressione omogenea della
+materia è circa nulla. Ci aspettiamo quindi che anche le fluttuazioni di
+pressione della materia siano piccole e che il suo sforzo anisotropo,
+non nullo a priori, sia comunque soppresso.
+
+Per la radiazione succede il contrario: il peso non è soppresso. La
+radiazione comprende tutto ciò che è ultrarelativistico. Prima della
+ricombinazione, però, barioni e fotoni sono fortemente accoppiati nel
+fluido barioni-fotoni \eqref{eq:fluido-barioni-fotoni}, per lo scattering
+Thomson e Compton, e più si va indietro nel tempo più le interazioni sono
+frequenti. Il quadrupolo significa che, guardando in tutte le
+direzioni, la quantità di moto che arriva da una direzione è diversa da
+quella che arriva dalla direzione ortogonale. Le interazioni diffondono
+le particelle (\emph{scattering} vuol dire proprio diffusione) e
+ridistribuiscono in modo molto efficace le direzioni di arrivo. Più
+l'interazione è forte, più spesso avviene la diffusione: le
+perturbazioni non fanno in tempo ad accumulare un quadrupolo, perché
+l'interazione successiva rimanda la particella in un'altra direzione e
+la distribuzione torna più omogenea. Per i fotoni accoppiati il
+quadrupolo è quindi molto soppresso.
+
+Alla fine della radiazione restano i fotoni e i neutrini. I neutrini si
+disaccoppiano prestissimo, quando l'universo ha circa un secondo di vita
+(sezione~\ref{sec:temperatura-neutrini}). Da allora si muovono
+liberamente per distanze cosmologiche senza essere diffusi, attraversano
+buche e picchi di potenziale e sentono tutte le anisotropie: così
+costruiscono un quadrupolo nella loro distribuzione. Lo stesso succede
+ai fotoni, ma solo dopo il loro disaccoppiamento, quando l'universo è
+ormai dominato dalla materia. Lo sforzo anisotropo dei fotoni non è
+nullo, ma è del tutto trascurabile. Con ottima approssimazione, quindi,
+gli unici responsabili dello sforzo anisotropo sono i neutrini.
+
+Nella trattazione che segue, durante il dominio della materia lo sforzo
+anisotropo si considera nullo, perché domina la materia, che è
+isotropa: l'approssimazione \(\Pi\simeq0\) è quasi perfetta. Durante il
+dominio della radiazione si pone ancora \(\Pi=0\), ma solo per ottenere
+soluzioni analitiche che fanno capire come funzionano le cose. Il caso
+corretto, con \(\Pi\neq0\), modifica un po' il quadro, ma non al punto
+da renderlo sbagliato.
+
+\subsection{Un'equazione di Poisson relativistica}
+
+Prima di passare alle equazioni di conservazione, riscriviamo
+l'equazione \(00\) \eqref{eq:einstein-00-perturbata} come se fosse
+un'equazione di Poisson, con il laplaciano del potenziale da una parte
+e tutto il resto dall'altra:
+\[
+ c^2\nabla^2\Phi=-4\pi G\,a^2\,\delta\varepsilon_{\mathrm{Newt}}
+ +3\mathcal H\left(\Phi'-\mathcal H\Psi\right) .
+\]
+La parentesi è proprio la combinazione di cui la densità di quantità di
+moto è sorgente. Sostituiamo quindi la \eqref{eq:einstein-0i-perturbata}
+e raccogliamo \(-4\pi G a^2\):
+\[
+ c^2\nabla^2\Phi=-4\pi G\,a^2\left[\delta\varepsilon_{\mathrm{Newt}}
+ +3\mathcal H\left(\bar\varepsilon+\bar p\right)
+ \frac{v_{\mathrm{Newt}}}{c^2}\right] .
+\]
+Il secondo termine nella parentesi contiene l'equazione di continuità
+del background. Moltiplicando \eqref{eq:continuita-relativistica} per
+\(a\), con \(a\,\mathrm d/\mathrm dt=\mathrm d/\mathrm d\tau\) per
+\eqref{eq:definizione-tempo-conforme} e \(aH=\mathcal H\), si ottiene
+\begin{equation}
+ \bar\varepsilon'+3\mathcal H\left(\bar\varepsilon+\bar p\right)=0 ,
+ \label{eq:continuita-conforme}
+\end{equation}
+quindi \(3\mathcal H(\bar\varepsilon+\bar p)=-\bar\varepsilon'\) e
+\[
+ c^2\nabla^2\Phi=-4\pi G\,a^2\left[\delta\varepsilon_{\mathrm{Newt}}
+ -\bar\varepsilon'\,\frac{v_{\mathrm{Newt}}}{c^2}\right] .
+\]
+La parentesi è \(\bar\varepsilon\) per il contrasto di densità
+comovente \eqref{eq:contrasto-comovente}: nel gauge newtoniano
+\(D_\parallel=0\), e la definizione dà proprio
+\(\bar\varepsilon\Delta=\delta\varepsilon_{\mathrm{Newt}}
+-\bar\varepsilon'v_{\mathrm{Newt}}/c^2\). Quindi
+\begin{equation}
+ \boxed{\nabla^2\Phi=-\frac{4\pi G\,a^2}{c^2}\,\bar\varepsilon\,\Delta .}
+ \label{eq:poisson-relativistica}
+\end{equation}
+Anche nel caso relativistico si ottiene davvero qualcosa di simile a
+un'equazione di Poisson. Il confronto è con la versione newtoniana
+\eqref{eq:poisson-perturbata}, che con \(\bar\varepsilon_{\mathrm m}=
+\bar\rho c^2\) si scrive
+\[
+ \text{``}\,\nabla^2\Psi=\frac{4\pi G\,a^2}{c^2}\,
+ \bar\varepsilon_{\mathrm m}\,\delta_{\mathrm m}\,\text{''} .
+\]
+La versione newtoniana dice che il potenziale gravitazionale ha come
+sorgente la distribuzione di materia. Il caso relativistico aggiunge
+tre cose. La prima: a essere generato non è proprio il potenziale
+tradizionale, il coefficiente \(00\) della metrica, ma il potenziale
+spaziale \(\Phi\). Solo in assenza di sforzo anisotropo
+\(\Phi=-\Psi\) \eqref{eq:potenziali-senza-sforzi}, e allora anche i
+segni tornano con l'equazione newtoniana. La seconda: la sorgente non è
+solo la materia, ma tutta la densità di energia,
+\(\bar\varepsilon\Delta=\sum_s\bar\varepsilon_s\Delta_s\), cioè la
+fluttuazione di densità di tutte le specie. La terza: non conta solo
+come è distribuita l'energia, ma anche come fluisce, perché in
+\(\Delta\) entra la densità di quantità di moto, cioè il flusso di
+energia.
+
+\section{La conservazione del tensore energia-impulso perturbato}
+\label{sec:conservazione-perturbata}
+
+\subsection{Perturbare l'equazione di continuità}
+
+Le ultime equazioni che mancano vengono dalla conservazione del tensore
+energia-impulso totale,
+\[
+ \nabla_\mu T^\mu{}_\nu=0 ,
+ \qquad
+ T^\mu{}_\nu=\sum_sT_{(s)}{}^\mu{}_\nu .
+\]
+Vogliamo la sua parte perturbata, \(\delta\left[\nabla_\mu
+T^\mu{}_\nu\right]=0\). Non basta perturbare il tensore energia-impulso:
+anche la derivata covariante è perturbata, perché la metrica è
+perturbata e con lei la connessione. Nel background,
+\(\bar\nabla_\mu\bar T^\mu{}_\nu=0\) dà l'equazione di continuità
+\eqref{eq:continuita-conforme}. L'unico indice libero è \(\nu\), quindi
+ci sono solo due equazioni: la proiezione sulla quadrivelocità, la
+componente \(0\), e la proiezione ortogonale, la componente \(i\).
+
+Per la componente \(0\) ricostruiamo il risultato con lo stesso
+ragionamento usato per il tasso di espansione perturbato. L'equazione di
+continuità del background, \eqref{eq:continuita-relativistica}, si può
+scrivere con \eqref{eq:hubble-volume} come
+\[
+ \frac{\mathrm d\bar\varepsilon}{\mathrm dt}
+ +\frac{\mathrm d\ln\bar V}{\mathrm dt}\left(\bar\varepsilon+\bar p\right)=0 :
+\]
+la densità di energia cambia perché cambia il volume. Nel caso
+perturbato, in gauge newtoniano, abbiamo già visto che cosa
+diventano i due ingredienti:
+\[
+ \frac{\mathrm d}{\mathrm dt}\;\longrightarrow\;
+ \frac1{a\left(1+\Psi/c^2\right)}\,\frac{\mathrm d}{\mathrm d\tau} ,
+ \qquad
+ \mathrm d\bar V=a^3\,\mathrm d^3x\;\longrightarrow\;
+ \mathrm dV=a^3\left(1+\frac{3\Phi}{c^2}\right)\mathrm d^3x .
+\]
+
+C'è però una differenza. Per il tasso di espansione si guardava come
+cambia il volume fisico di un elemento della griglia comovente, e la
+derivata di \(\mathrm d^3x\) era nulla. Qui invece si prende un
+volumetto di fluido e si segue come evolve nel tempo, come
+nell'approccio lagrangiano \eqref{eq:continuita-lagrangiana}. Il fluido
+ha un suo moto peculiare, quindi gli elementi che lo compongono non
+restano fermi sulla griglia, e la derivata di \(\mathrm d^3x\) rispetto
+al tempo non è nulla. Nella derivata logaritmica del volume compare
+allora il pezzo in più
+\[
+ \frac1{a\left(1+\Psi/c^2\right)}\,
+ \frac{\mathrm d\ln\mathrm d^3x}{\mathrm d\tau}
+ =\frac1{a\left(1+\Psi/c^2\right)}\,
+ \partial_i\!\left(\frac{\mathrm dx^i}{\mathrm d\tau}\right) .
+\]
+La variazione relativa di un volumetto che si muove con il fluido è la
+divergenza della sua velocità, e \(\mathrm dx^i/\mathrm d\tau\) è la
+velocità peculiare,
+\[
+ v^i=a\,\dot x^i=\frac{\mathrm dx^i}{\mathrm d\tau} .
+\]
+Questo pezzo è già una perturbazione, quindi al primo ordine il fattore
+\(1+\Psi/c^2\) non serve: il prodotto con \(\Psi\) sarebbe del secondo
+ordine. Con \eqref{eq:helmholtz-velocita} resta
+\[
+ \frac1a\,\partial_iv^i_{\mathrm{Newt}}
+ =-\frac1a\,\nabla^2v_{\mathrm{Newt}} .
+\]
+
+\subsection{L'equazione di continuità perturbata}
+
+Mettiamo insieme i pezzi. La derivata logaritmica del volume è
+\[
+ \frac{\mathrm d\ln V}{\mathrm dt}
+ =\frac1{a\left(1+\Psi/c^2\right)}
+ \left[3\mathcal H+\frac{3\Phi'}{c^2}+\partial_iv^i\right] ,
+\]
+dove i primi due termini vengono da \(a^3(1+3\Phi/c^2)\) come nel calcolo
+di \eqref{eq:hubble-perturbato}, al primo ordine. Scriviamo
+\(\varepsilon=\bar\varepsilon+\delta\varepsilon\) e
+\(p=\bar p+\delta p\), e moltiplichiamo tutta l'equazione per
+\(a(1+\Psi/c^2)\), che non è nullo:
+\[
+ \bar\varepsilon'+\delta\varepsilon'
+ +\left[3\mathcal H+\frac{3\Phi'}{c^2}+\partial_iv^i\right]
+ \left(\bar\varepsilon+\bar p+\delta\varepsilon+\delta p\right)=0 .
+\]
+L'ordine zero, \(\bar\varepsilon'+3\mathcal H(\bar\varepsilon+\bar p)\),
+è nullo per \eqref{eq:continuita-conforme}. I prodotti di due
+perturbazioni sono del secondo ordine. Al primo ordine, con
+\(\partial_iv^i=-\nabla^2v\), la conservazione del tensore
+energia-impulso dà
+\begin{equation}
+ \boxed{\delta\varepsilon_{\mathrm{Newt}}'
+ +3\mathcal H\left(\delta\varepsilon_{\mathrm{Newt}}
+ +\delta p_{\mathrm{Newt}}\right)
+ +\left(\bar\varepsilon+\bar p\right)
+ \left(\frac{3\Phi'}{c^2}-\nabla^2v_{\mathrm{Newt}}\right)=0 .}
+ \label{eq:continuita-perturbata-relativistica}
+\end{equation}
+È l'equazione di continuità per le perturbazioni. Non è molto diversa da
+quella newtoniana \eqref{eq:continuita-perturbata}: anche lì c'era un
+pezzo con la sola perturbazione e un pezzo con la densità di background
+moltiplicata per la divergenza della velocità.
+
+Il significato fisico è questo. Nel caso omogeneo e isotropo,
+\(\bar\varepsilon'=-3\mathcal H(\bar\varepsilon+\bar p)\) dice
+soltanto che l'universo si espande e che, cambiando il volume, cambia di
+conseguenza la densità. Per la perturbazione succede la stessa cosa,
+nel termine \(3\mathcal H(\delta\varepsilon+\delta p)\): una
+sovradensità o una sottodensità si diluisce perché il volume si espande.
+Ma la perturbazione può anche muoversi. Se c'è una velocità che porta
+fuori dal volume considerato, cioè una divergenza positiva, la densità
+diminuisce; se c'è una convergenza, la densità aumenta. Infine c'è il
+termine relativistico con \(\Phi'\), che viene dalla variazione nel
+tempo del fattore \(1+3\Phi/c^2\) del volume.
+
+\subsection{L'equazione di Eulero perturbata}
+
+La componente \(i\) dà l'equazione di Eulero, che collega le
+accelerazioni alle forze. Anche qui, per le perturbazioni scalari, si
+integra il gradiente e resta un'equazione per i potenziali:
+\begin{equation}
+ \boxed{\frac1{c^2}\left[\left(\bar\varepsilon+\bar p\right)
+ v_{\mathrm{Newt}}\right]'
+ +\frac{4\mathcal H}{c^2}\left(\bar\varepsilon+\bar p\right)v_{\mathrm{Newt}}
+ =\delta p_{\mathrm{Newt}}+\frac23\,\nabla^2\Pi
+ +\left(\bar\varepsilon+\bar p\right)\frac\Psi{c^2} .}
+ \label{eq:eulero-perturbata-relativistica}
+\end{equation}
+L'equazione è abbastanza intuitiva. A destra c'è un termine di
+pressione, la pressione isotropa; un termine con il quadrupolo, cioè lo
+sforzo anisotropo; e un termine di forza di volume, la gravità. A
+sinistra c'è l'accelerazione, data dalla derivata della velocità, ma
+anche dalla derivata della densità, che contribuisce al fattore \(4\).
+
+Queste equazioni valgono per il tensore energia-impulso totale. Per le
+singole specie vale una combinazione analoga. Se le specie
+interagiscono, l'equazione di continuità di una specie non ha zero a
+destra, ma la densità di energia che passa all'altra specie; l'altra
+specie ha lo stesso termine con il segno opposto, e la somma conserva il
+tensore totale.
+
+\section{L'evoluzione del potenziale gravitazionale}
+\label{sec:evoluzione-potenziale}
+
+\subsection{Un'equazione per il solo potenziale}
+
+Ora ci sono le equazioni per tutte le perturbazioni, e bisogna capire
+come evolvono. Nel caso newtoniano si erano combinate l'equazione di
+continuità e quella di Eulero in un'unica equazione per il contrasto di
+densità \eqref{eq:crescita-contrasto}. Qui l'idea è simile, ma
+l'oggetto più fondamentale sono i potenziali gravitazionali: cerchiamo
+un'equazione che dica come evolve il potenziale, e da lì lo si potrà
+collegare alla fluttuazione di densità.
+
+Partiamo dalla traccia della parte spaziale,
+\eqref{eq:einstein-ij-traccia}, e la studiamo epoca per epoca, sapendo
+che le soluzioni delle varie epoche si raccordano in modo abbastanza
+liscio. In una data epoca domina una sola specie, e da lei dipendono sia
+\(\mathcal H\) sia la sorgente. Analizziamo l'equazione pezzo per pezzo.
+
+Cominciamo dal secondo membro. La fluttuazione di pressione è legata
+alla fluttuazione di densità dalla velocità del suono,
+\(\delta p=c_{\mathrm s}^2\,\delta\rho=(c_{\mathrm s}^2/c^2)\,
+\delta\varepsilon\), come in \eqref{eq:pressione-perturbata}. Il fluido
+che domina, radiazione o materia, è barotropico: la pressione si può
+scrivere in funzione della densità, con l'equazione di stato lineare
+\eqref{eq:equazione-stato}, \(p=w\varepsilon\), con \(w\) costante. In
+questo caso \(c_{\mathrm s}^2=\mathrm dp/\mathrm d\rho
+=c^2\,\mathrm dp/\mathrm d\varepsilon=w\,c^2\): per la radiazione,
+\(w=1/3\), si ritrova \(c_{\mathrm s}=c/\sqrt3\). Quindi
+\[
+ 4\pi G\,a^2\,\delta p_{\mathrm{Newt}}
+ =\frac{c_{\mathrm s}^2}{c^2}\,4\pi G\,a^2\,\delta\varepsilon_{\mathrm{Newt}}
+ =w\,4\pi G\,a^2\,\delta\varepsilon_{\mathrm{Newt}} .
+\]
+Ma \(-4\pi Ga^2\delta\varepsilon_{\mathrm{Newt}}\) è il membro di destra
+dell'equazione \(00\) \eqref{eq:einstein-00-perturbata}. Sostituendolo,
+\[
+ -4\pi G\,a^2\,\delta p_{\mathrm{Newt}}
+ =w\left[c^2\nabla^2\Phi-3\mathcal H\left(\Phi'-\mathcal H\Psi\right)\right] .
+\]
+Così il secondo membro è scritto solo in funzione dei potenziali, come
+il primo.
+
+Guardiamo ora il coefficiente \(2\mathcal H'+\mathcal H^2\). Dalla
+definizione \eqref{eq:hubble-conforme},
+\[
+ \mathcal H'=\left(\frac{a'}a\right)'=\frac{a''}a-\left(\frac{a'}a\right)^2
+ =\frac{a''}a-\mathcal H^2 .
+\]
+È l'analogo in tempo conforme della relazione \(\ddot a/a=\dot H+H^2\).
+Passando al tempo cosmico, \(\mathcal H=aH\) e
+\(\mathrm d/\mathrm d\tau=a\,\mathrm d/\mathrm dt\), quindi
+\(\mathcal H'=a\,(\dot aH+a\dot H)=a^2(H^2+\dot H)=a^2\,\ddot a/a\).
+Con la seconda equazione di Friedmann
+\eqref{eq:friedmann-seconda-relativistica} e la prima,
+\(\mathcal H^2=a^2H^2=(8\pi G/3c^2)\,\bar\varepsilon\,a^2\)
+\eqref{eq:friedmann-prima-relativistica} con \(K=0\),
+\[
+ 2\mathcal H'+\mathcal H^2
+ =-2\,\frac{4\pi G}{3c^2}\left(\bar\varepsilon+3\bar p\right)a^2
+ +\frac{8\pi G}{3c^2}\,\bar\varepsilon\,a^2
+ =-\frac{8\pi G}{3c^2}\,\bar\varepsilon\,a^2\left(1+3w-1\right)
+ =-3w\,\mathcal H^2 .
+\]
+Si è potuto raccogliere \(\bar\varepsilon\) con un solo \(w\) perché
+si considera un'epoca con una sola specie dominante; altrimenti \(w\)
+non sarebbe ben definito, e al suo posto ci sarebbe una media pesata
+dei parametri delle equazioni di stato.
+
+\subsection{L'equazione per \(\Psi\) senza sforzo anisotropo}
+
+Ora mettiamo tutto insieme. In assenza di sforzo anisotropo, come detto
+corretto durante il dominio della materia e approssimato durante quello
+della radiazione, \eqref{eq:potenziali-senza-sforzi} dà \(\Phi=-\Psi\),
+e quindi \(\Phi'=-\Psi'\), \(\Phi''=-\Psi''\), \(\Phi+\Psi=0\).
+Sostituendo in \eqref{eq:einstein-ij-traccia}, con il secondo membro e
+il coefficiente appena trovati,
+\[
+ -\Psi''-\mathcal H\Psi'-2\mathcal H\Psi'+3w\mathcal H^2\Psi
+ =w\left[-c^2\nabla^2\Psi+3\mathcal H\Psi'+3\mathcal H^2\Psi\right] .
+\]
+I termini \(3w\mathcal H^2\Psi\) si cancellano dai due lati. Portando
+tutto a sinistra e cambiando segno,
+\begin{equation}
+ \boxed{\Psi''+3\left(1+w\right)\mathcal H\,\Psi'
+ -w\,c^2\,\nabla^2\Psi=0 .}
+ \label{eq:evoluzione-potenziale}
+\end{equation}
+Assomiglia all'equazione per il contrasto di densità
+\eqref{eq:crescita-contrasto}, ma per il potenziale: c'è un termine con
+\(\mathcal H\), che ha le dimensioni dell'inverso di un tempo, e un
+termine con una velocità al quadrato divisa per una lunghezza al
+quadrato. È l'equazione da affrontare epoca per epoca.
+
+Come per il contrasto di densità, passiamo allo spazio di Fourier:
+prendiamo un volume sufficientemente grande e sviluppiamo il potenziale
+in onde piane, come in \eqref{eq:serie-fourier-k}. Per la densità
+l'immagine era quella della superficie del mare; qui si sviluppa il
+potenziale gravitazionale, ma l'idea è la stessa: la funzione è una
+sovrapposizione di onde piane, e ogni armonica contribuisce con la sua
+lunghezza d'onda. Poiché il volume è molto grande, il passo della
+griglia dei vettori d'onda è piccolissimo e la serie è di fatto una
+trasformata. Il laplaciano diventa \(-k^2\), con \(k=|\boldsymbol k|\),
+e l'equazione alle derivate parziali diventa un'equazione ordinaria per
+ogni modo:
+\begin{equation}
+ \boxed{\Psi_{\boldsymbol k}''+3\left(1+w\right)\mathcal H\,
+ \Psi_{\boldsymbol k}'+w\,c^2k^2\,\Psi_{\boldsymbol k}=0 .}
+ \label{eq:evoluzione-potenziale-fourier}
+\end{equation}
+Come per il contrasto di densità, a seconda dell'epoca l'equazione
+diventa più o meno semplice. Ci saranno sempre due soluzioni, e la
+soluzione generale è una combinazione dei due modi, in genere uno
+crescente e uno decrescente.
+
+\subsection{Dominio della materia}
+
+Durante il dominio della materia \(w=0\), e il caso è il più semplice,
+perché manca il termine con \(k^2\):
+\begin{equation}
+ \Psi_{\boldsymbol k}''+3\mathcal H\,\Psi_{\boldsymbol k}'=0 .
+ \label{eq:potenziale-materia}
+\end{equation}
+L'equazione si può scrivere come la derivata totale di qualcosa. Per
+\eqref{eq:hubble-conforme}, \((a^3)'=3a^2a'=3\mathcal H\,a^3\), quindi
+\[
+ \left(a^3\Psi_{\boldsymbol k}'\right)'
+ =a^3\left(\Psi_{\boldsymbol k}''+3\mathcal H\,\Psi_{\boldsymbol k}'\right)=0
+ \quad\Longrightarrow\quad
+ \Psi_{\boldsymbol k}'\propto\frac1{a^3} .
+\]
+Una soluzione è quindi
+\[
+ \Psi_{\boldsymbol k}=\text{costante} .
+\]
+L'altra ha una derivata che decresce come \(a^{-3}\). Il parametro di
+Hubble conforme \(\mathcal H=aH\) è una funzione monotonamente
+decrescente: con \eqref{eq:hubble-rd-md}, \(\mathcal H\propto a^{-1}\)
+durante il dominio della radiazione e \(\mathcal H\propto a^{-1/2}\)
+durante il dominio della materia. L'altra soluzione è quindi il modo
+decrescente, e la soluzione che regola l'andamento è quella costante.
+
+\subsection{Dominio della radiazione}
+
+Durante il dominio della radiazione \(w=1/3\), quindi \(3(1+w)=4\) e
+\begin{equation}
+ \Psi_{\boldsymbol k}''+4\mathcal H\,\Psi_{\boldsymbol k}'
+ +\frac{c^2}3\,k^2\,\Psi_{\boldsymbol k}=0 .
+ \label{eq:potenziale-radiazione}
+\end{equation}
+Il caso è più complicato, ma succede qualcosa di simile a quanto visto
+per il contrasto di densità della materia: ci sono due regimi. Se
+\(ck\ll\mathcal H\), il termine con \(k^2\) è sottodominante e si
+ritrova l'equazione del dominio della materia, con coefficiente \(4\)
+invece di \(3\): il potenziale è costante. Se invece \(ck\gg\mathcal H\),
+il potenziale in generale evolve nel tempo:
+\[
+ c\,|\boldsymbol k|\ll\mathcal H\;\Longrightarrow\;\Psi_{\boldsymbol k}=\text{costante},
+ \qquad
+ c\,|\boldsymbol k|\gg\mathcal H\;\Longrightarrow\;\Psi_{\boldsymbol k}\neq\text{costante}.
+\]
+
+Il ruolo che prima aveva la lunghezza di Jeans \eqref{eq:lunghezza-jeans},
+che diceva se l'instabilità gravitazionale riesce a vincere la pressione
+che tende a riomogeneizzare, qui lo ha \(\mathcal H\). Il rapporto
+\(c/\mathcal H\) è il raggio di Hubble comovente: dice qual è
+l'orizzonte causale delle perturbazioni, cioè fin dove una perturbazione
+può propagarsi in modo causale.
+
+\subsection{Modi dentro e fuori dall'orizzonte}
+
+C'è una differenza importante fra le due grandezze confrontate.
+\(|\boldsymbol k|\) è un numero d'onda comovente, \(k=2\pi/\lambda\)
+con \(\lambda\) lunghezza d'onda comovente, e non cambia nel tempo.
+\(\mathcal H\) invece cambia, perché cambia il tasso di espansione.
+Quindi i due regimi non sono fissati una volta per tutte, ma cambiano
+con il passare del tempo, come era successo per le perturbazioni di
+materia.
+
+Conforme o no, \(\mathcal H\) è un tasso di espansione. In presenza di
+materia e radiazione l'universo si espande in modo decelerato: il
+parametro di Hubble decresce sempre, e diventa costante solo quando
+domina la costante cosmologica. Il rapporto \(c/\mathcal H\), una
+lunghezza, è il raggio di Hubble comovente: la distanza massima che un
+raggio di luce che non incontra niente sul suo cammino può percorrere in
+un tempo di Hubble. Se \(\mathcal H\) diminuisce, \(c/\mathcal H\)
+cresce: l'orizzonte causale si allarga, e col tempo si vedono oggetti
+la cui luce prima era troppo lontana per arrivare in un tempo di Hubble.
+Questo succede finché dominano radiazione e materia. Il numero d'onda
+\(k\), invece, resta fisso.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+ % tempo t1: volume di Hubble piccolo
+ \draw[accent,thick,fill=accent!8] (0,0) rectangle (2.6,1.6);
+ \node[above] at (1.3,1.6) {\(\tau_1\)};
+ \begin{scope}
+  \clip (0,0) rectangle (2.6,1.6);
+  \draw[deeppurple,thick,domain=0:2.6,samples=120]
+   plot (\x,{1.15+0.12*sin(\x*360/3.4)});
+  \draw[deeppurple,thick,domain=0:2.6,samples=160]
+   plot (\x,{0.45+0.1*sin(\x*360/0.4)});
+ \end{scope}
+ \draw[->,thick] (3.1,0.8) -- (4.6,0.8);
+ % tempo t2: volume di Hubble piu grande
+ \draw[accent,thick,fill=accent!8] (5.0,-0.5) rectangle (8.8,2.1);
+ \node[above] at (6.9,2.1) {\(\tau_2>\tau_1\)};
+ \draw[deeppurple,thick,domain=5.0:8.8,samples=160]
+  plot (\x,{1.25+0.12*sin((\x-5.0)*360/3.4)});
+ \draw[deeppurple,thick,domain=5.0:8.8,samples=240]
+  plot (\x,{0.25+0.1*sin((\x-5.0)*360/0.4)});
+ \node[align=left,right] at (9.0,0.8)
+  {stesse onde,\\volume più grande};
+\end{tikzpicture}
+\caption{Le stesse fluttuazioni del potenziale in un volume di Hubble
+comovente a due tempi diversi. Le lunghezze d'onda comoventi non
+cambiano, ma il volume di Hubble comovente cresce: un'onda lunga che al
+tempo \(\tau_1\) non sta tutta dentro il volume (\(ck\ll\mathcal H\)), al
+tempo \(\tau_2\) ci sta. Le onde corte (\(ck\gg\mathcal H\)) erano già
+dentro.}
+\label{fig:modi-orizzonte}
+\end{figure}
+
+Che cosa vuol dire allora \(ck\gg\mathcal H\) o \(ck\ll\mathcal H\)?
+Immaginiamo a un tempo \(\tau_1\) un cubo di universo che contiene
+materia, quindi energia e un potenziale gravitazionale. Sviluppiamo
+questo potenziale in onde piane, cioè in seni e coseni: ci saranno onde
+lunghissime, onde lunghe e fluttuazioni su lunghezze d'onda sempre più
+corte. A un tempo \(\tau_2>\tau_1\) le fluttuazioni sono esattamente le
+stesse, perché \(k\) è comovente e non cambia. Quello che è cambiato è
+il volume, che è diventato più grande perché \(\mathcal H\) è cambiato
+(figura~\ref{fig:modi-orizzonte}). Un'onda che a un certo tempo non sta
+tutta dentro la scatola ha una lunghezza d'onda grande, quindi un \(k\)
+piccolo: \(k<\mathcal H/c\). Un modo con \(ck\gg\mathcal H\) sta invece
+tutto dentro l'orizzonte, perché la sua lunghezza d'onda è piccola
+rispetto a \(c/\mathcal H\).
+
+Con il passare del tempo, quindi, lunghezze d'onda sempre più grandi
+entrano nell'orizzonte causale. All'inizio dentro un dato volume
+comovente stanno solo le lunghezze d'onda più piccole, cioè i \(k\) più
+grandi; man mano che l'orizzonte si allarga, i modi che prima erano
+fuori vengono inglobati, cioè la loro intera lunghezza d'onda riesce a
+stare dentro. Finché stanno fuori dall'orizzonte, i modi sono costanti
+nel tempo, come congelati. Iniziano a evolvere solo quando entrano
+nell'orizzonte, e il momento in cui entrano è fissato dal confronto fra
+\(ck\) e \(\mathcal H\).
+
+I modi con \(k\) troppo piccolo, cioè con lunghezza d'onda troppo
+grande per stare dentro l'orizzonte, sono congelati sia durante il
+dominio della radiazione sia durante quello della materia: \(\Psi\) è
+costante in entrambe le epoche. Le due costanti però in generale non
+sono uguali, perché le equazioni sono diverse: il coefficiente di
+\(\mathcal H\Psi'\) è \(4\) in un caso e \(3\) nell'altro, e anche
+\(\mathcal H\) è diverso durante il dominio della radiazione e durante
+quello della materia.
+
+
 \appendix
 \titleformat{\chapter}[display]
   {\sffamily\huge\bfseries\color{accent}}
