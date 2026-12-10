@@ -18,6 +18,7 @@
 \definecolor{ochrehl}{HTML}{9A6B2F}
 \newcommand{\hl}[1]{{\color{sagehl}#1}}
 \newcommand{\hlb}[1]{{\color{ochrehl}#1}}
+\usepackage{needspace}
 
 \begin{document}
 \selectlanguage{english}
@@ -10406,8 +10407,8 @@ Here we used $\beta\hbar^2/2m=\lambda_T^2/4\pi$, which follows from
 Eq.~\eqref{eq:thermal-wavelength} with $h=2\pi\hbar$ (it is the same exponent
 as in Eq.~\eqref{eq:fp-exponent-k}).
 
-In the thermodynamic limit we obtain the product of the three
-one-dimensional limits, Eq.~\eqref{eq:fp-periodic-high-T}:
+In the thermodynamic limit $\tilde Z$ is the product of the three
+one-dimensional limits~\eqref{eq:fp-periodic-high-T}, so
 $\tilde Z\simeq(L/\lambda_T)^3$. We check that the replacement of the sum with
 an integral gives the same result. In three dimensions
 \begin{equation}
@@ -11526,6 +11527,7 @@ divides out this multiplicity:
   \label{eq:id-restricted-to-free}
 \end{equation}
 
+\Needspace{8\baselineskip}
 \begin{examplebox}[The case $N=2$]
 The restricted sum has two parts. If $a_1>a_2$, all the occupation numbers are
 $0$ or $1$, so $\prod_an_a!=1$. If $a_1=a_2$, one occupation number is $2$, so
@@ -12080,7 +12082,7 @@ chemical potential $\mu=\ln z/\beta$ changes with $\beta$.
 
 \subsection{Average number of components}
 
-In the same way, with $z\,\partial z^{N_\nu}/\partial z=N_\nu\,z^{N_\nu}$,
+In the same way, with $z\,\partial z^{N_\nu}/\partial z=z\,N_\nu\,z^{N_\nu-1}=N_\nu\,z^{N_\nu}$,
 \begin{equation}
   \langle N\rangle=\sum_\nu P(\nu)\,N_\nu
   =\frac1{\mathcal Q}\sum_\nu N_\nu\,z^{N_\nu}\,e^{-\beta E_\nu}
@@ -13004,9 +13006,9 @@ $1/\beta=kT$,
 \end{equation}
 So we know the pressure as a function of the fugacity.
 
-\paragraph{Density.} The density is a dependent variable in the grand
-canonical ensemble. We parametrize it by the average number of components per
-unit volume,
+\paragraph{Density.} In the grand canonical ensemble the density is a
+dependent variable. We write it as the average number of components per unit
+volume,
 \begin{equation}
   \frac{\langle N\rangle_F}V=\frac1v ,
 \end{equation}
@@ -14069,8 +14071,8 @@ and more important as $\eta$ grows. This is a remarkable situation: a
 macroscopic fraction of the particles is in exactly the same quantum state,
 the ground state.
 
-\paragraph{The fugacity.} In this regime we find the fugacity by inverting
-the relation for $N_0$ in Eq.~\eqref{eq:fbg-N0-Ne}:
+\paragraph{The fugacity.} In this regime we invert the relation for $N_0$
+in Eq.~\eqref{eq:fbg-N0-Ne} to find the fugacity:
 \begin{equation}
   N_0=\frac z{1-z}
   \quad\Longrightarrow\quad
