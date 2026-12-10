@@ -13627,14 +13627,29 @@ serie si riscrive come somma sui modi discreti,
  \label{eq:serie-fourier-k}
 \end{equation}
 dove \(F(\boldsymbol k)\) indica il coefficiente del modo
-\(\boldsymbol k\). Se si manda il volume all'infinito, i passi
+\(\boldsymbol k\); per non appesantire la notazione si usa lo stesso
+simbolo per la funzione e per i suoi coefficienti. I coefficienti si
+ricavano moltiplicando \eqref{eq:serie-fourier-k} per
+\(e^{-i\boldsymbol k'\cdot\boldsymbol x_{\mathrm c}}\) e integrando sul
+parallelepipedo. Le onde piane sono ortogonali,
+\(\int_V\mathrm d^3x_{\mathrm c}\,
+e^{\,i(\boldsymbol k-\boldsymbol k')\cdot\boldsymbol x_{\mathrm c}}
+=V\delta_{\boldsymbol k\boldsymbol k'}\), e dato che
+\(V\Delta^3k/(2\pi)^3=1\) resta un solo termine:
+\begin{equation}
+ F(\boldsymbol k)=\frac1V\int_V\mathrm d^3x_{\mathrm c}\,
+ F(\boldsymbol x_{\mathrm c})\,e^{-i\boldsymbol k\cdot\boldsymbol x_{\mathrm c}} .
+ \label{eq:coefficienti-fourier}
+\end{equation}
+Se si manda il volume all'infinito, i passi
 \(\Delta k_j\) diventano infinitesimi, \(\Delta^3k\to\mathrm d^3k\), e la
 somma diventa l'integrale della trasformata di Fourier. Per noi non è
 necessario: basta la serie.
 
 Il modulo del vettore d'onda, \(k=|\boldsymbol k|\), è il
 \emph{numero d'onda comovente}. È l'inverso di una lunghezza d'onda
-comovente, \(\lambda=2\pi/k\), e per questo si parla spesso di
+comovente, \(\lambda=2\pi/k\), a cui corrisponde la lunghezza d'onda
+fisica \(a\lambda=2\pi a/k\), e per questo si parla spesso di
 \(k\) come di una \emph{scala}. Bisogna fare attenzione al verso, perché
 è facile confondersi. Piccoli valori di \(k\) corrispondono a
 fluttuazioni su grandi lunghezze d'onda, cioè a grandi scale: grandi
@@ -13871,6 +13886,8 @@ verso la fine: i protoni, i neutroni legati ai protoni nei nuclei, gli
 elettroni. Anche i neutrini hanno una massa, ma è così piccola che
 diventano non relativistici solo in epoca recentissima: intorno alla
 ricombinazione sono ancora relativistici, e non contano come materia.
+Inoltre conservano velocità grandi, che impediscono loro di aggregarsi
+in modo efficace.
 La materia che serve per capire la velocità del suono è quindi
 costituita in pratica da barioni, sotto forma di nuclei atomici, o di
 atomi neutri dopo la ricombinazione, e dagli elettroni. Si parla di
@@ -14176,7 +14193,14 @@ Resta
 \end{equation}
 Il fattore \(5/3\) è l'indice adiabatico \(\gamma\) di un gas perfetto
 monoatomico, che si espande adiabaticamente con \(pV^\gamma\) costante:
-è proprio di un gas rarefatto e monoatomico che stiamo parlando.
+è proprio di un gas rarefatto e monoatomico che stiamo parlando. Per i
+barioni non relativistici il rapporto fra pressione e densità di
+energia di background, per \eqref{eq:barioni-densita-pressione}
+\(\bar p_{\mathrm b}/(\bar\rho_{\mathrm b}c^2)\simeq
+(1-\tfrac34Y_{\mathrm p})\,k_{\mathrm B}T/(m_{\mathrm p}c^2)\), è molto
+minore di uno, come ci si aspetta. La risposta della pressione a una
+compressione, \(c_{\mathrm s,\mathrm b}^2/c^2\), è però più grande di
+questo rapporto proprio del fattore \(5/3\).
 
 Inserendo i valori, con una temperatura di poco inferiore a quella
 della ricombinazione, \(T\simeq3000\ \mathrm K\), e
@@ -14280,6 +14304,13 @@ ricostruita nei capitoli precedenti non ne risente: se così non fosse,
 ce ne saremmo accorti. Infine è sostanzialmente non collisionale: non
 diffonde nemmeno, gravita soltanto. Dal punto di vista gravitazionale,
 quindi, si comporta come i barioni.
+
+Queste sono affermazioni sul comportamento gravitazionale della
+materia oscura, non sulla sua natura. Potrebbe essere una particella
+elementare non ancora scoperta, ma potrebbe anche essere fatta di
+oggetti macroscopici, come buchi neri primordiali; quest'ultima
+possibilità è fortemente vincolata dalle osservazioni. La descrizione
+efficace che usiamo non richiede di scegliere fra le due ipotesi.
 
 \section{La crescita delle perturbazioni di materia oscura}
 \label{sec:crescita-materia-oscura}
@@ -14447,6 +14478,15 @@ cioè \(\alpha_1=2/3\) e \(\alpha_2=-1\). La soluzione generale è
 Ora c'è davvero un modo crescente, che aumenta con il passare del
 tempo, e un modo decrescente.
 
+Poiché \(a\propto t^{2/3}\), si ha \(t\propto a^{3/2}\): il modo
+decrescente va come \(t^{-1}\propto a^{-3/2}\), quello crescente come
+\(t^{2/3}\propto a\). Assorbendo le costanti di proporzionalità nei
+coefficienti, in funzione del fattore di scala
+\begin{equation}
+ \boxed{\delta(a)=C_-\,a^{-3/2}+C_+\,a .}
+ \label{eq:crescita-materia-a}
+\end{equation}
+
 Confrontiamo le due epoche. Nell'epoca della radiazione il modo
 crescente, quello che domina col passare del tempo, va con il logaritmo
 del fattore di scala. Nell'epoca della materia il modo crescente va come
@@ -14481,6 +14521,13 @@ e la soluzione generale è
  \boxed{\delta=C_-\,e^{-2H_0\sqrt{\Omega_{\Lambda,0}}\,t}+C_+ .}
  \label{eq:crescita-lambda}
 \end{equation}
+Con \(a\propto e^{H_0\sqrt{\Omega_{\Lambda,0}}\,t}\) si ha
+\(e^{-2H_0\sqrt{\Omega_{\Lambda,0}}\,t}\propto a^{-2}\), quindi in
+funzione del fattore di scala
+\begin{equation}
+ \delta(a)=C_-\,a^{-2}+C_+ .
+ \label{eq:crescita-lambda-a}
+\end{equation}
 Formalmente l'equazione è la stessa dell'epoca della radiazione, ma la
 situazione è molto diversa. Il secondo modo è ora un esponenziale
 decrescente, e il modo ``crescente'' è la costante, che diventa
@@ -14499,7 +14546,9 @@ dato un'idea di quello che succede nei due casi. Ma l'universo in cui
 viviamo non è nessuno dei due: la densità di materia ha un contributo
 barionico e un contributo di materia oscura. Si indica la materia oscura
 con il pedice \(\mathrm c\), da \emph{cold dark matter} (CDM), cioè
-materia oscura fredda, non relativistica, come in \eqref{eq:bilancio}.
+materia oscura fredda, non relativistica, come in \eqref{eq:bilancio},
+in contrapposizione ai candidati relativistici, detti materia oscura
+calda o tiepida (\emph{hot}, \emph{warm}).
 
 La densità di materia è una delle componenti del tensore
 energia-impulso, e i tensori energia-impulso delle diverse specie si
@@ -14611,6 +14660,13 @@ materia \(a\propto t^{2/3}\), quindi \(a^2\propto t^{4/3}\), e per
  =C_+-3C_-\,t^{-1/3} .
  \label{eq:differenza-materia}
 \end{equation}
+Poiché \(t\propto a^{3/2}\), si ha \(t^{-1/3}\propto a^{-1/2}\), e in
+funzione del fattore di scala, ridefinendo la costante,
+\begin{equation}
+ \left(\delta_{\mathrm b}-\delta_{\mathrm c}\right)(a)
+ =C_++C_-\,a^{-1/2} .
+ \label{eq:differenza-materia-a}
+\end{equation}
 Il secondo termine decresce. La soluzione ``crescente'' è in realtà la
 costante.
 
@@ -14620,7 +14676,13 @@ crescono indipendentemente: ciascuna è sorgente dell'altra, e la
 situazione può essere complicata a piacere. Ma nell'epoca della
 materia, quando entrambe crescono davvero, ciascuna come \(t^{2/3}\)
 \eqref{eq:crescita-materia}, la loro differenza tende a una costante.
-La differenza relativa diventa quindi sempre meno importante.
+La differenza relativa diventa quindi sempre meno importante. I due
+contrasti non devono diventare esattamente uguali: è il modo crescente
+comune, \(\delta_{\mathrm m}\propto a\) per
+\eqref{eq:crescita-materia-a}, a dominare. Per questo, a tempi
+sufficientemente tardi e su scale sufficientemente grandi, barioni e
+materia oscura si possono trattare come un unico fluido di materia
+senza pressione.
 
 \subsection{Le buche di potenziale della materia oscura}
 
@@ -14785,6 +14847,32 @@ entro i limiti permessi dalle misure, gli errori relativi sono piccoli.
 Chi vuole un risultato preciso deve includerla; per capire la
 trattazione non serve.
 
+\begin{notebox}[Quanto è piatto l'universo]
+Le osservazioni sono compatibili con la piattezza spaziale, ma non
+possono stabilirla esattamente. Combinando le misure della radiazione
+cosmica di fondo e delle oscillazioni acustiche barioniche si trova
+\(\Omega_{K,0}=0.0007\pm0.0019\) (livello di confidenza del \(68\%\)).
+Anche concedendo una curvatura di un paio di deviazioni standard,
+\(|\Omega_{K,0}|=4\times10^{-3}\), il raggio di curvatura di oggi
+\[
+ \frac{c}{H_0\sqrt{|\Omega_{K,0}|}}\sim70\ \mathrm{Gpc}
+\]
+resta molto più grande del raggio di Hubble. Per una sorgente a
+distanza comovente radiale \(\chi\), la distanza comovente trasversa
+\(S_K(\chi)\) \eqref{eq:funzione-SK} differisce dal valore piatto \(\chi\) di \(\Delta S_K=S_K(\chi)-\chi\), con
+\[
+ \frac{\Delta S_K(\chi)}{\chi}\simeq\frac{\Omega_{K,0}}6\,
+ \frac{H_0^2\chi^2}{c^2} ,
+\]
+cioè circa lo \(0.04\%\) a \(z=1\) e circa lo \(0.6\%\) all'ultima
+diffusione. Su scale molto più piccole del raggio di curvatura le
+correzioni geometriche locali sono dell'ordine del quadrato del suo
+inverso, e quindi ancora più piccole. Porre \(K=0\) basta quindi per
+introdurre le perturbazioni cosmologiche e la loro decomposizione di
+Fourier; la curvatura può contare solo per le osservabili di precisione
+e per le perturbazioni sulle scale più grandi.
+\end{notebox}
+
 Con \(K=0\) la metrica spaziale comovente è \(\delta_{ij}\), e gli
 indici spaziali si alzano e si abbassano con \(\delta_{ij}\).
 
@@ -14947,7 +15035,8 @@ miste, della funzione.
 
 Poi c'è un pezzo longitudinale da una parte e trasverso dall'altra. È
 essenzialmente un vettore, e si scrive come il gradiente di un vettore
-trasverso \(\boldsymbol S_{\parallel\perp}\), a divergenza nulla. La
+trasverso \(\boldsymbol S_{\parallel\perp}\), a divergenza nulla. C'è un
+solo gradiente, quindi resta il segno meno, come per il drift. La
 metrica è simmetrica, quindi il gradiente va applicato sia al primo sia
 al secondo indice: il pezzo va simmetrizzato.
 
@@ -14961,7 +15050,7 @@ matrice \(\boldsymbol S_{\perp\perp}^{\mathrm{TT}}\), trasversa e a
 traccia nulla (\emph{transverse-traceless}). In componenti,
 \begin{equation}
  \boxed{S_{ij}=\partial_i\partial_jS_{\parallel\parallel}
- +\partial_{(i}S^{\parallel\perp}_{j)}
+ -\partial_{(i}S^{\parallel\perp}_{j)}
  +S_{\perp\perp}\,\delta_{ij}
  +S^{\mathrm{TT}}_{\perp\perp,ij} ,}
  \label{eq:helmholtz-strain}
@@ -14980,7 +15069,7 @@ valgono i vincoli
 Contiamo di nuovo i gradi di libertà. Lo strain, matrice simmetrica
 \(3\times3\), ne ha \(9-3=6\). \(S_{\parallel\parallel}\) è uno scalare,
 un grado di libertà. \(\boldsymbol S_{\parallel\perp}\) ha tre
-componenti, ma h˚a divergenza nulla: due gradi di libertà.
+componenti, ma ha divergenza nulla: due gradi di libertà.
 \(S_{\perp\perp}\) è uno scalare, un grado di libertà. La matrice
 \(\boldsymbol S^{\mathrm{TT}}_{\perp\perp}\) ha sei componenti, ma
 essere trasversa impone tre vincoli e avere traccia nulla un altro:
@@ -15012,7 +15101,22 @@ gravitazionali cosmologiche.
 
 Nel seguito ci limitiamo alle perturbazioni scalari. L'obiettivo è
 capire come si è formata la struttura cosmica su grande scala, e
-quindi parlare di fluttuazioni di densità, che sono scalari.
+quindi parlare di fluttuazioni di densità, che sono scalari. Tenendo
+solo le quattro funzioni scalari, cioè ponendo
+\(\boldsymbol D=-\boldsymbol\nabla D_\parallel\) in
+\eqref{eq:helmholtz-drift} e
+\(S_{ij}=\partial_i\partial_jS_{\parallel\parallel}+S_{\perp\perp}\delta_{ij}\)
+in \eqref{eq:helmholtz-strain}, l'elemento di linea
+\eqref{eq:elemento-linea-perturbato} diventa
+\begin{equation}
+ \boxed{\begin{aligned}
+ \mathrm ds^2=a^2(\tau)\Bigl[&-(1+2L)\,c^2\mathrm d\tau^2
+ -2\,\partial_iD_\parallel\,c\,\mathrm d\tau\,\mathrm dx^i\\
+ &+\Bigl((1+2S_{\perp\perp})\,\delta_{ij}
+ +2\,\partial_i\partial_jS_{\parallel\parallel}\Bigr)\mathrm dx^i\mathrm dx^j\Bigr] .
+ \end{aligned}}
+ \label{eq:elemento-linea-scalare}
+\end{equation}
 
 \section{Il tensore energia-impulso perturbato}
 \label{sec:energia-impulso-perturbato}
@@ -15051,7 +15155,10 @@ limita l'integrale alle energie positive, e \(q_0=g_{0\alpha}q^\alpha\).
 Con la metrica di background, diagonale a blocchi, restava solo
 \(g_{00}q^0\); ora la metrica non è più diagonale a blocchi, perché il
 drift dà componenti \(\delta g_{0i}\) diverse da zero, e
-\(q_0=g_{00}q^0+g_{0i}q^i\).
+\(q_0=g_{00}q^0+g_{0i}q^i\). Più in generale, anche il quadrimpulso ha
+una parte di background e una perturbazione, perché deve soddisfare il
+vincolo di mass shell \eqref{eq:mass-shell} con la metrica perturbata,
+\((\bar g_{\mu\nu}+\delta g_{\mu\nu})\,q^\mu q^\nu=-m^2c^2\).
 
 \subsection{Il significato delle componenti}
 
