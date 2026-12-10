@@ -10496,6 +10496,709 @@ The propagator of the photon in position space is the Fourier transform of \eqre
 % Il conto da qui (sostituzione di K^-1, cambio di variabile, Z[0], ritorno nello spazio delle posizioni) e'
 % mio, su richiesta: nella trascrizione e' lasciato come esercizio.
 
+%Lezione 18
+\section{Propagators and external photons}
+\label{sec:qed-propagators}
+
+\paragraph{The photon propagator with the factor $i$.}
+For the scalar field and for the Dirac field the propagators $D$ and $S$ contain a factor $i$, and the free generating functional has the form $e^{-\frac12 \langle J D J \rangle}$, as in \eqref{eq:Z0-yukawa}.
+We write the photon part of \eqref{eq:qed-Z-x-result} in the same form.
+Since $\frac{i}{2} = -\frac12\, (-i)$,
+\begin{equation}
+  \begin{aligned}
+  \frac{Z[J]}{Z[0]}
+  &= \exp\Bigl\{ \frac{i}{2} \int\dd[4]{x}\, \dd[4]{y}\; J^\mu(x)\, D_{\mu\nu}(x - y)\, J^\nu(y) \Bigr\} \\
+  &= \exp\Bigl\{ -\frac12 \int\dd[4]{x}\, \dd[4]{y}\; J^\mu(x)\, \Delta_{\mu\nu}(x - y)\, J^\nu(y) \Bigr\} ,
+  \end{aligned}
+  \label{eq:qed-Z0-photon}
+\end{equation}
+with
+\begin{equation}
+  \Delta_{\mu\nu}(x - y) = -i\, D_{\mu\nu}(x - y)
+  = \int\frac{\dd[4]{p}}{(2\pi)^4}\; e^{-ip(x-y)}\, \Delta_{\mu\nu}(p) ,
+  \qquad
+  \Delta_{\mu\nu}(p) = -i\, D_{\mu\nu}(p) .
+  \label{eq:qed-Delta-def}
+\end{equation}
+% NB (verifica): negli appunti compare solo il simbolo Delta_{mu nu} e la forma e^{-1/2 <J Delta J>}. Il legame
+% Delta = -i D con il D_{mu nu} di eq:qed-propagator (che non contiene la i) e' mio: e' quello che rende
+% la forma degli appunti uguale a eq:qed-Z-x-result.
+$\Delta_{\mu\nu}$ is the photon propagator that we use in the Feynman rules.
+
+\paragraph{The propagators in momentum space.}
+We collect the two propagators of QED in momentum space.
+The fermion propagator is \eqref{eq:dirac-propagator} with mass $m$.
+The photon propagator is \eqref{eq:qed-propagator} multiplied by $-i$.
+\begin{remarkbox}[Propagators of QED in momentum space]
+  \begin{equation}
+    S_{\alpha\beta}(p) = \frac{i\, \bigl( \slashed{p} + m \bigr)_{\alpha\beta}}{p^2 - m^2 + i\varepsilon} ,
+    \qquad
+    \Delta_{\mu\nu}(p) = \frac{-i}{p^2} \Bigl( \eta_{\mu\nu} - \bigl( 1 + \lambda^{-1} \bigr)\, \frac{p_\mu p_\nu}{p^2} \Bigr) .
+    \label{eq:qed-propagators}
+  \end{equation}
+  $\alpha$, $\beta$ are spinor indices, and $\mu$, $\nu$ are Lorentz indices.
+\end{remarkbox}
+The fermion line is drawn with an arrow, and the photon line is drawn as a wavy line.
+
+\paragraph{External photons.}
+For external fermions the reduction formula of \S\ref{sec:lsz-dirac} attaches the spinors $u$, $\bar u$, $v$, $\bar v$.
+For external photons the role of the spinors is taken by the polarization vectors of \S\ref{sec:gb-polarizations}.
+In general an incoming photon with momentum $p$ and polarization $\lambda$ gives the factor $\epsilon^{(\lambda)}_\mu(p)$.
+An outgoing photon gives the complex conjugate, $\epsilon^{(\lambda)*}_\mu(p)$.
+% NB: questa parte (polarizzazioni dei fotoni esterni) e' solo negli appunti, senza copertura audio.
+
+\section{The three-point function and the vertex}
+\label{sec:qed-vertex}
+
+\paragraph{The Green's function.}
+The interaction term of QED contains one photon field and two fermion fields.
+So the simplest Green's function of the interacting theory with a vertex has one photon and two fermions:
+\begin{equation}
+  \mel{\Omega}{T\bigl\{ A_\mu(x_1)\, \psi_\alpha(x_2)\, \bar\psi_\beta(x_3) \bigr\}}{\Omega} .
+\end{equation}
+We compute it first with Wick's theorem, as in \S\ref{sec:yukawa-wick}.
+We write it with free fields and the free vacuum, and we expand the exponential of the interaction.
+At first order there is one vertex at the point $y$:
+\begin{equation}
+  \begin{aligned}
+  &\mel{\Omega}{T\bigl\{ A_\mu(x_1)\, \psi_\alpha(x_2)\, \bar\psi_\beta(x_3) \bigr\}}{\Omega} \\
+  &\qquad = \Bigl\langle 0 \Bigr| T\Bigl\{ A_\mu(x_1)\, \psi_\alpha(x_2)\, \bar\psi_\beta(x_3)\; (-i) \int\dd[4]{y}\; A_\rho(y)\, \bar\psi_\gamma(y)\, (\gamma^\rho)_{\gamma\delta}\, \psi_\delta(y) \Bigr\} \Bigl| 0 \Bigr\rangle .
+  \end{aligned}
+  \label{eq:qed-G3-wick}
+\end{equation}
+% NB (verifica): negli appunti il fattore del vertice e' -i (gamma^rho). Con eq:qed-L-split, dove il termine
+% di interazione e' +A_mu psibar gamma^mu psi, e^{iS} darebbe +i. Il -i corrisponde a D_mu = d_mu + i A_mu
+% (oppure a una carica -1). Ho tenuto -i come negli appunti: a questo ordine il segno del vertice non cambia
+% |M|^2 (due vertici). Da chiarire con il docente.
+The spinor indices $\gamma$ and $\delta$ are summed: $\bar\psi_\gamma (\gamma^\rho)_{\gamma\delta} \psi_\delta$ is a row vector, a matrix and a column vector.
+
+\paragraph{The contractions.}
+The photon field $A_\mu(x_1)$ can only be contracted with $A_\rho(y)$.
+This gives the photon propagator $\Delta_{\mu\rho}(x_1 - y)$.
+The field $\psi_\alpha(x_2)$ is contracted with $\bar\psi_\gamma(y)$, and $\bar\psi_\beta(x_3)$ is contracted with $\psi_\delta(y)$.
+For each fermion contraction we bring the two fields next to each other, in the order $\psi\,\bar\psi$.
+The photon fields commute with everything, so only the order of the fermion fields matters:
+\begin{equation}
+  \psi_\alpha(x_2)\, \bar\psi_\beta(x_3)\, \bar\psi_\gamma(y)\, \psi_\delta(y) .
+\end{equation}
+We move $\bar\psi_\gamma(y)$ to the left of $\bar\psi_\beta(x_3)$: one exchange, a factor $(-1)$.
+Now $\psi_\alpha(x_2)\, \bar\psi_\gamma(y)$ are neighbours, and they give $S_{\alpha\gamma}(x_2 - y)$.
+What is left is $\bar\psi_\beta(x_3)\, \psi_\delta(y)$.
+It is in the wrong order, so we exchange the two fields: another factor $(-1)$, and we get $S_{\delta\beta}(y - x_3)$.
+The result is
+\begin{equation}
+  \begin{aligned}
+  &\mel{\Omega}{T\bigl\{ A_\mu(x_1)\, \psi_\alpha(x_2)\, \bar\psi_\beta(x_3) \bigr\}}{\Omega} \\
+  &\qquad = \int\dd[4]{y}\; (-i)\, \Delta_{\mu\rho}(x_1 - y)\, \hlb{(-1)}\, S_{\alpha\gamma}(x_2 - y)\, \hlb{(-1)}\, S_{\delta\beta}(y - x_3)\, (\gamma^\rho)_{\gamma\delta} .
+  \end{aligned}
+  \label{eq:qed-G3}
+\end{equation}
+The two ochre signs give $+1$.
+% NB (verifica): negli appunti gli argomenti dei propagatori fermionici sono S_{alpha gamma}(y - x2) e
+% S_{delta beta}(x3 - y). Con eq:dirac-two-point, S_{ab}(x - y) = <T psi_a(x) psibar_b(y)>, gli argomenti
+% corretti sono (x2 - y) e (y - x3): li ho corretti (come per eq:G3-yukawa). Anche le frecce del disegno
+% degli appunti (da alpha al vertice e dal vertice a beta) seguono gli argomenti sbagliati: le ho invertite.
+The indices $\gamma$ and $\delta$ belong to the vertex: $\gamma$ is the index of the first propagator, and $\delta$ the index of the second one.
+They are connected by the matrix $(\gamma^\rho)_{\gamma\delta}$.
+
+\paragraph{The vertex.}
+The Green's function \eqref{eq:qed-G3} is a photon propagator and two fermion propagators, glued at the point $y$.
+The photon propagator goes from $x_1$, with index $\mu$, to $y$, with index $\rho$.
+The fermion line comes from $x_3$ to $y$ and goes from $y$ to $x_2$:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}}]
+    \node[l10dot, label=left:{$x_1,\ \mu$}] (x1) at (-2.0,0) {};
+    \node[l10dot, label=below:{$y$}] (y) at (0,0) {};
+    \node[l10dot, label=right:{$x_2,\ \alpha$}] (x2) at (1.4,1.0) {};
+    \node[l10dot, label=right:{$x_3,\ \beta$}] (x3) at (1.4,-1.0) {};
+    \draw[gl] (x1) -- (y);
+    \node at (-1.0,0.35) {$\Delta_{\mu\rho}$};
+    \node at (-0.3,0.3) {\small$\rho$};
+    \draw[l10fer] (y) -- (x2) node[midway, above left=-2pt] {$\gamma$};
+    \draw[l10fer] (x3) -- (y) node[midway, below left=-2pt] {$\delta$};
+  \end{tikzpicture}
+  \qquad\qquad
+  \text{vertex:}\quad -i\, (\gamma^\rho)_{\gamma\delta} \int\dd[4]{y} .
+  \label{eq:qed-vertex}
+\end{equation}
+The vertex of QED joins a photon line and two fermion lines.
+In spinor space the two fermion lines are joined with the matrix $\gamma^\rho$, and its index $\rho$ is contracted with the index of the photon propagator.
+In the Yukawa theory the fermion lines were joined with the identity matrix, $\delta_{\gamma\lambda}$, and the scalar line had no index.
+
+\section{The generating functional of QED at first order}
+\label{sec:qed-Z-first-order}
+
+\paragraph{The generating functional.}
+Now we compute the same Green's function with the path integral.
+We need three sources: $J_\mu$ for $A^\mu$, and $\eta$, $\bar\eta$ for $\psi$ and $\bar\psi$.
+The generating functional is
+\begin{equation}
+  Z[J_\mu, \eta, \bar\eta]
+  = \frac{\displaystyle\int \mathcal{D}A_\mu\, \mathcal{D}\psi\, \mathcal{D}\bar\psi\; e^{iS_{QED} + i\langle J_\mu A^\mu \rangle + i\langle \bar\eta\psi \rangle + i\langle \bar\psi\eta \rangle}}{\displaystyle\int \mathcal{D}A_\mu\, \mathcal{D}\psi\, \mathcal{D}\bar\psi\; e^{iS^0_{QED}}} ,
+  \label{eq:qed-Z-def}
+\end{equation}
+where $S_{QED}$ is the action of \eqref{eq:qed-L} and $S^0_{QED}$ is its free part.
+The denominator normalizes $Z$ with the free theory, so that the Gaussian integrals cancel.
+From now on we do not write the denominator.
+As usual, we also define the free energy $W$ by
+\begin{equation}
+  Z[J_\mu, \eta, \bar\eta] = e^{-W[J_\mu, \eta, \bar\eta]} .
+\end{equation}
+$Z$ generates all the Green's functions, and $W$ generates only the connected ones, as in \eqref{eq:W-connected}.
+
+\paragraph{The three-point function from $Z$.}
+Each derivative with respect to a source brings down the corresponding field.
+By \eqref{eq:green-from-Z}, $A_\mu$ is brought down by $-i\,\delta/\delta J^\mu = \delta/(i\,\delta J^\mu)$.
+By \eqref{eq:dirac-string}, $\psi$ is brought down by $-i\,\delta/\delta\bar\eta$, and $\bar\psi$ by $+i\,\delta/\delta\eta$.
+The derivatives are written in the same order as the fields.
+So
+\begin{equation}
+  \mel{\Omega}{T\bigl\{ A_\mu(x_1)\, \psi_\alpha(x_2)\, \bar\psi_\beta(x_3) \bigr\}}{\Omega}
+  = \frac{\delta^3 Z}{i\,\delta J^\mu(x_1)\; i\,\delta\bar\eta_\alpha(x_2)\; (-i)\,\delta\eta_\beta(x_3)} \bigg|_{J = \eta = \bar\eta = 0} .
+  \label{eq:qed-G3-Z}
+\end{equation}
+% NB (verifica): negli appunti il denominatore e' "i dJ^mu(x1) i d eta_beta(x3) (-i) d etabar_alpha(x2)", cioe'
+% i fattori i e -i scambiati tra eta ed etabar, e la riga finisce con "= (-i)" senza altro. Ho scritto i
+% fattori secondo eq:dirac-string (psi <-> -i d/d etabar, psibar <-> +i d/d eta), nell'ordine dei campi.
+
+\paragraph{The interaction as a differential operator.}
+For the interacting theory we cannot compute the path integral directly, because the interaction term is cubic in the fields.
+We proceed as in \eqref{eq:Z-interacting}.
+We expand the exponential of the interaction term.
+Each field of the interaction term becomes a derivative with respect to its source.
+The derivatives go outside the path integral, and what is left is the free generating functional $Z_0$.
+At the end we sum the series again, and we get
+\begin{equation}
+  Z[J_\mu, \eta, \bar\eta]
+  = \exp\Bigl\{ (-i) \int\dd[4]{x}\; \frac{\delta}{\delta J^\mu(x)}\, \frac{\delta}{\delta\eta_\alpha(x)}\, (\gamma^\mu)_{\alpha\beta}\, \frac{\delta}{\delta\bar\eta_\beta(x)} \Bigr\}\; Z_0[J_\mu, \eta, \bar\eta] .
+  \label{eq:qed-Z-operator}
+\end{equation}
+The operator has the same form as the interaction term $A_\mu\, \bar\psi_\alpha (\gamma^\mu)_{\alpha\beta} \psi_\beta$, with each field replaced by the derivative with respect to its source.
+% NB (verifica): la formula e' quella degli appunti, che scrivono d/dJ_mu (indice in alto). Ho scritto
+% d/dJ^mu perche' l'indice si contrae con gamma^mu. Gli appunti non tengono conto dei fattori +-i di ogni
+% sostituzione campo -> derivata (la trascrizione dice "we put the signs"): vedi resoconto.
+
+\paragraph{The free generating functional.}
+$Z_0$ is computed without the interaction.
+Then the action is quadratic in $A_\mu$ and quadratic in $\psi$, $\bar\psi$, and the path integral is a product of Gaussian integrals.
+The integral over the fermions gives \eqref{eq:Z0-dirac}.
+The integral over the gauge field is the one of \S\ref{sec:qed-photon-propagator}.
+There we complete the square, and the shift of $A_\mu$ has Jacobian one.
+Only the term with the sources is left, and it gives \eqref{eq:qed-Z0-photon}.
+So
+\begin{equation}
+  \begin{aligned}
+  Z_0[J_\mu, \eta, \bar\eta]
+  &= \int \mathcal{D}A_\mu\, \mathcal{D}\psi\, \mathcal{D}\bar\psi\; e^{iS^0_{QED} + i\langle J_\mu A^\mu \rangle + i\langle \bar\eta\psi \rangle + i\langle \bar\psi\eta \rangle} \\
+  &= \underbrace{e^{-\int\dd[4]{x}\,\dd[4]{y}\; \bar\eta(x)\, S(x - y)\, \eta(y)}}_{\text{fermions}}\;
+  \times\;
+  \underbrace{e^{-\frac12 \int\dd[4]{x}\,\dd[4]{y}\; J^\mu(x)\, \Delta_{\mu\nu}(x - y)\, J^\nu(y)}}_{\text{gauge field}} .
+  \end{aligned}
+  \label{eq:qed-Z0}
+\end{equation}
+
+\paragraph{First order.}
+We expand the exponential of \eqref{eq:qed-Z-operator}.
+The term of order zero is $Z_0$.
+The term of first order is
+\begin{equation}
+  -i\, (\gamma^\mu)_{\alpha\beta} \int\dd[4]{x}\; \frac{\delta}{\delta J^\mu(x)}\, \frac{\delta}{\delta\eta_\alpha(x)}\, \frac{\delta}{\delta\bar\eta_\beta(x)}\; Z_0[J_\mu, \eta, \bar\eta] .
+\end{equation}
+The matrix $\gamma^\mu$ is a constant, so we take it out of the integral.
+We take the three derivatives one by one, and we apply the Leibniz rule at each step.
+
+The derivative with respect to $J^\mu(x)$ acts only on the gauge-field factor of \eqref{eq:qed-Z0}.
+It can act on the first $J$ or on the second $J$ of the exponent.
+$\Delta_{\mu\nu}(x - y) = \Delta_{\nu\mu}(y - x)$, so the two terms are equal, and the factor $2$ cancels the $\frac12$:
+\begin{equation}
+  \frac{\delta}{\delta J^\mu(x)}\, Z_0 = -\Delta_{\mu\nu}(x - u)\, J^\nu(u)\; Z_0 ,
+\end{equation}
+with $u$ integrated.
+The derivative with respect to $\bar\eta_\beta(x)$ acts first, on the fermion factor.
+$\bar\eta$ is on the left in the exponent, so no sign appears:
+\begin{equation}
+  \frac{\delta}{\delta\bar\eta_\beta(x)}\, Z_0 = -S_{\beta\gamma}(x - y)\, \eta_\gamma(y)\; Z_0 ,
+\end{equation}
+with $y$ integrated.
+Then the derivative with respect to $\eta_\alpha(x)$ acts on this product, so there are two terms.
+The first term is the derivative of the prefactor $\eta_\gamma(y)$.
+It sets $\gamma = \alpha$ and $y = x$, and it gives
+\begin{equation}
+  -S_{\beta\alpha}(x - x)\; Z_0 .
+\end{equation}
+In the second term the derivative acts on $Z_0$.
+It must go through the prefactor, which contains one Grassmann source $\eta_\gamma(y)$: this gives a factor $\hlb{(-1)}$.
+In the exponent $-\bar\eta_\delta(v)\, S_{\delta\gamma}(v - y)\, \eta_\gamma(y)$ the derivative must also go through $\bar\eta_\delta(v)$: another minus sign, which cancels the minus of the exponent.
+So
+\begin{equation}
+  \frac{\delta}{\delta\eta_\alpha(x)}\, Z_0 = (-)(-)\, \bar\eta_\delta(v)\, S_{\delta\alpha}(v - x)\; Z_0 ,
+\end{equation}
+and the second term is
+\begin{equation}
+  \hlb{(-1)}\, \bigl( -S_{\beta\gamma}(x - y)\, \eta_\gamma(y) \bigr)\, \bar\eta_\delta(v)\, S_{\delta\alpha}(v - x)\; Z_0
+  = S_{\beta\gamma}(x - y)\, \eta_\gamma(y)\, \bar\eta_\delta(v)\, S_{\delta\alpha}(v - x)\; Z_0 .
+\end{equation}
+% NB (verifica): negli appunti il secondo termine e' scritto (-) S eta (-)(-) etabar S, senza il segno
+% (in ocra) che nasce quando d/d eta passa il fattore eta gia' portato giu'. L'ho aggiunto: cambia solo
+% il segno complessivo del termine con tre sorgenti.
+We put the three derivatives together.
+The first-order term of $Z$ is
+\begin{equation}
+  \begin{aligned}
+  &-i\, (\gamma^\mu)_{\alpha\beta}\, \Bigl\langle \bigl( -\Delta_{\mu\nu}(x - u)\, J^\nu(u) \bigr)\, \hlc{S_{\beta\gamma}(x - y)\, \eta_\gamma(y)\, \bar\eta_\delta(v)\, S_{\delta\alpha}(v - x)} \Bigr\rangle_{x,u,y,v} Z_0 \\
+  &-i\, (\gamma^\mu)_{\alpha\beta}\, \Bigl\langle \bigl( -\Delta_{\mu\nu}(x - u)\, J^\nu(u) \bigr)\, \hld{\bigl( -S_{\beta\alpha}(x - x) \bigr)} \Bigr\rangle_{x,u} Z_0 .
+  \end{aligned}
+  \label{eq:qed-Z-first}
+\end{equation}
+The plum factor comes from the derivative of the prefactor $\eta_\gamma(y)$ with respect to $\eta_\alpha(x)$.
+
+\paragraph{Which Green's functions we get.}
+Each term of \eqref{eq:qed-Z-first} is a product of sources, multiplied by $Z_0$.
+The first term contains one $J$, one $\eta$ and one $\bar\eta$.
+So it describes a three-point function with one photon and two fermions.
+If we take the derivatives of \eqref{eq:qed-G3-Z}, the three sources are removed, and we find again \eqref{eq:qed-G3}: a photon propagator and two fermion propagators, glued together at the point $x$ with the matrix $\gamma^\mu$ and the integral over $x$.
+The second term contains only one source $J$.
+So it describes a one-point function, with only one field $A_\mu$.
+
+\paragraph{The one-point function.}
+We take one derivative with respect to $J^\mu$, and then we set all the sources to zero.
+The first term of \eqref{eq:qed-Z-first} still contains $\eta$ and $\bar\eta$, so it vanishes.
+In the term of order zero the derivative gives $-\Delta J\, Z_0$, which also vanishes at $J = 0$.
+So only the second term contributes.
+We rename the external point $x$ and the vertex $u$.
+The derivative removes $J^\nu$, and $Z_0 = 1$ at zero sources:
+\begin{equation}
+  \begin{aligned}
+  G^{(1)}_\mu(x) = \mel{\Omega}{T\bigl\{ A_\mu(x) \bigr\}}{\Omega}
+  &= \frac{\delta}{i\,\delta J^\mu(x)}\, Z[J_\mu, \eta, \bar\eta] \bigg|_{J = \eta = \bar\eta = 0} \\
+  &= \frac{1}{i}\, (-i)\, \Bigl\langle \Delta_{\mu\nu}(x - u)\, (\gamma^\nu)_{\alpha\beta}\, S_{\beta\alpha}(u - u) \Bigr\rangle_u \\
+  &= -\Bigl\langle \Delta_{\mu\nu}(x - u)\, (\gamma^\nu)_{\alpha\beta}\, S_{\beta\alpha}(u - u) \Bigr\rangle_u .
+  \end{aligned}
+  \label{eq:qed-G1}
+\end{equation}
+% NB (verifica): negli appunti il risultato ha il prefattore -i. Con il fattore 1/i della definizione
+% (scritta negli appunti) e il -i del vertice viene (1/i)(-i) = -1; anche la trascrizione dice "minus".
+This is a one-point Green's function.
+The photon propagator goes from $x$ to the vertex $u$.
+At $u$ there is the matrix $\gamma^\nu$, and a fermion propagator that starts and ends at the same point $u$: it closes into a loop.
+The spinor indices $\alpha$ and $\beta$ are both summed:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}}]
+    \node[l10dot, label=left:{$x$}] (x) at (-1.8,0) {};
+    \node[l10dot, label=below left:{$u$}] (u) at (0,0) {};
+    \draw[gl] (x) -- (u);
+    \draw[thick, postaction={decorate}, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=5pt]}}}]
+      (u) arc (180:-180:0.5);
+  \end{tikzpicture}
+\end{equation}
+In the same way, a two-point function comes from the terms with two sources, and a three-point function from the terms with three sources.
+
+\section{Bhabha scattering: the amplitudes}
+\label{sec:bhabha-amplitudes}
+
+\paragraph{The processes of QED.}
+Now we have all the Feynman rules, and we can compute physical processes.
+At tree level, the two-particle processes of QED are the same as those of the Yukawa theory in \S\ref{sec:yukawa-processes}, with the photon in place of the scalar.
+They are $e^+ e^- \to e^+ e^-$, $e^- \gamma \to e^- \gamma$ (Compton scattering), $e^- e^- \to e^- e^-$, and $e^+ e^- \to \gamma\gamma$.
+The diagrams are the same, because the vertex again joins two fermion lines and one line of another field.
+Only the dashed line of the scalar becomes the wavy line of the photon.
+The expressions are different, because the Feynman rules are different.
+
+\paragraph{The diagrams.}
+We compute $e^+ e^- \to e^+ e^-$, called Bhabha scattering.
+The initial electron has momentum $p_1$, the initial positron $p_2$, the final electron $p_3$ and the final positron $p_4$.
+The Mandelstam variables are those of \eqref{eq:mandelstam-def} with $k_1 \to p_3$ and $k_2 \to p_4$:
+\begin{equation}
+  s = (p_1 + p_2)^2 ,
+  \qquad
+  t = (p_1 - p_3)^2 ,
+  \qquad
+  u = (p_1 - p_4)^2 .
+\end{equation}
+As in \eqref{eq:yukawa-epem-diagrams}, there are two diagrams.
+In the first diagram the electron and the positron annihilate into a virtual photon, and the photon creates a new electron and a new positron.
+In the second diagram the electron and the positron exchange a photon:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}}]
+    \node[l10dot, label=above:$\mu$] (a) at (-0.8,0) {};
+    \node[l10dot, label=above:$\rho$] (b) at (0.8,0) {};
+    \draw[l10fer] (-1.9,0.9) node[left] {$p_1$} -- (a);
+    \draw[l10fer] (a) -- (-1.9,-0.9) node[left] {$p_2$};
+    \draw[gl] (a) -- (b);
+    \node at (0,-0.4) {\small$p_1 + p_2$};
+    \draw[l10fer] (b) -- (1.9,0.9) node[right] {$p_3$};
+    \draw[l10fer] (1.9,-0.9) node[right] {$p_4$} -- (b);
+    \node at (0,-1.75) {(1)};
+  \end{tikzpicture}
+  \qquad \text{and} \qquad
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}}]
+    \node[l10dot, label=above:$\mu$] (a) at (0,0.8) {};
+    \node[l10dot, label=below:$\nu$] (b) at (0,-0.8) {};
+    \draw[l10fer] (-1.6,0.8) node[left] {$p_1$} -- (a);
+    \draw[l10fer] (a) -- (1.6,0.8) node[right] {$p_3$};
+    \draw[l10fer] (1.6,-0.8) node[right] {$p_4$} -- (b);
+    \draw[l10fer] (b) -- (-1.6,-0.8) node[left] {$p_2$};
+    \draw[gl] (a) -- (b);
+    \node at (0.75,0) {\small$p_1 - p_3$};
+    \node at (0,-1.75) {(2)};
+  \end{tikzpicture}
+  \label{eq:bhabha-diagrams}
+\end{equation}
+In diagram (1) the momentum of the photon is $p_1 + p_2$, the total momentum of the initial state.
+Its square is the Mandelstam variable $s$, so diagram (1) is called the $s$ channel.
+In diagram (2) the momentum of the photon is $p_1 - p_3$: the electron enters with $p_1$ and exits with $p_3$.
+Its square is $t$, so diagram (2) is called the $t$ channel.
+
+\paragraph{The amplitude of the $s$ channel.}
+We compute the amplitude directly in momentum space, as in \eqref{eq:amplitude-dirac}.
+There are two vertices, so there is a factor $(-i)^2$.
+On each fermion line we go against the arrow, from its end back to its beginning.
+At the vertex $\mu$ the line starts from the incoming positron, which gives $\bar v(p_2)$.
+Then we meet the vertex, which gives $\gamma^\mu$, and we end on the incoming electron, which gives $u(p_1)$.
+There are no fermion propagators, because there are no internal fermion lines.
+At the vertex $\rho$ the line starts from the outgoing electron, $\bar u(p_3)$, meets $\gamma^\rho$, and ends on the outgoing positron, $v(p_4)$.
+The photon propagator connects the indices $\mu$ and $\rho$, with momentum $p_1 + p_2$:
+\begin{equation}
+  \mathcal{M}_1 = (-i)^2\; \bar v(p_2)\, \gamma^\mu\, u(p_1)\; \Delta_{\mu\rho}(p_1 + p_2)\; \bar u(p_3)\, \gamma^\rho\, v(p_4) .
+  \label{eq:bhabha-M1-Delta}
+\end{equation}
+
+\paragraph{The amplitude does not depend on $\lambda$.}
+The photon propagator \eqref{eq:qed-propagators} has a term with $\eta_{\mu\rho}$ and a term with $p_\mu p_\rho$.
+The term with $p_\mu p_\rho$ depends on $\lambda$, and $\lambda$ is a parameter that we chose in the gauge fixing.
+So we check what this term gives.
+The factors $1/p^2$ are numbers, and we do not write them.
+With $p = p_1 + p_2$ the term with $p_\mu p_\rho$ gives
+\begin{equation}
+  \bar v(p_2)\, \gamma^\mu\, u(p_1)\; p_\mu\, p_\rho\; \bar u(p_3)\, \gamma^\rho\, v(p_4)
+  = \underbrace{\bar v(p_2)\, \bigl( \slashed{p}_2 + \slashed{p}_1 \bigr)\, u(p_1)}_{=\,0}\;
+  \underbrace{\bar u(p_3)\, \bigl( \slashed{p}_3 + \slashed{p}_4 \bigr)\, v(p_4)}_{=\,0} .
+\end{equation}
+In the second factor we used momentum conservation, $p_1 + p_2 = p_3 + p_4$.
+The initial and final particles are physical particles, so they are on shell.
+Then the spinors satisfy the Dirac equation \eqref{eq:dirac-spinor-eqs}:
+\begin{equation}
+  \bigl( \slashed{p} - m \bigr)\, u(p) = 0 ,
+  \qquad
+  \bigl( \slashed{p} + m \bigr)\, v(p) = 0 ,
+  \qquad\text{that is}\qquad
+  \slashed{p}\, u(p) = m\, u(p) ,
+  \qquad
+  \slashed{p}\, v(p) = -m\, v(p) .
+\end{equation}
+For the row spinors we use the conjugate equations \eqref{eq:dirac-spinor-eqs-bar}: $\bar u(p)\, \slashed{p} = m\, \bar u(p)$ and $\bar v(p)\, \slashed{p} = -m\, \bar v(p)$.
+Electron and positron have the same mass $m$.
+So in the first factor $\slashed{p}_2$ acts on $\bar v(p_2)$ and gives $-m$, and $\slashed{p}_1$ acts on $u(p_1)$ and gives $+m$:
+\begin{equation}
+  \bar v(p_2)\, \bigl( \slashed{p}_2 + \slashed{p}_1 \bigr)\, u(p_1) = (-m + m)\, \bar v(p_2)\, u(p_1) = 0 .
+\end{equation}
+In the same way, in the second factor $\slashed{p}_3$ gives $+m$ on $\bar u(p_3)$ and $\slashed{p}_4$ gives $-m$ on $v(p_4)$, so the second factor is zero too.
+% NB: l'uso delle equazioni coniugate per u-bar e v-bar e' un passaggio esplicitato da me: gli appunti
+% scrivono solo le equazioni per u e v.
+So the term with $p_\mu p_\rho$ does not contribute, and the amplitude does not depend on $\lambda$.
+$\lambda$ is completely arbitrary, and it does not change any observable.
+We choose $\lambda = -1$.
+Then $1 + \lambda^{-1} = 0$, and only the term with $\eta_{\mu\rho}$ is left in the photon propagator:
+\begin{equation}
+  \Delta_{\mu\rho}(p_1 + p_2) = -i\, \frac{\eta_{\mu\rho}}{(p_1 + p_2)^2} = -i\, \frac{\eta_{\mu\rho}}{s} .
+\end{equation}
+The metric $\eta_{\mu\rho}$ lowers the index of $\gamma^\rho$, and
+\begin{equation}
+  \mathcal{M}_1 = \frac{(-i)^2 (-i)}{s}\; \bar v(p_2)\, \gamma^\mu\, u(p_1)\; \bar u(p_3)\, \gamma_\mu\, v(p_4) .
+  \label{eq:bhabha-M1}
+\end{equation}
+
+\paragraph{The amplitude of the $t$ channel.}
+In diagram (2) the electron line goes from $p_1$ to $p_3$ through the vertex $\mu$.
+Against the arrow it gives $\bar u(p_3)\, \gamma^\mu\, u(p_1)$.
+The positron line goes through the vertex $\nu$, and against the arrow it gives $\bar v(p_2)\, \gamma^\nu\, v(p_4)$.
+The photon carries the momentum $p_1 - p_3$:
+\begin{equation}
+  \mathcal{M}_2 = (-i)^2\; \bar u(p_3)\, \gamma^\mu\, u(p_1)\; \Delta_{\mu\nu}(p_1 - p_3)\; \bar v(p_2)\, \gamma^\nu\, v(p_4) .
+\end{equation}
+The term with $p_\mu p_\nu$ of the propagator gives again zero, by the Dirac equation:
+\begin{equation}
+  \bar u(p_3)\, \bigl( \slashed{p}_1 - \slashed{p}_3 \bigr)\, u(p_1) = (m - m)\, \bar u(p_3)\, u(p_1) = 0 .
+\end{equation}
+So we use again $\Delta_{\mu\nu} = -i\,\eta_{\mu\nu}/(p_1 - p_3)^2 = -i\,\eta_{\mu\nu}/t$:
+\begin{equation}
+  \mathcal{M}_2 = \frac{(-i)^2 (-i)}{t}\; \bar u(p_3)\, \gamma^\mu\, u(p_1)\; \bar v(p_2)\, \gamma_\mu\, v(p_4) .
+  \label{eq:bhabha-M2}
+\end{equation}
+% NB (verifica): negli appunti, nella seconda riga di M2, il fattore del propagatore e' (i) invece di (-i).
+% Con Delta = -i eta/t (stessa regola di M1, e la trascrizione dice "-i * -i^2 / t") ho scritto (-i).
+
+\section{The relative sign of the two diagrams}
+\label{sec:bhabha-sign}
+
+\paragraph{The Green's function.}
+The total amplitude is $\mathcal{M}_1 \pm \mathcal{M}_2$, and we must find the relative sign.
+By the rules of \S\ref{sec:lsz-dirac}, the initial electron gives $\bar\psi(x_1)$, the initial positron $\psi(x_2)$, the final electron $\psi(x_3)$ and the final positron $\bar\psi(x_4)$.
+We can check it from the spinors.
+A spinor $u$ or $v$ (a column) must be contracted with a field $\bar\psi$, and a spinor $\bar u$ or $\bar v$ (a row) with a field $\psi$.
+In \eqref{eq:bhabha-M1} the initial electron has $u(p_1)$ and the final positron has $v(p_4)$, so they come with $\bar\psi$.
+The initial positron has $\bar v(p_2)$ and the final electron has $\bar u(p_3)$, so they come with $\psi$.
+We label the fields with the same numbers as the momenta, $\psi_i \equiv \psi(x_i)$.
+Each diagram has two vertices, so we need the second order of the exponential of the interaction:
+\begin{equation}
+  \frac{(-i)^2}{2!} \int\dd[4]{y}\, \dd[4]{z}\;
+  \mel{0}{T\bigl\{ \bar\psi_1\, \psi_2\, \psi_3\, \bar\psi_4\;
+  A_\mu(y)\, \bar\psi(y)\, \gamma^\mu \psi(y)\;
+  A_\rho(z)\, \bar\psi(z)\, \gamma^\rho \psi(z) \bigr\}}{0} .
+\end{equation}
+We need only the signs, so we do not write the integrals and the constant factors.
+$A_\mu(y)$ is contracted with $A_\rho(z)$, and this gives no sign.
+We call $y$ the vertex where the initial electron enters, so we contract $\bar\psi_1$ with $\psi(y)$.
+The choice with $y$ and $z$ exchanged gives the same result and cancels the factor $1/2!$.
+For each fermion contraction we bring the two fields next to each other, in the order $\psi\,\bar\psi$.
+
+\paragraph{The $s$ channel.}
+In diagram (1) the initial positron is attached to the same vertex $y$ as the initial electron.
+The final electron and the final positron are attached to $z$.
+So the contractions are
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex, f/.style={inner sep=1.5pt, anchor=base}]
+    \foreach \lab/\nm [count=\i] in {
+      {\bar\psi_1}/a, {\psi_2}/b, {\psi_3}/c, {\bar\psi_4}/d,
+      {\bar\psi(y)}/e, {\psi(y)}/f, {\bar\psi(z)}/g, {\psi(z)}/h}
+      \node[f] (\nm) at (1.25*\i,0) {$\lab$};
+    \draw[sagehl, thick] (a.south) -- ++(0,-0.25) -| (f.south);
+    \draw[bluehl, thick] ([xshift=3pt]b.south) -- ++(0,-0.5) -| (e.south);
+    \draw[plumhl, thick] (c.north) -- ++(0,0.3) -| (g.north);
+    \draw[ochrehl, thick] (d.north) -- ++(0,0.55) -| (h.north);
+  \end{tikzpicture}
+\end{equation}
+We count the exchanges, one contraction at a time.
+$\psi(y)$ must go to the left of $\bar\psi_1$.
+It passes $\bar\psi(y)$, $\bar\psi_4$, $\psi_3$, $\psi_2$ and $\bar\psi_1$: five fields, a factor $(-1)$.
+Now we remove this pair.
+$\bar\psi(y)$ must go to the right of $\psi_2$.
+It passes $\bar\psi_4$ and $\psi_3$: two fields, a factor $(+1)$.
+We remove this pair too, and we are left with $\psi_3\, \bar\psi_4\, \bar\psi(z)\, \psi(z)$.
+$\bar\psi(z)$ must go to the right of $\psi_3$, so it passes $\bar\psi_4$: a factor $(-1)$.
+The last pair is $\bar\psi_4\, \psi(z)$, in the wrong order: one exchange, a factor $(-1)$.
+The sign of diagram (1) is
+\begin{equation}
+  (-1)(+1)(-1)(-1) = -1 .
+\end{equation}
+
+\paragraph{The $t$ channel.}
+In diagram (2) the final electron is attached to the vertex $y$ of the initial electron, and the two positrons are attached to $z$:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex, f/.style={inner sep=1.5pt, anchor=base}]
+    \foreach \lab/\nm [count=\i] in {
+      {\bar\psi_1}/a, {\psi_2}/b, {\psi_3}/c, {\bar\psi_4}/d,
+      {\bar\psi(y)}/e, {\psi(y)}/f, {\bar\psi(z)}/g, {\psi(z)}/h}
+      \node[f] (\nm) at (1.25*\i,0) {$\lab$};
+    \draw[sagehl, thick] (a.south) -- ++(0,-0.25) -| (f.south);
+    \draw[bluehl, thick] ([xshift=3pt]c.south) -- ++(0,-0.5) -| (e.south);
+    \draw[plumhl, thick] (b.north) -- ++(0,0.3) -| (g.north);
+    \draw[ochrehl, thick] (d.north) -- ++(0,0.55) -| (h.north);
+  \end{tikzpicture}
+\end{equation}
+The first contraction is the same as before, and it gives $(-1)$.
+We are left with the six fields $\psi_2\, \psi_3\, \bar\psi_4\, \bar\psi(y)\, \allowbreak \bar\psi(z)\, \psi(z)$.
+$\bar\psi(z)$ must go to the right of $\psi_2$.
+It passes $\bar\psi(y)$, $\bar\psi_4$ and $\psi_3$: three fields, a factor $(-1)$.
+We are left with $\psi_3\, \bar\psi_4\, \bar\psi(y)\, \psi(z)$.
+$\bar\psi(y)$ must go to the right of $\psi_3$, so it passes $\bar\psi_4$: a factor $(-1)$.
+The last pair $\bar\psi_4\, \psi(z)$ is in the wrong order: a factor $(-1)$.
+The sign of diagram (2) is
+\begin{equation}
+  (-1)(-1)(-1)(-1) = +1 .
+\end{equation}
+% NB: gli appunti danno "- + (-)(-) = -1" per il primo diagramma e "(-)(-)(-)(-) = +" per il secondo;
+% l'ordine dei passaggi nel secondo conteggio e' mio (la trascrizione qui e' confusa), il risultato e' lo stesso.
+
+\paragraph{The total amplitude.}
+The two diagrams have opposite signs, so
+\begin{equation}
+  \mathcal{M} = -\mathcal{M}_1 + \mathcal{M}_2 .
+  \label{eq:bhabha-M}
+\end{equation}
+The overall sign does not matter, because we take the absolute value squared.
+Only the relative minus sign matters:
+\begin{equation}
+  \abs{\mathcal{M}}^2 = \abs{\mathcal{M}_1}^2 + \abs{\mathcal{M}_2}^2 - 2\, \Re\bigl( \mathcal{M}_1^\dagger \mathcal{M}_2 \bigr) .
+  \label{eq:bhabha-M-squared}
+\end{equation}
+This is the same relative sign as in the Yukawa theory, \eqref{eq:app-epem-m-total}.
+
+\section{The unpolarized probability of Bhabha scattering}
+\label{sec:bhabha-unpolarized}
+
+\paragraph{Average and sum over the polarizations.}
+We want the probability for unpolarized particles.
+The initial electron and the initial positron have two polarizations each, so there are four initial combinations, and we average over them with the factor $1/4$.
+We sum over the polarizations of the final electron and positron.
+We call $\sum_s$ the sum over all four polarizations.
+By \eqref{eq:bhabha-M-squared},
+\begin{equation}
+  \frac14 \sum_s \abs{\mathcal{M}}^2
+  = \frac14 \sum_s \Bigl( \abs{\mathcal{M}_1}^2 + \abs{\mathcal{M}_2}^2 - 2\, \Re\bigl( \mathcal{M}_1^\dagger \mathcal{M}_2 \bigr) \Bigr) .
+\end{equation}
+
+\paragraph{The term $\abs{\mathcal{M}_1}^2$.}
+In \eqref{eq:bhabha-M1} the prefactor is $(-i)^3/s = i/s$, so in $\abs{\mathcal{M}_1}^2$ it gives $1/s^2$.
+In the complex conjugate the two spinors of each bracket are exchanged.
+We write the brackets of $\mathcal{M}_1^\dagger$ with the index $\nu$ and those of $\mathcal{M}_1$ with the index $\rho$:
+\begin{equation}
+  \frac14 \sum_s \abs{\mathcal{M}_1}^2
+  = \frac14 \sum_s \frac{1}{s^2}\;
+  \bigl( \bar v(p_4)\, \gamma^\nu\, u(p_3) \bigr) \bigl( \bar u(p_1)\, \gamma_\nu\, v(p_2) \bigr)
+  \bigl( \bar v(p_2)\, \gamma^\rho\, u(p_1) \bigr) \bigl( \bar u(p_3)\, \gamma_\rho\, v(p_4) \bigr) .
+\end{equation}
+We give a name to the spinor indices.
+In the first bracket $\bar v(p_4)$ has index $\alpha_1$, $\gamma^\nu$ has indices $\alpha_1\alpha_2$ and $u(p_3)$ has index $\alpha_2$.
+In the second bracket we use $\beta_1$, $\beta_1\beta_2$, $\beta_2$, in the third $\gamma_1$, $\gamma_1\gamma_2$, $\gamma_2$, and in the fourth $\delta_1$, $\delta_1\delta_2$, $\delta_2$.
+
+\paragraph{High energy.}
+We work in the high-energy limit, where the masses are negligible.
+Then the spin sums \eqref{eq:spin-sums} become
+\begin{equation}
+  \sum_s u_{s,\alpha}(p)\, \bar u_{s,\beta}(p) = (\slashed{p})_{\alpha\beta} ,
+  \qquad
+  \sum_s v_{s,\alpha}(p)\, \bar v_{s,\beta}(p) = (\slashed{p})_{\alpha\beta} .
+\end{equation}
+With the masses the computation is the same, only longer.
+
+\paragraph{Two traces.}
+All the components are numbers, so we can reorder them.
+We put each column spinor next to the row spinor with the same momentum, and we follow the indices.
+We start from $p_3$: $u_{\alpha_2}(p_3)\, \bar u_{\delta_1}(p_3)$ gives $(\slashed{p}_3)_{\alpha_2\delta_1}$.
+The index $\delta_1$ goes to $(\gamma_\rho)_{\delta_1\delta_2}$.
+The index $\delta_2$ belongs to $v_{\delta_2}(p_4)$, and with $\bar v_{\alpha_1}(p_4)$ we get $(\slashed{p}_4)_{\delta_2\alpha_1}$.
+The index $\alpha_1$ goes to $(\gamma^\nu)_{\alpha_1\alpha_2}$, and $\alpha_2$ is the index we started from.
+So the chain closes into a trace:
+\begin{equation}
+  (\slashed{p}_3)_{\alpha_2\delta_1}\, (\gamma_\rho)_{\delta_1\delta_2}\, (\slashed{p}_4)_{\delta_2\alpha_1}\, (\gamma^\nu)_{\alpha_1\alpha_2}
+  = \tr\bigl( \slashed{p}_3\, \gamma_\rho\, \slashed{p}_4\, \gamma^\nu \bigr) .
+\end{equation}
+The other four spinors give a second chain.
+$v_{\beta_2}(p_2)\, \bar v_{\gamma_1}(p_2)$ gives $(\slashed{p}_2)_{\beta_2\gamma_1}$, then $(\gamma^\rho)_{\gamma_1\gamma_2}$, then $u_{\gamma_2}(p_1)\, \bar u_{\beta_1}(p_1)$ gives $(\slashed{p}_1)_{\gamma_2\beta_1}$, then $(\gamma_\nu)_{\beta_1\beta_2}$:
+\begin{equation}
+  (\slashed{p}_2)_{\beta_2\gamma_1}\, (\gamma^\rho)_{\gamma_1\gamma_2}\, (\slashed{p}_1)_{\gamma_2\beta_1}\, (\gamma_\nu)_{\beta_1\beta_2}
+  = \tr\bigl( \slashed{p}_2\, \gamma^\rho\, \slashed{p}_1\, \gamma_\nu \bigr) .
+\end{equation}
+So
+\begin{equation}
+  \frac14 \sum_s \abs{\mathcal{M}_1}^2
+  = \frac{1}{4 s^2}\; \tr\bigl( \slashed{p}_3\, \gamma_\rho\, \slashed{p}_4\, \gamma^\nu \bigr)\;
+  \tr\bigl( \slashed{p}_2\, \gamma^\rho\, \slashed{p}_1\, \gamma_\nu \bigr) .
+  \label{eq:bhabha-M1-traces}
+\end{equation}
+% NB (verifica): negli appunti, dopo le due tracce, c'e' la riga "Tr(p3 g^rho g^nu p4) Tr(p2 g^rho g^nu p1)":
+% non e' uguale alle tracce precedenti (l'ordine delle matrici e' cambiato) e i conti dopo usano
+% Tr(p3 g_rho p4 g^nu). L'ho omessa.
+
+\paragraph{The first trace.}
+We write $\slashed{p} = p_\alpha \gamma^\alpha$ and use \eqref{eq:trace-four}:
+\begin{equation}
+  \tr\bigl( \slashed{p}_3\, \gamma_\rho\, \slashed{p}_4\, \gamma^\nu \bigr)
+  = p_{3\alpha}\, p_{4\beta}\, \tr\bigl( \gamma^\alpha \gamma_\rho \gamma^\beta \gamma^\nu \bigr)
+  = 4\, p_{3\alpha}\, p_{4\beta} \bigl( \delta^\alpha_\rho\, \eta^{\beta\nu} - \eta^{\alpha\beta}\, \delta_\rho^\nu + \eta^{\alpha\nu}\, \delta^\beta_\rho \bigr) .
+\end{equation}
+Each $\eta$ or $\delta$ moves an index from one momentum to the other.
+$p_{3\alpha}\delta^\alpha_\rho = p_{3\rho}$ and $p_{4\beta}\eta^{\beta\nu} = p_4^\nu$.
+In the second term $p_{3\alpha}\, p_{4\beta}\, \eta^{\alpha\beta} = p_3 \cdot p_4$: we write the contracted product in parentheses.
+So
+\begin{equation}
+  \tr\bigl( \slashed{p}_3\, \gamma_\rho\, \slashed{p}_4\, \gamma^\nu \bigr)
+  = 4 \bigl( p_{3\rho}\, p_4^\nu - (p_3 \cdot p_4)\, \delta_\rho^\nu + p_3^\nu\, p_{4\rho} \bigr) .
+\end{equation}
+
+\paragraph{The second trace.}
+The second trace has the same structure, with $p_3 \to p_2$, $p_4 \to p_1$, and the indices $\rho$ up and $\nu$ down:
+\begin{equation}
+  \tr\bigl( \slashed{p}_2\, \gamma^\rho\, \slashed{p}_1\, \gamma_\nu \bigr)
+  = 4 \bigl( p_2^\rho\, p_{1\nu} - (p_1 \cdot p_2)\, \delta^\rho_\nu + p_{2\nu}\, p_1^\rho \bigr) .
+\end{equation}
+
+\paragraph{The contraction of the two traces.}
+We multiply the two results and sum over $\rho$ and $\nu$.
+The two factors $4$ give $16$.
+Each bracket has three terms, so there are nine products.
+We use $\delta_\rho^\nu\, \delta^\rho_\nu = \delta^\nu_\nu = 4$.
+The first term of the first trace gives
+\begin{equation}
+  p_{3\rho}\, p_4^\nu \bigl( p_2^\rho\, p_{1\nu} - (p_1 \cdot p_2)\, \delta^\rho_\nu + p_{2\nu}\, p_1^\rho \bigr)
+  = \hlc{(p_2 \cdot p_3)(p_1 \cdot p_4)} \hld{{}- (p_1 \cdot p_2)(p_3 \cdot p_4)} \hlc{{}+ (p_1 \cdot p_3)(p_2 \cdot p_4)} .
+\end{equation}
+The second term of the first trace gives
+\begin{equation}
+  \begin{aligned}
+  &-(p_3 \cdot p_4)\, \delta_\rho^\nu \bigl( p_2^\rho\, p_{1\nu} - (p_1 \cdot p_2)\, \delta^\rho_\nu + p_{2\nu}\, p_1^\rho \bigr) \\
+  &\qquad = \hld{-(p_1 \cdot p_2)(p_3 \cdot p_4) + 4\, (p_1 \cdot p_2)(p_3 \cdot p_4) - (p_1 \cdot p_2)(p_3 \cdot p_4)} .
+  \end{aligned}
+\end{equation}
+The third term of the first trace gives
+\begin{equation}
+  p_3^\nu\, p_{4\rho} \bigl( p_2^\rho\, p_{1\nu} - (p_1 \cdot p_2)\, \delta^\rho_\nu + p_{2\nu}\, p_1^\rho \bigr)
+  = \hlc{(p_2 \cdot p_4)(p_1 \cdot p_3)} \hld{{}- (p_1 \cdot p_2)(p_3 \cdot p_4)} \hlc{{}+ (p_2 \cdot p_3)(p_1 \cdot p_4)} .
+\end{equation}
+The plum terms all contain $(p_1 \cdot p_2)(p_3 \cdot p_4)$.
+There are four of them with $-1$ and one with $+4$, so they add up to $-4 + 4 = 0$.
+The blue terms add up to two times $(p_1 \cdot p_4)(p_2 \cdot p_3)$ and two times $(p_1 \cdot p_3)(p_2 \cdot p_4)$.
+So the product of the traces is $16 \cdot 2\, \bigl[ (p_1 \cdot p_4)(p_2 \cdot p_3) + (p_1 \cdot p_3)(p_2 \cdot p_4) \bigr]$, and with the factor $1/(4s^2)$ of \eqref{eq:bhabha-M1-traces}
+\begin{equation}
+  \frac14 \sum_s \abs{\mathcal{M}_1}^2
+  = \frac{32}{4 s^2} \bigl[ (p_1 \cdot p_4)(p_2 \cdot p_3) + (p_1 \cdot p_3)(p_2 \cdot p_4) \bigr]
+  = \frac{8}{s^2} \bigl[ (p_1 \cdot p_4)(p_2 \cdot p_3) + (p_1 \cdot p_3)(p_2 \cdot p_4) \bigr] .
+  \label{eq:bhabha-M1-products}
+\end{equation}
+% NB: negli appunti "CLAUDE FAI L'ALTRO CONTO CONTRAENDO IN MANIERA CORRETTA": la seconda traccia e i nove
+% prodotti della contrazione li ho scritti io; il risultato 8/s^2(...) e' quello degli appunti.
+
+\paragraph{Mandelstam variables.}
+At high energy $p_i^2 = m^2 \approx 0$.
+Then
+\begin{equation}
+  t = (p_1 - p_3)^2 = p_1^2 + p_3^2 - 2\, p_1 \cdot p_3 \approx -2\, p_1 \cdot p_3 \approx -2\, p_2 \cdot p_4 ,
+\end{equation}
+\begin{equation}
+  u = (p_1 - p_4)^2 = p_1^2 + p_4^2 - 2\, p_1 \cdot p_4 \approx -2\, p_1 \cdot p_4 \approx -2\, p_2 \cdot p_3 .
+\end{equation}
+The second equalities come from momentum conservation: $p_1 - p_3 = p_4 - p_2$ and $p_1 - p_4 = p_3 - p_2$.
+These are the relations \eqref{eq:mandelstam-massless} with $k_1 \to p_3$ and $k_2 \to p_4$.
+So
+\begin{equation}
+  (p_1 \cdot p_4)(p_2 \cdot p_3) = \Bigl( -\frac{u}{2} \Bigr)^2 = \frac{u^2}{4} ,
+  \qquad
+  (p_1 \cdot p_3)(p_2 \cdot p_4) = \Bigl( -\frac{t}{2} \Bigr)^2 = \frac{t^2}{4} ,
+\end{equation}
+and \eqref{eq:bhabha-M1-products} becomes
+\begin{equation}
+  \frac14 \sum_s \abs{\mathcal{M}_1}^2
+  = \frac{8}{s^2} \Bigl[ \frac{u^2}{4} + \frac{t^2}{4} \Bigr]
+  = \hl{\frac{2}{s^2} \bigl( u^2 + t^2 \bigr)} .
+  \label{eq:bhabha-M1-result}
+\end{equation}
+
+\paragraph{The term $\abs{\mathcal{M}_2}^2$.}
+In \eqref{eq:bhabha-M2} the prefactor is $(-i)^3/t$, so in $\abs{\mathcal{M}_2}^2$ it gives $1/t^2$.
+As for $\mathcal{M}_1$, the complex conjugate exchanges the spinors of each bracket:
+\begin{equation}
+  \frac14 \sum_s \abs{\mathcal{M}_2}^2
+  = \frac14 \sum_s \frac{1}{t^2}\;
+  \bigl( \bar u(p_1)\, \gamma^\nu\, u(p_3) \bigr) \bigl( \bar v(p_4)\, \gamma_\nu\, v(p_2) \bigr)
+  \bigl( \bar u(p_3)\, \gamma^\rho\, u(p_1) \bigr) \bigl( \bar v(p_2)\, \gamma_\rho\, v(p_4) \bigr) .
+\end{equation}
+Here the electron spinors form one chain and the positron spinors form the other one.
+The product $u(p_3)\, \bar u(p_3)$ gives $\slashed{p}_3$, followed by $\gamma^\rho$.
+Then $u(p_1)\, \bar u(p_1)$ gives $\slashed{p}_1$, followed by $\gamma^\nu$, which closes the chain.
+In the same way $v(p_2)\, \bar v(p_2)$ gives $\slashed{p}_2$, followed by $\gamma_\rho$, then $v(p_4)\, \bar v(p_4)$ gives $\slashed{p}_4$, followed by $\gamma_\nu$.
+At high energy
+\begin{equation}
+  \frac14 \sum_s \abs{\mathcal{M}_2}^2
+  = \frac{1}{4 t^2}\; \tr\bigl( \slashed{p}_3\, \gamma^\rho\, \slashed{p}_1\, \gamma^\nu \bigr)\;
+  \tr\bigl( \slashed{p}_2\, \gamma_\rho\, \slashed{p}_4\, \gamma_\nu \bigr) .
+  \label{eq:bhabha-M2-traces}
+\end{equation}
+
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix
 % =====================================================================
