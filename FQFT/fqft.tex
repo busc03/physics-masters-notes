@@ -10,7 +10,7 @@
 \input{../magistrale.sty}
 % colori per evidenziare i termini nei passaggi (palette verde salvia)
 \definecolor{sagehl}{HTML}{4E8063}   % salvia intenso: termini che restano, risultato
-\definecolor{ochrehl}{HTML}{9A6B2F}  % ocra: termini aggiunti e tolti, termini che si annullano
+\definecolor{ochrehl}{HTML}{9A6B2F}  % ocra: termini aggiunti e tolti, termini che si annullano˚
 \newcommand{\hl}[1]{{\color{sagehl}#1}}
 \newcommand{\hlb}[1]{{\color{ochrehl}#1}}
 \definecolor{bluehl}{HTML}{2F5F8A}   % blu: gruppo di termini simili da sommare
@@ -8395,635 +8395,6 @@ The same happens in the second term with $\nu \leftrightarrow \sigma$.
 So \eqref{eq:gauge-bianchi-eps} carries no information, if we accept that the field strength is written with a gauge potential.
 The true equations of motion are only \eqref{eq:gauge-maxwell-inhom}.
 
-\section{Problems with the quantization of \texorpdfstring{$A_\mu$}{A}}
-\label{sec:gauge-quant-problems}
-
-We now want to quantize the system.
-The term $A_\mu j^\mu = A_\mu \bar\psi\gamma^\mu\psi$ is cubic in the fields, so it is an interaction term.
-We already know how to quantize $\psi$.
-So here we look only at the quadratic part of $A_\mu$, the term $-\tfrac14 F_{\mu\nu}F^{\mu\nu}$.
-
-\paragraph{The conjugate momentum.}
-The momentum conjugate to $A_\nu$ is the derivative of the Lagrangian with respect to the time derivative $\dot A_\nu = \partial_0 A_\nu$.
-As in \eqref{eq:gauge-dL-dA}, the two factors $F$ give a factor $2$:
-\begin{equation}
-  \Pi^\nu
-  = \frac{\partial\mathcal{L}}{\partial \dot A_\nu}
-  = \frac{\partial\mathcal{L}}{\partial(\partial_0 A_\nu)}
-  = -\frac12\, F^{\mu\rho}\, \underbrace{\frac{\partial F_{\mu\rho}}{\partial(\partial_0 A_\nu)}}_{2\,\delta^0_\mu\, \delta^\nu_\rho}
-  = -F^{0\nu} .
-  \label{eq:gauge-Pi}
-\end{equation}
-This is the same as $\partial\mathcal{L}/\partial(\partial_\mu A_\nu) = -F^{\mu\nu}$ with $\mu = 0$.
-For a spatial index, $\Pi^i = -F^{0i}$ is a component of the electric field.
-
-\paragraph{The canonical commutator.}
-To quantize, we want to impose the canonical commutation relations at equal times:
-\begin{equation}
-  \bigl[ A_\mu(x),\, \Pi_\rho(y) \bigr] = -i\, \eta_{\mu\rho}\, \delta^3(\vb x - \vb y) .
-  \label{eq:gauge-ccr}
-\end{equation}
-% NB (verifica): segno e posizione degli indici come negli appunti; non ho controllato la convenzione.
-But the momentum conjugate to $A_0$ is
-\begin{equation}
-  \Pi^0 = -F^{00} = 0 ,
-\end{equation}
-because $F$ is antisymmetric.
-A field whose conjugate momentum is identically zero cannot satisfy \eqref{eq:gauge-ccr} for $\mu = \rho = 0$.
-So no commutation relation is possible for $A_0$.
-
-\paragraph{The Green function.}
-We try now to compute the Green function.
-Without sources, the equation of motion \eqref{eq:gauge-maxwell-inhom} is $\partial_\mu F^{\mu\nu} = 0$.
-With \eqref{eq:gauge-F} it is a differential operator acting on $A$:
-\begin{equation}
-  \partial_\mu F^{\mu\nu}
-  = \partial_\mu \bigl( \partial^\mu A^\nu - \partial^\nu A^\mu \bigr)
-  = \bigl( \partial^\mu\partial_\mu\, \eta^{\nu\sigma} - \partial^\nu \partial^\sigma \bigr) A_\sigma .
-\end{equation}
-The Green function carries two indices, because it is the propagator of a vector field:
-\begin{equation}
-  G_{\rho\lambda}(x, y) = \mel{0}{T\{A_\rho(x)\, A_\lambda(y)\}}{0} .
-\end{equation}
-It satisfies the equation of motion with $A_\rho$ replaced by $G_{\rho\lambda}$, and a delta function on the right side.
-The free index on the right must be the same as on the left, so the right side carries $\delta^\sigma_\lambda$:
-\begin{equation}
-  \bigl( \partial^\mu\partial_\mu\, \eta^{\rho\sigma} - \partial^\rho \partial^\sigma \bigr)\, G_{\rho\lambda}(x, y)
-  = -i\, \delta^\sigma_\lambda\, \delta^4(x - y) .
-  \label{eq:gauge-green-x}
-\end{equation}
-% NB (verifica): negli appunti ci sono prima due versioni con gli indici sbagliati (d_mu F^{mu nu} =
-% -i eta^nu_mu delta^4, e la sua trasformata), segnate "c'e' un problema con gli indici". Ho scritto
-% solo la versione corretta, quella degli appunti con G_{rho lambda} e delta^sigma_lambda.
-
-\paragraph{Momentum space.}
-We go to momentum space with the Fourier transform
-\begin{equation}
-  A_\mu(x) = \int \frac{\dd[4]{k}}{(2\pi)^4}\; \tilde A_\mu(k)\, e^{ikx} ,
-\end{equation}
-and in the same way for $G_{\rho\lambda}$.
-Each derivative gives a factor $ik$, so $\partial^\mu\partial_\mu \to -k^2$ and $\partial^\rho\partial^\sigma \to -k^\rho k^\sigma$.
-The delta function gives a constant.
-We change the sign of both sides of \eqref{eq:gauge-green-x}:
-\begin{equation}
-  \bigl( k^2\, \eta^{\rho\sigma} - k^\rho k^\sigma \bigr)\, \tilde G_{\rho\lambda}(k) = i\, \delta^\sigma_\lambda .
-  \label{eq:gauge-green-k}
-\end{equation}
-
-\paragraph{We cannot divide.}
-For a scalar field the same equation has a number in front of $\tilde G$, and we simply divide by it, as in \eqref{eq:propagator-momentum}.
-Here the factor in front of $\tilde G$ is a tensor, a $4 \times 4$ matrix.
-So we need its inverse.
-We take $k^2$ out:
-\begin{equation}
-  k^2\, \eta^{\rho\sigma} - k^\rho k^\sigma
-  = k^2 \Bigl( \eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2} \Bigr) .
-\end{equation}
-We call $P^\rho{}_\sigma = \delta^\rho_\sigma - k^\rho k_\sigma/k^2$ the matrix in the bracket, with one index lowered.
-Let us compute its square:
-\begin{align}
-  P^\rho{}_\sigma\, P^\sigma{}_\lambda
-  &= \Bigl( \delta^\rho_\sigma - \frac{k^\rho k_\sigma}{k^2} \Bigr) \Bigl( \delta^\sigma_\lambda - \frac{k^\sigma k_\lambda}{k^2} \Bigr)
-  \nonumber\\
-  &= \delta^\rho_\lambda - \hlc{\frac{k^\rho k_\lambda}{k^2}} - \hlc{\frac{k^\rho k_\lambda}{k^2}} + \frac{k^\rho\, \hlb{k_\sigma k^\sigma}\, k_\lambda}{\hlb{k^2}\, k^2}
-  \nonumber\\
-  &= \delta^\rho_\lambda - \hlc{2\, \frac{k^\rho k_\lambda}{k^2}} + \frac{k^\rho k_\lambda}{k^2}
-  = \delta^\rho_\lambda - \frac{k^\rho k_\lambda}{k^2}
-  = P^\rho{}_\lambda .
-\end{align}
-In the last term $k_\sigma k^\sigma = k^2$ cancels one $k^2$ in the denominator.
-So $P^2 = P$.
-
-\paragraph{Projectors.}
-An operator with $P^2 = P$ is a projector.
-Apart from the identity, which is trivial, a projector has eigenvalues $0$ and $1$.
-The eigenvalue is $1$ on the vectors of the subspace $W$ where it projects, and $0$ on the vectors orthogonal to $W$.
-So the trace of a projector, the sum of its eigenvalues, is the dimension of the invariant subspace:
-\begin{equation}
-  \Tr(P) = \dim W .
-\end{equation}
-If $\dim W < \dim V$, where $V$ is the full space, the projector has eigenvalues equal to $0$.
-
-The trace is taken with one index up and one down, so that $\eta^\rho{}_\rho = \delta^\rho_\rho = 4$:
-\begin{equation}
-  \Tr\Bigl( \eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2} \Bigr)
-  = \delta^\rho_\rho - \frac{k^\rho k_\rho}{k^2}
-  = 4 - 1 = 3 .
-\end{equation}
-We are in four dimensions and the trace is $3$.
-So at least one eigenvalue is equal to $0$.
-A matrix with an eigenvalue $0$ has determinant $0$, so it is not invertible.
-
-\paragraph{The eigenvector with eigenvalue zero.}
-We can find the eigenvector with eigenvalue $0$.
-We act with the operator on the momentum $k$ itself:
-\begin{equation}
-  \Bigl( \eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2} \Bigr)\, k_\sigma
-  = k^\rho - \frac{k^\rho\, k^2}{k^2}
-  = k^\rho - k^\rho = 0 .
-\end{equation}
-So the momentum $k$ is the eigenvector of the kinetic operator with eigenvalue $0$.
-The operator in \eqref{eq:gauge-green-k} is not invertible, and we cannot define the propagator of $A_\mu$ in this way.
-This is a different form of the same problem as $\Pi^0 = 0$.
-To quantize the field $A_\mu$ we have to do something more.
-
-%Lezione 15
-% NB (verifica): lezione scritta SOLO dalle foto degli appunti di un compagno (3 pagine), senza audio.
-
-\section{The energy of the electromagnetic field}
-\label{sec:gauge-em-energy}
-
-Before we solve the problems of \S\ref{sec:gauge-quant-problems}, we check the choice of the factor $-\tfrac14$ in \eqref{eq:gauge-L-full}.
-We write the Lagrangian of the free field and its Hamiltonian density with the electric and the magnetic fields.
-
-\paragraph{Components of the field strength.}
-The field strength has these components:
-\begin{equation}
-  F^{0i} = -E^i , \qquad
-  F^{i0} = E^i , \qquad
-  F^{ij} = -\epsilon^{ijk} B^k .
-  \label{eq:gauge-F-EB}
-\end{equation}
-Here $\epsilon^{ijk}$ is the totally antisymmetric symbol in three dimensions, with $\epsilon^{123} = 1$.
-The sum over the repeated index $k$ is understood.
-To lower a spatial index we multiply by $-1$ (this is derived by the metric).
-So $F_{0i} = -F^{0i} = E^i$, $F_{i0} = -E^i$, and $F_{ij} = (-1)^2 F^{ij} = F^{ij}$.
-
-\paragraph{The Lagrangian with $\vb E$ and $\vb B$.}
-In the sum over $\mu$ and $\nu$ we separate the terms with one index $0$ and the terms with two spatial indices.
-The term with $\mu = \nu = 0$ is zero, because $F^{00} = 0$:
-\begin{equation}
-  \mathcal{L}_{\text{em}}
-  = -\frac14 F_{\mu\nu}F^{\mu\nu}
-  = -\frac14\, \hlc{F_{0i}F^{0i}} - \frac14\, \hlc{F_{i0}F^{i0}} - \frac14\, F_{ij}F^{ij} .
-\end{equation}
-With \eqref{eq:gauge-F-EB}, $F_{0i}F^{0i} = E^i(-E^i) = -\vb E^2$, and $F_{i0}F^{i0} = (-E^i)E^i = -\vb E^2$.
-The two blue terms are equal, so
-\begin{equation}
-  \mathcal{L}_{\text{em}}
-  = -\frac14\,\bigl(\hlc{-2\,\vb E^2}\bigr) - \frac14\, F_{ij}F^{ij}
-  = \frac12\, \vb E \cdot \vb E - \frac14\, F_{ij}F^{ij} .
-\end{equation}
-For the last term we use $F_{ij} = F^{ij}$ and \eqref{eq:gauge-F-EB} two times:
-\begin{equation}
-  F_{ij}F^{ij}
-  = F^{ij}F^{ij}
-  = \bigl(-\epsilon^{ijk}B^k\bigr)\bigl(-\epsilon^{ijl}B^l\bigr)
-  = \epsilon^{ijk}\epsilon^{ijl}\, B^k B^l .
-  \label{eq:gauge-FijFij}
-\end{equation}
-We need the product of two $\epsilon$ symbols with two indices summed.
-
-\paragraph{The product of two $\epsilon$ symbols.}
-Consider first $\epsilon^{ijk}\epsilon^{ilm}$, with only the index $i$ summed.
-It is antisymmetric under $j \leftrightarrow k$ and under $l \leftrightarrow m$.
-It must be built with Kronecker deltas, because no other tensor is available.
-The only combination of two deltas with these two antisymmetries is
-\begin{equation}
-  \epsilon^{ijk}\epsilon^{ilm} = \alpha\, \bigl( \delta^{jl}\delta^{km} - \delta^{jm}\delta^{kl} \bigr) ,
-  \label{eq:gauge-eps-ansatz}
-\end{equation}
-where $\alpha$ is a constant.
-To fix $\alpha$ we contract the indices.
-First we set $l = j$ and sum over $j$.
-We use $\delta^{jj} = 3$ and $\delta^{jm}\delta^{kj} = \delta^{km}$:
-\begin{equation}
-  \epsilon^{ijk}\epsilon^{ijm}
-  = \alpha\, \bigl( \hl{3}\,\delta^{km} - \delta^{km} \bigr)
-  = 2\alpha\, \delta^{km} .
-  \label{eq:gauge-eps-two}
-\end{equation}
-Then we set $m = k$ and sum over $k$, with $\delta^{kk} = 3$:
-\begin{equation}
-  \epsilon^{ijk}\epsilon^{ijk} = 6\alpha .
-\end{equation}
-We can count the left side directly.
-It is the sum of $(\epsilon^{ijk})^2$ over all the values of $i,j,k$.
-A term is non-zero only when $(i,j,k)$ is a permutation of $(1,2,3)$, and then it is $(\pm1)^2 = 1$.
-There are $3! = 6$ permutations, so $\epsilon^{ijk}\epsilon^{ijk} = 6$.
-Then $6\alpha = 6$, and $\alpha = 1$.
-% NB (verifica): negli appunti la contrazione l = j e' scritta alfa(delta - 3 delta) = -2 alfa delta,
-% e poi -6 alfa = 6, quindi alfa = -1. Il conto corretto e' delta^{jj} delta^{km} - delta^{jm} delta^{kj}
-% = 3 delta - delta = 2 delta, quindi alfa = +1. I due segni sbagliati si compensano: il risultato
-% eps eps = 2 delta e F_ij F^ij = 2 B.B degli appunti e' giusto.
-
-\paragraph{The result.}
-We put \eqref{eq:gauge-eps-two} with $\alpha = 1$ into \eqref{eq:gauge-FijFij}:
-\begin{equation}
-  F_{ij}F^{ij} = 2\,\delta^{kl}\, B^k B^l = 2\, \vb B \cdot \vb B .
-\end{equation}
-So the Lagrangian of the free electromagnetic field is
-\begin{equation}
-  \mathcal{L}_{\text{em}} = \frac12\, \vb E^2 - \frac14\cdot 2\,\vb B^2
-  \quad\Longrightarrow\quad
-  \boxed{\;\mathcal{L}_{\text{em}} = \frac12 \bigl( \vb E^2 - \vb B^2 \bigr)\;}
-  \label{eq:gauge-L-EB}
-\end{equation}
-
-\paragraph{The Hamiltonian density.}
-The Hamiltonian density is $\mathcal{H} = \Pi^\mu \dot A_\mu - \mathcal{L}$.
-The momentum is $\Pi^\mu = -F^{0\mu}$, from \eqref{eq:gauge-Pi}.
-The term with $\mu = 0$ is zero, because $F^{00} = 0$.
-With \eqref{eq:gauge-F-EB} and \eqref{eq:gauge-L-EB}:
-\begin{equation}
-  \mathcal{H}
-  = -F^{0\mu}\dot A_\mu - \frac12\bigl(\vb E^2 - \vb B^2\bigr)
-  = -F^{0i}\dot A_i - \frac12\bigl(\vb E^2 - \vb B^2\bigr)
-  = E^i\dot A_i - \frac12\bigl(\vb E^2 - \vb B^2\bigr) .
-\end{equation}
-We need $\dot A_i$.
-The electric field is $\vb E = -\nabla A^0 - \partial_t \vb A$, and $A_i = -A^i$.
-So
-\begin{equation}
-  \dot A_i = -\partial_t A^i = E^i + \partial_i A_0 ,
-\end{equation}
-with $\partial_i = \partial/\partial x^i$ and $A_0 = A^0$.
-We insert it:
-\begin{equation}
-  \mathcal{H}
-  = \hlc{\vb E^2} + \vb E \cdot \nabla A_0 \hlc{{}- \frac12\,\vb E^2} + \frac12\,\vb B^2
-  = \frac12 \bigl( \vb E^2 + \vb B^2 \bigr) + \vb E \cdot \nabla A_0 .
-  \label{eq:gauge-H-EB}
-\end{equation}
-
-\paragraph{Meaning of the two terms.}
-The first term, $\tfrac12(\vb E^2 + \vb B^2)$, is the energy density of the field in the vacuum.
-It is positive.
-This is the reason for the factor $-\tfrac14$ in \eqref{eq:gauge-L-full}: with this factor the energy of the field is positive.
-In the Hamiltonian $H = \int \dd[3]{x}\, \mathcal{H}$ we can integrate the second term by parts.
-It becomes $-\int \dd[3]{x}\, A_0\, \nabla\cdot\vb E$, if the fields vanish at infinity.
-By \eqref{eq:gauge-maxwell-inhom} with $\nu = 0$, the divergence of $\vb E$ is non-zero only where there are charges.
-So the second term is the energy given by the charged particles in the system.
-% NB (verifica): negli appunti c'e' solo "E.grad A_0 -> (integr. per parti) divergenza di E =
-% energia data dalle particelle cariche nel sistema". Ho esplicitato l'integrazione per parti e il
-% legame con la legge di Gauss.
-
-\section{Gupta--Bleuler quantization: the gauge-fixing term}
-\label{sec:gupta-bleuler}
-
-In \S\ref{sec:gauge-quant-problems} we found two problems.
-The momentum conjugate to $A_0$ is zero, and the kinetic operator cannot be inverted.
-The Gupta--Bleuler method solves both problems.
-We start again from the beginning, from the Lagrangian of the field.
-
-\paragraph{The new Lagrangian.}
-We add to the Lagrangian a term with the divergence $\partial\cdot A = \partial_\mu A^\mu$:
-\begin{equation}
-  \mathcal{L} = -\frac14\, F_{\mu\nu}F^{\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A)^2 ,
-  \label{eq:gb-L}
-\end{equation}
-where $\lambda$ is a real parameter.
-This term is called the gauge-fixing term.
-
-\paragraph{The derivative of the Lagrangian.}
-The Euler--Lagrange equations are
-\begin{equation}
-  \partial_\mu \Bigl( \frac{\partial\mathcal{L}}{\partial(\partial_\mu A_\nu)} \Bigr) - \frac{\partial\mathcal{L}}{\partial A_\nu} = 0 .
-\end{equation}
-The Lagrangian \eqref{eq:gb-L} does not contain $A_\nu$ without derivatives, so $\partial\mathcal{L}/\partial A_\nu = 0$.
-The first term of \eqref{eq:gb-L} gives $-F^{\mu\nu}$, as in \eqref{eq:gauge-dL-dA}.
-For the second term we write $\partial\cdot A = \eta^{\rho\sigma}\partial_\rho A_\sigma$.
-The derivative of the square gives a factor $2$, which cancels the $\tfrac12$:
-\begin{equation}
-  \frac{\partial\mathcal{L}}{\partial(\partial_\mu A_\nu)}
-  = -\frac12\, F^{\rho\sigma}\, \frac{\partial F_{\rho\sigma}}{\partial(\partial_\mu A_\nu)}
-  + \lambda\, (\partial\cdot A)\, \eta^{\rho\sigma}\, \underbrace{\frac{\partial(\partial_\rho A_\sigma)}{\partial(\partial_\mu A_\nu)}}_{\delta^\mu_\rho\,\delta^\nu_\sigma}
-  = -F^{\mu\nu} + \lambda\, (\partial\cdot A)\, \eta^{\mu\nu} .
-  \label{eq:gb-dL}
-\end{equation}
-
-\paragraph{The momentum of $A_0$ is not zero.}
-The conjugate momentum is \eqref{eq:gb-dL} with $\mu = 0$:
-\begin{equation}
-  \Pi^\nu = \frac{\partial\mathcal{L}}{\partial \dot A_\nu} = -F^{0\nu} + \lambda\, (\partial\cdot A)\, \eta^{0\nu} .
-\end{equation}
-For $\nu = 0$ we have $F^{00} = 0$ and $\eta^{00} = 1$, so
-\begin{equation}
-  \Pi^0 = \lambda\, (\partial\cdot A) \neq 0 .
-  \label{eq:gb-Pi0}
-\end{equation}
-The first problem is solved: now $A_0$ has a conjugate momentum, and we can impose \eqref{eq:gauge-ccr} also for $\mu = \rho = 0$.
-
-\paragraph{The equations of motion.}
-We put \eqref{eq:gb-dL} into the Euler--Lagrange equations:
-\begin{equation}
-  -\partial_\mu F^{\mu\nu} + \lambda\, \partial^\nu (\partial\cdot A) = 0 .
-  \label{eq:gb-eom}
-\end{equation}
-We write $F^{\mu\nu} = \partial^\mu A^\nu - \partial^\nu A^\mu$ and $\Box = \partial_\mu\partial^\mu$.
-With the index $\nu$ lowered:
-\begin{align}
-  -\partial_\mu F^{\mu}{}_{\nu} + \lambda\, \partial_\nu (\partial\cdot A)
-  &= -\Box A_\nu + \hlc{\partial_\nu\partial_\mu A^\mu} + \hlc{\lambda\, \partial_\nu\partial_\mu A^\mu}
-  \nonumber\\
-  &= -\Bigl[ \Box\, \eta_{\mu\nu} - (1+\lambda)\, \partial_\nu\partial_\mu \Bigr] A^\mu
-  = 0 .
-\end{align}
-We call the operator in the square bracket $K_{\mu\nu}$:
-\begin{equation}
-  K_{\mu\nu} = \Box\, \eta_{\mu\nu} - (1+\lambda)\, \partial_\mu\partial_\nu ,
-  \qquad
-  -K_{\mu\nu} A^\mu = 0 .
-  \label{eq:gb-K}
-\end{equation}
-$K_{\mu\nu}$ is our kinetic operator.
-The Green function is its inverse.
-% NB (verifica): negli appunti la funzione di Green e' definita come inversa di K (K G = delta),
-% senza il fattore -i di eq:gauge-green-x. Ho seguito gli appunti.
-
-\paragraph{Momentum space.}
-We want $G$ such that $K^{\mu\nu} G_{\nu\rho} = \delta^\mu_\rho$.
-We go to momentum space as in \S\ref{sec:gauge-quant-problems}: each derivative gives $\partial_\mu \to i k_\mu$.
-So $\Box \to -k^2$ and $\partial_\mu\partial_\nu \to -k_\mu k_\nu$:
-\begin{equation}
-  \tilde K^{\mu\nu} = -k^2\, \eta^{\mu\nu} + (\lambda+1)\, k^\mu k^\nu .
-  \label{eq:gb-K-k}
-\end{equation}
-We have to guess the form of $\tilde G$.
-$\tilde G_{\mu\nu}$ is a symmetric tensor with two indices.
-The only symmetric tensors with two indices that we can build are $\eta_{\mu\nu}$ and $k_\mu k_\nu$.
-So
-\begin{equation}
-  \tilde G_{\mu\nu} = A\, \eta_{\mu\nu} + B\, k_\mu k_\nu ,
-  \label{eq:gb-G-ansatz}
-\end{equation}
-where $A$ and $B$ can depend only on scalars.
-The only scalar available is $k^2$.
-We find $A$ and $B$ from the condition $\tilde K^{\mu\nu}\tilde G_{\nu\rho} = \delta^\mu_\rho$.
-
-\paragraph{The coefficients $A$ and $B$.}
-We multiply \eqref{eq:gb-K-k} and \eqref{eq:gb-G-ansatz}.
-We use $\eta^{\mu\nu}\eta_{\nu\rho} = \delta^\mu_\rho$ and $k^\nu k_\nu = k^2$:
-\begin{align}
-  &\bigl[ -k^2\eta^{\mu\nu} + (\lambda+1) k^\mu k^\nu \bigr] \bigl[ A\,\eta_{\nu\rho} + B\, k_\nu k_\rho \bigr]
-  \nonumber\\
-  &\quad= -k^2 A\, \delta^\mu_\rho
-  \hlc{{}- k^2 B\, k^\mu k_\rho}
-  \hlc{{}+ (\lambda+1) A\, k^\mu k_\rho}
-  \hlc{{}+ (\lambda+1) B\, k^2\, k^\mu k_\rho}
-  \nonumber\\
-  &\quad= -k^2 A\, \delta^\mu_\rho
-  + \hlc{\bigl[ -k^2 B + (\lambda+1) A + (\lambda+1) k^2 B \bigr]}\, k^\mu k_\rho .
-\end{align}
-This must be equal to $\delta^\mu_\rho$.
-So the coefficient of $\delta^\mu_\rho$ is $1$, and the coefficient of $k^\mu k_\rho$ vanishes:
-\begin{equation}
-  -k^2 A = 1 ,
-  \qquad
-  -k^2 B + (\lambda+1) A + (\lambda+1) k^2 B = 0 .
-\end{equation}
-The first equation gives $A = -1/k^2$.
-In the second equation $-k^2 B + (\lambda+1) k^2 B = \lambda k^2 B$, so
-\begin{equation}
-  \lambda\, k^2 B = -(\lambda+1)\, A
-  \quad\Longrightarrow\quad
-  B = -\frac{(\lambda+1)}{\lambda\, k^2}\, A = \frac{\lambda+1}{\lambda}\, \frac{1}{k^4} .
-\end{equation}
-We put $A$ and $B$ into \eqref{eq:gb-G-ansatz} and take $-1/k^2$ out:
-\begin{equation}
-  \boxed{\;
-  \tilde G_{\mu\nu}
-  = -\frac{1}{k^2} \Bigl[ \eta_{\mu\nu} - \bigl(1 + \lambda^{-1}\bigr)\, \frac{k_\mu k_\nu}{k^2} \Bigr]
-  \;}
-  \label{eq:gb-G}
-\end{equation}
-With the gauge-fixing term the kinetic operator can be inverted, and the second problem is solved too.
-The coefficient $B$ needs $\lambda \neq 0$.
-For $\lambda = 0$ the gauge-fixing term disappears, and we are back to the operator of \eqref{eq:gauge-green-k}, which has no inverse.
-
-\section{Polarization vectors and the canonical quantization}
-\label{sec:gb-polarizations}
-
-\paragraph{The choice $\lambda = -1$.}
-The parameter $\lambda$ is free.
-We choose $\lambda = -1$.
-Then $1 + \lambda = 0$, and the kinetic operator \eqref{eq:gb-K} is $K_{\mu\nu} = \Box\,\eta_{\mu\nu}$.
-The equation of motion becomes
-\begin{equation}
-  \Box\, A_\mu(x) = 0 .
-\end{equation}
-Each component of $A_\mu$ obeys the wave equation of a massless field.
-So we can expand $A_\mu$ in plane waves with $k^2 = 0$ (the massless condition, $k^0 = \abs{\vb k}$).
-There are four independent directions in four dimensions, so we need a basis of four polarization vectors $\epsilon^{(\lambda)}_\mu(\vb k)$.
-From now on $\lambda = 0,1,2,3$ labels the polarization; it is no longer the gauge parameter:
-\begin{equation}
-  A_\mu(x) = \sum_{\lambda=0}^{3} \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}
-  \Bigl( \epsilon^{(\lambda)}_\mu(\vb k)\, a_\lambda(\vb k)\, e^{-ikx}
-  + \epsilon^{(\lambda)*}_\mu(\vb k)\, a^\dagger_\lambda(\vb k)\, e^{ikx} \Bigr) .
-  \label{eq:gb-modes}
-\end{equation}
-% NB (verifica): negli appunti la somma e' scritta prima da lambda = 1 a 4 e poi da 0 a 3; ho usato 0..3
-% ovunque. Lo stesso simbolo lambda indica sia il parametro di gauge sia la polarizzazione (come negli appunti).
-
-\paragraph{The polarization basis.}
-We introduce a timelike vector $n^\mu$, with $n_\mu n^\mu = +1$.
-The momentum $k^\mu$ and $n^\mu$ are independent vectors.
-Together they span a plane in the four-dimensional space.
-The vectors $\epsilon^{(1)}_\mu$ and $\epsilon^{(2)}_\mu$ span a second plane, orthogonal to the plane of $(k^\mu, n^\mu)$.
-So they satisfy the orthogonality relations
-\begin{equation}
-  \epsilon^{(i)}_\mu\, k^\mu = 0 ,
-  \qquad
-  \epsilon^{(i)}_\mu\, n^\mu = 0 ,
-  \qquad
-  \epsilon^{(i)}_\mu\, \epsilon^{(j)\mu} = -\delta^{ij} ,
-  \qquad i,j = 1,2 .
-\end{equation}
-The other two vectors lie in the plane of $(k^\mu, n^\mu)$.
-The first one is $n$ itself, and the second one is spacelike and orthogonal to it:
-\begin{equation}
-  \epsilon^{(0)}_\mu = n_\mu ,
-  \qquad
-  \epsilon^{(3)}_\mu\, \epsilon^{(0)\mu} = 0 ,
-  \qquad
-  \epsilon^{(3)}_\mu\, \epsilon^{(3)\mu} = -1 .
-\end{equation}
-
-\paragraph{Example: a wave along $z$.}
-Consider a wave that propagates along the $z$ axis.
-With this definition the natural choice for the polarization basis is
-\begin{equation}
-  k^\mu = (k, 0, 0, k) ,
-  \quad
-  \epsilon^{(0)\mu} = n^\mu = \begin{pmatrix} 1\\0\\0\\0 \end{pmatrix} ,
-  \quad
-  \epsilon^{(1)\mu} = \begin{pmatrix} 0\\1\\0\\0 \end{pmatrix} ,
-  \quad
-  \epsilon^{(2)\mu} = \begin{pmatrix} 0\\0\\1\\0 \end{pmatrix} ,
-  \quad
-  \epsilon^{(3)\mu} = \begin{pmatrix} 0\\0\\0\\1 \end{pmatrix} .
-  \label{eq:gb-pol-basis}
-\end{equation}
-The vectors $\epsilon^{(1)}$ and $\epsilon^{(2)}$ are transverse to the motion.
-$\epsilon^{(3)}$ is longitudinal (along $\vb k$), and $\epsilon^{(0)}$ is timelike (also called scalar).
-
-\paragraph{Too many polarizations.}
-We know that light has $2$ polarizations, not $4$.
-So the system is redundant: it has more degrees of freedom than the physical ones.
-We go on anyway and impose the canonical commutation relations \eqref{eq:gauge-ccr}:
-\begin{equation}
-  \bigl[ A_\mu(t, \vb x),\, \Pi_\nu(t, \vb y) \bigr] = -i\, \eta_{\mu\nu}\, \delta^3(\vb x - \vb y) .
-\end{equation}
-Now this is possible also for $\mu = \nu = 0$, because of \eqref{eq:gb-Pi0}.
-With some algebra we obtain the commutator of the operators $a_\lambda$:
-\begin{equation}
-  \bigl[ a_\lambda(\vb k),\, a^\dagger_{\lambda'}(\vb k') \bigr] = -\eta^{\lambda\lambda'}\, 2k^0\, \delta^3(\vb k - \vb k') .
-  \label{eq:gb-aa}
-\end{equation}
-% NB (verifica): il conto che porta da [A, Pi] a [a, a^dagger] non e' negli appunti ("con un po' di
-% algebra"). Negli appunti c'e' prima "-delta_{lambda lambda'}", corretto subito in "-eta^{lambda lambda'}".
-% Normalizzazione 2k^0 delta^3 come negli appunti, senza (2 pi)^3: da verificare con la misura di eq:gb-modes.
-
-\paragraph{States with negative norm.}
-We build a one-photon state $a^\dagger_\lambda(\vb k)\ket{0}$ and compute its norm.
-The annihilation operator destroys the vacuum, $a_\lambda\ket{0} = 0$, so $a_\lambda a^\dagger_\lambda\ket{0} = [a_\lambda, a^\dagger_\lambda]\ket{0}$.
-With \eqref{eq:gb-aa} at $\vb k = \vb k'$:
-\begin{equation}
-  \bigl( \bra{0} a_\lambda(\vb k) \bigr) \bigl( a^\dagger_\lambda(\vb k)\ket{0} \bigr)
-  = -\eta^{\lambda\lambda}\, 2k^0\, \delta^3(\vb 0) .
-\end{equation}
-There is no sum over $\lambda$ here.
-The delta at zero is the volume $V$ of the space, $\delta^3(\vb 0) = V/(2\pi)^3$:
-\begin{equation}
-  \norm{a^\dagger_\lambda(\vb k)\ket{0}}^2 = -\eta^{\lambda\lambda}\, 2k^0\, \frac{V}{(2\pi)^3} .
-  \label{eq:gb-norm}
-\end{equation}
-Since $\eta^{\lambda\lambda'}$ is the metric, $\eta = \operatorname{diag}(1,-1,-1,-1)$.
-For the spacelike polarizations, $\lambda = 1,2,3$, we have $-\eta^{\lambda\lambda} = +1$, and the norm is positive.
-For the timelike polarization, $\lambda = 0$, we have $-\eta^{00} = -1$, and the state has negative norm.
-So the Hilbert space has a norm that is not positive definite.
-
-\paragraph{A new problem.}
-The term $\tfrac{\lambda}{2}(\partial\cdot A)^2$ solves the problem of $\Pi^0$, but it creates another one: the states with negative norm.
-Moreover, with the new term the equations of motion \eqref{eq:gb-eom} are not Maxwell's equations \eqref{eq:gauge-maxwell-inhom}.
-They differ by the term $\lambda\,\partial^\nu(\partial\cdot A)$.
-We could impose $\partial\cdot A = 0$ as an operator equation (a gauge choice).
-But then \eqref{eq:gb-Pi0} gives again $\Pi^0 = 0$, and the old problems come back.
-So we look for a subspace of states where everything works.
-
-\section{Physical states}
-\label{sec:gb-physical-states}
-
-\paragraph{The strong condition does not work.}
-The first idea is to impose $(\partial\cdot A)\ket{\phi} = 0$ on the allowed states $\ket\phi$.
-We test it on the vacuum.
-From \eqref{eq:gb-modes}, the derivative gives $\partial_\mu e^{\mp ikx} = \mp i k_\mu e^{\mp ikx}$.
-Only the $a^\dagger$ term survives on $\ket{0}$, because $a_\lambda\ket{0} = 0$:
-\begin{equation}
-  (\partial\cdot A)\ket{0}
-  = -i \sum_{\lambda} \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}
-  \Bigl( k\cdot\epsilon^{(\lambda)}\, \hlb{a_\lambda}\, e^{-ikx} - k\cdot\epsilon^{(\lambda)*}\, a^\dagger_\lambda\, e^{ikx} \Bigr) \ket{0} .
-\end{equation}
-With the basis \eqref{eq:gb-pol-basis}, $k\cdot\epsilon^{(1)} = k\cdot\epsilon^{(2)} = 0$, $k\cdot\epsilon^{(0)} = k$ and $k\cdot\epsilon^{(3)} = -k$.
-So the condition asks that the creation terms with $\lambda = 0$ and $\lambda = 3$ give zero on the vacuum, $a^\dagger_0\ket{0} = 0$ and $a^\dagger_3\ket{0} = 0$.
-This is false: these are one-photon states, and they are not zero.
-So the vacuum would not be a physical state.
-The condition $(\partial\cdot A)\ket\phi = 0$ is too strong.
-% NB (verifica): negli appunti la conclusione e' "a_0^dagger|0> = 0 e a_3^dagger|0> = 0 => non funziona".
-% Con la base di eq:gb-pol-basis la combinazione che compare e' (a_0^dagger - a_3^dagger)|0>.
-
-\paragraph{The weak condition.}
-We impose the condition only on the expectation value (the "sandwich"):
-\begin{equation}
-  \mel{\phi}{\partial\cdot A}{\phi} = 0 .
-  \label{eq:gb-weak}
-\end{equation}
-We split the field into the part with the annihilation operators, $A^{(+)}$, and the part with the creation operators, $A^{(-)}$.
-In \eqref{eq:gb-modes}, $A^{(+)}$ is the term with $a_\lambda\, e^{-ikx}$ and $A^{(-)} = (A^{(+)})^\dagger$.
-If $\partial\cdot A^{(+)}\ket\phi = 0$, then also $\bra\phi\, \partial\cdot A^{(-)} = 0$, and the sandwich \eqref{eq:gb-weak} vanishes.
-So we impose
-\begin{equation}
-  \partial\cdot A^{(+)}\ket{\phi} = 0
-  \quad\Longleftrightarrow\quad
-  -i \sum_{\lambda=0}^{3} k_\mu\, \epsilon^{(\lambda)\mu}(\vb k)\, a_\lambda(\vb k)\, \ket\phi = 0 .
-\end{equation}
-For the wave along $z$ of \eqref{eq:gb-pol-basis}, only $\lambda = 0$ and $\lambda = 3$ contribute, with $k\cdot\epsilon^{(0)} = k$ and $k\cdot\epsilon^{(3)} = -k$.
-So the condition is
-\begin{equation}
-  \boxed{\;\bigl( a_0 - a_3 \bigr)\ket\phi = 0\;}
-  \qquad\text{and}\qquad
-  \bra\phi\bigl( a^\dagger_0 - a^\dagger_3 \bigr) = 0 .
-  \label{eq:gb-phys}
-\end{equation}
-The states that satisfy \eqref{eq:gb-phys} are the physical states.
-They are in the kernel of $\partial\cdot A^{(+)}$.
-The operator $\partial\cdot A$ itself is not identically zero.
-
-\paragraph{The Hilbert space divides.}
-We can write a physical state as a product
-\begin{equation}
-  \ket\phi = \ket{\psi_T}\, \ket{\tilde\psi} .
-\end{equation}
-$\ket{\psi_T}$ contains only transverse photons, $\lambda = 1,2$: these are the physical ones.
-$\ket{\tilde\psi}$ contains only longitudinal and scalar photons, $\lambda = 3$ and $\lambda = 0$: these are not physical.
-
-\paragraph{The number operator.}
-For the non-physical photons we consider the number operator
-\begin{equation}
-  N = \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}\, \Bigl( a^\dagger_0 a_0 - a^\dagger_3 a_3 \Bigr) .
-  \label{eq:gb-N}
-\end{equation}
-We take a basis that diagonalizes $N$:
-\begin{equation}
-  N\ket{\psi_n} = n\ket{\psi_n} .
-\end{equation}
-Any state $\ket{\tilde\psi}$ is a combination of the basis states, $\ket{\tilde\psi} = \sum_n c_n \ket{\psi_n}$.
-We compute $\mel{\psi_n}{N}{\psi_n}$ in two ways.
-From the eigenvalue equation,
-\begin{equation}
-  \mel{\psi_n}{N}{\psi_n} = n\, \braket{\psi_n}{\psi_n} .
-\end{equation}
-From \eqref{eq:gb-N}, we use the condition \eqref{eq:gb-phys} for the basis states, $a_0\ket{\psi_n} = a_3\ket{\psi_n}$ and $\bra{\psi_n}a^\dagger_0 = \bra{\psi_n}a^\dagger_3$.
-Then $\mel{\psi_n}{a^\dagger_0 a_0}{\psi_n} = \mel{\psi_n}{a^\dagger_3 a_3}{\psi_n}$, and
-\begin{equation}
-  \mel{\psi_n}{N}{\psi_n}
-  = \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}\, \Bigl( \hlb{\mel{\psi_n}{a^\dagger_0 a_0}{\psi_n}} - \hlb{\mel{\psi_n}{a^\dagger_3 a_3}{\psi_n}} \Bigr)
-  = 0 .
-\end{equation}
-We compare the two results: $n\braket{\psi_n}{\psi_n} = 0$.
-So
-\begin{equation}
-  \boxed{\;\braket{\psi_n}{\psi_n} = 0 \quad\text{for}\quad n \neq 0\;}
-\end{equation}
-Every basis state with at least one non-physical photon has zero norm.
-
-\paragraph{The energy of a physical state.}
-With \eqref{eq:gb-modes} and $\lambda = -1$, the Hamiltonian is
-\begin{equation}
-  H = -\int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}\, k^0\,
-  \Bigl( a^\dagger_0 a_0 - a^\dagger_1 a_1 - a^\dagger_2 a_2 - a^\dagger_3 a_3 \Bigr) .
-  \label{eq:gb-H}
-\end{equation}
-% NB (verifica): H scritto negli appunti senza derivazione.
-We compute its expectation value on a physical state $\ket\phi = \ket{\psi_T}\ket{\tilde\psi}$.
-The operators $a_1, a_2$ act only on $\ket{\psi_T}$, and $a_0, a_3$ act only on $\ket{\tilde\psi}$.
-We do not write the integral $\int \dd[3]{k}/((2\pi)^3\, 2k^0)\, k^0$, which is the same in all terms:
-\begin{equation}
-  \frac{\mel{\phi}{H}{\phi}}{\braket{\phi}{\phi}}
-  = \frac{\mel{\psi_T}{\bigl(a^\dagger_1 a_1 + a^\dagger_2 a_2\bigr)}{\psi_T}\, \braket{\tilde\psi}{\tilde\psi}
-  + \braket{\psi_T}{\psi_T}\, \hlb{\mel{\tilde\psi}{\bigl(-a^\dagger_0 a_0 + a^\dagger_3 a_3\bigr)}{\tilde\psi}}}
-  {\braket{\psi_T}{\psi_T}\, \braket{\tilde\psi}{\tilde\psi}} .
-\end{equation}
-The ochre term is zero, by the same argument used for $N$: on physical states $\mel{\tilde\psi}{a^\dagger_0 a_0}{\tilde\psi} = \mel{\tilde\psi}{a^\dagger_3 a_3}{\tilde\psi}$.
-So $\braket{\tilde\psi}{\tilde\psi}$ cancels between numerator and denominator:
-\begin{equation}
-  \boxed{\;
-  \frac{\mel{\phi}{H}{\phi}}{\braket{\phi}{\phi}}
-  = \frac{\mel{\psi_T}{\bigl(a^\dagger_1 a_1 + a^\dagger_2 a_2\bigr)}{\psi_T}}{\braket{\psi_T}{\psi_T}}
-  \;}
-  \label{eq:gb-H-exp}
-\end{equation}
-Only the two transverse polarizations contribute to the energy.
-
-\paragraph{Gupta--Bleuler quantization.}
-This is the Gupta--Bleuler quantization.
-For every observable, the polarizations $\lambda = 0$ and $\lambda = 3$ do not contribute.
-So we can ignore the non-physical states and the non-physical polarizations $(0)$ and $(3)$.
-
-\begin{notebox}
-The general treatment of systems with constraints, and of the order in which the constraints are imposed, is in Dirac's book on constrained systems.
-\end{notebox}
-
 %Lezione 16
 \chapter{Non-abelian gauge theories}
 \label{ch:yang-mills}
@@ -9895,7 +9266,7 @@ What remains is
   \label{eq:fp-Z-abelian}
 \end{equation}
 The exponent contains the Lagrangian \eqref{eq:gb-L}.
-In \S\ref{sec:gupta-bleuler} we added the gauge-fixing term by hand.
+In the canonical quantization of \S\ref{sec:gupta-bleuler} the same term is added by hand.
 Here it comes out of the Faddeev--Popov procedure.
 
 \subsection{The non-abelian case}
@@ -10221,6 +9592,637 @@ The ghosts can never appear as external states, so they never enter an asymptoti
 \chapter{Quantum electrodynamics}
 \label{ch:qed}
 
+\section{Problems with the quantization of \texorpdfstring{$A_\mu$}{A}}
+\label{sec:gauge-quant-problems}
+
+We now want to quantize the abelian gauge theory of Chapter~\ref{ch:gauge}.
+We start with the canonical approach.
+The term $A_\mu j^\mu = A_\mu \bar\psi\gamma^\mu\psi$ is cubic in the fields, so it is an interaction term.
+We already know how to quantize $\psi$.
+So here we look only at the quadratic part of $A_\mu$, the term $-\tfrac14 F_{\mu\nu}F^{\mu\nu}$.
+
+\paragraph{The conjugate momentum.}
+The momentum conjugate to $A_\nu$ is the derivative of the Lagrangian with respect to the time derivative $\dot A_\nu = \partial_0 A_\nu$.
+As in \eqref{eq:gauge-dL-dA}, the two factors $F$ give a factor $2$:
+\begin{equation}
+  \Pi^\nu
+  = \frac{\partial\mathcal{L}}{\partial \dot A_\nu}
+  = \frac{\partial\mathcal{L}}{\partial(\partial_0 A_\nu)}
+  = -\frac12\, F^{\mu\rho}\, \underbrace{\frac{\partial F_{\mu\rho}}{\partial(\partial_0 A_\nu)}}_{2\,\delta^0_\mu\, \delta^\nu_\rho}
+  = -F^{0\nu} .
+  \label{eq:gauge-Pi}
+\end{equation}
+This is the same as $\partial\mathcal{L}/\partial(\partial_\mu A_\nu) = -F^{\mu\nu}$ with $\mu = 0$.
+For a spatial index, $\Pi^i = -F^{0i}$ is a component of the electric field.
+
+\paragraph{The canonical commutator.}
+To quantize, we want to impose the canonical commutation relations at equal times:
+\begin{equation}
+  \bigl[ A_\mu(x),\, \Pi_\rho(y) \bigr] = -i\, \eta_{\mu\rho}\, \delta^3(\vb x - \vb y) .
+  \label{eq:gauge-ccr}
+\end{equation}
+% NB (verifica): segno e posizione degli indici come negli appunti; non ho controllato la convenzione.
+But the momentum conjugate to $A_0$ is
+\begin{equation}
+  \Pi^0 = -F^{00} = 0 ,
+\end{equation}
+because $F$ is antisymmetric.
+A field whose conjugate momentum is identically zero cannot satisfy \eqref{eq:gauge-ccr} for $\mu = \rho = 0$.
+So no commutation relation is possible for $A_0$.
+
+\paragraph{The Green function.}
+We try now to compute the Green function.
+Without sources, the equation of motion \eqref{eq:gauge-maxwell-inhom} is $\partial_\mu F^{\mu\nu} = 0$.
+With \eqref{eq:gauge-F} it is a differential operator acting on $A$:
+\begin{equation}
+  \partial_\mu F^{\mu\nu}
+  = \partial_\mu \bigl( \partial^\mu A^\nu - \partial^\nu A^\mu \bigr)
+  = \bigl( \partial^\mu\partial_\mu\, \eta^{\nu\sigma} - \partial^\nu \partial^\sigma \bigr) A_\sigma .
+\end{equation}
+The Green function carries two indices, because it is the propagator of a vector field:
+\begin{equation}
+  G_{\rho\lambda}(x, y) = \mel{0}{T\{A_\rho(x)\, A_\lambda(y)\}}{0} .
+\end{equation}
+It satisfies the equation of motion with $A_\rho$ replaced by $G_{\rho\lambda}$, and a delta function on the right side.
+The free index on the right must be the same as on the left, so the right side carries $\delta^\sigma_\lambda$:
+\begin{equation}
+  \bigl( \partial^\mu\partial_\mu\, \eta^{\rho\sigma} - \partial^\rho \partial^\sigma \bigr)\, G_{\rho\lambda}(x, y)
+  = -i\, \delta^\sigma_\lambda\, \delta^4(x - y) .
+  \label{eq:gauge-green-x}
+\end{equation}
+% NB (verifica): negli appunti ci sono prima due versioni con gli indici sbagliati (d_mu F^{mu nu} =
+% -i eta^nu_mu delta^4, e la sua trasformata), segnate "c'e' un problema con gli indici". Ho scritto
+% solo la versione corretta, quella degli appunti con G_{rho lambda} e delta^sigma_lambda.
+
+\paragraph{Momentum space.}
+We go to momentum space with the Fourier transform
+\begin{equation}
+  A_\mu(x) = \int \frac{\dd[4]{k}}{(2\pi)^4}\; \tilde A_\mu(k)\, e^{ikx} ,
+\end{equation}
+and in the same way for $G_{\rho\lambda}$.
+Each derivative gives a factor $ik$, so $\partial^\mu\partial_\mu \to -k^2$ and $\partial^\rho\partial^\sigma \to -k^\rho k^\sigma$.
+The delta function gives a constant.
+We change the sign of both sides of \eqref{eq:gauge-green-x}:
+\begin{equation}
+  \bigl( k^2\, \eta^{\rho\sigma} - k^\rho k^\sigma \bigr)\, \tilde G_{\rho\lambda}(k) = i\, \delta^\sigma_\lambda .
+  \label{eq:gauge-green-k}
+\end{equation}
+
+\paragraph{We cannot divide.}
+For a scalar field the same equation has a number in front of $\tilde G$, and we simply divide by it, as in \eqref{eq:propagator-momentum}.
+Here the factor in front of $\tilde G$ is a tensor, a $4 \times 4$ matrix.
+So we need its inverse.
+We take $k^2$ out:
+\begin{equation}
+  k^2\, \eta^{\rho\sigma} - k^\rho k^\sigma
+  = k^2 \Bigl( \eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2} \Bigr) .
+\end{equation}
+We call $P^\rho{}_\sigma = \delta^\rho_\sigma - k^\rho k_\sigma/k^2$ the matrix in the bracket, with one index lowered.
+Let us compute its square:
+\begin{align}
+  P^\rho{}_\sigma\, P^\sigma{}_\lambda
+  &= \Bigl( \delta^\rho_\sigma - \frac{k^\rho k_\sigma}{k^2} \Bigr) \Bigl( \delta^\sigma_\lambda - \frac{k^\sigma k_\lambda}{k^2} \Bigr)
+  \nonumber\\
+  &= \delta^\rho_\lambda - \hlc{\frac{k^\rho k_\lambda}{k^2}} - \hlc{\frac{k^\rho k_\lambda}{k^2}} + \frac{k^\rho\, \hlb{k_\sigma k^\sigma}\, k_\lambda}{\hlb{k^2}\, k^2}
+  \nonumber\\
+  &= \delta^\rho_\lambda - \hlc{2\, \frac{k^\rho k_\lambda}{k^2}} + \frac{k^\rho k_\lambda}{k^2}
+  = \delta^\rho_\lambda - \frac{k^\rho k_\lambda}{k^2}
+  = P^\rho{}_\lambda .
+\end{align}
+In the last term $k_\sigma k^\sigma = k^2$ cancels one $k^2$ in the denominator.
+So $P^2 = P$.
+
+\paragraph{Projectors.}
+An operator with $P^2 = P$ is a projector.
+Apart from the identity, which is trivial, a projector has eigenvalues $0$ and $1$.
+The eigenvalue is $1$ on the vectors of the subspace $W$ where it projects, and $0$ on the vectors orthogonal to $W$.
+So the trace of a projector, the sum of its eigenvalues, is the dimension of the invariant subspace:
+\begin{equation}
+  \Tr(P) = \dim W .
+\end{equation}
+If $\dim W < \dim V$, where $V$ is the full space, the projector has eigenvalues equal to $0$.
+
+The trace is taken with one index up and one down, so that $\eta^\rho{}_\rho = \delta^\rho_\rho = 4$:
+\begin{equation}
+  \Tr\Bigl( \eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2} \Bigr)
+  = \delta^\rho_\rho - \frac{k^\rho k_\rho}{k^2}
+  = 4 - 1 = 3 .
+\end{equation}
+We are in four dimensions and the trace is $3$.
+So at least one eigenvalue is equal to $0$.
+A matrix with an eigenvalue $0$ has determinant $0$, so it is not invertible.
+
+\paragraph{The eigenvector with eigenvalue zero.}
+We can find the eigenvector with eigenvalue $0$.
+We act with the operator on the momentum $k$ itself:
+\begin{equation}
+  \Bigl( \eta^{\rho\sigma} - \frac{k^\rho k^\sigma}{k^2} \Bigr)\, k_\sigma
+  = k^\rho - \frac{k^\rho\, k^2}{k^2}
+  = k^\rho - k^\rho = 0 .
+\end{equation}
+So the momentum $k$ is the eigenvector of the kinetic operator with eigenvalue $0$.
+The operator in \eqref{eq:gauge-green-k} is not invertible, and we cannot define the propagator of $A_\mu$ in this way.
+This is a different form of the same problem as $\Pi^0 = 0$.
+To quantize the field $A_\mu$ we have to do something more.
+
+%Lezione 15
+% NB (verifica): lezione scritta SOLO dalle foto degli appunti di un compagno (3 pagine), senza audio.
+
+\section{The energy of the electromagnetic field}
+\label{sec:gauge-em-energy}
+
+Before we solve the problems of \S\ref{sec:gauge-quant-problems}, we check the choice of the factor $-\tfrac14$ in \eqref{eq:gauge-L-full}.
+We write the Lagrangian of the free field and its Hamiltonian density with the electric and the magnetic fields.
+
+\paragraph{Components of the field strength.}
+The field strength has these components:
+\begin{equation}
+  F^{0i} = -E^i , \qquad
+  F^{i0} = E^i , \qquad
+  F^{ij} = -\epsilon^{ijk} B^k .
+  \label{eq:gauge-F-EB}
+\end{equation}
+Here $\epsilon^{ijk}$ is the totally antisymmetric symbol in three dimensions, with $\epsilon^{123} = 1$.
+The sum over the repeated index $k$ is understood.
+To lower a spatial index we multiply by $-1$ (this is derived by the metric).
+So $F_{0i} = -F^{0i} = E^i$, $F_{i0} = -E^i$, and $F_{ij} = (-1)^2 F^{ij} = F^{ij}$.
+
+\paragraph{The Lagrangian with $\vb E$ and $\vb B$.}
+In the sum over $\mu$ and $\nu$ we separate the terms with one index $0$ and the terms with two spatial indices.
+The term with $\mu = \nu = 0$ is zero, because $F^{00} = 0$:
+\begin{equation}
+  \mathcal{L}_{\text{em}}
+  = -\frac14 F_{\mu\nu}F^{\mu\nu}
+  = -\frac14\, \hlc{F_{0i}F^{0i}} - \frac14\, \hlc{F_{i0}F^{i0}} - \frac14\, F_{ij}F^{ij} .
+\end{equation}
+With \eqref{eq:gauge-F-EB}, $F_{0i}F^{0i} = E^i(-E^i) = -\vb E^2$, and $F_{i0}F^{i0} = (-E^i)E^i = -\vb E^2$.
+The two blue terms are equal, so
+\begin{equation}
+  \mathcal{L}_{\text{em}}
+  = -\frac14\,\bigl(\hlc{-2\,\vb E^2}\bigr) - \frac14\, F_{ij}F^{ij}
+  = \frac12\, \vb E \cdot \vb E - \frac14\, F_{ij}F^{ij} .
+\end{equation}
+For the last term we use $F_{ij} = F^{ij}$ and \eqref{eq:gauge-F-EB} two times:
+\begin{equation}
+  F_{ij}F^{ij}
+  = F^{ij}F^{ij}
+  = \bigl(-\epsilon^{ijk}B^k\bigr)\bigl(-\epsilon^{ijl}B^l\bigr)
+  = \epsilon^{ijk}\epsilon^{ijl}\, B^k B^l .
+  \label{eq:gauge-FijFij}
+\end{equation}
+We need the product of two $\epsilon$ symbols with two indices summed.
+
+\paragraph{The product of two $\epsilon$ symbols.}
+Consider first $\epsilon^{ijk}\epsilon^{ilm}$, with only the index $i$ summed.
+It is antisymmetric under $j \leftrightarrow k$ and under $l \leftrightarrow m$.
+It must be built with Kronecker deltas, because no other tensor is available.
+The only combination of two deltas with these two antisymmetries is
+\begin{equation}
+  \epsilon^{ijk}\epsilon^{ilm} = \alpha\, \bigl( \delta^{jl}\delta^{km} - \delta^{jm}\delta^{kl} \bigr) ,
+  \label{eq:gauge-eps-ansatz}
+\end{equation}
+where $\alpha$ is a constant.
+To fix $\alpha$ we contract the indices.
+First we set $l = j$ and sum over $j$.
+We use $\delta^{jj} = 3$ and $\delta^{jm}\delta^{kj} = \delta^{km}$:
+\begin{equation}
+  \epsilon^{ijk}\epsilon^{ijm}
+  = \alpha\, \bigl( \hl{3}\,\delta^{km} - \delta^{km} \bigr)
+  = 2\alpha\, \delta^{km} .
+  \label{eq:gauge-eps-two}
+\end{equation}
+Then we set $m = k$ and sum over $k$, with $\delta^{kk} = 3$:
+\begin{equation}
+  \epsilon^{ijk}\epsilon^{ijk} = 6\alpha .
+\end{equation}
+We can count the left side directly.
+It is the sum of $(\epsilon^{ijk})^2$ over all the values of $i,j,k$.
+A term is non-zero only when $(i,j,k)$ is a permutation of $(1,2,3)$, and then it is $(\pm1)^2 = 1$.
+There are $3! = 6$ permutations, so $\epsilon^{ijk}\epsilon^{ijk} = 6$.
+Then $6\alpha = 6$, and $\alpha = 1$.
+% NB (verifica): negli appunti la contrazione l = j e' scritta alfa(delta - 3 delta) = -2 alfa delta,
+% e poi -6 alfa = 6, quindi alfa = -1. Il conto corretto e' delta^{jj} delta^{km} - delta^{jm} delta^{kj}
+% = 3 delta - delta = 2 delta, quindi alfa = +1. I due segni sbagliati si compensano: il risultato
+% eps eps = 2 delta e F_ij F^ij = 2 B.B degli appunti e' giusto.
+
+\paragraph{The result.}
+We put \eqref{eq:gauge-eps-two} with $\alpha = 1$ into \eqref{eq:gauge-FijFij}:
+\begin{equation}
+  F_{ij}F^{ij} = 2\,\delta^{kl}\, B^k B^l = 2\, \vb B \cdot \vb B .
+\end{equation}
+So the Lagrangian of the free electromagnetic field is
+\begin{equation}
+  \mathcal{L}_{\text{em}} = \frac12\, \vb E^2 - \frac14\cdot 2\,\vb B^2
+  \quad\Longrightarrow\quad
+  \boxed{\;\mathcal{L}_{\text{em}} = \frac12 \bigl( \vb E^2 - \vb B^2 \bigr)\;}
+  \label{eq:gauge-L-EB}
+\end{equation}
+
+\paragraph{The Hamiltonian density.}
+The Hamiltonian density is $\mathcal{H} = \Pi^\mu \dot A_\mu - \mathcal{L}$.
+The momentum is $\Pi^\mu = -F^{0\mu}$, from \eqref{eq:gauge-Pi}.
+The term with $\mu = 0$ is zero, because $F^{00} = 0$.
+With \eqref{eq:gauge-F-EB} and \eqref{eq:gauge-L-EB}:
+\begin{equation}
+  \mathcal{H}
+  = -F^{0\mu}\dot A_\mu - \frac12\bigl(\vb E^2 - \vb B^2\bigr)
+  = -F^{0i}\dot A_i - \frac12\bigl(\vb E^2 - \vb B^2\bigr)
+  = E^i\dot A_i - \frac12\bigl(\vb E^2 - \vb B^2\bigr) .
+\end{equation}
+We need $\dot A_i$.
+The electric field is $\vb E = -\nabla A^0 - \partial_t \vb A$, and $A_i = -A^i$.
+So
+\begin{equation}
+  \dot A_i = -\partial_t A^i = E^i + \partial_i A_0 ,
+\end{equation}
+with $\partial_i = \partial/\partial x^i$ and $A_0 = A^0$.
+We insert it:
+\begin{equation}
+  \mathcal{H}
+  = \hlc{\vb E^2} + \vb E \cdot \nabla A_0 \hlc{{}- \frac12\,\vb E^2} + \frac12\,\vb B^2
+  = \frac12 \bigl( \vb E^2 + \vb B^2 \bigr) + \vb E \cdot \nabla A_0 .
+  \label{eq:gauge-H-EB}
+\end{equation}
+
+\paragraph{Meaning of the two terms.}
+The first term, $\tfrac12(\vb E^2 + \vb B^2)$, is the energy density of the field in the vacuum.
+It is positive.
+This is the reason for the factor $-\tfrac14$ in \eqref{eq:gauge-L-full}: with this factor the energy of the field is positive.
+In the Hamiltonian $H = \int \dd[3]{x}\, \mathcal{H}$ we can integrate the second term by parts.
+It becomes $-\int \dd[3]{x}\, A_0\, \nabla\cdot\vb E$, if the fields vanish at infinity.
+By \eqref{eq:gauge-maxwell-inhom} with $\nu = 0$, the divergence of $\vb E$ is non-zero only where there are charges.
+So the second term is the energy given by the charged particles in the system.
+% NB (verifica): negli appunti c'e' solo "E.grad A_0 -> (integr. per parti) divergenza di E =
+% energia data dalle particelle cariche nel sistema". Ho esplicitato l'integrazione per parti e il
+% legame con la legge di Gauss.
+
+\section{Gupta--Bleuler quantization: the gauge-fixing term}
+\label{sec:gupta-bleuler}
+
+In \S\ref{sec:gauge-quant-problems} we found two problems.
+The momentum conjugate to $A_0$ is zero, and the kinetic operator cannot be inverted.
+The Gupta--Bleuler method solves both problems.
+We start again from the beginning, from the Lagrangian of the field.
+
+\paragraph{The new Lagrangian.}
+We add to the Lagrangian a term with the divergence $\partial\cdot A = \partial_\mu A^\mu$:
+\begin{equation}
+  \mathcal{L} = -\frac14\, F_{\mu\nu}F^{\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A)^2 ,
+  \label{eq:gb-L}
+\end{equation}
+where $\lambda$ is a real parameter.
+This term is called the gauge-fixing term.
+
+\paragraph{The derivative of the Lagrangian.}
+The Euler--Lagrange equations are
+\begin{equation}
+  \partial_\mu \Bigl( \frac{\partial\mathcal{L}}{\partial(\partial_\mu A_\nu)} \Bigr) - \frac{\partial\mathcal{L}}{\partial A_\nu} = 0 .
+\end{equation}
+The Lagrangian \eqref{eq:gb-L} does not contain $A_\nu$ without derivatives, so $\partial\mathcal{L}/\partial A_\nu = 0$.
+The first term of \eqref{eq:gb-L} gives $-F^{\mu\nu}$, as in \eqref{eq:gauge-dL-dA}.
+For the second term we write $\partial\cdot A = \eta^{\rho\sigma}\partial_\rho A_\sigma$.
+The derivative of the square gives a factor $2$, which cancels the $\tfrac12$:
+\begin{equation}
+  \frac{\partial\mathcal{L}}{\partial(\partial_\mu A_\nu)}
+  = -\frac12\, F^{\rho\sigma}\, \frac{\partial F_{\rho\sigma}}{\partial(\partial_\mu A_\nu)}
+  + \lambda\, (\partial\cdot A)\, \eta^{\rho\sigma}\, \underbrace{\frac{\partial(\partial_\rho A_\sigma)}{\partial(\partial_\mu A_\nu)}}_{\delta^\mu_\rho\,\delta^\nu_\sigma}
+  = -F^{\mu\nu} + \lambda\, (\partial\cdot A)\, \eta^{\mu\nu} .
+  \label{eq:gb-dL}
+\end{equation}
+
+\paragraph{The momentum of $A_0$ is not zero.}
+The conjugate momentum is \eqref{eq:gb-dL} with $\mu = 0$:
+\begin{equation}
+  \Pi^\nu = \frac{\partial\mathcal{L}}{\partial \dot A_\nu} = -F^{0\nu} + \lambda\, (\partial\cdot A)\, \eta^{0\nu} .
+\end{equation}
+For $\nu = 0$ we have $F^{00} = 0$ and $\eta^{00} = 1$, so
+\begin{equation}
+  \Pi^0 = \lambda\, (\partial\cdot A) \neq 0 .
+  \label{eq:gb-Pi0}
+\end{equation}
+The first problem is solved: now $A_0$ has a conjugate momentum, and we can impose \eqref{eq:gauge-ccr} also for $\mu = \rho = 0$.
+
+\paragraph{The equations of motion.}
+We put \eqref{eq:gb-dL} into the Euler--Lagrange equations:
+\begin{equation}
+  -\partial_\mu F^{\mu\nu} + \lambda\, \partial^\nu (\partial\cdot A) = 0 .
+  \label{eq:gb-eom}
+\end{equation}
+We write $F^{\mu\nu} = \partial^\mu A^\nu - \partial^\nu A^\mu$ and $\Box = \partial_\mu\partial^\mu$.
+With the index $\nu$ lowered:
+\begin{align}
+  -\partial_\mu F^{\mu}{}_{\nu} + \lambda\, \partial_\nu (\partial\cdot A)
+  &= -\Box A_\nu + \hlc{\partial_\nu\partial_\mu A^\mu} + \hlc{\lambda\, \partial_\nu\partial_\mu A^\mu}
+  \nonumber\\
+  &= -\Bigl[ \Box\, \eta_{\mu\nu} - (1+\lambda)\, \partial_\nu\partial_\mu \Bigr] A^\mu
+  = 0 .
+\end{align}
+We call the operator in the square bracket $K_{\mu\nu}$:
+\begin{equation}
+  K_{\mu\nu} = \Box\, \eta_{\mu\nu} - (1+\lambda)\, \partial_\mu\partial_\nu ,
+  \qquad
+  -K_{\mu\nu} A^\mu = 0 .
+  \label{eq:gb-K}
+\end{equation}
+$K_{\mu\nu}$ is our kinetic operator.
+The Green function is its inverse.
+% NB (verifica): negli appunti la funzione di Green e' definita come inversa di K (K G = delta),
+% senza il fattore -i di eq:gauge-green-x. Ho seguito gli appunti.
+
+\paragraph{Momentum space.}
+We want $G$ such that $K^{\mu\nu} G_{\nu\rho} = \delta^\mu_\rho$.
+We go to momentum space as in \S\ref{sec:gauge-quant-problems}: each derivative gives $\partial_\mu \to i k_\mu$.
+So $\Box \to -k^2$ and $\partial_\mu\partial_\nu \to -k_\mu k_\nu$:
+\begin{equation}
+  \tilde K^{\mu\nu} = -k^2\, \eta^{\mu\nu} + (\lambda+1)\, k^\mu k^\nu .
+  \label{eq:gb-K-k}
+\end{equation}
+We have to guess the form of $\tilde G$.
+$\tilde G_{\mu\nu}$ is a symmetric tensor with two indices.
+The only symmetric tensors with two indices that we can build are $\eta_{\mu\nu}$ and $k_\mu k_\nu$.
+So
+\begin{equation}
+  \tilde G_{\mu\nu} = A\, \eta_{\mu\nu} + B\, k_\mu k_\nu ,
+  \label{eq:gb-G-ansatz}
+\end{equation}
+where $A$ and $B$ can depend only on scalars.
+The only scalar available is $k^2$.
+We find $A$ and $B$ from the condition $\tilde K^{\mu\nu}\tilde G_{\nu\rho} = \delta^\mu_\rho$.
+
+\paragraph{The coefficients $A$ and $B$.}
+We multiply \eqref{eq:gb-K-k} and \eqref{eq:gb-G-ansatz}.
+We use $\eta^{\mu\nu}\eta_{\nu\rho} = \delta^\mu_\rho$ and $k^\nu k_\nu = k^2$:
+\begin{align}
+  &\bigl[ -k^2\eta^{\mu\nu} + (\lambda+1) k^\mu k^\nu \bigr] \bigl[ A\,\eta_{\nu\rho} + B\, k_\nu k_\rho \bigr]
+  \nonumber\\
+  &\quad= -k^2 A\, \delta^\mu_\rho
+  \hlc{{}- k^2 B\, k^\mu k_\rho}
+  \hlc{{}+ (\lambda+1) A\, k^\mu k_\rho}
+  \hlc{{}+ (\lambda+1) B\, k^2\, k^\mu k_\rho}
+  \nonumber\\
+  &\quad= -k^2 A\, \delta^\mu_\rho
+  + \hlc{\bigl[ -k^2 B + (\lambda+1) A + (\lambda+1) k^2 B \bigr]}\, k^\mu k_\rho .
+\end{align}
+This must be equal to $\delta^\mu_\rho$.
+So the coefficient of $\delta^\mu_\rho$ is $1$, and the coefficient of $k^\mu k_\rho$ vanishes:
+\begin{equation}
+  -k^2 A = 1 ,
+  \qquad
+  -k^2 B + (\lambda+1) A + (\lambda+1) k^2 B = 0 .
+\end{equation}
+The first equation gives $A = -1/k^2$.
+In the second equation $-k^2 B + (\lambda+1) k^2 B = \lambda k^2 B$, so
+\begin{equation}
+  \lambda\, k^2 B = -(\lambda+1)\, A
+  \quad\Longrightarrow\quad
+  B = -\frac{(\lambda+1)}{\lambda\, k^2}\, A = \frac{\lambda+1}{\lambda}\, \frac{1}{k^4} .
+\end{equation}
+We put $A$ and $B$ into \eqref{eq:gb-G-ansatz} and take $-1/k^2$ out:
+\begin{equation}
+  \boxed{\;
+  \tilde G_{\mu\nu}
+  = -\frac{1}{k^2} \Bigl[ \eta_{\mu\nu} - \bigl(1 + \lambda^{-1}\bigr)\, \frac{k_\mu k_\nu}{k^2} \Bigr]
+  \;}
+  \label{eq:gb-G}
+\end{equation}
+With the gauge-fixing term the kinetic operator can be inverted, and the second problem is solved too.
+The coefficient $B$ needs $\lambda \neq 0$.
+For $\lambda = 0$ the gauge-fixing term disappears, and we are back to the operator of \eqref{eq:gauge-green-k}, which has no inverse.
+
+\section{Polarization vectors and the canonical quantization}
+\label{sec:gb-polarizations}
+
+\paragraph{The choice $\lambda = -1$.}
+The parameter $\lambda$ is free.
+We choose $\lambda = -1$.
+Then $1 + \lambda = 0$, and the kinetic operator \eqref{eq:gb-K} is $K_{\mu\nu} = \Box\,\eta_{\mu\nu}$.
+The equation of motion becomes
+\begin{equation}
+  \Box\, A_\mu(x) = 0 .
+\end{equation}
+Each component of $A_\mu$ obeys the wave equation of a massless field.
+So we can expand $A_\mu$ in plane waves with $k^2 = 0$ (the massless condition, $k^0 = \abs{\vb k}$).
+There are four independent directions in four dimensions, so we need a basis of four polarization vectors $\epsilon^{(\lambda)}_\mu(\vb k)$.
+From now on $\lambda = 0,1,2,3$ labels the polarization; it is no longer the gauge parameter:
+\begin{equation}
+  A_\mu(x) = \sum_{\lambda=0}^{3} \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}
+  \Bigl( \epsilon^{(\lambda)}_\mu(\vb k)\, a_\lambda(\vb k)\, e^{-ikx}
+  + \epsilon^{(\lambda)*}_\mu(\vb k)\, a^\dagger_\lambda(\vb k)\, e^{ikx} \Bigr) .
+  \label{eq:gb-modes}
+\end{equation}
+% NB (verifica): negli appunti la somma e' scritta prima da lambda = 1 a 4 e poi da 0 a 3; ho usato 0..3
+% ovunque. Lo stesso simbolo lambda indica sia il parametro di gauge sia la polarizzazione (come negli appunti).
+
+\paragraph{The polarization basis.}
+We introduce a timelike vector $n^\mu$, with $n_\mu n^\mu = +1$.
+The momentum $k^\mu$ and $n^\mu$ are independent vectors.
+Together they span a plane in the four-dimensional space.
+The vectors $\epsilon^{(1)}_\mu$ and $\epsilon^{(2)}_\mu$ span a second plane, orthogonal to the plane of $(k^\mu, n^\mu)$.
+So they satisfy the orthogonality relations
+\begin{equation}
+  \epsilon^{(i)}_\mu\, k^\mu = 0 ,
+  \qquad
+  \epsilon^{(i)}_\mu\, n^\mu = 0 ,
+  \qquad
+  \epsilon^{(i)}_\mu\, \epsilon^{(j)\mu} = -\delta^{ij} ,
+  \qquad i,j = 1,2 .
+\end{equation}
+The other two vectors lie in the plane of $(k^\mu, n^\mu)$.
+The first one is $n$ itself, and the second one is spacelike and orthogonal to it:
+\begin{equation}
+  \epsilon^{(0)}_\mu = n_\mu ,
+  \qquad
+  \epsilon^{(3)}_\mu\, \epsilon^{(0)\mu} = 0 ,
+  \qquad
+  \epsilon^{(3)}_\mu\, \epsilon^{(3)\mu} = -1 .
+\end{equation}
+
+\paragraph{Example: a wave along $z$.}
+Consider a wave that propagates along the $z$ axis.
+With this definition the natural choice for the polarization basis is
+\begin{equation}
+  k^\mu = (k, 0, 0, k) ,
+  \quad
+  \epsilon^{(0)\mu} = n^\mu = \begin{pmatrix} 1\\0\\0\\0 \end{pmatrix} ,
+  \quad
+  \epsilon^{(1)\mu} = \begin{pmatrix} 0\\1\\0\\0 \end{pmatrix} ,
+  \quad
+  \epsilon^{(2)\mu} = \begin{pmatrix} 0\\0\\1\\0 \end{pmatrix} ,
+  \quad
+  \epsilon^{(3)\mu} = \begin{pmatrix} 0\\0\\0\\1 \end{pmatrix} .
+  \label{eq:gb-pol-basis}
+\end{equation}
+The vectors $\epsilon^{(1)}$ and $\epsilon^{(2)}$ are transverse to the motion.
+$\epsilon^{(3)}$ is longitudinal (along $\vb k$), and $\epsilon^{(0)}$ is timelike (also called scalar).
+
+\paragraph{Too many polarizations.}
+We know that light has $2$ polarizations, not $4$.
+So the system is redundant: it has more degrees of freedom than the physical ones.
+We go on anyway and impose the canonical commutation relations \eqref{eq:gauge-ccr}:
+\begin{equation}
+  \bigl[ A_\mu(t, \vb x),\, \Pi_\nu(t, \vb y) \bigr] = -i\, \eta_{\mu\nu}\, \delta^3(\vb x - \vb y) .
+\end{equation}
+Now this is possible also for $\mu = \nu = 0$, because of \eqref{eq:gb-Pi0}.
+With some algebra we obtain the commutator of the operators $a_\lambda$:
+\begin{equation}
+  \bigl[ a_\lambda(\vb k),\, a^\dagger_{\lambda'}(\vb k') \bigr] = -\eta^{\lambda\lambda'}\, 2k^0\, \delta^3(\vb k - \vb k') .
+  \label{eq:gb-aa}
+\end{equation}
+% NB (verifica): il conto che porta da [A, Pi] a [a, a^dagger] non e' negli appunti ("con un po' di
+% algebra"). Negli appunti c'e' prima "-delta_{lambda lambda'}", corretto subito in "-eta^{lambda lambda'}".
+% Normalizzazione 2k^0 delta^3 come negli appunti, senza (2 pi)^3: da verificare con la misura di eq:gb-modes.
+
+\paragraph{States with negative norm.}
+We build a one-photon state $a^\dagger_\lambda(\vb k)\ket{0}$ and compute its norm.
+The annihilation operator destroys the vacuum, $a_\lambda\ket{0} = 0$, so $a_\lambda a^\dagger_\lambda\ket{0} = [a_\lambda, a^\dagger_\lambda]\ket{0}$.
+With \eqref{eq:gb-aa} at $\vb k = \vb k'$:
+\begin{equation}
+  \bigl( \bra{0} a_\lambda(\vb k) \bigr) \bigl( a^\dagger_\lambda(\vb k)\ket{0} \bigr)
+  = -\eta^{\lambda\lambda}\, 2k^0\, \delta^3(\vb 0) .
+\end{equation}
+There is no sum over $\lambda$ here.
+The delta at zero is the volume $V$ of the space, $\delta^3(\vb 0) = V/(2\pi)^3$:
+\begin{equation}
+  \norm{a^\dagger_\lambda(\vb k)\ket{0}}^2 = -\eta^{\lambda\lambda}\, 2k^0\, \frac{V}{(2\pi)^3} .
+  \label{eq:gb-norm}
+\end{equation}
+Since $\eta^{\lambda\lambda'}$ is the metric, $\eta = \operatorname{diag}(1,-1,-1,-1)$.
+For the spacelike polarizations, $\lambda = 1,2,3$, we have $-\eta^{\lambda\lambda} = +1$, and the norm is positive.
+For the timelike polarization, $\lambda = 0$, we have $-\eta^{00} = -1$, and the state has negative norm.
+So the Hilbert space has a norm that is not positive definite.
+
+\paragraph{A new problem.}
+The term $\tfrac{\lambda}{2}(\partial\cdot A)^2$ solves the problem of $\Pi^0$, but it creates another one: the states with negative norm.
+Moreover, with the new term the equations of motion \eqref{eq:gb-eom} are not Maxwell's equations \eqref{eq:gauge-maxwell-inhom}.
+They differ by the term $\lambda\,\partial^\nu(\partial\cdot A)$.
+We could impose $\partial\cdot A = 0$ as an operator equation (a gauge choice).
+But then \eqref{eq:gb-Pi0} gives again $\Pi^0 = 0$, and the old problems come back.
+So we look for a subspace of states where everything works.
+
+\section{Physical states}
+\label{sec:gb-physical-states}
+
+\paragraph{The strong condition does not work.}
+The first idea is to impose $(\partial\cdot A)\ket{\phi} = 0$ on the allowed states $\ket\phi$.
+We test it on the vacuum.
+From \eqref{eq:gb-modes}, the derivative gives $\partial_\mu e^{\mp ikx} = \mp i k_\mu e^{\mp ikx}$.
+Only the $a^\dagger$ term survives on $\ket{0}$, because $a_\lambda\ket{0} = 0$:
+\begin{equation}
+  (\partial\cdot A)\ket{0}
+  = -i \sum_{\lambda} \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}
+  \Bigl( k\cdot\epsilon^{(\lambda)}\, \hlb{a_\lambda}\, e^{-ikx} - k\cdot\epsilon^{(\lambda)*}\, a^\dagger_\lambda\, e^{ikx} \Bigr) \ket{0} .
+\end{equation}
+With the basis \eqref{eq:gb-pol-basis}, $k\cdot\epsilon^{(1)} = k\cdot\epsilon^{(2)} = 0$, $k\cdot\epsilon^{(0)} = k$ and $k\cdot\epsilon^{(3)} = -k$.
+So the condition asks that the creation terms with $\lambda = 0$ and $\lambda = 3$ give zero on the vacuum, $a^\dagger_0\ket{0} = 0$ and $a^\dagger_3\ket{0} = 0$.
+This is false: these are one-photon states, and they are not zero.
+So the vacuum would not be a physical state.
+The condition $(\partial\cdot A)\ket\phi = 0$ is too strong.
+% NB (verifica): negli appunti la conclusione e' "a_0^dagger|0> = 0 e a_3^dagger|0> = 0 => non funziona".
+% Con la base di eq:gb-pol-basis la combinazione che compare e' (a_0^dagger - a_3^dagger)|0>.
+
+\paragraph{The weak condition.}
+We impose the condition only on the expectation value (the "sandwich"):
+\begin{equation}
+  \mel{\phi}{\partial\cdot A}{\phi} = 0 .
+  \label{eq:gb-weak}
+\end{equation}
+We split the field into the part with the annihilation operators, $A^{(+)}$, and the part with the creation operators, $A^{(-)}$.
+In \eqref{eq:gb-modes}, $A^{(+)}$ is the term with $a_\lambda\, e^{-ikx}$ and $A^{(-)} = (A^{(+)})^\dagger$.
+If $\partial\cdot A^{(+)}\ket\phi = 0$, then also $\bra\phi\, \partial\cdot A^{(-)} = 0$, and the sandwich \eqref{eq:gb-weak} vanishes.
+So we impose
+\begin{equation}
+  \partial\cdot A^{(+)}\ket{\phi} = 0
+  \quad\Longleftrightarrow\quad
+  -i \sum_{\lambda=0}^{3} k_\mu\, \epsilon^{(\lambda)\mu}(\vb k)\, a_\lambda(\vb k)\, \ket\phi = 0 .
+\end{equation}
+For the wave along $z$ of \eqref{eq:gb-pol-basis}, only $\lambda = 0$ and $\lambda = 3$ contribute, with $k\cdot\epsilon^{(0)} = k$ and $k\cdot\epsilon^{(3)} = -k$.
+So the condition is
+\begin{equation}
+  \boxed{\;\bigl( a_0 - a_3 \bigr)\ket\phi = 0\;}
+  \qquad\text{and}\qquad
+  \bra\phi\bigl( a^\dagger_0 - a^\dagger_3 \bigr) = 0 .
+  \label{eq:gb-phys}
+\end{equation}
+The states that satisfy \eqref{eq:gb-phys} are the physical states.
+They are in the kernel of $\partial\cdot A^{(+)}$.
+The operator $\partial\cdot A$ itself is not identically zero.
+
+\paragraph{The Hilbert space divides.}
+We can write a physical state as a product
+\begin{equation}
+  \ket\phi = \ket{\psi_T}\, \ket{\tilde\psi} .
+\end{equation}
+$\ket{\psi_T}$ contains only transverse photons, $\lambda = 1,2$: these are the physical ones.
+$\ket{\tilde\psi}$ contains only longitudinal and scalar photons, $\lambda = 3$ and $\lambda = 0$: these are not physical.
+
+\paragraph{The number operator.}
+For the non-physical photons we consider the number operator
+\begin{equation}
+  N = \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}\, \Bigl( a^\dagger_0 a_0 - a^\dagger_3 a_3 \Bigr) .
+  \label{eq:gb-N}
+\end{equation}
+We take a basis that diagonalizes $N$:
+\begin{equation}
+  N\ket{\psi_n} = n\ket{\psi_n} .
+\end{equation}
+Any state $\ket{\tilde\psi}$ is a combination of the basis states, $\ket{\tilde\psi} = \sum_n c_n \ket{\psi_n}$.
+We compute $\mel{\psi_n}{N}{\psi_n}$ in two ways.
+From the eigenvalue equation,
+\begin{equation}
+  \mel{\psi_n}{N}{\psi_n} = n\, \braket{\psi_n}{\psi_n} .
+\end{equation}
+From \eqref{eq:gb-N}, we use the condition \eqref{eq:gb-phys} for the basis states, $a_0\ket{\psi_n} = a_3\ket{\psi_n}$ and $\bra{\psi_n}a^\dagger_0 = \bra{\psi_n}a^\dagger_3$.
+Then $\mel{\psi_n}{a^\dagger_0 a_0}{\psi_n} = \mel{\psi_n}{a^\dagger_3 a_3}{\psi_n}$, and
+\begin{equation}
+  \mel{\psi_n}{N}{\psi_n}
+  = \int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}\, \Bigl( \hlb{\mel{\psi_n}{a^\dagger_0 a_0}{\psi_n}} - \hlb{\mel{\psi_n}{a^\dagger_3 a_3}{\psi_n}} \Bigr)
+  = 0 .
+\end{equation}
+We compare the two results: $n\braket{\psi_n}{\psi_n} = 0$.
+So
+\begin{equation}
+  \boxed{\;\braket{\psi_n}{\psi_n} = 0 \quad\text{for}\quad n \neq 0\;}
+\end{equation}
+Every basis state with at least one non-physical photon has zero norm.
+
+\paragraph{The energy of a physical state.}
+With \eqref{eq:gb-modes} and $\lambda = -1$, the Hamiltonian is
+\begin{equation}
+  H = -\int \frac{\dd[3]{k}}{(2\pi)^3}\, \frac{1}{2k^0}\, k^0\,
+  \Bigl( a^\dagger_0 a_0 - a^\dagger_1 a_1 - a^\dagger_2 a_2 - a^\dagger_3 a_3 \Bigr) .
+  \label{eq:gb-H}
+\end{equation}
+% NB (verifica): H scritto negli appunti senza derivazione.
+We compute its expectation value on a physical state $\ket\phi = \ket{\psi_T}\ket{\tilde\psi}$.
+The operators $a_1, a_2$ act only on $\ket{\psi_T}$, and $a_0, a_3$ act only on $\ket{\tilde\psi}$.
+We do not write the integral $\int \dd[3]{k}/((2\pi)^3\, 2k^0)\, k^0$, which is the same in all terms:
+\begin{equation}
+  \frac{\mel{\phi}{H}{\phi}}{\braket{\phi}{\phi}}
+  = \frac{\mel{\psi_T}{\bigl(a^\dagger_1 a_1 + a^\dagger_2 a_2\bigr)}{\psi_T}\, \braket{\tilde\psi}{\tilde\psi}
+  + \braket{\psi_T}{\psi_T}\, \hlb{\mel{\tilde\psi}{\bigl(-a^\dagger_0 a_0 + a^\dagger_3 a_3\bigr)}{\tilde\psi}}}
+  {\braket{\psi_T}{\psi_T}\, \braket{\tilde\psi}{\tilde\psi}} .
+\end{equation}
+The ochre term is zero, by the same argument used for $N$: on physical states $\mel{\tilde\psi}{a^\dagger_0 a_0}{\tilde\psi} = \mel{\tilde\psi}{a^\dagger_3 a_3}{\tilde\psi}$.
+So $\braket{\tilde\psi}{\tilde\psi}$ cancels between numerator and denominator:
+\begin{equation}
+  \boxed{\;
+  \frac{\mel{\phi}{H}{\phi}}{\braket{\phi}{\phi}}
+  = \frac{\mel{\psi_T}{\bigl(a^\dagger_1 a_1 + a^\dagger_2 a_2\bigr)}{\psi_T}}{\braket{\psi_T}{\psi_T}}
+  \;}
+  \label{eq:gb-H-exp}
+\end{equation}
+Only the two transverse polarizations contribute to the energy.
+
+\paragraph{Gupta--Bleuler quantization.}
+This is the Gupta--Bleuler quantization.
+For every observable, the polarizations $\lambda = 0$ and $\lambda = 3$ do not contribute.
+So we can ignore the non-physical states and the non-physical polarizations $(0)$ and $(3)$.
+
+\begin{notebox}
+The general treatment of systems with constraints, and of the order in which the constraints are imposed, is in Dirac's book on constrained systems.
+\end{notebox}
+
+
 \section{The QED Lagrangian}
 \label{sec:qed-lagrangian}
 
@@ -10233,22 +10235,35 @@ The Lagrangian of quantum electrodynamics (QED) is
   \mathcal{L}_{QED} = -\frac14\, F_{\mu\nu}F^{\mu\nu} + \frac{\lambda}{2}\, (\partial\cdot A)^2 + \bar\psi\, \bigl( i\slashed{D} - m \bigr)\, \psi ,
   \label{eq:qed-L}
 \end{equation}
-with the covariant derivative \eqref{eq:gauge-cov-der}, $D_\mu = \partial_\mu - iA_\mu$.
+with the covariant derivative
+\begin{equation}
+  D_\mu = \partial_\mu + iA_\mu .
+  \label{eq:qed-cov-der}
+\end{equation}
+It is the covariant derivative \eqref{eq:gauge-cov-der} with the opposite sign of the coupling.
+The sign of the coupling is the sign of the charge, and the electron has negative charge.
+This is also the sign of the non-abelian covariant derivative \eqref{eq:ym-cov-der}.
+% NB (verifica): fino alla lezione 18 qui c'era D = d - iA (quella del cap. 6, carica +1), ma gli appunti usano
+% il vertice -i gamma^mu, che con D = d - iA sarebbe +i gamma^mu (il vertice e' i per il coefficiente di
+% A psibar gamma psi in L). Controllato sui libri caricati: Iliopoulos-Tomaras (metrica +---) usa
+% D = d + ieA, L_int = -e A psibar gamma psi e vertice -ie gamma^mu; Srednicki usa D = d - ieA e vertice
+% +ie gamma^mu. Ho tenuto il vertice degli appunti e cambiato qui il segno di D (11/12/2026, su indicazione
+% di Lorenzo di seguire i libri). |M|^2 non cambia.
 % NB (verifica): negli appunti il termine di gauge fixing e' -lambda/2 (d.A)^2, e anche nel conto della pagina
 % dopo. Con -lambda/2 il conto darebbe k^2 eta - (1-lambda) k k, mentre gli appunti scrivono (1+lambda):
 % il segno coerente con K^{mu nu}, con eq:gb-L e con eq:fp-Z e' +lambda/2. Ho corretto ovunque.
 We use it to describe electrons and photons.
 The photon is the particle associated to the field $A_\mu$.
-Since $i\gamma^\mu(-iA_\mu) = \gamma^\mu A_\mu$, the fermion term splits into two parts:
+Since $i\gamma^\mu(iA_\mu) = -\gamma^\mu A_\mu$, the fermion term splits into two parts:
 \begin{equation}
   \bar\psi\, \bigl( i\slashed{D} - m \bigr)\, \psi
   = \underbrace{\bar\psi\, \bigl( i\slashed{\partial} - m \bigr)\, \psi}_{\text{free Dirac}}
-  + \underbrace{A_\mu\, \bar\psi\gamma^\mu\psi}_{\text{e.m.\ interaction}} .
+  \underbrace{{}- A_\mu\, \bar\psi\gamma^\mu\psi}_{\text{e.m.\ interaction}} .
   \label{eq:qed-L-split}
 \end{equation}
 The first two terms of \eqref{eq:qed-L} are quadratic in the field $A_\mu$: they describe the free Maxwell theory.
 The free Dirac term is quadratic in the fields $\psi$, $\bar\psi$: it describes the free electrons.
-The last term, $A_\mu\bar\psi\gamma^\mu\psi$, is cubic in the fields, so it describes the interaction between electrons and radiation.
+The last term, $-A_\mu\bar\psi\gamma^\mu\psi$, is cubic in the fields, so it describes the interaction between electrons and radiation.
 As usual, we start from the free theory and define the propagators.
 Then we add the interactions.
 
@@ -10566,10 +10581,8 @@ At first order there is one vertex at the point $y$:
   \end{aligned}
   \label{eq:qed-G3-wick}
 \end{equation}
-% NB (verifica): negli appunti il fattore del vertice e' -i (gamma^rho). Con eq:qed-L-split, dove il termine
-% di interazione e' +A_mu psibar gamma^mu psi, e^{iS} darebbe +i. Il -i corrisponde a D_mu = d_mu + i A_mu
-% (oppure a una carica -1). Ho tenuto -i come negli appunti: a questo ordine il segno del vertice non cambia
-% |M|^2 (due vertici). Da chiarire con il docente.
+% NB: il fattore -i viene da e^{iS} con il termine di interazione -A psibar gamma psi di eq:qed-L-split
+% (D = d + iA, eq:qed-cov-der). Prima della lezione 19 qui c'era un dubbio di segno, risolto cambiando D.
 The spinor indices $\gamma$ and $\delta$ are summed: $\bar\psi_\gamma (\gamma^\rho)_{\gamma\delta} \psi_\delta$ is a row vector, a matrix and a column vector.
 
 \paragraph{The contractions.}
@@ -10674,7 +10687,7 @@ At the end we sum the series again, and we get
   = \exp\Bigl\{ (-i) \int\dd[4]{x}\; \frac{\delta}{\delta J^\mu(x)}\, \frac{\delta}{\delta\eta_\alpha(x)}\, (\gamma^\mu)_{\alpha\beta}\, \frac{\delta}{\delta\bar\eta_\beta(x)} \Bigr\}\; Z_0[J_\mu, \eta, \bar\eta] .
   \label{eq:qed-Z-operator}
 \end{equation}
-The operator has the same form as the interaction term $A_\mu\, \bar\psi_\alpha (\gamma^\mu)_{\alpha\beta} \psi_\beta$, with each field replaced by the derivative with respect to its source.
+The operator has the same form as $i$ times the interaction term $-A_\mu\, \bar\psi_\alpha (\gamma^\mu)_{\alpha\beta} \psi_\beta$, with each field replaced by the derivative with respect to its source.
 % NB (verifica): la formula e' quella degli appunti, che scrivono d/dJ_mu (indice in alto). Ho scritto
 % d/dJ^mu perche' l'indice si contrae con gamma^mu. Gli appunti non tengono conto dei fattori +-i di ogni
 % sostituzione campo -> derivata (la trascrizione dice "we put the signs"): vedi resoconto.
@@ -11198,6 +11211,846 @@ At high energy
   \tr\bigl( \slashed{p}_2\, \gamma_\rho\, \slashed{p}_4\, \gamma_\nu \bigr) .
   \label{eq:bhabha-M2-traces}
 \end{equation}
+
+%Lezione 19
+\paragraph{The contraction of the two traces of $\abs{\mathcal{M}_2}^2$.}
+We use \eqref{eq:trace-four} for each trace in \eqref{eq:bhabha-M2-traces}, as for $\abs{\mathcal{M}_1}^2$:
+\begin{equation}
+  \begin{aligned}
+  \tr\bigl( \slashed{p}_3\, \gamma^\rho\, \slashed{p}_1\, \gamma^\nu \bigr)
+  &= 4 \bigl( p_3^\rho\, p_1^\nu - (p_1 \cdot p_3)\, \eta^{\rho\nu} + p_3^\nu\, p_1^\rho \bigr) , \\
+  \tr\bigl( \slashed{p}_2\, \gamma_\rho\, \slashed{p}_4\, \gamma_\nu \bigr)
+  &= 4 \bigl( p_{2\rho}\, p_{4\nu} - (p_2 \cdot p_4)\, \eta_{\rho\nu} + p_{2\nu}\, p_{4\rho} \bigr) .
+  \end{aligned}
+\end{equation}
+The two factors $4$ give $16$, and with the factor $1/(4t^2)$ of \eqref{eq:bhabha-M2-traces} we get $16/(4t^2) = 4/t^2$.
+% NB (verifica): negli appunti il fattore davanti al prodotto delle due parentesi e' 8/(4t^2), e nella seconda
+% parentesi c'e' (p1 p4) eta_{rho nu}. Le due tracce danno 4*4 = 16, e la riga dopo degli appunti usa
+% infatti 4/t^2 = 16/(4t^2); il prodotto scalare della seconda traccia e' (p2 p4). Ho corretto entrambi.
+We multiply the two brackets and sum over $\rho$ and $\nu$.
+Again there are nine products, and we use $\eta^{\rho\nu}\eta_{\rho\nu} = 4$.
+The first term of the first bracket gives
+\begin{equation}
+  p_3^\rho\, p_1^\nu \bigl( p_{2\rho}\, p_{4\nu} - (p_2 \cdot p_4)\, \eta_{\rho\nu} + p_{2\nu}\, p_{4\rho} \bigr)
+  = \hlc{(p_2 \cdot p_3)(p_1 \cdot p_4)} \hld{{}- (p_1 \cdot p_3)(p_2 \cdot p_4)} \hlc{{}+ (p_1 \cdot p_2)(p_3 \cdot p_4)} .
+\end{equation}
+The second term of the first bracket gives
+\begin{equation}
+  \begin{aligned}
+  &-(p_1 \cdot p_3)\, \eta^{\rho\nu} \bigl( p_{2\rho}\, p_{4\nu} - (p_2 \cdot p_4)\, \eta_{\rho\nu} + p_{2\nu}\, p_{4\rho} \bigr) \\
+  &\qquad = \hld{-(p_1 \cdot p_3)(p_2 \cdot p_4) + 4\, (p_1 \cdot p_3)(p_2 \cdot p_4) - (p_1 \cdot p_3)(p_2 \cdot p_4)} .
+  \end{aligned}
+\end{equation}
+The third term of the first bracket gives
+\begin{equation}
+  p_3^\nu\, p_1^\rho \bigl( p_{2\rho}\, p_{4\nu} - (p_2 \cdot p_4)\, \eta_{\rho\nu} + p_{2\nu}\, p_{4\rho} \bigr)
+  = \hlc{(p_1 \cdot p_2)(p_3 \cdot p_4)} \hld{{}- (p_1 \cdot p_3)(p_2 \cdot p_4)} \hlc{{}+ (p_2 \cdot p_3)(p_1 \cdot p_4)} .
+\end{equation}
+The plum terms all contain $(p_1 \cdot p_3)(p_2 \cdot p_4)$: four of them with $-1$ and one with $+4$, so they cancel.
+The blue terms give two times $(p_1 \cdot p_2)(p_3 \cdot p_4)$ and two times $(p_1 \cdot p_4)(p_2 \cdot p_3)$.
+So
+\begin{equation}
+  \frac14 \sum_s \abs{\mathcal{M}_2}^2
+  = \frac{4}{t^2} \cdot 2 \bigl[ (p_1 \cdot p_2)(p_3 \cdot p_4) + (p_1 \cdot p_4)(p_2 \cdot p_3) \bigr] .
+  \label{eq:bhabha-M2-products}
+\end{equation}
+% NB: gli appunti scrivono i nove prodotti in una riga con alcuni indici confusi (per esempio (p2 p3)(p1 p3));
+% li ho riscritti uno per uno. Il risultato 4/t^2 * 2(...) e' quello degli appunti.
+
+\paragraph{High energy.}
+At high energy the masses are negligible.
+The variable $s$ gives the products of $p_1, p_2$ and of $p_3, p_4$:
+\begin{equation}
+  s = (p_1 + p_2)^2 \approx 2\, p_1 \cdot p_2 ,
+  \qquad
+  s = (p_3 + p_4)^2 \approx 2\, p_3 \cdot p_4 ,
+\end{equation}
+where the second form comes from $p_1 + p_2 = p_3 + p_4$.
+The products $p_1 \cdot p_4$ and $p_2 \cdot p_3$ are both $-u/2$, as in the computation of $\abs{\mathcal{M}_1}^2$.
+So \eqref{eq:bhabha-M2-products} becomes
+\begin{equation}
+  \frac14 \sum_s \abs{\mathcal{M}_2}^2
+  = \frac{8}{t^2} \Bigl[ \Bigl( \frac{s}{2} \Bigr) \Bigl( \frac{s}{2} \Bigr) + \Bigl( -\frac{u}{2} \Bigr) \Bigl( -\frac{u}{2} \Bigr) \Bigr]
+  = \frac{8}{t^2}\, \frac{s^2 + u^2}{4}
+  = \hl{\frac{2}{t^2} \bigl( s^2 + u^2 \bigr)} .
+  \label{eq:bhabha-M2-result}
+\end{equation}
+% NB (verifica): negli appunti l'ultima riga e' 4/t^2 (s^2 + u^2). Ma 8/t^2 * (s^2/4 + u^2/4) = 2/t^2 (s^2 + u^2),
+% e piu' avanti, nella somma finale, gli appunti scrivono proprio 2/t^2 (s^2 + u^2). Ho corretto.
+This result is \eqref{eq:bhabha-M1-result} with $s$ and $t$ exchanged.
+The two diagrams \eqref{eq:bhabha-diagrams} are also exchanged if we exchange the $s$ channel and the $t$ channel.
+
+\section{The interference term of Bhabha scattering}
+\label{sec:bhabha-interference}
+
+\paragraph{One single trace.}
+Now we compute the mixed term of \eqref{eq:bhabha-M-squared}.
+From \eqref{eq:bhabha-M1} the prefactor of $\mathcal{M}_1$ is $(-i)^3/s = i/s$, so the prefactor of $\mathcal{M}_1^\dagger$ is $-i/s$.
+The prefactor of $\mathcal{M}_2$ in \eqref{eq:bhabha-M2} is $i/t$.
+Their product is $(-i)(i)/(st) = 1/(st)$.
+In $\mathcal{M}_1^\dagger$ the two spinors of each bracket are exchanged, and we call $\mu$ its index:
+\begin{equation}
+  \frac14 \sum_s \mathcal{M}_1^\dagger \mathcal{M}_2
+  = \frac{1}{4st} \sum_s
+  \bigl( \bar u(p_1)\, \gamma^\mu\, v(p_2) \bigr) \bigl( \bar v(p_4)\, \gamma_\mu\, u(p_3) \bigr)
+  \bigl( \bar u(p_3)\, \gamma^\rho\, u(p_1) \bigr) \bigl( \bar v(p_2)\, \gamma_\rho\, v(p_4) \bigr) .
+\end{equation}
+% NB (verifica): negli appunti la seconda parentesi ha gamma_nu; l'indice deve essere mu, contratto con il
+% gamma^mu della prima parentesi (stesso vertice di M_1). Ho scritto gamma_mu.
+We follow the spinor indices, as in \S\ref{sec:bhabha-unpolarized}.
+We start from $u(p_3)\, \bar u(p_3)$, which gives $\slashed{p}_3$.
+It is followed by $\gamma^\rho$, then $u(p_1)\, \bar u(p_1)$ gives $\slashed{p}_1$, followed by $\gamma^\mu$.
+Then $v(p_2)\, \bar v(p_2)$ gives $\slashed{p}_2$, followed by $\gamma_\rho$.
+Then $v(p_4)\, \bar v(p_4)$ gives $\slashed{p}_4$, followed by $\gamma_\mu$, and we are back at $u(p_3)$.
+This time all the spinors are in one chain.
+So the traces do not factorize into a product of two traces: we get one trace with eight gamma matrices.
+At high energy
+\begin{equation}
+  \frac14 \sum_s \mathcal{M}_1^\dagger \mathcal{M}_2
+  = \frac{1}{4st}\; \tr\bigl( \slashed{p}_3\, \gamma^\rho\, \slashed{p}_1\, \gamma^\mu\, \slashed{p}_2\, \gamma_\rho\, \slashed{p}_4\, \gamma_\mu \bigr) .
+  \label{eq:bhabha-interference-trace}
+\end{equation}
+We write $\slashed{p}_3 = p_3^\alpha \gamma_\alpha$, $\slashed{p}_1 = p_1^\beta \gamma_\beta$, $\slashed{p}_2 = p_2^\sigma \gamma_\sigma$ and $\slashed{p}_4 = p_4^\tau \gamma_\tau$.
+Then we need the trace
+\begin{equation}
+  \tr\bigl( \gamma_\alpha\, \gamma^\rho\, \gamma_\beta\, \gamma^\mu\, \gamma_\sigma\, \gamma_\rho\, \gamma_\tau\, \gamma_\mu \bigr) .
+  \label{eq:bhabha-eight-gammas}
+\end{equation}
+Some of these matrices are contracted among themselves: $\gamma^\mu$ with $\gamma_\mu$, and $\gamma^\rho$ with $\gamma_\rho$.
+Without contractions, a trace of eight gamma matrices needs the long method of \S\ref{sec:gamma-traces}.
+Here the contractions make the computation much shorter.
+In \eqref{eq:bhabha-eight-gammas} there are three matrices between $\gamma^\mu$ and $\gamma_\mu$, and two matrices between $\gamma^\rho$ and $\gamma_\rho$.
+So we compute these two products first.
+
+\subsection{Contractions of gamma matrices}
+
+\paragraph{The product $\gamma^\mu \gamma_\mu$.}
+We start from the Clifford algebra \eqref{eq:clifford}, $\gamma_\mu \gamma_\nu + \gamma_\nu \gamma_\mu = 2\eta_{\mu\nu}$, and we multiply both sides by $\eta^{\mu\nu}$:
+\begin{equation}
+  \eta^{\mu\nu} \bigl( \gamma_\mu \gamma_\nu + \gamma_\nu \gamma_\mu \bigr) = 2\, \eta_{\mu\nu}\, \eta^{\mu\nu} .
+\end{equation}
+On the left, $\eta^{\mu\nu}$ raises one index in each term, and both terms become $\gamma^\mu \gamma_\mu$.
+On the right, $\eta_{\mu\nu}\eta^{\mu\nu} = \delta^\mu_\mu = 4$.
+So $2\, \gamma^\mu \gamma_\mu = 2 \cdot 4$, and
+\begin{equation}
+  \gamma^\mu \gamma_\mu = 4 .
+  \label{eq:gamma-contr-zero}
+\end{equation}
+As always, the number $4$ multiplies the $4 \times 4$ identity matrix, which we do not write.
+
+\paragraph{Three matrices between $\gamma^\mu$ and $\gamma_\mu$.}
+We compute $\gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\sigma \gamma_\mu$.
+The idea is to move $\gamma_\mu$ to the left with the anticommutator, until it reaches $\gamma^\mu$.
+We cannot use the cyclic property of the trace, because here we work with the matrices and not with their trace.
+In the first step we use $\gamma_\sigma \gamma_\mu = -\gamma_\mu \gamma_\sigma + 2\eta_{\mu\sigma}$:
+\begin{equation}
+  \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\sigma \gamma_\mu
+  = -\gamma^\mu \gamma_\alpha \gamma_\beta \bigl( \gamma_\mu \gamma_\sigma - 2\eta_{\mu\sigma} \bigr)
+  = 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta - \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\mu \gamma_\sigma .
+\end{equation}
+In the first term $\eta_{\mu\sigma}$ changes $\gamma^\mu$ into $\gamma_\sigma$.
+In the second term we use $\gamma_\beta \gamma_\mu = -\gamma_\mu \gamma_\beta + 2\eta_{\mu\beta}$:
+\begin{equation}
+  \begin{aligned}
+  \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\sigma \gamma_\mu
+  &= 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta - \gamma^\mu \gamma_\alpha \bigl( -\gamma_\mu \gamma_\beta + 2\eta_{\mu\beta} \bigr) \gamma_\sigma \\
+  &= 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta - 2\, \gamma_\beta \gamma_\alpha \gamma_\sigma + \gamma^\mu \gamma_\alpha \gamma_\mu \gamma_\beta \gamma_\sigma .
+  \end{aligned}
+\end{equation}
+In the last term we use $\gamma_\alpha \gamma_\mu = -\gamma_\mu \gamma_\alpha + 2\eta_{\alpha\mu}$:
+\begin{equation}
+  \begin{aligned}
+  \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\sigma \gamma_\mu
+  &= 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta - 2\, \gamma_\beta \gamma_\alpha \gamma_\sigma + \gamma^\mu \bigl( -\gamma_\mu \gamma_\alpha + 2\eta_{\alpha\mu} \bigr) \gamma_\beta \gamma_\sigma \\
+  &= 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta - 2\, \gamma_\beta \gamma_\alpha \gamma_\sigma + 2\, \gamma_\alpha \gamma_\beta \gamma_\sigma - \hlb{\gamma^\mu \gamma_\mu}\, \gamma_\alpha \gamma_\beta \gamma_\sigma .
+  \end{aligned}
+\end{equation}
+By \eqref{eq:gamma-contr-zero} the ochre product is $4$.
+So the last term is $-4\, \gamma_\alpha \gamma_\beta \gamma_\sigma$, and with the term $+2\, \gamma_\alpha \gamma_\beta \gamma_\sigma$ it gives $-2\, \gamma_\alpha \gamma_\beta \gamma_\sigma$:
+\begin{equation}
+  \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\sigma \gamma_\mu
+  = 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta - 2\, \gamma_\beta \gamma_\alpha \gamma_\sigma - 2\, \gamma_\alpha \gamma_\beta \gamma_\sigma
+  = 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta - 2\, \bigl\{ \gamma_\alpha, \gamma_\beta \bigr\}\, \gamma_\sigma .
+\end{equation}
+The last two terms have $\gamma_\sigma$ in common, on the right, so they form an anticommutator.
+By \eqref{eq:clifford} the anticommutator is $2\eta_{\alpha\beta}$:
+\begin{equation}
+  \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\sigma \gamma_\mu
+  = 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta - 4\, \eta_{\alpha\beta}\, \gamma_\sigma .
+\end{equation}
+Now we go back with the Clifford algebra.
+$\eta_{\alpha\beta}$ is a number, so we can put $\gamma_\sigma$ on its left, and we write $2\eta_{\alpha\beta} = \gamma_\alpha \gamma_\beta + \gamma_\beta \gamma_\alpha$:
+\begin{equation}
+  \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\sigma \gamma_\mu
+  = 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta - 2\, \gamma_\sigma \bigl( \gamma_\alpha \gamma_\beta + \gamma_\beta \gamma_\alpha \bigr)
+  = \hlb{2\, \gamma_\sigma \gamma_\alpha \gamma_\beta} \hlb{{}- 2\, \gamma_\sigma \gamma_\alpha \gamma_\beta} - 2\, \gamma_\sigma \gamma_\beta \gamma_\alpha .
+\end{equation}
+The ochre terms cancel, and
+\begin{equation}
+  \hl{\gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\sigma \gamma_\mu = -2\, \gamma_\sigma \gamma_\beta \gamma_\alpha} .
+  \label{eq:gamma-contr-three}
+\end{equation}
+The two contracted matrices disappear.
+From five matrices we go down to three, with a factor $-2$ and with the order of the three matrices reversed.
+
+\paragraph{Two matrices between $\gamma^\mu$ and $\gamma_\mu$.}
+We compute $\gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\mu$ in the same way.
+First we use $\gamma_\beta \gamma_\mu = -\gamma_\mu \gamma_\beta + 2\eta_{\beta\mu}$:
+\begin{equation}
+  \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\mu
+  = \gamma^\mu \gamma_\alpha \bigl( -\gamma_\mu \gamma_\beta + 2\eta_{\beta\mu} \bigr)
+  = 2\, \gamma_\beta \gamma_\alpha - \gamma^\mu \gamma_\alpha \gamma_\mu \gamma_\beta .
+\end{equation}
+Then we use $\gamma_\alpha \gamma_\mu = 2\eta_{\alpha\mu} - \gamma_\mu \gamma_\alpha$:
+\begin{equation}
+  \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\mu
+  = 2\, \gamma_\beta \gamma_\alpha - \gamma^\mu \bigl( 2\eta_{\alpha\mu} - \gamma_\mu \gamma_\alpha \bigr) \gamma_\beta
+  = 2\, \gamma_\beta \gamma_\alpha - 2\, \gamma_\alpha \gamma_\beta + \underbrace{\gamma^\mu \gamma_\mu}_{4}\, \gamma_\alpha \gamma_\beta .
+\end{equation}
+With \eqref{eq:gamma-contr-zero}, $-2\, \gamma_\alpha \gamma_\beta + 4\, \gamma_\alpha \gamma_\beta = +2\, \gamma_\alpha \gamma_\beta$.
+So we get two times an anticommutator, and by \eqref{eq:clifford}
+\begin{equation}
+  \gamma^\mu \gamma_\alpha \gamma_\beta \gamma_\mu
+  = 2 \bigl( \gamma_\beta \gamma_\alpha + \gamma_\alpha \gamma_\beta \bigr)
+  = \hl{4\, \eta_{\alpha\beta}} .
+  \label{eq:gamma-contr-two}
+\end{equation}
+Also here $\eta_{\alpha\beta}$ multiplies the $4 \times 4$ identity matrix.
+When we take a trace, the identity gives a factor $\tr \mathbb{1}_4 = 4$.
+
+\subsection{The trace of eight gamma matrices}
+
+\paragraph{First contraction.}
+In \eqref{eq:bhabha-eight-gammas} the last five matrices are $\gamma^\mu \gamma_\sigma \gamma_\rho \gamma_\tau \gamma_\mu$.
+They have the form \eqref{eq:gamma-contr-three}, so they become $-2\, \gamma_\tau \gamma_\rho \gamma_\sigma$:
+\begin{equation}
+  \tr\bigl( \gamma_\alpha\, \gamma^\rho\, \gamma_\beta\, \hlb{\gamma^\mu\, \gamma_\sigma\, \gamma_\rho\, \gamma_\tau\, \gamma_\mu} \bigr)
+  = -2\, \tr\bigl( \gamma_\alpha\, \gamma^\rho\, \gamma_\beta\, \gamma_\tau\, \gamma_\rho\, \gamma_\sigma \bigr) .
+\end{equation}
+The three matrices in the middle are reversed: $\sigma\rho\tau$ becomes $\tau\rho\sigma$.
+From a trace of eight matrices we go down to a trace of six.
+
+\paragraph{Second contraction.}
+Now between $\gamma^\rho$ and $\gamma_\rho$ there are two matrices, $\gamma_\beta \gamma_\tau$.
+By \eqref{eq:gamma-contr-two}, $\gamma^\rho \gamma_\beta \gamma_\tau \gamma_\rho = 4\, \eta_{\beta\tau}$:
+\begin{equation}
+  -2\, \tr\bigl( \gamma_\alpha\, \hlb{\gamma^\rho\, \gamma_\beta\, \gamma_\tau\, \gamma_\rho}\, \gamma_\sigma \bigr)
+  = -2 \cdot 4\, \eta_{\beta\tau}\, \tr\bigl( \gamma_\alpha\, \gamma_\sigma \bigr)
+  = -8\, \eta_{\beta\tau}\, \tr\bigl( \gamma_\alpha\, \gamma_\sigma \bigr) .
+\end{equation}
+The trace of two gamma matrices is \eqref{eq:trace-two}, $\tr(\gamma_\alpha \gamma_\sigma) = 4\eta_{\alpha\sigma}$.
+So
+\begin{equation}
+  \tr\bigl( \gamma_\alpha\, \gamma^\rho\, \gamma_\beta\, \gamma^\mu\, \gamma_\sigma\, \gamma_\rho\, \gamma_\tau\, \gamma_\mu \bigr)
+  = \hl{-32\, \eta_{\beta\tau}\, \eta_{\alpha\sigma}} .
+  \label{eq:bhabha-eight-result}
+\end{equation}
+The trace of eight gamma matrices is only a product of two metrics.
+
+\paragraph{The interference term.}
+We put \eqref{eq:bhabha-eight-result} into \eqref{eq:bhabha-interference-trace}, with the components of the momenta:
+\begin{equation}
+  \frac14 \sum_s \mathcal{M}_1^\dagger \mathcal{M}_2
+  = \frac{1}{4st}\, (-32)\; p_3^\alpha\, p_1^\beta\, p_2^\sigma\, p_4^\tau\; \eta_{\beta\tau}\, \eta_{\alpha\sigma} .
+\end{equation}
+The index $\alpha$ belongs to $p_3$, because $\slashed{p}_3$ is in the first position of \eqref{eq:bhabha-interference-trace}.
+In the same way $\beta$ belongs to $p_1$, $\sigma$ to $p_2$ and $\tau$ to $p_4$.
+The metric $\eta_{\alpha\sigma}$ contracts $p_3$ with $p_2$, and $\eta_{\beta\tau}$ contracts $p_1$ with $p_4$:
+\begin{equation}
+  \frac14 \sum_s \mathcal{M}_1^\dagger \mathcal{M}_2
+  = -\frac{8}{st}\, (p_2 \cdot p_3)(p_1 \cdot p_4) .
+\end{equation}
+% NB (verifica): negli appunti il prodotto e' scritto (p1 p3)(p1 p4), ma sotto i due fattori c'e' -u/2, -u/2:
+% le metriche contraggono p3 con p2 e p1 con p4 (anche la trascrizione dice "P2 P3" e "P1 P4"). Ho scritto (p2 p3)(p1 p4).
+At high energy both products are $-u/2$, as in \eqref{eq:bhabha-M1-result}:
+\begin{equation}
+  \frac14 \sum_s \mathcal{M}_1^\dagger \mathcal{M}_2
+  = -\frac{8}{st} \Bigl( -\frac{u}{2} \Bigr) \Bigl( -\frac{u}{2} \Bigr)
+  = \hl{-\frac{2\, u^2}{st}} .
+  \label{eq:bhabha-interference-result}
+\end{equation}
+This is a real number, so $\Re\bigl( \mathcal{M}_1^\dagger \mathcal{M}_2 \bigr)$ summed over the polarizations gives the same result.
+
+\paragraph{The unpolarized probability.}
+We put \eqref{eq:bhabha-M1-result}, \eqref{eq:bhabha-M2-result} and \eqref{eq:bhabha-interference-result} into \eqref{eq:bhabha-M-squared}.
+The mixed term enters with $-2\,\Re$, and $-2 \cdot (-2u^2/(st)) = +4u^2/(st)$:
+\begin{equation}
+  \boxed{\;
+  \frac14 \sum_s \abs{\mathcal{M}}^2
+  = \frac{2}{s^2} \bigl( u^2 + t^2 \bigr) + \frac{2}{t^2} \bigl( s^2 + u^2 \bigr) + \frac{4\, u^2}{st}
+  \;}
+  \label{eq:bhabha-result}
+\end{equation}
+% NB (verifica): negli appunti l'ultimo termine e' (2/(st)) u^2. Con il segno relativo di eq:bhabha-M-squared il
+% termine misto e' -2 Re(...) = -2 * (-2u^2/(st)) = +4u^2/(st). La trascrizione dice "-2 volte la parte reale ...
+% meno col meno fa piu'", senza dire il fattore. Ho scritto 4u^2/(st): da chiedere al docente.
+It depends only on the energy in the centre-of-mass frame and on the scattering angle.
+At fixed $s$, the variables $t$ and $u$ depend on $\cos\theta$, as in \S\ref{sec:dsigma-t}.
+
+\paragraph{The cross section.}
+In Bhabha scattering the final state contains the same particles as the initial state, an electron and a positron.
+So the ratio $\abs{\vb p'_1}_{\text{cm}} / \abs{\vb p_1}_{\text{cm}}$ in \eqref{eq:dsigma-theta} is $1$, at every energy and not only at high energy.
+We use \eqref{eq:dsigma-high-energy} and $\sin\theta\, \dd{\theta} = -\dd{\cos\theta}$:
+\begin{equation}
+  \dd{\sigma} = -\frac{1}{32\pi\, s}\; \frac14 \sum_s \abs{\mathcal{M}}^2\; \dd{\cos\theta} ,
+  \label{eq:bhabha-dsigma}
+\end{equation}
+with the unpolarized $\abs{\mathcal{M}}^2$ of \eqref{eq:bhabha-result}.
+The integral over $\varphi$ is already done: it gave $2\pi$ and turned $1/(64\pi^2 s)$ into $1/(32\pi s)$.
+% NB (verifica): negli appunti il denominatore e' 32 pi s^2. Con eq:dsigma-high-energy (e con la trascrizione,
+% "1/(32 pi s) per m modulo quadro") e' 32 pi s. Ho corretto.
+To get the total cross section we integrate \eqref{eq:bhabha-dsigma} over $\cos\theta$.
+
+\section{The Ward identity}
+\label{sec:ward-identity}
+
+\paragraph{The question.}
+In \S\ref{sec:gupta-bleuler} we added the gauge-fixing term $\frac{\lambda}{2}(\partial\cdot A)^2$ to the Lagrangian.
+This term is not gauge invariant.
+The term $-\frac14 F_{\mu\nu}F^{\mu\nu}$ and the Dirac term with $\slashed{D}$ are gauge invariant, but $(\partial\cdot A)^2$ changes under a gauge transformation.
+So the gauge fixing breaks the gauge invariance of the Lagrangian.
+We needed it, because the redundancy of $A_\mu$ gave problems both in the canonical quantization and in the functional integral.
+Now we must ask a question.
+Suppose that a photon is described by a field $A_\mu$, or by a field $A'_\mu$ related to $A_\mu$ by a gauge transformation.
+Does an observable, for example a probability amplitude, change?
+The classical observables, the electric field and the magnetic field, do not depend on the choice of gauge.
+We want the same for the quantum theory: the observables must still be gauge invariant.
+The answer is yes, and the result that guarantees it is the Ward identity.
+Similar, more general identities are called Ward--Takahashi identities.
+
+\paragraph{A gauge transformation in momentum space.}
+A gauge transformation \eqref{eq:gauge-delta-A} is
+\begin{equation}
+  A_\mu \to A_\mu + \partial_\mu \alpha .
+\end{equation}
+In Fourier space a derivative $\partial_\mu$ becomes a factor $-ik_\mu$.
+So the Fourier transform of $A_\mu$ is shifted by a term proportional to $k_\mu$:
+\begin{equation}
+  \tilde A_\mu(k) \to \tilde A_\mu(k) - i\, k_\mu\, \tilde\alpha(k) .
+\end{equation}
+In \eqref{eq:gb-modes} we expanded $A_\mu$ in polarization vectors and in creation and annihilation operators.
+A gauge transformation does not change the operators $a_\lambda$, $a^\dagger_\lambda$: their algebra stays the same.
+In Fourier space all the information of $A_\mu$ is in the polarization vectors.
+So a gauge transformation is a transformation of the polarization: at fixed $\lambda$,
+\begin{equation}
+  \epsilon^{(\lambda)}_\mu(k) \to \epsilon^{(\lambda)}_\mu(k) - i\, k_\mu\, \tilde\alpha .
+  \label{eq:ward-eps-shift}
+\end{equation}
+
+\paragraph{Amplitudes with two external photons.}
+Consider a process with one incoming photon, with momentum $k_1$, and one outgoing photon, with momentum $k_2$.
+Compton scattering, in the next section, is a process of this kind.
+By the rules of \S\ref{sec:qed-propagators}, the incoming photon gives a factor $\epsilon^{(\lambda)\mu}(k_1)$ and the outgoing photon a factor $\epsilon^{(\lambda')*\nu}(k_2)$.
+So the amplitude has the form
+\begin{equation}
+  \mathcal{M} = \mathcal{M}_{\mu\nu}\; \epsilon^{(\lambda)\mu}(k_1)\; \epsilon^{(\lambda')*\nu}(k_2) ,
+  \label{eq:ward-M-munu}
+\end{equation}
+where $\mathcal{M}_{\mu\nu}$ contains everything else: the spinors, the vertices and the propagators.
+$\mathcal{M}_{\mu\nu}$ depends on the polarizations of the fermions, but not on the polarizations of the photons.
+
+\paragraph{The condition.}
+We make a gauge transformation \eqref{eq:ward-eps-shift} on the incoming photon.
+$\mathcal{M}_{\mu\nu}$ does not change, because it does not contain $\epsilon$.
+The amplitude becomes
+\begin{equation}
+  \begin{aligned}
+  \mathcal{M}_{\mu\nu} \bigl( \epsilon^{(\lambda)\mu}(k_1) - i\, k_1^\mu\, \tilde\alpha \bigr)\, \epsilon^{(\lambda')*\nu}(k_2)
+  &= \mathcal{M}_{\mu\nu}\; \epsilon^{(\lambda)\mu}(k_1)\; \epsilon^{(\lambda')*\nu}(k_2)
+  \hlb{{}- i\, \tilde\alpha\; \mathcal{M}_{\mu\nu}\, k_1^\mu\; \epsilon^{(\lambda')*\nu}(k_2)} .
+  \end{aligned}
+\end{equation}
+The index of $k_1$ is the same as the index of the polarization that it shifts.
+$\abs{\mathcal{M}}^2$ gives the probability of the process, and so the cross section: it is an observable.
+We want it independent of the choice of gauge.
+So the ochre term must vanish, for every polarization of the final photon.
+This happens if
+\begin{equation}
+  k_1^\mu\, \mathcal{M}_{\mu\nu} = 0 .
+  \label{eq:ward-k1}
+\end{equation}
+In the same way, if we make the gauge transformation on the outgoing photon, the condition is
+\begin{equation}
+  k_2^\nu\, \mathcal{M}_{\mu\nu} = 0 .
+  \label{eq:ward-k2}
+\end{equation}
+These two equations are the Ward identity for this amplitude.
+If we transform both photons, the amplitude gets the two terms with $k_1^\mu \mathcal{M}_{\mu\nu}$ and $k_2^\nu \mathcal{M}_{\mu\nu}$, and one more term proportional to $k_1^\mu k_2^\nu \mathcal{M}_{\mu\nu}$.
+If \eqref{eq:ward-k1} and \eqref{eq:ward-k2} hold, all three terms vanish, and the amplitude goes into itself.
+So it is enough to check each photon separately.
+
+\paragraph{Many photons.}
+The identity holds for any number of external photons.
+If an amplitude has $n$ external photons, $\mathcal{M}_{\mu_1 \ldots \mu_n}$ has $n$ indices.
+The contraction of the momentum of one photon with the index of the same photon gives zero.
+This means that the amplitude is gauge invariant.
+So the gauge fixing was needed to define the functional integral and the space of states of the canonical quantization, but it does not change the observables.
+If the Ward identity did not hold, the amplitudes would depend on the gauge, and the physics would not be gauge invariant.
+In the next section we check the identity explicitly for Compton scattering.
+
+\section{Compton scattering: the amplitudes}
+\label{sec:compton-amplitudes}
+
+\paragraph{The diagrams.}
+Compton scattering is the scattering of an electron and a photon, $e^- \gamma \to e^- \gamma$.
+There is an electron and a photon in the initial state, and an electron and a photon in the final state.
+The initial electron has momentum $p_1$ and the final electron $p_2$.
+The initial photon has momentum $k_1$ and the final photon $k_2$.
+There are two diagrams.
+In the first, the electron absorbs the photon $k_1$ and then emits the photon $k_2$.
+In the second, the electron first emits the photon $k_2$ and then absorbs the photon $k_1$:
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}}]
+    \node[l10dot, label=below:$\mu$] (a) at (-0.8,0) {};
+    \node[l10dot, label=above:$\nu$] (b) at (0.8,0) {};
+    \draw[l10fer] (-2.2,0) node[left] {$p_1$} -- (a);
+    \draw[l10fer] (a) -- (b);
+    \draw[l10fer] (b) -- (2.2,0) node[right] {$p_2$};
+    \draw[gl] (-1.9,1.1) node[left] {$k_1$} -- (a);
+    \draw[gl] (b) -- (1.9,-1.1) node[right] {$k_2$};
+    \node at (0,-1.6) {(1)};
+  \end{tikzpicture}
+  \qquad + \qquad
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}}]
+    \node[l10dot, label=above:$\mu$] (a) at (-0.8,0) {};
+    \node[l10dot, label=below:$\nu$] (b) at (0.8,0) {};
+    \draw[l10fer] (-2.2,0) node[left] {$p_1$} -- (a);
+    \draw[l10fer] (a) -- (b);
+    \draw[l10fer] (b) -- (2.2,0) node[right] {$p_2$};
+    \draw[gl] (a) -- (1.9,-1.1) node[right] {$k_2$};
+    \draw[gl] (-1.9,1.1) node[left] {$k_1$} -- (b);
+    \node at (0,-1.6) {(2)};
+  \end{tikzpicture}
+  \label{eq:compton-diagrams}
+\end{equation}
+The contractions of the fermion fields are the same in the two diagrams.
+The only difference is the vertex to which each photon is attached.
+So the two diagrams differ only by a permutation of the contractions of the fields $A_\mu$.
+The photon fields are bosonic fields, so this permutation gives no sign.
+The total amplitude is the sum
+\begin{equation}
+  \mathcal{M} = \mathcal{M}_1 + \mathcal{M}_2 ,
+\end{equation}
+with relative sign $+$.
+
+\paragraph{The rules.}
+We use the Feynman rules of QED.
+Each initial electron gives a spinor $u$, and each final electron a spinor $\bar u$.
+There are no antiparticles here, so there are no spinors $v$, $\bar v$.
+Each vertex gives $-i\gamma^\mu$.
+Each internal fermion line gives the propagator $S(p) = i(\slashed{p} - m)^{-1}$ of \eqref{eq:qed-propagators}.
+The initial photon gives its polarization vector $\epsilon^{(\lambda)}(k_1)$, and the final photon gives $\epsilon^{(\lambda')*}(k_2)$, as in \S\ref{sec:qed-propagators}.
+The polarization vectors are not matrices, so we can write them anywhere in the product.
+The factors $(-i)^2$ of the two vertices and the factor $i$ of the propagator give the same phase $(-i)^2\, i = -i$ to both diagrams.
+A common phase drops out of $\abs{\mathcal{M}}^2$, so we do not write it.
+% NB: la fase comune (-i)^2 i = -i e il perche' si puo' omettere sono una mia precisazione: gli appunti scrivono
+% M_1 e M_2 direttamente senza fattori i.
+
+\paragraph{The first diagram.}
+We call $\mu$ the vertex of the incoming photon and $\nu$ the vertex of the outgoing photon.
+We go against the arrow of the fermion line:
+\begin{equation}
+  \mathcal{M}_1 = \bar u(p_2)\, \gamma_\nu\, \bigl( \slashed{p} - m \bigr)^{-1} \gamma_\mu\, u(p_1)\;
+  \epsilon^{(\lambda)\mu}(k_1)\; \epsilon^{(\lambda')*\nu}(k_2) .
+\end{equation}
+$p$ is the momentum of the internal electron.
+By the conservation of the four-momentum at the vertex $\mu$, it is the sum of the two initial momenta, $p = p_1 + k_1$:
+\begin{equation}
+  \mathcal{M}_1 = \bar u(p_2)\, \gamma_\nu\, \bigl( \slashed{p}_1 + \slashed{k}_1 - m \bigr)^{-1} \gamma_\mu\, u(p_1)\;
+  \epsilon^{(\lambda)\mu}(k_1)\; \epsilon^{(\lambda')*\nu}(k_2) .
+  \label{eq:compton-M1}
+\end{equation}
+
+\paragraph{The second diagram.}
+In the second diagram the photons are attached to the other vertex.
+The vertex $\mu$ now emits the photon $k_2$, and the vertex $\nu$ absorbs the photon $k_1$:
+\begin{equation}
+  \mathcal{M}_2 = \bar u(p_2)\, \gamma_\nu\, \bigl( \slashed{p} - m \bigr)^{-1} \gamma_\mu\, u(p_1)\;
+  \epsilon^{(\lambda)\nu}(k_1)\; \epsilon^{(\lambda')*\mu}(k_2) .
+\end{equation}
+Now the momentum of the internal electron is $p = p_1 - k_2$.
+By the conservation of the four-momentum it is also $p = p_2 - k_1$.
+The indices $\mu$ and $\nu$ are dummy indices, so we can exchange their names:
+\begin{equation}
+  \mathcal{M}_2 = \bar u(p_2)\, \gamma_\mu\, \bigl( \slashed{p}_1 - \slashed{k}_2 - m \bigr)^{-1} \gamma_\nu\, u(p_1)\;
+  \epsilon^{(\lambda)\mu}(k_1)\; \epsilon^{(\lambda')*\nu}(k_2) .
+  \label{eq:compton-M2}
+\end{equation}
+
+\paragraph{The total amplitude.}
+Now in \eqref{eq:compton-M1} and \eqref{eq:compton-M2} the polarization vectors are the same, and we can factor them out.
+The total amplitude has the form \eqref{eq:ward-M-munu},
+\begin{equation}
+  \mathcal{M} = \mathcal{M}_{\mu\nu}\; \epsilon^{(\lambda)\mu}(k_1)\; \epsilon^{(\lambda')*\nu}(k_2) ,
+\end{equation}
+with
+\begin{equation}
+  \mathcal{M}_{\mu\nu}
+  = \bar u(p_2) \Bigl[ \gamma_\nu\, \bigl( \slashed{p}_1 + \slashed{k}_1 - m \bigr)^{-1} \gamma_\mu
+  + \gamma_\mu\, \bigl( \slashed{p}_1 - \slashed{k}_2 - m \bigr)^{-1} \gamma_\nu \Bigr] u(p_1) .
+  \label{eq:compton-M-munu}
+\end{equation}
+
+\subsection{Check of the Ward identity}
+
+\paragraph{The contraction with $k_1$.}
+We check \eqref{eq:ward-k1} for \eqref{eq:compton-M-munu}.
+\eqref{eq:ward-k2} works in the same way.
+The index $\mu$ belongs to the first photon, and in both terms it is attached to a gamma matrix.
+So the contraction gives $k_1^\mu \gamma_\mu = \slashed{k}_1$.
+In the first term $\slashed{k}_1$ is in the last position, on the right.
+In the second term it is in the first position, on the left:
+\begin{equation}
+  k_1^\mu\, \mathcal{M}_{\mu\nu}
+  = \bar u(p_2) \Bigl[ \gamma_\nu\, \bigl( \slashed{p}_1 + \slashed{k}_1 - m \bigr)^{-1} \slashed{k}_1
+  + \slashed{k}_1\, \bigl( \slashed{p}_1 - \slashed{k}_2 - m \bigr)^{-1} \gamma_\nu \Bigr] u(p_1) .
+  \label{eq:compton-ward-start}
+\end{equation}
+
+\paragraph{The first term.}
+We add and subtract $\slashed{p}_1$:
+\begin{equation}
+  \slashed{k}_1 = \slashed{k}_1 + \slashed{p}_1 \hlb{{}- \slashed{p}_1} .
+\end{equation}
+In the first term $\slashed{k}_1$ acts on $u(p_1)$ on its right.
+The initial electron is a physical particle, so it is on shell, and by the Dirac equation $\slashed{p}_1\, u(p_1) = m\, u(p_1)$.
+So the ochre $-\slashed{p}_1$ becomes $-m$:
+\begin{equation}
+  \slashed{k}_1\, u(p_1) = \bigl( \slashed{k}_1 + \slashed{p}_1 - m \bigr)\, u(p_1) .
+\end{equation}
+
+\paragraph{The second term.}
+In the second term $\slashed{k}_1$ acts on $\bar u(p_2)$ on its left.
+By the conservation of the four-momentum, $k_1^\mu + p_1^\mu = k_2^\mu + p_2^\mu$, so
+\begin{equation}
+  k_1^\mu = k_2^\mu - p_1^\mu + p_2^\mu .
+\end{equation}
+The final electron is on shell too, and by the conjugate Dirac equation \eqref{eq:dirac-spinor-eqs-bar} $\bar u(p_2)\, \slashed{p}_2 = \bar u(p_2)\, m$.
+So
+\begin{equation}
+  \bar u(p_2)\, \slashed{k}_1 = \bar u(p_2) \bigl( \slashed{k}_2 - \slashed{p}_1 + m \bigr) = -\bar u(p_2) \bigl( \slashed{p}_1 - \slashed{k}_2 - m \bigr) .
+\end{equation}
+
+\paragraph{The result.}
+We put the two results into \eqref{eq:compton-ward-start}:
+\begin{equation}
+  k_1^\mu\, \mathcal{M}_{\mu\nu}
+  = \bar u(p_2) \Bigl[ \gamma_\nu\, \hlc{\bigl( \slashed{p}_1 + \slashed{k}_1 - m \bigr)^{-1} \bigl( \slashed{k}_1 + \slashed{p}_1 - m \bigr)}
+  - \hld{\bigl( \slashed{p}_1 - \slashed{k}_2 - m \bigr) \bigl( \slashed{p}_1 - \slashed{k}_2 - m \bigr)^{-1}}\, \gamma_\nu \Bigr] u(p_1) .
+\end{equation}
+In each coloured group an operator multiplies its inverse, so each group is the identity:
+\begin{equation}
+  k_1^\mu\, \mathcal{M}_{\mu\nu} = \bar u(p_2) \bigl( \gamma_\nu - \gamma_\nu \bigr) u(p_1) = 0 .
+\end{equation}
+The Ward identity \eqref{eq:ward-k1} holds for Compton scattering.
+
+\section{The unpolarized probability of Compton scattering}
+\label{sec:compton-unpolarized}
+
+\paragraph{Average and sum over the polarizations.}
+We want the probability for unpolarized particles.
+We sum over the polarizations of the final electron and of the final photon, and we average over the polarizations of the initial electron and of the initial photon.
+The electron has two polarizations, spin $+\tfrac12$ and spin $-\tfrac12$.
+The photon has two physical polarizations, the two transverse ones.
+So there are four initial combinations, and the average gives a factor $1/4$.
+We call $\sum_{s,\lambda}$ the sum over the polarizations of the fermions and of the photons.
+
+\paragraph{The term $\abs{\mathcal{M}_1}^2$ at high energy.}
+We work in the high-energy limit, where the masses are negligible.
+We use the Mandelstam variables
+\begin{equation}
+  s = (p_1 + k_1)^2 ,
+  \qquad
+  t = (p_1 - p_2)^2 ,
+  \qquad
+  u = (p_1 - k_2)^2 .
+  \label{eq:compton-mandelstam}
+\end{equation}
+In \eqref{eq:compton-M1} we write the inverse as in the fermion propagator \eqref{eq:qed-propagators}:
+\begin{equation}
+  \bigl( \slashed{p}_1 + \slashed{k}_1 - m \bigr)^{-1}
+  = \frac{\slashed{p}_1 + \slashed{k}_1 + m}{(p_1 + k_1)^2 - m^2}
+  \approx \frac{\slashed{p}_1 + \slashed{k}_1}{s} .
+\end{equation}
+In $\mathcal{M}_1^\dagger$ the order of the matrices is reversed, the spinors are exchanged, and the polarization vectors are conjugated.
+We use the indices $\mu, \nu$ in $\mathcal{M}_1^\dagger$ and $\rho, \sigma$ in $\mathcal{M}_1$:
+\begin{equation}
+  \begin{aligned}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_1}^2
+  = \frac14 \sum_{s,\lambda} \frac{1}{s^2}\;
+  &\bar u(p_1)\, \gamma_\mu \bigl( \slashed{p}_1 + \slashed{k}_1 \bigr) \gamma_\nu\, u(p_2)\;
+  \bar u(p_2)\, \gamma_\rho \bigl( \slashed{p}_1 + \slashed{k}_1 \bigr) \gamma_\sigma\, u(p_1) \\
+  &\times \epsilon^{(\lambda')*\rho}(k_2)\; \epsilon^{(\lambda')\nu}(k_2)\; \epsilon^{(\lambda)\sigma}(k_1)\; \epsilon^{(\lambda)*\mu}(k_1) .
+  \end{aligned}
+\end{equation}
+In $\mathcal{M}_1$ the index $\rho$ is the vertex of the outgoing photon, and $\sigma$ the vertex of the incoming photon.
+In $\mathcal{M}_1^\dagger$ these are $\nu$ and $\mu$.
+We do first the sum over the spins of the electrons, which we already know.
+$u(p_1)\, \bar u(p_1)$ gives $\slashed{p}_1$, followed by $\gamma_\mu$, $(\slashed{p}_1 + \slashed{k}_1)$ and $\gamma_\nu$.
+Then $u(p_2)\, \bar u(p_2)$ gives $\slashed{p}_2$, followed by $\gamma_\rho$, $(\slashed{p}_1 + \slashed{k}_1)$ and $\gamma_\sigma$, which closes the chain on $u(p_1)$:
+\begin{equation}
+  \begin{aligned}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_1}^2
+  = \frac{1}{4s^2} \sum_{\lambda,\lambda'}
+  &\tr\bigl( \slashed{p}_1\, \gamma_\mu\, (\slashed{p}_1 + \slashed{k}_1)\, \gamma_\nu\, \slashed{p}_2\, \gamma_\rho\, (\slashed{p}_1 + \slashed{k}_1)\, \gamma_\sigma \bigr) \\
+  &\times \epsilon^{(\lambda')*\rho}(k_2)\; \epsilon^{(\lambda')\nu}(k_2)\; \epsilon^{(\lambda)\sigma}(k_1)\; \epsilon^{(\lambda)*\mu}(k_1) .
+  \end{aligned}
+  \label{eq:compton-M1-trace-eps}
+\end{equation}
+It is again a trace of eight gamma matrices.
+Now we must still sum over the polarizations of the photons.
+
+\paragraph{The sum over the physical polarizations.}
+The physical polarizations are the transverse ones, $\lambda = 1, 2$.
+We need the sum
+\begin{equation}
+  \sum_{\lambda=1,2} \epsilon^{(\lambda)\mu}(k)\, \epsilon^{(\lambda)*\nu}(k)
+  = -\eta^{\mu\nu} + \frac{k^\mu \bar k^\nu + \bar k^\mu k^\nu}{k \cdot \bar k} ,
+  \label{eq:compton-pol-sum}
+\end{equation}
+which we take without proof.
+Here $k^\mu = (k^0, \vb k)$ is the four-momentum of the photon, and $\bar k^\mu = (k^0, -\vb k)$ is obtained from $k^\mu$ by reversing the spatial part.
+% NB (verifica): negli appunti il primo termine e' +eta^{mu nu} e davanti alla frazione c'e' "+" (piu' avanti "±");
+% la trascrizione dice "piu' o meno, non mi ricordo, ma irrilevante". Con la metrica (+,-,-,-) della dispensa
+% il segno giusto e' -eta^{mu nu} con la frazione a +: per mu = nu = 0 la somma vale 0 e per mu,nu = i,j
+% vale delta^{ij} - k^i k^j/|k|^2. Nel conto di |M_1|^2 le somme sono due e (-1)^2 = 1, quindi il
+% risultato non cambia.
+$\bar k$ is not a Lorentz vector.
+If $k^\mu$ transforms as a four-vector, $\bar k^\mu$ does not, because $\bar k$ is not independent of $k$: its transformation is fixed by the transformation of $k$, and it is not the one of a four-vector.
+So the sum over the transverse polarizations is not Lorentz covariant.
+This is expected, because the transverse polarizations themselves are not invariant under Lorentz transformations.
+If we summed over all four polarizations, including the non-physical ones $\lambda = 0$ and $\lambda = 3$, we would get only the term with the metric.
+% NB (verifica): gli appunti scrivono "sum_{lambda=0..3} eps eps* = eta^{mu nu}". La somma semplice delle
+% quattro polarizzazioni della base eq:gb-pol-basis da' diag(1,1,1,1); viene la metrica (a meno del segno)
+% solo pesando ogni lambda con il segno -eta^{lambda lambda} della norma eq:gb-norm. Ho scritto solo
+% "solo il termine con la metrica": da chiarire con il docente.
+
+\paragraph{The extra term does not contribute.}
+In the computation of the probability, the term with $k$ and $\bar k$ in \eqref{eq:compton-pol-sum} does not contribute.
+The reason is the Ward identity.
+We write the sum over the photon polarizations with the tensor $\mathcal{M}_{\mu\nu}$ of \eqref{eq:compton-M-munu}.
+We can do the sum over the spins of the electrons before or after this step, so we leave it aside:
+\begin{equation}
+  \frac14 \sum_s \sum_{\lambda,\lambda'}
+  \mathcal{M}_{\mu\nu}\, \mathcal{M}^\dagger_{\rho\sigma}\;
+  \epsilon^{(\lambda)\mu}(k_1)\; \epsilon^{(\lambda)*\rho}(k_1)\;
+  \epsilon^{(\lambda')*\nu}(k_2)\; \epsilon^{(\lambda')\sigma}(k_2) .
+\end{equation}
+The sum over $\lambda$ replaces $\epsilon^{(\lambda)\mu}(k_1)\, \epsilon^{(\lambda)*\rho}(k_1)$ with \eqref{eq:compton-pol-sum}:
+\begin{equation}
+  -\eta^{\mu\rho} + \frac{\hlb{k_1^\mu}\, \bar k_1^\rho + \bar k_1^\mu\, \hlb{k_1^\rho}}{k_1 \cdot \bar k_1} .
+\end{equation}
+In the first term of the fraction, $k_1^\mu$ is contracted with $\mathcal{M}_{\mu\nu}$.
+By the Ward identity \eqref{eq:ward-k1}, $k_1^\mu\, \mathcal{M}_{\mu\nu} = 0$.
+In the second term, $k_1^\rho$ is contracted with $\mathcal{M}^\dagger_{\rho\sigma}$, and by the conjugate of \eqref{eq:ward-k1}, $k_1^\rho\, \mathcal{M}^\dagger_{\rho\sigma} = 0$.
+The contraction with $\bar k_1$ is not zero, because $\bar k_1$ is not the momentum of the photon.
+But each term of the fraction contains one factor $k_1$ contracted with $\mathcal{M}$ or with $\mathcal{M}^\dagger$, so each term is zero.
+The denominator $k_1 \cdot \bar k_1$ plays no role.
+The same holds for the sum over $\lambda'$, with \eqref{eq:ward-k2}.
+So, in practice, summing over the two physical polarizations is the same as replacing the sum with the metric:
+\begin{equation}
+  \sum_{\lambda=1,2} \epsilon^{(\lambda)\mu}(k)\, \epsilon^{(\lambda)*\nu}(k) \;\to\; -\eta^{\mu\nu} .
+  \label{eq:compton-pol-sum-eta}
+\end{equation}
+The result is Lorentz invariant.
+If the extra term gave a contribution different from zero, the probability would not be Lorentz invariant, because $\bar k$ is not a four-vector.
+This replacement does not mean that the non-physical photons appear in the final state: the external photon is always a physical photon.
+
+\paragraph{The contraction of the indices.}
+In \eqref{eq:compton-M1-trace-eps} the photon $k_1$ gives $\epsilon^{(\lambda)\sigma}(k_1)\, \epsilon^{(\lambda)*\mu}(k_1) \to -\eta^{\sigma\mu}$.
+The photon $k_2$ gives $\epsilon^{(\lambda')*\rho}(k_2)\, \epsilon^{(\lambda')\nu}(k_2) \to -\eta^{\rho\nu}$.
+The two signs give $(-1)^2 = 1$.
+So $\rho$ becomes $\nu$ and $\sigma$ becomes $\mu$:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_1}^2
+  = \frac{1}{4s^2}\;
+  \tr\bigl( \slashed{p}_1\, \gamma_\mu\, (\slashed{p}_1 + \slashed{k}_1)\, \hlb{\gamma_\nu\, \slashed{p}_2\, \gamma^\nu}\, (\slashed{p}_1 + \slashed{k}_1)\, \gamma^\mu \bigr) .
+\end{equation}
+Again the contracted matrices simplify the trace.
+Between $\gamma_\nu$ and $\gamma^\nu$ there is one matrix, $\slashed{p}_2$.
+
+\paragraph{One matrix between $\gamma_\nu$ and $\gamma^\nu$.}
+We use $\gamma_\alpha \gamma^\nu = -\gamma^\nu \gamma_\alpha + 2\delta^\nu_\alpha$:
+\begin{equation}
+  \gamma_\nu\, \gamma_\alpha\, \gamma^\nu
+  = \gamma_\nu \bigl( -\gamma^\nu \gamma_\alpha + 2\delta^\nu_\alpha \bigr)
+  = -\underbrace{\gamma_\nu \gamma^\nu}_{4}\, \gamma_\alpha + 2\, \gamma_\alpha
+  = \hl{-2\, \gamma_\alpha} ,
+  \label{eq:gamma-contr-one}
+\end{equation}
+where we used \eqref{eq:gamma-contr-zero}.
+So $\gamma_\nu\, \slashed{p}_2\, \gamma^\nu = -2\, \slashed{p}_2$, and
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_1}^2
+  = -\frac{2}{4s^2}\;
+  \tr\bigl( \slashed{p}_1\, \gamma_\mu\, (\slashed{p}_1 + \slashed{k}_1)\, \slashed{p}_2\, (\slashed{p}_1 + \slashed{k}_1)\, \gamma^\mu \bigr) .
+\end{equation}
+Now $\gamma^\mu$ is the last matrix.
+With the cyclic property \eqref{eq:trace-cyclic} we bring it to the front, and we get $\gamma^\mu\, \slashed{p}_1\, \gamma_\mu$.
+This is again \eqref{eq:gamma-contr-one}, and it gives $-2\, \slashed{p}_1$.
+The two factors $-2$ give $4$, which cancels the $4$ in the denominator:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_1}^2
+  = \frac{1}{s^2}\;
+  \tr\bigl( \slashed{p}_1\, (\slashed{p}_1 + \slashed{k}_1)\, \slashed{p}_2\, (\slashed{p}_1 + \slashed{k}_1) \bigr) .
+\end{equation}
+
+\paragraph{The trace of four matrices.}
+This is a trace of four gamma matrices, which we know from \eqref{eq:trace-four}.
+The metrics contract the momenta: the first with the second times the third with the fourth, minus the first with the third times the second with the fourth, plus the first with the fourth times the second with the third.
+The first and the third product are equal, because the second and the fourth momenta are the same:
+\begin{equation}
+  \begin{aligned}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_1}^2
+  &= \frac{4}{s^2} \Bigl[ \hlc{\bigl( p_1 \cdot (p_1 + k_1) \bigr) \bigl( p_2 \cdot (p_1 + k_1) \bigr)}
+  - (p_1 \cdot p_2) (p_1 + k_1)^2 \\
+  &\qquad\quad + \hlc{\bigl( p_1 \cdot (p_1 + k_1) \bigr) \bigl( p_2 \cdot (p_1 + k_1) \bigr)} \Bigr] \\
+  &= \frac{4}{s^2} \Bigl[ 2\, \bigl( p_1 \cdot (p_1 + k_1) \bigr) \bigl( p_2 \cdot (p_1 + k_1) \bigr) - (p_1 \cdot p_2) (p_1 + k_1)^2 \Bigr] .
+  \end{aligned}
+\end{equation}
+
+\paragraph{The scalar products.}
+At high energy $p_1^2 = m^2 \approx 0$, so $p_1 \cdot (p_1 + k_1) \approx p_1 \cdot k_1$.
+In the second factor we use the conservation of the four-momentum, $p_1 + k_1 = p_2 + k_2$.
+Then $p_2 \cdot (p_2 + k_2) \approx p_2 \cdot k_2$, because $p_2^2 \approx 0$ too.
+In the last term $(p_1 + k_1)^2 = p_1^2 + k_1^2 + 2\, p_1 \cdot k_1 \approx 2\, p_1 \cdot k_1$, because also $k_1^2 = 0$ for a real photon.
+So
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_1}^2
+  = \frac{4}{s^2} \Bigl[ 2\, (p_1 \cdot k_1)(p_2 \cdot k_2) - 2\, (p_1 \cdot p_2)(p_1 \cdot k_1) \Bigr] .
+\end{equation}
+Now we use the Mandelstam variables \eqref{eq:compton-mandelstam}.
+At high energy $s = (p_1 + k_1)^2 \approx 2\, p_1 \cdot k_1$, and also $s = (p_2 + k_2)^2 \approx 2\, p_2 \cdot k_2$.
+For $t$ we have $t = (p_1 - p_2)^2 \approx -2\, p_1 \cdot p_2$.
+So $p_1 \cdot k_1 = p_2 \cdot k_2 = s/2$ and $p_1 \cdot p_2 = -t/2$:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_1}^2
+  = \frac{4}{s^2} \Bigl[ 2\, \frac{s}{2}\, \frac{s}{2} + 2\, \frac{t}{2}\, \frac{s}{2} \Bigr]
+  = \frac{2}{s^2} \bigl( s^2 + ts \bigr)
+  = \frac{2}{s} \bigl( s + t \bigr) .
+\end{equation}
+At high energy $s + t + u \approx 0$ by \eqref{eq:mandelstam-sum-zero}, so $s + t = -u$:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_1}^2
+  = \frac{2}{s} (-u)
+  = \hl{-\frac{2u}{s}} .
+  \label{eq:compton-M1-result}
+\end{equation}
+This is positive, because at high energy $u = -2\, p_1 \cdot k_2 < 0$.
+
+\subsection{The other terms}
+% NB: tutta questa sottosezione e' scritta da me su richiesta ("CLAUDE FAI GLI ALTRI CONTI"): non e' negli appunti
+% ne' nella trascrizione. Usa solo le identita' gia' scritte sopra (eq:gamma-contr-one, eq:gamma-contr-three,
+% eq:gamma-contr-two, eq:trace-four, eq:compton-pol-sum-eta). Risultati da confrontare con il docente o con un libro.
+
+\paragraph{The total probability.}
+The total amplitude is $\mathcal{M}_{\mu\nu}\, \epsilon^\mu \epsilon^{*\nu}$ with \eqref{eq:compton-M-munu}.
+With the replacement \eqref{eq:compton-pol-sum-eta} for both photons, the two signs give again $(-1)^2 = 1$, and
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}}^2
+  = \frac14 \sum_s \mathcal{M}_{\mu\nu}\, \mathcal{M}^{\dagger\mu\nu}
+  = \frac14 \sum_{s,\lambda} \Bigl( \abs{\mathcal{M}_1}^2 + \abs{\mathcal{M}_2}^2 + 2\, \Re\bigl( \mathcal{M}_1 \mathcal{M}_2^\dagger \bigr) \Bigr) .
+\end{equation}
+The interference term has the sign $+$, because the relative sign of the two diagrams is $+$.
+At high energy the second term of \eqref{eq:compton-M-munu} has the inverse
+\begin{equation}
+  \bigl( \slashed{p}_1 - \slashed{k}_2 - m \bigr)^{-1} \approx \frac{\slashed{p}_1 - \slashed{k}_2}{(p_1 - k_2)^2} = \frac{\slashed{p}_1 - \slashed{k}_2}{u} .
+\end{equation}
+To make the formulas shorter we call $q_1 = p_1 + k_1$ and $q_2 = p_1 - k_2$ the momenta of the internal electron in the two diagrams.
+Then
+\begin{equation}
+  \mathcal{M}_{\mu\nu} \approx \bar u(p_2) \Bigl[ \frac{1}{s}\, \gamma_\nu\, \slashed{q}_1\, \gamma_\mu + \frac{1}{u}\, \gamma_\mu\, \slashed{q}_2\, \gamma_\nu \Bigr] u(p_1) .
+\end{equation}
+At high energy the scalar products of the momenta follow from \eqref{eq:compton-mandelstam}, as for $\abs{\mathcal{M}_1}^2$:
+\begin{equation}
+  p_1 \cdot k_1 = p_2 \cdot k_2 = \frac{s}{2} ,
+  \qquad
+  p_1 \cdot p_2 = k_1 \cdot k_2 = -\frac{t}{2} ,
+  \qquad
+  p_1 \cdot k_2 = p_2 \cdot k_1 = -\frac{u}{2} .
+  \label{eq:compton-products}
+\end{equation}
+The second forms come from $p_1 + k_1 = p_2 + k_2$: for example $t = (p_1 - p_2)^2 = (k_2 - k_1)^2 \approx -2\, k_1 \cdot k_2$, and $u = (p_1 - k_2)^2 = (p_2 - k_1)^2 \approx -2\, p_2 \cdot k_1$.
+
+\paragraph{The term $\abs{\mathcal{M}_2}^2$.}
+In $\mathcal{M}_2$ the matrices are $\gamma_\mu\, \slashed{q}_2\, \gamma_\nu$.
+In $\mathcal{M}_2^\dagger$ the order is reversed and the spinors are exchanged: $\bar u(p_1)\, \gamma^\nu\, \slashed{q}_2\, \gamma^\mu\, u(p_2)$, with the indices already raised by the metrics.
+The spin sums give $\slashed{p}_2$ and $\slashed{p}_1$:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_2}^2
+  = \frac{1}{4u^2}\; \tr\bigl( \slashed{p}_2\, \gamma_\mu\, \slashed{q}_2\, \hlb{\gamma_\nu\, \slashed{p}_1\, \gamma^\nu}\, \slashed{q}_2\, \gamma^\mu \bigr) .
+\end{equation}
+By \eqref{eq:gamma-contr-one} the ochre product is $-2\, \slashed{p}_1$.
+Then we bring $\gamma^\mu$ to the front with the cyclic property, and $\gamma^\mu\, \slashed{p}_2\, \gamma_\mu = -2\, \slashed{p}_2$.
+The two factors $-2$ give $4$:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_2}^2
+  = \frac{1}{u^2}\; \tr\bigl( \slashed{p}_2\, \slashed{q}_2\, \slashed{p}_1\, \slashed{q}_2 \bigr)
+  = \frac{4}{u^2} \Bigl[ 2\, (p_1 \cdot q_2)(p_2 \cdot q_2) - (p_1 \cdot p_2)\, q_2^2 \Bigr] ,
+\end{equation}
+by \eqref{eq:trace-four}, exactly as for $\abs{\mathcal{M}_1}^2$.
+At high energy $p_1 \cdot q_2 = p_1^2 - p_1 \cdot k_2 \approx u/2$.
+Since $q_2 = p_2 - k_1$, also $p_2 \cdot q_2 \approx -p_2 \cdot k_1 = u/2$.
+Finally $q_2^2 = u$ and $p_1 \cdot p_2 = -t/2$.
+So
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}_2}^2
+  = \frac{4}{u^2} \Bigl[ 2\, \frac{u}{2}\, \frac{u}{2} + \frac{t}{2}\, u \Bigr]
+  = \frac{2}{u} \bigl( u + t \bigr)
+  = \hl{-\frac{2s}{u}} ,
+  \label{eq:compton-M2-result}
+\end{equation}
+where in the last step $u + t = -s$.
+This is \eqref{eq:compton-M1-result} with $s$ and $u$ exchanged.
+The two diagrams \eqref{eq:compton-diagrams} are exchanged if we exchange $k_1 \leftrightarrow -k_2$, and this exchanges $s = (p_1 + k_1)^2$ with $u = (p_1 - k_2)^2$.
+
+\paragraph{The interference term.}
+In $\mathcal{M}_1 \mathcal{M}_2^\dagger$ the matrices of $\mathcal{M}_1$ are $\gamma_\nu\, \slashed{q}_1\, \gamma_\mu$, and those of $\mathcal{M}_2^\dagger$ are $\gamma^\nu\, \slashed{q}_2\, \gamma^\mu$.
+The prefactor is $1/(su)$.
+The spin sums close the chain on $\slashed{p}_2$ and $\slashed{p}_1$:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \mathcal{M}_1 \mathcal{M}_2^\dagger
+  = \frac{1}{4su}\; \tr\bigl( \slashed{p}_2\, \hlb{\gamma_\nu\, \slashed{q}_1\, \gamma_\mu\, \slashed{p}_1\, \gamma^\nu}\, \slashed{q}_2\, \gamma^\mu \bigr) .
+\end{equation}
+Between $\gamma_\nu$ and $\gamma^\nu$ there are three matrices.
+By \eqref{eq:gamma-contr-three} the ochre product is $-2\, \slashed{p}_1\, \gamma_\mu\, \slashed{q}_1$, with the order reversed:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \mathcal{M}_1 \mathcal{M}_2^\dagger
+  = -\frac{2}{4su}\; \tr\bigl( \slashed{p}_2\, \slashed{p}_1\, \hlb{\gamma_\mu\, \slashed{q}_1\, \slashed{q}_2\, \gamma^\mu} \bigr) .
+\end{equation}
+Now between $\gamma_\mu$ and $\gamma^\mu$ there are two matrices, and by \eqref{eq:gamma-contr-two} the ochre product is $4\, q_1 \cdot q_2$.
+With \eqref{eq:trace-two}, $\tr(\slashed{p}_2\, \slashed{p}_1) = 4\, p_1 \cdot p_2$:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \mathcal{M}_1 \mathcal{M}_2^\dagger
+  = -\frac{2 \cdot 4 \cdot 4}{4su}\; (q_1 \cdot q_2)(p_1 \cdot p_2)
+  = -\frac{8}{su}\; (q_1 \cdot q_2)(p_1 \cdot p_2) .
+\end{equation}
+The product of the two internal momenta, with \eqref{eq:compton-products}, is
+\begin{equation}
+  q_1 \cdot q_2
+  = (p_1 + k_1) \cdot (p_1 - k_2)
+  = p_1^2 + p_1 \cdot k_1 - p_1 \cdot k_2 - k_1 \cdot k_2
+  \approx \frac{s}{2} + \frac{u}{2} + \frac{t}{2}
+  = \frac{s + t + u}{2}
+  \approx 0 .
+\end{equation}
+So at high energy the interference term vanishes:
+\begin{equation}
+  \frac14 \sum_{s,\lambda} \mathcal{M}_1 \mathcal{M}_2^\dagger \approx \hl{0} .
+\end{equation}
+
+\paragraph{The result.}
+We add \eqref{eq:compton-M1-result} and \eqref{eq:compton-M2-result}:
+\begin{equation}
+  \boxed{\;
+  \frac14 \sum_{s,\lambda} \abs{\mathcal{M}}^2
+  = -2 \Bigl( \frac{u}{s} + \frac{s}{u} \Bigr)
+  \;}
+  \label{eq:compton-result}
+\end{equation}
+Both terms are positive, because $s > 0$ and $u < 0$.
 
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix
