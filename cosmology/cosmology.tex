@@ -16953,6 +16953,675 @@ sono uguali, perché le equazioni sono diverse: il coefficiente di
 \(\mathcal H\) è diverso durante il dominio della radiazione e durante
 quello della materia.
 
+\section{Il potenziale dentro l'orizzonte durante il dominio della radiazione}
+\label{sec:potenziale-radiazione-sottorizzonte}
+
+Lo scopo di tutta la teoria delle perturbazioni è descrivere come
+crescono nel tempo le fluttuazioni nella distribuzione di materia. Le
+equazioni mostrano però che le perturbazioni di densità seguono il
+potenziale gravitazionale: nell'equazione di Poisson relativistica
+\eqref{eq:poisson-relativistica} il potenziale e il contrasto di
+densità sono legati direttamente. Per questo conviene prima capire come
+evolve il potenziale, e solo dopo passare alla materia. Si sceglie
+quindi di risolvere le equazioni che, sotto alcune ipotesi, si sanno
+risolvere: quelle per il potenziale.
+
+\subsection{Riepilogo del background}
+
+Per i calcoli servono alcune relazioni del background, che conviene
+raccogliere in un unico posto. Le equazioni di partenza sono l'equazione
+di continuità in tempo conforme \eqref{eq:continuita-conforme} e la
+prima equazione di Friedmann \eqref{eq:friedmann-prima-relativistica}
+con \(K=0\), scritta per il parametro di Hubble conforme
+\(\mathcal H=aH\):
+\[
+ \bar\varepsilon'+3\mathcal H\left(\bar\varepsilon+\bar p\right)=0 ,
+ \qquad
+ \mathcal H^2=\frac{8\pi G}{3c^2}\,a^2\,\bar\varepsilon .
+\]
+L'equazione di continuità, con l'equazione di stato
+\eqref{eq:equazione-stato}, dà come la densità di energia dipende dal
+fattore di scala, \eqref{eq:scalamento-materia-radiazione}: durante il
+dominio della radiazione (RD) \(w=1/3\) e
+\(\bar\varepsilon\propto a^{-4}\), durante il dominio della materia (MD)
+\(w=0\) e \(\bar\varepsilon\propto a^{-3}\).
+
+Sostituendo nell'equazione di Friedmann si ottiene \(\mathcal H(a)\).
+Durante RD, \(\mathcal H^2\propto a^2a^{-4}=a^{-2}\), quindi
+\(\mathcal H\propto a^{-1}\). Durante MD, \(\mathcal H^2\propto
+a^2a^{-3}=a^{-1}\), quindi \(\mathcal H\propto a^{-1/2}\). Il parametro
+di Hubble è \(H=\mathcal H/a\), e quindi va come \(a^{-2}\) durante RD
+e come \(a^{-3/2}\) durante MD.
+
+Per avere \(\mathcal H\) in funzione del tempo conforme si integra
+\(\mathcal H=a'/a\) \eqref{eq:hubble-conforme}. Durante RD
+\(a'/a=C/a\), con \(C\) costante, cioè \(a'=C\): quindi
+\(a\propto\tau\), scegliendo \(a=0\) per \(\tau=0\). Allora
+\[
+ \mathcal H=\frac{a'}a=\frac{C}{C\tau}=\frac1\tau .
+\]
+Durante MD \(a'/a=C\,a^{-1/2}\), cioè \(a'a^{-1/2}=C\). Il primo membro
+è \(2\left(a^{1/2}\right)'\), quindi \(a^{1/2}\propto\tau\) e
+\(a\propto\tau^2\). Allora
+\[
+ \mathcal H=\frac{a'}a=\frac{2\tau}{\tau^2}=\frac2\tau .
+\]
+Infine il raggio di Hubble comovente \(c/\mathcal H\), che fa da
+orizzonte causale, va come \(a\) durante RD e come \(a^{1/2}\) durante
+MD. Riassumendo:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & RD & MD\\
+\midrule
+\(\bar\varepsilon\) & \(\propto a^{-4}\) & \(\propto a^{-3}\)\\
+\(\mathcal H(a)\) & \(\propto a^{-1}\) & \(\propto a^{-1/2}\)\\
+\(H(a)\) & \(\propto a^{-2}\) & \(\propto a^{-3/2}\)\\
+\(\mathcal H(\tau)\) & \(=1/\tau\) & \(=2/\tau\)\\
+\(a(\tau)\) & \(\propto\tau\) & \(\propto\tau^2\)\\
+\(c/\mathcal H\) & \(\propto a\) & \(\propto a^{1/2}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Le ipotesi e le due equazioni}
+
+L'equazione per il potenziale in spazio di Fourier
+\eqref{eq:evoluzione-potenziale-fourier} è stata ottenuta con due
+ipotesi. La prima è che il fluido sia barotropico, con
+\[
+ w\,c^2=c_{\mathrm s}^2=\text{costante} .
+\]
+La seconda è che lo sforzo anisotropo sia nullo, \(\Pi=0\), così che i
+due potenziali sono uno l'opposto dell'altro,
+\(\Phi=-\Psi\) \eqref{eq:potenziali-senza-sforzi}. Con queste ipotesi
+le equazioni nelle due epoche sono \eqref{eq:potenziale-radiazione} e
+\eqref{eq:potenziale-materia}:
+\[
+ \text{RD:}\quad
+ \Psi_{\boldsymbol k}''+4\mathcal H\,\Psi_{\boldsymbol k}'
+ +\frac{c^2}3\,k^2\,\Psi_{\boldsymbol k}=0 ,
+ \qquad
+ \text{MD:}\quad
+ \Psi_{\boldsymbol k}''+3\mathcal H\,\Psi_{\boldsymbol k}'=0 .
+\]
+Durante MD il potenziale è costante su tutte le scale. Durante RD lo è
+fuori dall'orizzonte, per \(ck\ll\mathcal H\): il termine con \(k^2\) si
+trascura, l'equazione ha la stessa forma di quella di MD con \(4\) al
+posto di \(3\), e si risolve allo stesso modo. Resta da trovare la
+soluzione durante RD per \(ck\gg\mathcal H\), cioè dentro l'orizzonte.
+
+\subsection{L'equazione in tempo conforme}
+
+Durante RD sappiamo come va \(\mathcal H\): \(\mathcal H=1/\tau\).
+Scriviamo l'equazione con le derivate rispetto al tempo conforme rese
+esplicite e sostituiamo \(\mathcal H\):
+\[
+ \frac{\mathrm d^2\Psi_{\boldsymbol k}}{\mathrm d\tau^2}
+ +\frac4\tau\,\frac{\mathrm d\Psi_{\boldsymbol k}}{\mathrm d\tau}
+ +\frac13\,k^2c^2\,\Psi_{\boldsymbol k}=0 .
+\]
+È un'equazione differenziale del secondo ordine. Per risolverla si
+cerca di riscriverla in una forma che si sa riconoscere. Come primo
+passo moltiplichiamo tutto per \(\tau^2\):
+\begin{equation}
+ \tau^2\,\frac{\mathrm d^2\Psi_{\boldsymbol k}}{\mathrm d\tau^2}
+ +4\tau\,\frac{\mathrm d\Psi_{\boldsymbol k}}{\mathrm d\tau}
+ +\frac{\tau^2}3\,k^2c^2\,\Psi_{\boldsymbol k}=0 .
+ \label{eq:potenziale-radiazione-tau}
+\end{equation}
+
+\subsection{La variabile \(y\) e l'orizzonte sonoro}
+
+Definiamo la nuova variabile
+\begin{equation}
+ y\equiv\frac{c\,k\,\tau}{\sqrt3} .
+ \label{eq:variabile-y}
+\end{equation}
+La sostituzione ha un significato fisico. Durante RD la velocità del
+suono è \(c_{\mathrm s}=c/\sqrt3\), e \(\tau=1/\mathcal H\). Quindi
+\[
+ y=\frac{c_{\mathrm s}}{\mathcal H}\,k .
+\]
+Il rapporto \(c_{\mathrm s}/\mathcal H\) è come il raggio di Hubble
+comovente \(c/\mathcal H\), ma con la velocità del suono al posto della
+velocità della luce: è un \emph{orizzonte sonoro}, la distanza
+comovente che un'onda acustica percorre in un tempo di Hubble. La
+variabile \(y\) confronta allora la scala della perturbazione,
+\(1/k\), con questo orizzonte sonoro. Se \(y\gg1\), \(k\) è grande
+rispetto a \(\mathcal H/c_{\mathrm s}\): la scala è più piccola
+dell'orizzonte sonoro, e ci aspettiamo che le onde acustiche contino.
+Se \(y\ll1\), la scala è più grande dell'orizzonte sonoro, e le onde
+acustiche non hanno il tempo di attraversarla.
+
+Per cambiare variabile serve il differenziale:
+\[
+ \mathrm dy=\frac{ck}{\sqrt3}\,\mathrm d\tau
+ \quad\Longrightarrow\quad
+ \frac{\mathrm d}{\mathrm d\tau}=\frac{ck}{\sqrt3}\,\frac{\mathrm d}{\mathrm dy} ,
+ \qquad
+ \frac{\mathrm d^2}{\mathrm d\tau^2}=\frac{c^2k^2}3\,\frac{\mathrm d^2}{\mathrm dy^2} .
+\]
+Sostituendo in \eqref{eq:potenziale-radiazione-tau},
+\[
+ \underbrace{\tau^2\,\frac{c^2k^2}3}_{y^2}\,
+ \frac{\mathrm d^2\Psi_{\boldsymbol k}}{\mathrm dy^2}
+ +4\,\underbrace{\tau\,\frac{ck}{\sqrt3}}_{y}\,
+ \frac{\mathrm d\Psi_{\boldsymbol k}}{\mathrm dy}
+ +\underbrace{\frac{\tau^2}3\,k^2c^2}_{y^2}\,\Psi_{\boldsymbol k}=0 ,
+\]
+cioè
+\begin{equation}
+ y^2\,\frac{\mathrm d^2\Psi_{\boldsymbol k}}{\mathrm dy^2}
+ +4y\,\frac{\mathrm d\Psi_{\boldsymbol k}}{\mathrm dy}
+ +y^2\,\Psi_{\boldsymbol k}=0 .
+ \label{eq:potenziale-radiazione-y}
+\end{equation}
+
+\subsection{Le funzioni di Bessel sferiche}
+
+L'equazione \eqref{eq:potenziale-radiazione-y} non ha ancora una forma
+riconoscibile. Serve un'altra sostituzione, più semplice: definiamo
+\[
+ g\equiv y\,\Psi_{\boldsymbol k}
+ \quad\Longrightarrow\quad
+ \Psi_{\boldsymbol k}=\frac gy .
+\]
+Indichiamo per brevità le derivate rispetto a \(y\) con
+\(\mathrm d/\mathrm dy\) e calcoliamo quelle di \(\Psi_{\boldsymbol k}\)
+in funzione di \(g\):
+\[
+ \frac{\mathrm d\Psi_{\boldsymbol k}}{\mathrm dy}
+ =\frac1y\,\frac{\mathrm dg}{\mathrm dy}-\frac g{y^2} ,
+\]
+\[
+ \frac{\mathrm d^2\Psi_{\boldsymbol k}}{\mathrm dy^2}
+ =\frac1y\,\frac{\mathrm d^2g}{\mathrm dy^2}
+ -\frac1{y^2}\,\frac{\mathrm dg}{\mathrm dy}
+ -\frac1{y^2}\,\frac{\mathrm dg}{\mathrm dy}
+ +\frac{2g}{y^3}
+ =\frac1y\,\frac{\mathrm d^2g}{\mathrm dy^2}
+ -\frac2{y^2}\,\frac{\mathrm dg}{\mathrm dy}
+ +\frac{2g}{y^3} .
+\]
+Sostituendo in \eqref{eq:potenziale-radiazione-y},
+\[
+ y^2\left(\frac1y\,\frac{\mathrm d^2g}{\mathrm dy^2}
+ -\frac2{y^2}\,\frac{\mathrm dg}{\mathrm dy}+\frac{2g}{y^3}\right)
+ +4y\left(\frac1y\,\frac{\mathrm dg}{\mathrm dy}-\frac g{y^2}\right)
+ +y^2\,\frac gy=0 ,
+\]
+e svolgendo i prodotti
+\[
+ y\,\frac{\mathrm d^2g}{\mathrm dy^2}
+ -2\,\frac{\mathrm dg}{\mathrm dy}+\frac{2g}y
+ +4\,\frac{\mathrm dg}{\mathrm dy}-\frac{4g}y
+ +y\,g=0 .
+\]
+Moltiplichiamo per \(y\) e sommiamo i termini simili: i termini con la
+derivata prima danno \((-2+4)\,y\,\mathrm dg/\mathrm dy\), quelli con
+\(g\) danno \((2-4)\,g+y^2g\). Resta
+\begin{equation}
+ y^2\,\frac{\mathrm d^2g}{\mathrm dy^2}
+ +2y\,\frac{\mathrm dg}{\mathrm dy}
+ +\left(y^2-2\right)g=0 .
+ \label{eq:bessel-sferica-l1}
+\end{equation}
+È l'equazione delle \emph{funzioni di Bessel sferiche}. In generale
+quell'equazione è
+\[
+ y^2\,\frac{\mathrm d^2g}{\mathrm dy^2}
+ +2y\,\frac{\mathrm dg}{\mathrm dy}
+ +\left[y^2-\ell(\ell+1)\right]g=0 ,
+\]
+e il confronto con \eqref{eq:bessel-sferica-l1} dice che nel nostro caso
+\(\ell(\ell+1)=2\), cioè \(\ell=1\). La soluzione generale è una
+combinazione della funzione di Bessel sferica \(j_1\) e della funzione
+di Neumann sferica \(n_1\) di ordine \(1\):
+\[
+ g(y)=A_{\boldsymbol k}\,j_1(y)+B_{\boldsymbol k}\,n_1(y) ,
+\]
+con \(A_{\boldsymbol k}\) e \(B_{\boldsymbol k}\) costanti di
+integrazione. Le due funzioni sono combinazioni di funzioni
+trigonometriche:
+\[
+ j_1(y)=\frac{\sin y}{y^2}-\frac{\cos y}y ,
+ \qquad
+ n_1(y)=-\frac{\cos y}{y^2}-\frac{\sin y}y .
+\]
+Più che le funzioni in sé, interessano i loro limiti. Per \(y\to0\),
+\[
+ j_1(y)=\frac y3+O\!\left(y^3\right) ,
+ \qquad
+ n_1(y)\simeq-\frac1{y^2} ,
+\]
+e sono questi limiti a fissare le costanti.
+
+\subsection{La soluzione fisica}
+
+\(\Psi_{\boldsymbol k}\) è il potenziale gravitazionale a una certa
+scala e a un certo tempo, e deve descrivere come evolvono le
+perturbazioni: è un oggetto fisico. Per \(y\to0\) non può quindi
+divergere. Il termine con \(n_1\) dà \(\Psi_{\boldsymbol k}=g/y\sim
+-1/y^3\), che diverge: bisogna prendere \(B_{\boldsymbol k}=0\).
+
+La costante \(A_{\boldsymbol k}\) invece resta generica. Il termine con
+\(j_1\) va bene, perché per \(y\to0\)
+\[
+ \Psi_{\boldsymbol k}=A_{\boldsymbol k}\,\frac{j_1(y)}y
+ \simeq A_{\boldsymbol k}\,\frac{y/3}y=\frac{A_{\boldsymbol k}}3 ,
+\]
+che non diverge. Quindi
+\[
+ \Psi_{\boldsymbol k}(\tau)=A_{\boldsymbol k}\,
+ \frac{j_1\!\left(ck\tau/\sqrt3\right)}{ck\tau/\sqrt3} .
+\]
+Per \(y\to0\), cioè su scale molto più grandi dell'orizzonte sonoro, il
+potenziale è costante e vale \(A_{\boldsymbol k}/3\). Chiamiamo
+\(\Psi_{\mathrm{in}}(k)\) questo valore iniziale: allora
+\(A_{\boldsymbol k}=3\Psi_{\mathrm{in}}(k)\). Il fattore \(3\) serve
+proprio perché per \(y\to0\) il rapporto \(j_1(y)/y\) tende a \(1/3\).
+Con \(j_1(y)/y=(\sin y-y\cos y)/y^3\) la soluzione è
+\begin{equation}
+ \boxed{\Psi_{\boldsymbol k}(\tau)=3\,\Psi_{\mathrm{in}}(k)\,
+ \frac{\sin\!\left(\dfrac{ck\tau}{\sqrt3}\right)
+ -\dfrac{ck\tau}{\sqrt3}\,\cos\!\left(\dfrac{ck\tau}{\sqrt3}\right)}
+ {\left(\dfrac{ck\tau}{\sqrt3}\right)^3} .}
+ \label{eq:potenziale-radiazione-soluzione}
+\end{equation}
+Questa è l'evoluzione del potenziale gravitazionale dentro l'orizzonte
+durante il dominio della radiazione.
+
+\subsection{L'andamento della soluzione}
+
+Per disegnare la soluzione conviene tornare alla variabile \(y\), con
+\(\Psi_{\boldsymbol k}=3\Psi_{\mathrm{in}}\,j_1(y)/y\). Per \(y\ll1\),
+\(j_1(y)/y\to1/3\), quindi
+\[
+ y\ll1:\qquad \Psi_{\boldsymbol k}\simeq\Psi_{\mathrm{in}}=\text{costante} .
+\]
+Per \(y\gg1\) bisogna vedere quale termine domina. Nel numeratore di
+\eqref{eq:potenziale-radiazione-soluzione}, \(\sin y\) diviso per
+\(y^3\) è trascurabile rispetto a \(y\cos y\) diviso per \(y^3\), cioè
+\(\cos y/y^2\). Quindi
+\[
+ y\gg1:\qquad \Psi_{\boldsymbol k}\simeq-3\Psi_{\mathrm{in}}\,
+ \frac{\cos y}{y^2}\;\propto\;\frac{\cos y}{y^2} .
+\]
+Il potenziale è circa costante finché \(y\lesssim1\); poi comincia a
+diminuire e a oscillare, con un'ampiezza che decresce come \(y^{-2}\)
+(figura~\ref{fig:potenziale-radiazione}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small,xscale=0.5,yscale=3.2]
+ \draw[->,thick] (0,0) -- (20.8,0) node[below] {\(y\)};
+ \draw[->,thick] (0,-0.12) -- (0,1.22) node[above] {\(\Psi_{\boldsymbol k}(y)\)};
+ \draw (0.15,1) -- (-0.15,1) node[left] {\(\Psi_{\mathrm{in}}\)};
+ \draw[accent,thick,dashed,domain=2.2:20,samples=80]
+  plot (\x,{3/(\x*\x)});
+ \node[accent,right] at (3.4,0.42) {\(\propto y^{-2}\propto a^{-2}\)};
+ \draw[deeppurple,thick] (0,1) -- (0.3,1);
+ \draw[deeppurple,thick,domain=0.3:20,samples=300]
+  plot (\x,{3*(sin(\x r)-\x*cos(\x r))/(\x*\x*\x)});
+ \draw[dashed] (1,0) node[below] {\(1\)} -- (1,1.05);
+ \node[align=center,font=\footnotesize] at (14,0.55)
+  {qui le onde acustiche\\diventano importanti};
+\end{tikzpicture}
+\caption{Il potenziale durante il dominio della radiazione,
+\eqref{eq:potenziale-radiazione-soluzione}, in funzione di
+\(y=ck\tau/\sqrt3\). Su scale più grandi dell'orizzonte sonoro
+(\(y\ll1\)) il potenziale resta al valore iniziale; su scale più
+piccole (\(y\gg1\)) decade e oscilla, con un inviluppo che va come
+\(y^{-2}\propto a^{-2}\) (tratteggio).}
+\label{fig:potenziale-radiazione}
+\end{figure}
+
+Il significato fisico è questo. Per \(y\gg1\) siamo su scale più
+piccole dell'orizzonte sonoro, dove le onde acustiche si propagano. Su
+queste scale la pressione del fluido, cioè le onde acustiche, riesce a
+contrastare il collasso gravitazionale, e il potenziale tende a
+decadere oscillando. Su grandi scale, dove le onde acustiche non
+arrivano, il potenziale resta costante.
+
+Si può dire anche come decade il potenziale in funzione del fattore di
+scala. Per \eqref{eq:variabile-y}, \(y\propto k\tau\), e durante RD
+\(\tau\propto a\) (dalla tabella). Quindi \(y\propto a\) a \(k\)
+fissato, e l'inviluppo \(y^{-2}\) delle oscillazioni decresce come
+\(a^{-2}\).
+
+\section{Il potenziale fra il dominio della radiazione e quello della materia}
+\label{sec:potenziale-equivalenza}
+
+Durante il dominio della radiazione il potenziale è costante fuori
+dall'orizzonte e decade oscillando dentro; durante il dominio della
+materia è costante su tutte le scale. Le equazioni per il potenziale
+nelle due epoche però non sono uguali. Resta allora una domanda: che
+cosa succede al potenziale quando si passa dal dominio della radiazione
+a quello della materia, intorno all'equivalenza? Finora l'equazione è
+stata risolta separatamente nelle due epoche, e questa domanda non ha
+ancora risposta.
+
+Per collegare le due epoche serve una relazione che si sappia
+risolvere e che dica qualcosa di utile. La cosa migliore è trovare una
+\emph{quantità conservata}: se una quantità resta costante attraverso
+l'equivalenza, e la sappiamo scrivere in funzione del potenziale in
+ciascuna epoca, possiamo collegare il valore del potenziale durante RD
+con quello durante MD.
+
+\subsection{La perturbazione di curvatura \(\zeta\)}
+
+La quantità utile è la perturbazione di curvatura \(\zeta\) nel gauge di
+densità uniforme \eqref{eq:perturbazioni-curvatura}. Nel gauge
+newtoniano \(S_{\perp\perp}=\Phi/c^2\), quindi
+\[
+ \zeta=-\frac\Phi{c^2}+\mathcal H\,
+ \frac{\delta\varepsilon_{\mathrm{Newt}}}{\bar\varepsilon'} .
+\]
+L'indice \(\mathrm{Newt}\) dice che la perturbazione di densità di
+energia è quella nel gauge newtoniano; la quantità \(\zeta\) nel suo
+complesso resta invariante di gauge. Con l'equazione di continuità
+\eqref{eq:continuita-conforme},
+\(\bar\varepsilon'=-3\mathcal H(\bar\varepsilon+\bar p)\), il
+denominatore si riscrive e il fattore \(\mathcal H\) si semplifica:
+\begin{equation}
+ \zeta=-\frac\Phi{c^2}
+ -\frac{\delta\varepsilon_{\mathrm{Newt}}}{3\left(\bar\varepsilon+\bar p\right)} .
+ \label{eq:zeta-newtoniano}
+\end{equation}
+
+\subsection{L'evoluzione di \(\zeta\)}
+
+Per vedere se \(\zeta\) si conserva calcoliamo la sua derivata rispetto
+al tempo conforme. Derivando \eqref{eq:zeta-newtoniano},
+\[
+ \zeta'=-\frac{\Phi'}{c^2}
+ -\frac{\delta\varepsilon_{\mathrm{Newt}}'}{3\left(\bar\varepsilon+\bar p\right)}
+ +\left(\bar\varepsilon+\bar p\right)'\,
+ \frac{\delta\varepsilon_{\mathrm{Newt}}}{3\left(\bar\varepsilon+\bar p\right)^2} .
+\]
+Il secondo termine contiene la derivata della perturbazione di densità,
+e qui si usa l'equazione di continuità perturbata
+\eqref{eq:continuita-perturbata-relativistica}:
+\[
+ \delta\varepsilon_{\mathrm{Newt}}'
+ +3\mathcal H\left(\delta\varepsilon_{\mathrm{Newt}}
+ +\delta p_{\mathrm{Newt}}\right)
+ +\left(\bar\varepsilon+\bar p\right)
+ \left(\frac{3\Phi'}{c^2}-\nabla^2v_{\mathrm{Newt}}\right)=0 .
+\]
+Dividendo per \(3(\bar\varepsilon+\bar p)\),
+\[
+ \frac{\delta\varepsilon_{\mathrm{Newt}}'}{3\left(\bar\varepsilon+\bar p\right)}
+ =-\frac{\mathcal H\left(\delta\varepsilon_{\mathrm{Newt}}
+ +\delta p_{\mathrm{Newt}}\right)}{\bar\varepsilon+\bar p}
+ -\frac{\Phi'}{c^2}+\frac13\,\nabla^2v_{\mathrm{Newt}} .
+\]
+Sostituiamo questa espressione in \(\zeta'\), e nell'ultimo termine
+scriviamo \((\bar\varepsilon+\bar p)'=\bar\varepsilon'+\bar p'\) con
+\(\bar\varepsilon'=-3\mathcal H(\bar\varepsilon+\bar p)\):
+\[
+ \zeta'=-\frac{\Phi'}{c^2}
+ +\frac{\mathcal H\left(\delta\varepsilon_{\mathrm{Newt}}
+ +\delta p_{\mathrm{Newt}}\right)}{\bar\varepsilon+\bar p}
+ +\frac{\Phi'}{c^2}-\frac13\,\nabla^2v_{\mathrm{Newt}}
+ +\left[\bar p'-3\mathcal H\left(\bar\varepsilon+\bar p\right)\right]
+ \frac{\delta\varepsilon_{\mathrm{Newt}}}{3\left(\bar\varepsilon+\bar p\right)^2} .
+\]
+I termini con \(\Phi'\) si cancellano. Nell'ultima parentesi, il pezzo
+con \(-3\mathcal H(\bar\varepsilon+\bar p)\) dà
+\(-\mathcal H\,\delta\varepsilon_{\mathrm{Newt}}/(\bar\varepsilon+\bar p)\),
+che cancella il termine con \(\mathcal H\,\delta\varepsilon_{\mathrm{Newt}}\)
+del secondo addendo. Resta
+\[
+ \zeta'=\frac{\mathcal H}{\bar\varepsilon+\bar p}\,\delta p_{\mathrm{Newt}}
+ +\bar p'\,\frac{\delta\varepsilon_{\mathrm{Newt}}}
+ {3\left(\bar\varepsilon+\bar p\right)^2}
+ -\frac13\,\nabla^2v_{\mathrm{Newt}} .
+\]
+Per raccogliere \(\mathcal H/(\bar\varepsilon+\bar p)\) usiamo ancora
+\(3(\bar\varepsilon+\bar p)=-\bar\varepsilon'/\mathcal H\) nel secondo
+termine:
+\[
+ \bar p'\,\frac{\delta\varepsilon_{\mathrm{Newt}}}
+ {3\left(\bar\varepsilon+\bar p\right)^2}
+ =\frac{\bar p'}{\bar\varepsilon+\bar p}\,
+ \frac{\mathcal H}{-\bar\varepsilon'}\,\delta\varepsilon_{\mathrm{Newt}}
+ =-\frac{\mathcal H}{\bar\varepsilon+\bar p}\,
+ \frac{\bar p'}{\bar\varepsilon'}\,\delta\varepsilon_{\mathrm{Newt}} .
+\]
+Quindi
+\begin{equation}
+ \boxed{\zeta'=\frac{\mathcal H}{\bar\varepsilon+\bar p}
+ \left(\delta p_{\mathrm{Newt}}
+ -\frac{\bar p'}{\bar\varepsilon'}\,\delta\varepsilon_{\mathrm{Newt}}\right)
+ -\frac13\,\nabla^2v_{\mathrm{Newt}} .}
+ \label{eq:zeta-derivata}
+\end{equation}
+
+\subsection{\(\zeta\) si conserva fuori dall'orizzonte}
+
+Guardiamo i due termini di \eqref{eq:zeta-derivata}. Il primo è nullo
+per le perturbazioni \emph{adiabatiche}. Per queste perturbazioni la
+velocità del suono è
+\[
+ c_{\mathrm s}^2=\frac{\bar p'}{\bar\varepsilon'}\,c^2 ,
+\]
+e la perturbazione di pressione è legata a quella di densità come in
+\eqref{eq:pressione-perturbata}:
+\[
+ \delta p_{\mathrm{Newt}}=\frac{c_{\mathrm s}^2}{c^2}\,
+ \delta\varepsilon_{\mathrm{Newt}}
+ =\frac{\bar p'}{\bar\varepsilon'}\,\delta\varepsilon_{\mathrm{Newt}} .
+\]
+La parentesi in \eqref{eq:zeta-derivata} è quindi zero.
+
+Il secondo termine contiene il laplaciano del potenziale della
+velocità. Per perturbazioni fuori dall'orizzonte, \(ck\ll\mathcal H\),
+questo termine è trascurabile: \(\nabla^2v_{\mathrm{Newt}}\simeq0\).
+Mettendo insieme le due cose,
+\begin{equation}
+ \boxed{\zeta'=0
+ \qquad\text{per perturbazioni adiabatiche fuori dall'orizzonte.}}
+ \label{eq:zeta-conservata}
+\end{equation}
+Abbiamo trovato una quantità che si conserva, come si cercava. Il
+risultato vale per tutte le scale più grandi dell'orizzonte, in
+qualunque epoca: nella derivazione non si è fissato \(w\), non si è
+supposto il dominio della radiazione o della materia, e non si è usato
+\(\Pi=0\). Si può quindi usare \(\zeta\) per collegare il potenziale
+durante il dominio della radiazione e quello durante il dominio della
+materia.
+
+\subsection{\(\zeta\) in funzione del potenziale}
+
+Ora bisogna scrivere \(\zeta\) in funzione del potenziale durante RD e
+durante MD. Se ci si riesce, il fatto che \(\zeta\) sia costante collega
+i due valori del potenziale. Il termine da eliminare in
+\eqref{eq:zeta-newtoniano} è la perturbazione di densità, e per
+esprimerla con il potenziale si usa la componente \(00\) delle equazioni
+di Einstein perturbate \eqref{eq:einstein-00-perturbata}, scritta come
+\[
+ c^2\nabla^2\Phi=-4\pi G\,a^2\,\delta\varepsilon_{\mathrm{Newt}}
+ +3\mathcal H\left(\Phi'-\mathcal H\Psi\right) .
+\]
+Si possono fare alcune semplificazioni, perché ci interessano solo le
+situazioni in cui vogliamo collegare i due potenziali. La prima: come
+per risolvere l'equazione del potenziale, assumiamo \(\Pi=0\), quindi
+\(\Phi=-\Psi\) \eqref{eq:potenziali-senza-sforzi}. La seconda: ci
+mettiamo nel caso \(ck\ll\mathcal H\), perché è il caso in cui \(\zeta\)
+è costante. Passando allo spazio di Fourier, \(\nabla^2\to-k^2\), e
+l'equazione diventa
+\[
+ c^2k^2\,\Psi_{\boldsymbol k}=-4\pi G\,a^2\,\delta\varepsilon_{\mathrm{Newt}}
+ +3\mathcal H\left(-\Psi_{\boldsymbol k}'-\mathcal H\Psi_{\boldsymbol k}\right) .
+\]
+Fuori dall'orizzonte il primo membro è trascurabile rispetto a
+\(3\mathcal H^2\Psi_{\boldsymbol k}\), perché \(ck\ll\mathcal H\).
+Inoltre, fuori dall'orizzonte e sia durante RD sia durante MD, il
+potenziale è costante (sezione~\ref{sec:potenziale-radiazione-sottorizzonte}),
+quindi \(\Psi_{\boldsymbol k}'=0\). Resta
+\[
+ 4\pi G\,a^2\,\delta\varepsilon_{\mathrm{Newt}}
+ =-3\mathcal H^2\,\Psi_{\boldsymbol k}
+ \quad\Longrightarrow\quad
+ \delta\varepsilon_{\mathrm{Newt}}
+ =-\frac{3\mathcal H^2\,\Psi_{\boldsymbol k}}{4\pi G\,a^2} .
+\]
+Ci mettiamo ora in un'epoca in cui domina una sola specie \(s\), con
+\(s\) radiazione o materia, ed equazione di stato
+\(\bar p_s=w_s\bar\varepsilon_s\). Sostituendo in \(\zeta\), nella forma
+con \(\bar\varepsilon'\), con \(\Phi=-\Psi\):
+\[
+ \zeta=\frac{\Psi_{\boldsymbol k}}{c^2}
+ -\mathcal H\,\frac{3\mathcal H^2\,\Psi_{\boldsymbol k}}{4\pi G\,a^2}\,
+ \frac1{\bar\varepsilon_s'} .
+\]
+Per \eqref{eq:continuita-conforme},
+\(\bar\varepsilon_s'=-3\mathcal H(\bar\varepsilon_s+\bar p_s)
+=-3\mathcal H\bar\varepsilon_s(1+w_s)\), quindi
+\[
+ \zeta=\frac{\Psi_{\boldsymbol k}}{c^2}
+ +\frac{3\mathcal H^2\,\Psi_{\boldsymbol k}}{4\pi G\,a^2}\,
+ \frac{\mathcal H}{3\mathcal H\left(\bar\varepsilon_s+\bar p_s\right)}
+ =\frac{\Psi_{\boldsymbol k}}{c^2}
+ +\frac{3\mathcal H^2\,\Psi_{\boldsymbol k}}{4\pi G\,a^2}\,
+ \frac1{3\bar\varepsilon_s\left(1+w_s\right)} .
+\]
+Infine usiamo l'equazione di Friedmann per \(\mathcal H^2\),
+\(\mathcal H^2=8\pi G\,a^2\bar\varepsilon_s/(3c^2)\):
+\[
+ \zeta=\frac{\Psi_{\boldsymbol k}}{c^2}
+ +\frac{8\pi G\,a^2\,\bar\varepsilon_s}{3c^2}\,
+ \frac{3\Psi_{\boldsymbol k}}{4\pi G\,a^2}\,
+ \frac1{3\bar\varepsilon_s\left(1+w_s\right)}
+ =\frac{\Psi_{\boldsymbol k}}{c^2}
+ +\frac{2\Psi_{\boldsymbol k}}{3\left(1+w_s\right)c^2} .
+\]
+Mettendo a denominatore comune \(3(1+w_s)=3+3w_s\),
+\begin{equation}
+ \boxed{\zeta=\frac{5+3w_s}{3+3w_s}\,\frac{\Psi_{\boldsymbol k}}{c^2} .}
+ \label{eq:zeta-potenziale}
+\end{equation}
+Qui \(\Psi_{\boldsymbol k}\) è il potenziale nell'epoca in cui domina la
+specie \(s\), radiazione o materia.
+
+\subsection{Il salto del potenziale all'equivalenza}
+
+Poiché \(\zeta\) si conserva fuori dall'orizzonte
+\eqref{eq:zeta-conservata}, deve avere lo stesso valore se lo calcoliamo
+durante il dominio della radiazione o durante quello della materia:
+\(\zeta_{\mathrm R}=\zeta_{\mathrm M}\). Per la radiazione \(w=1/3\), e
+\eqref{eq:zeta-potenziale} dà \((5+1)/(3+1)=6/4\); per la materia
+\(w=0\), e dà \(5/3\). Quindi
+\[
+ \frac64\,\frac{\Psi_{\mathrm{RD}}}{c^2}=\frac53\,\frac{\Psi_{\mathrm{MD}}}{c^2}
+ \quad\Longrightarrow\quad
+ \frac{\Psi_{\mathrm{MD}}}{\Psi_{\mathrm{RD}}}=\frac64\cdot\frac35=\frac9{10} .
+\]
+Il fattore \(c^2\) si semplifica, e
+\begin{equation}
+ \boxed{\Psi_{\mathrm{MD}}=\frac9{10}\,\Psi_{\mathrm{RD}}
+ \qquad\text{fuori dall'orizzonte.}}
+ \label{eq:salto-potenziale}
+\end{equation}
+Fuori dall'orizzonte il potenziale è costante in entrambe le epoche, ma
+nel passaggio dal dominio della radiazione a quello della materia
+diminuisce del \(10\%\). Naturalmente non è un salto improvviso: il
+cambiamento è graduale e avviene intorno all'equivalenza.
+
+\subsection{L'evoluzione di modi diversi}
+
+Ora si può mettere tutto insieme. Il primo grafico della
+figura~\ref{fig:potenziale-due-modi} mostra il raggio di Hubble
+comovente in funzione del fattore di scala, in scala logaritmica: per
+la tabella della sezione~\ref{sec:potenziale-radiazione-sottorizzonte},
+\(c/\mathcal H\) va come \(a\) prima dell'equivalenza e come \(a^{1/2}\)
+dopo. Un modo con numero d'onda \(k\) sta fuori dall'orizzonte finché
+\(c/\mathcal H<1/k\), ed entra quando la curva supera la retta
+orizzontale \(1/k\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+ % pannello superiore: raggio di Hubble comovente
+ \begin{scope}[yshift=5.2cm]
+  \draw[->,thick] (0,0) -- (8.6,0) node[below] {\(\log a\)};
+  \draw[->,thick] (0,0) -- (0,3.6) node[above] {\(\log(c/\mathcal H)\)};
+  \draw[deeppurple,thick] (0,0) -- (3.8,2.2) -- (8.2,3.0);
+  \node[deeppurple,above left] at (2.4,1.4) {\(\propto a\)};
+  \node[deeppurple,above] at (6.6,2.75) {\(\propto a^{1/2}\)};
+  \draw[dashed] (0,3.25) node[left] {\(k_1^{-1}\)} -- (8.2,3.25);
+  \draw[dashed] (0,0.95) node[left] {\(k_2^{-1}\)} -- (8.2,0.95);
+  \draw[dashed] (3.8,0) node[below] {\(\log a_{\mathrm{eq}}\)} -- (3.8,3.4);
+  \draw[densely dotted] (1.64,0) -- (1.64,0.95);
+  \node[below] at (1.0,-0.3) {RD};
+  \node[below] at (6.4,-0.3) {MD};
+ \end{scope}
+ % pannello inferiore: potenziale
+ \draw[->,thick] (0,0) -- (8.6,0) node[below] {\(\log a\)};
+ \draw[->,thick] (0,0) -- (0,3.6) node[above] {\(\Psi/(c^2\zeta)\)};
+ \draw[dashed] (3.8,0) -- (3.8,3.4);
+ \draw[densely dotted] (1.64,0) -- (1.64,5.2+0.95);
+ \draw[accent,thick] (0,3.0) -- (3.4,3.0)
+  .. controls (3.8,3.0) and (3.8,2.7) .. (4.2,2.7) -- (8.2,2.7)
+  node[right] {\(\Psi(k_1)\)};
+ \draw[deeppurple,thick] (0,3.0) -- (1.64,3.0)
+  .. controls (1.9,3.0) and (1.8,1.9) .. (2.05,1.9)
+  .. controls (2.3,1.9) and (2.3,1.3) .. (2.6,1.3)
+  .. controls (2.9,1.3) and (2.9,0.95) .. (3.3,0.9)
+  .. controls (3.6,0.86) and (3.8,0.8) .. (4.2,0.8) -- (8.2,0.8)
+  node[right] {\(\Psi(k_2)\)};
+ \node[below] at (1.0,-0.3) {RD};
+ \node[below] at (6.4,-0.3) {MD};
+\end{tikzpicture}
+\caption{In alto, il raggio di Hubble comovente \(c/\mathcal H\) in
+funzione del fattore di scala, con le scale \(k_1^{-1}\) e
+\(k_2^{-1}\) di due modi. In basso, l'evoluzione schematica del
+potenziale dei due modi. Il modo \(k_1\) resta fuori dall'orizzonte
+fino a tempi recenti: il suo potenziale è costante e cala del
+\(10\%\) all'equivalenza \eqref{eq:salto-potenziale}. Il modo \(k_2\)
+entra nell'orizzonte durante il dominio della radiazione (linea
+punteggiata): da lì il potenziale decade oscillando
+\eqref{eq:potenziale-radiazione-soluzione}, e durante il dominio della
+materia torna costante.}
+\label{fig:potenziale-due-modi}
+\end{figure}
+
+Prendiamo prima un modo molto grande, \(k_1\), con \(k_1^{-1}\) più
+grande dell'orizzonte fino a tempi molto recenti, durante il dominio
+della materia. Il suo potenziale è costante durante il dominio della
+radiazione, perché il modo è fuori dall'orizzonte; all'equivalenza
+cala del fattore \(9/10\) \eqref{eq:salto-potenziale}; poi è di nuovo
+costante. Anche quando entra nell'orizzonte, durante il dominio della
+materia, il potenziale resta costante, perché durante MD il potenziale
+è costante su qualunque scala \eqref{eq:potenziale-materia}.
+
+All'estremo opposto prendiamo un modo più piccolo, \(k_2\), con
+\(k_2^{-1}\) più piccolo dell'orizzonte all'equivalenza. Questo modo
+entra nell'orizzonte durante il dominio della radiazione. Finché è
+fuori, il potenziale è costante. Quando entra, l'evoluzione è quella di
+\eqref{eq:potenziale-radiazione-soluzione}: il potenziale decade e
+oscilla. All'equivalenza si passa al dominio della materia, e di nuovo,
+qualunque sia la scala, il potenziale diventa costante; il suo valore
+però è fissato da quanto era già decaduto durante il dominio della
+radiazione.
+
+Scale diverse quindi evolvono in modo diverso nel passaggio da
+un'epoca all'altra, a seconda di quando entrano nell'orizzonte.
+
+\begin{notebox}[Lo sforzo anisotropo dei neutrini]
+Tutti questi risultati valgono se lo sforzo anisotropo è nullo,
+\(\Pi=0\). Nel caso reale non è così, perché i neutrini hanno uno
+sforzo anisotropo non nullo, che contrasta in parte l'effetto della
+gravità. Il risultato è una leggera diminuzione del potenziale su ogni
+curva: il valore iniziale del potenziale è un po' più basso a causa dei
+neutrini, e poi l'evoluzione segue quella ricavata sopra. Una soluzione
+numerica completa dà quindi curve leggermente diverse da quelle della
+figura~\ref{fig:potenziale-due-modi}, che sono una versione
+semplificata.
+\end{notebox}
+
 
 \appendix
 \titleformat{\chapter}[display]

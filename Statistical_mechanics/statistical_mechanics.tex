@@ -14818,6 +14818,693 @@ $N$ objects:
 In the last step we wrote the exponential of a sum as a product of
 exponentials.
 
+%Lezione 23
+% Fonti: appunti scritti a mano di un compagno di corso (6 foto, 15/12/2026; Lorenzo
+% era assente e la lezione non e' registrata), confrontati con gli appunti del docente
+% lez22.pdf pp. 299-314 (Eqs. 1220-1293 e inizio di p. 314). Supporto: 06_...md
+% (eqs. 242-280) e 07_...md (Lee-Yang). La prima foto riprende la chiusura del gas di
+% fotoni (<N>/V, p, pV = zeta(4)/zeta(3) <N> kT), gia' presente in
+% Eqs. (photon-density) e (photon-state): non e' stata ripetuta.
+
+% Diagrammi della cluster expansion (usati solo in questo capitolo).
+\providecommand{\clnode}[2]{\node[circle,draw,inner sep=1.1pt,minimum size=4.2mm,
+  font=\scriptsize] (#1) at (#2,0) {$#1$};}
+\providecommand{\clusterone}[1]{\tikz[baseline=-0.6ex]{\clnode{#1}{0}}}
+\providecommand{\clustertwo}[2]{\tikz[baseline=-0.6ex]{\clnode{#1}{0}\clnode{#2}{0.8}
+  \draw (#1)--(#2);}}
+\providecommand{\clusterthree}[3]{\tikz[baseline=-0.6ex]{\clnode{#1}{0}\clnode{#2}{0.8}
+  \clnode{#3}{1.6}\draw (#1)--(#2)--(#3);}}
+\providecommand{\clustertwotwo}[4]{\tikz[baseline=-0.6ex]{\clnode{#1}{0}\clnode{#2}{0.8}
+  \clnode{#3}{1.9}\clnode{#4}{2.7}\draw (#1)--(#2) (#3)--(#4);}}
+
+Inserting Eqs.~\eqref{eq:interacting-momentum-integral}
+and~\eqref{eq:configuration-integral} in Eq.~\eqref{eq:interacting-partition},
+we can write the canonical partition function as
+\begin{equation}
+  \boxed{Z_{(N)}=\frac1{N!}\Big(\frac1{V_T}\Big)^N\,\mathcal C(N) .}
+  \label{eq:interacting-Z-configuration}
+\end{equation}
+The factor $(1/V_T)^N$ comes from the integration over the momenta. All the
+effects of the interaction are in the configuration integral $\mathcal C(N)$.
+
+The integrand of $\mathcal C(N)$ is a product of exponentials, so it is always
+positive. Therefore
+\begin{equation}
+  \mathcal C(N)\geq0 .
+  \label{eq:configuration-integral-positive}
+\end{equation}
+For the free gas there is no interaction, $u_{ij}=0$. Then every exponential
+is equal to $1$, and the configuration integral is simply the volume to the
+power $N$:
+\begin{equation}
+  \mathcal C(N)=\int\mathrm d^{3N}q=V^N\qquad(u_{ij}=0) .
+  \label{eq:configuration-integral-free}
+\end{equation}
+With this value Eq.~\eqref{eq:interacting-Z-configuration} gives back the
+partition function of the ideal gas, Eq.~\eqref{eq:ideal-gas-canonical-partition}.
+
+\subsection{The Mayer functions}
+
+In the interacting case it is convenient to introduce, for every pair of
+particles, the function
+\begin{equation}
+  \boxed{f_{ij}=e^{-\beta u_{ij}}-1 .}
+  \label{eq:mayer-function}
+\end{equation}
+The function $f_{ij}$ measures how much the interaction of the pair $(i,j)$
+changes the integrand. It has two useful properties:
+\begin{equation}
+  f_{ij}\to0\quad\text{in the free limit }u_{ij}\to0 ,\qquad\qquad
+  f_{ij}\ll1\quad\text{if }\beta u_{ij}\ll1 .
+  \label{eq:mayer-function-limits}
+\end{equation}
+The condition $\beta u_{ij}\ll1$ means that the thermal energy $kT$ is much
+larger than the interaction potential. In this regime $f_{ij}$ is a small
+quantity. So the idea is to make a perturbative expansion of the configuration
+integral in powers of the functions $f_{ij}$.
+
+We write every exponential in Eq.~\eqref{eq:configuration-integral} as
+$e^{-\beta u_{ij}}=1+f_{ij}$, by Eq.~\eqref{eq:mayer-function}. Then we expand
+the product and collect all the terms with the same number of factors $f$:
+\begin{equation}
+  \mathcal C(N)=\int\mathrm d^{3N}q\,\prod_{i<j}\big(1+f_{ij}\big)
+  =\int\mathrm d^{3N}q\,\Big(1+\sum_{i<j}f_{ij}
+  +\sideset{}{''}\sum f_{ij}\,f_{kl}+\mathcal O(f^3)\Big) .
+  \label{eq:configuration-expansion}
+\end{equation}
+The first term contains no $f$. It is the free result~\eqref{eq:configuration-integral-free}.
+The second term contains one function $f$: it is a sum over all the pairs
+$(i,j)$. The third term contains the products of two functions $f$, for two
+different pairs. The double prime reminds us of this: the sum runs over the
+choices of two different pairs $(i,j)$ and $(k,l)$.
+
+\subsection{Diagrams}
+
+The terms of the expansion~\eqref{eq:configuration-expansion} contain many
+integrals of the same type. We can represent them with diagrams. Each circle is
+a particle, and the integration over its position. Each line between two
+circles is a factor $f$ for that pair:
+\begin{equation}
+  \begin{gathered}
+  \clusterone{i}=\int\mathrm d^3q_i ,\qquad
+  \clustertwo{i}{j}=\int\mathrm d^3q_i\,\mathrm d^3q_j\;f_{ij} ,\\[1ex]
+  \clusterthree{i}{j}{k}=\int\mathrm d^3q_i\,\mathrm d^3q_j\,\mathrm d^3q_k\;
+  f_{ij}\,f_{jk} ,\qquad\dots
+  \end{gathered}
+  \label{eq:cluster-diagrams}
+\end{equation}
+A product of two functions $f$ for two pairs without common particles, like
+$f_{ij}f_{kl}$, gives two separate pieces, $\clustertwotwo{i}{j}{k}{l}$.
+% Dagli appunti del docente (p. 300): i grafi connessi si chiamano clusters.
+The connected diagrams are called \emph{clusters}. This is the origin of the
+name \emph{cluster expansion}.
+
+\subsection{The first non-trivial order}
+
+We keep only the first non-trivial order of the
+expansion~\eqref{eq:configuration-expansion}, the terms with one function $f$:
+\begin{equation}
+  \mathcal C(N)\simeq\underbrace{\int\mathrm d^{3N}q\cdot1}_{V^N}
+  +\sum_{i<j}\underbrace{\int\mathrm d^{3(N-2)}q}_{V^{N-2}}\;
+  \int\mathrm d^3q_i\,\mathrm d^3q_j\;f_{ij} .
+  \label{eq:configuration-first-order}
+\end{equation}
+In the second term, $f_{ij}$ depends only on $\vec q_i$ and $\vec q_j$. So the
+integration over the other $N-2$ positions is free, and it gives $V^{N-2}$.
+
+All the terms of the sum over $i<j$ give the same result. The positions are
+integration variables, so their names do not matter. We can call them
+$\vec q_1$ and $\vec q_2$ in every term. The number of terms is the number of
+pairs, $\binom N2=N(N-1)/2$. We also collect $V^N$:
+\begin{equation}
+  \mathcal C(N)=V^N\Big\{1+\binom N2\frac1{V^2}\int\mathrm d^3q_1\,\mathrm d^3q_2\;
+  f_{12}+\dots\Big\}
+  =V^N\Big\{1+\frac{N(N-1)}{2V^2}\;\clustertwo12+\dots\Big\} .
+  \label{eq:configuration-b2-diagram}
+\end{equation}
+
+For reasons connected to the organization of the higher terms, one usually
+introduces the quantity
+\begin{equation}
+  \boxed{b_2=\frac1{2V\,V_T}\;\clustertwo12
+  =\frac1{2V\,V_T}\int\mathrm d^3q_1\,\mathrm d^3q_2\;f_{12} .}
+  \label{eq:b2-definition}
+\end{equation}
+Then $\frac{N(N-1)}{2V^2}\,\clustertwo12=\frac{N(N-1)}{2V^2}\,2VV_T\,b_2
+=N(N-1)\frac{V_T}V\,b_2$, and
+\begin{equation}
+  \mathcal C(N)=V^N\Big\{1+N(N-1)\,\frac{V_T}V\,b_2+\dots\Big\} .
+  \label{eq:configuration-b2}
+\end{equation}
+We insert this result in Eq.~\eqref{eq:interacting-Z-configuration}:
+\begin{equation}
+  \boxed{Z_{(N)}=\frac1{N!}\underbrace{\Big(\frac V{V_T}\Big)^N}_{\text{ideal gas}}
+  \Big[1+\underbrace{N(N-1)\,\frac{V_T}V\,b_2}_{\text{first correction}}
+  +\dots\Big] .}
+  \label{eq:interacting-Z-b2}
+\end{equation}
+The first factor is the partition function of the ideal
+gas,~\eqref{eq:ideal-gas-canonical-partition}. The term with $b_2$ is the first
+correction due to the interaction. The form of the interaction potential enters
+only through the value of $b_2$. This correction modifies the thermodynamic
+quantities and the equation of state. We compute these modifications in the
+next subsections.
+
+\begin{notebox}
+In this chapter $b_2$ is the coefficient of the cluster expansion,
+Eq.~\eqref{eq:b2-definition}. It is not the virial coefficient $b_2$ of the
+free Fermi gas, Eq.~\eqref{eq:ffg-virial-coefficients}. In the same way, the
+virial coefficients $a_l$ of Eq.~\eqref{eq:interacting-virial-coefficients}
+below are not those of the free Bose gas, Eq.~\eqref{eq:bec-virial}.
+\end{notebox}
+
+\subsection{The grand canonical partition function}
+
+To include also the next corrections, it is convenient to use the grand
+canonical ensemble. We build the grand canonical partition function as in
+Eq.~\eqref{eq:grand-canonical-classical-Q}, with the fugacity $z=e^{\beta\mu}$,
+Eq.~\eqref{eq:fugacity}:
+\begin{equation}
+  \mathcal Q=\sum_{N=0}^\infty z^N\,Z_{(N)} .
+  \label{eq:interacting-Q-definition}
+\end{equation}
+% N.B. del docente (p. 301), non negli appunti del compagno: al primo ordine si
+% potrebbe ricavare l'equazione di stato direttamente nel canonico; si segue il
+% grancanonico come nei testi di riferimento.
+We insert Eq.~\eqref{eq:interacting-Z-b2}. In the correction term
+$N(N-1)/N!=1/(N-2)!$ and $(V/V_T)^N\,V_T/V=(V/V_T)^{N-1}$. The terms with
+$N=0$ and $N=1$ of the correction vanish, because $N(N-1)=0$. So
+\begin{equation}
+  \begin{split}
+  \mathcal Q&=\sum_{N=0}^\infty\frac1{N!}\,z^N\Big(\frac V{V_T}\Big)^N
+  \Big[1+N(N-1)\frac{V_T}V\,b_2+\dots\Big]\\
+  &=\sum_{N=0}^\infty\frac1{N!}\Big(\frac{zV}{V_T}\Big)^N
+  +b_2\sum_{N=2}^\infty\frac{z^N}{(N-2)!}\Big(\frac V{V_T}\Big)^{N-1}+\dots
+  \end{split}
+  \label{eq:interacting-Q-sum}
+\end{equation}
+At first order in $b_2$, this expression is equal to an exponential:
+\begin{equation}
+  \boxed{\mathcal Q=\exp\Big[\frac{zV}{V_T}\big(1+b_2\,z+\dots\big)\Big] .}
+  \label{eq:interacting-Q-exp}
+\end{equation}
+For $b_2=0$ we get back the ideal gas, Eq.~\eqref{eq:grand-canonical-classical-Q}
+with $Z_{(1)}=V/V_T$.
+
+\paragraph{Check of Eq.~\eqref{eq:interacting-Q-exp}.} We expand the
+exponential in its power series. In the $N$-th term,
+$(1+b_2z+\dots)^N=1+N\,b_2z+\dots$ at first order in $b_2$:
+\begin{equation}
+  \begin{split}
+  \exp\Big[\frac{zV}{V_T}\big(1+b_2z+\dots\big)\Big]
+  &=\sum_{N=0}^\infty\frac1{N!}\Big(\frac{zV}{V_T}\Big)^N\big(1+b_2z+\dots\big)^N\\
+  &\simeq\sum_{N=0}^\infty\frac1{N!}\Big(\frac{zV}{V_T}\Big)^N
+  +b_2\sum_{N=1}^\infty\frac{z^{N+1}}{(N-1)!}\Big(\frac V{V_T}\Big)^N+\dots
+  \end{split}
+\end{equation}
+In the second sum we used $N/N!=1/(N-1)!$; the term $N=0$ vanishes. Now we
+put $M=N+1$ in the second sum, so that $z$ appears with the power $M$:
+\begin{equation}
+  b_2\sum_{N=1}^\infty\frac{z^{N+1}}{(N-1)!}\Big(\frac V{V_T}\Big)^N
+  =b_2\sum_{M=2}^\infty\frac{z^M}{(M-2)!}\Big(\frac V{V_T}\Big)^{M-1} .
+\end{equation}
+This is exactly the correction term of Eq.~\eqref{eq:interacting-Q-sum}.
+% Corretto: negli appunti del docente (Eq. 1233) la seconda somma parte da N=2;
+% con z^{N+1}/(N-1)! deve partire da N=1.
+
+\subsection{Pressure and average number of particles}
+
+The grand canonical potential follows from
+Eq.~\eqref{eq:grand-canonical-potential}, $\bar\Omega=-kT\ln\mathcal Q$. With
+Eq.~\eqref{eq:interacting-Q-exp} the logarithm simply removes the exponential:
+\begin{equation}
+  \bar\Omega=-kT\,\frac{zV}{V_T}\big(1+b_2z+\dots\big) .
+  \label{eq:interacting-grand-potential}
+\end{equation}
+The pressure is $p=-\bar\Omega/V$, by Eq.~\eqref{eq:grand-canonical-derivatives}:
+\begin{equation}
+  p=\frac{kT}{V_T}\,z\big(1+b_2z+\dots\big) .
+  \label{eq:interacting-pressure-z}
+\end{equation}
+The average number of particles follows from
+Eq.~\eqref{eq:grand-canonical-number}, at fixed $T$ and $V$. Here $\beta kT=1$:
+\begin{equation}
+  \langle N\rangle=-\beta z\,\frac{\partial\bar\Omega}{\partial z}\Big|_{T,V}
+  =z\frac\partial{\partial z}\Big[\frac V{V_T}\big(z+b_2z^2+\dots\big)\Big]_{T,V}
+  =\frac V{V_T}\big(z+2\,b_2z^2+\dots\big) .
+  \label{eq:interacting-N-z}
+\end{equation}
+
+\subsection{Back to the canonical point of view: the virial expansion}
+
+We want the equation of state in terms of the density, not of the fugacity.
+As for the quantum gases, we define the volume per particle $v=V/\langle N\rangle$
+and the dimensionless density
+\begin{equation}
+  \eta\equiv\frac{\langle N\rangle}V\,V_T=\frac{V_T}v .
+\end{equation}
+Eq.~\eqref{eq:interacting-N-z}, multiplied by $V_T/V$, becomes
+\begin{equation}
+  \eta=z+2\,b_2z^2+\dots
+  \label{eq:interacting-eta-z}
+\end{equation}
+We invert this series to go back to the canonical point of view. We try
+$z=\eta+c\,\eta^2+\dots$ and insert it in Eq.~\eqref{eq:interacting-eta-z}:
+$\eta=\eta+c\,\eta^2+2b_2\eta^2+\dots$. So $c=-2b_2$, and
+\begin{equation}
+  z=\eta-2\,b_2\eta^2+\dots
+  \label{eq:interacting-z-eta}
+\end{equation}
+Now we insert this $z$ in the pressure~\eqref{eq:interacting-pressure-z}. In the
+factor $(1+b_2z)$ we only need $z\simeq\eta$, because $b_2z$ is already a
+correction:
+\begin{equation}
+  p=\frac{kT}{V_T}\big(\eta-2b_2\eta^2+\dots\big)\big(1+b_2(\eta+\dots)+\dots\big)
+  =\frac{kT}{V_T}\big(\eta\,\hlb{-2b_2\eta^2}\,\hlb{+b_2\eta^2}+\dots\big)
+  =\frac{kT}{V_T}\,\eta\,\big(1\hl{-b_2\eta}+\dots\big) .
+  \label{eq:interacting-pressure-eta}
+\end{equation}
+We multiply by $V$ and write $kT\,V/V_T=kT\langle N\rangle\cdot V/(\langle N\rangle V_T)$:
+\begin{equation}
+  pV=kT\langle N\rangle\,\underbrace{\frac V{\langle N\rangle\,V_T}}_{=1/\eta}\,
+  \eta\,\big(1-b_2\eta+\dots\big)
+  =kT\langle N\rangle\big(1-b_2\eta+\dots\big) .
+\end{equation}
+So the equation of state is
+\begin{equation}
+  \boxed{pV=\langle N\rangle kT\Big(1-b_2\,\frac{V_T}v+\dots\Big) .}
+  \label{eq:interacting-state-b2}
+\end{equation}
+The first term gives the ideal gas law. The correction is proportional to the
+density $1/v$, and its coefficient $b_2$ can be computed once we know the
+interaction potential. We do this in Sec.~\ref{sec:second-virial}.
+% Corretto: negli appunti del compagno compare V_T/V; la grandezza giusta e'
+% V_T/v = eta, con v = V/<N>, come negli appunti del docente (Eq. 1242).
+
+If we also keep the higher terms of the cluster expansion, we get a series in
+powers of the density. This is the \emph{virial expansion}:
+\begin{equation}
+  \boxed{pV=\langle N\rangle kT\sum_{l=1}^\infty a_l\Big(\frac{V_T}v\Big)^{l-1} ,}
+  \label{eq:interacting-virial}
+\end{equation}
+where the \emph{virial coefficients} $a_l$ are
+\begin{equation}
+  a_1=1,\qquad a_2=-b_2,\qquad\dots
+  \label{eq:interacting-virial-coefficients}
+\end{equation}
+The coefficient $a_1=1$ gives the ideal gas. By
+Eq.~\eqref{eq:interacting-state-b2}, the second coefficient is $a_2=-b_2$.
+One can show that $a_l$ is determined by the clusters of order up to $l$.
+
+\section{The second virial coefficient}
+\label{sec:second-virial}
+
+\subsection{A model for the intermolecular potential}
+
+We now compute $a_2$ for a typical intermolecular interaction, for example the
+van der Waals forces between molecules. The potential has the shape of
+Fig.~\ref{fig:model-potentials}, left. At short distance it is strongly
+repulsive: the molecules cannot overlap. At larger distance it is attractive,
+and it goes to zero for $r\to\infty$.
+
+A semi-empirical but very accurate expression is the Lennard-Jones potential
+(1924):
+\begin{equation}
+  u(r)=4\varepsilon\Big[\Big(\frac\sigma r\Big)^{12}-\Big(\frac\sigma r\Big)^6\Big] .
+  \label{eq:lennard-jones}
+\end{equation}
+At short distance the first term, which is positive, dominates. At larger
+distance the second term, which is negative, dominates. The potential has a
+minimum of value $-\varepsilon$ at $r_0=2^{1/6}\sigma$.
+
+A more schematic approximation, still well suited for statistical mechanics,
+replaces the repulsive part with an infinite wall:
+\begin{equation}
+  \boxed{u(r)=\begin{cases}
+    \infty & r<r_0 ,\\[0.5ex]
+    -u_0\Big(\dfrac{r_0}r\Big)^6 & r\geq r_0 .
+  \end{cases}}
+  \label{eq:hard-core-potential}
+\end{equation}
+This is a \emph{hard core} plus an attractive interaction,
+Fig.~\ref{fig:model-potentials}, right. Two molecules can never be
+closer than $r_0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \begin{scope}
+    \draw[->] (0,-1.4)--(0,2.6) node[above] {$u(r)$};
+    \draw[->] (0,0)--(5.2,0) node[right] {$r$};
+    \draw[accent,very thick] (0.62,2.5) .. controls (0.75,0.3) and (0.85,-1.05)
+      .. (1.15,-1.1) .. controls (1.6,-1.15) and (2.4,-0.35) .. (5,-0.05);
+    \draw[dashed] (1.15,-1.1)--(1.15,0) node[above] {$r_0$};
+    \draw[dashed] (0,-1.1)--(1.15,-1.1);
+    \node[left] at (0,-1.1) {$-\varepsilon$};
+    \node[align=left,font=\footnotesize] at (2.0,1.8) {repulsive core};
+    \draw[->] (1.3,1.6)--(0.8,1.2);
+    \node[font=\footnotesize] at (3.6,-0.9) {attractive};
+    \draw[->] (3.2,-0.7)--(2.7,-0.35);
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \fill[softgray] (0,-1.4) rectangle (1.15,2.4);
+    \draw[->] (0,-1.4)--(0,2.6) node[above] {$u(r)$};
+    \draw[->] (0,0)--(5.2,0) node[right] {$r$};
+    \draw[accent,very thick] (1.15,2.4)--(1.15,-1.1);
+    \draw[accent,very thick,domain=1.15:5,samples=60]
+      plot (\x,{-1.1*(1.15/\x)^6});
+    \node[above right] at (1.15,0) {$r_0$};
+    \draw[dashed] (0,-1.1)--(1.15,-1.1);
+    \node[left] at (0,-1.1) {$-u_0$};
+    \node[font=\footnotesize,align=center] at (0.58,1.3) {hard\\core};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: a typical intermolecular potential, with a repulsive core and an
+attractive part (qualitative). Right: the hard-core potential
+of Eq.~\eqref{eq:hard-core-potential}; the shaded region $r<r_0$ is forbidden.}
+\label{fig:model-potentials}
+\end{figure}
+% La figura di destra (potenziale hard core, fig. 1248 del docente) non e' negli
+% appunti del compagno: e' il grafico dell'Eq. (hard-core-potential).
+
+\subsection{Computation of $b_2$}
+
+With the potential~\eqref{eq:hard-core-potential} we compute $b_2$ from its
+definition~\eqref{eq:b2-definition}:
+\begin{equation}
+  b_2=\frac1{2V\,V_T}\;\clustertwo12=\frac1{2V\,V_T}\int\mathrm d^3q_1\,
+  \mathrm d^3q_2\;f_{12}(r_{12}) .
+\end{equation}
+The function $f_{12}$ depends only on the distance $r_{12}$. So we use the
+centre-of-mass and relative positions, as in
+Eq.~\eqref{eq:collision-centre-relative-variables}:
+\begin{equation}
+  \vec q_{\mathrm{cm}}=\frac12\big(\vec q_1+\vec q_2\big),\qquad
+  \vec x=\vec q_1-\vec q_2 .
+\end{equation}
+This change of variables has unit Jacobian. The integrand does not depend on
+$\vec q_{\mathrm{cm}}$, so the integral over $\vec q_{\mathrm{cm}}$ gives the
+volume $V$:
+\begin{equation}
+  \int\mathrm d^3q_1\,\mathrm d^3q_2\;f_{12}(r_{12})
+  =\int\mathrm d^3q_{\mathrm{cm}}\int\mathrm d^3x\;f(|\vec x|)
+  =V\int\mathrm d^3x\;f(|\vec x|) .
+\end{equation}
+The factor $V$ cancels with the $1/V$ of the definition~\eqref{eq:b2-definition}.
+With
+Eq.~\eqref{eq:mayer-function},
+\begin{equation}
+  b_2=\frac1{2V_T}\int\mathrm d^3x\;f(r)=\frac1{2V_T}\int\mathrm d^3x\,
+  \big(e^{-\beta u(r)}-1\big) .
+\end{equation}
+In polar coordinates $\mathrm d^3x=4\pi r^2\,\mathrm dr$, and
+$\frac{4\pi}2=2\pi$:
+\begin{equation}
+  b_2=\frac{2\pi}{V_T}\int_0^\infty\mathrm dr\;r^2\,\big(e^{-\beta u(r)}-1\big) .
+  \label{eq:b2-radial}
+\end{equation}
+Now we use the form~\eqref{eq:hard-core-potential} of the potential and split
+the integral at $r_0$. For $r<r_0$, $u=\infty$ and $e^{-\beta u}=0$, so the
+integrand is $-r^2$. For $r\geq r_0$, $-\beta u=\beta u_0(r_0/r)^6$:
+\begin{equation}
+  b_2=\frac{2\pi}{V_T}\Big\{-\int_0^{r_0}\mathrm dr\;r^2
+  +\int_{r_0}^\infty\mathrm dr\;r^2\Big[e^{\beta u_0\left(\frac{r_0}r\right)^6}-1\Big]\Big\} .
+  \label{eq:b2-split}
+\end{equation}
+We work in the regime
+\begin{equation}
+  \beta u_0\ll1 ,
+\end{equation}
+that is, at high temperature. For $r\geq r_0$ the exponent
+$\beta u_0(r_0/r)^6$ is at most $\beta u_0$, so it is small, and we can expand
+the exponential to first order:
+\begin{equation}
+  e^{\beta u_0\left(\frac{r_0}r\right)^6}-1\simeq\beta u_0\Big(\frac{r_0}r\Big)^6 .
+\end{equation}
+The first integral of Eq.~\eqref{eq:b2-split} is $r_0^3/3$. In the second
+integral $r^2\,(r_0/r)^6=r_0^6/r^4$. So
+\begin{equation}
+  b_2\simeq\frac{2\pi}{V_T}\Big\{-\frac13r_0^3+\beta u_0\,r_0^6
+  \int_{r_0}^\infty\frac{\mathrm dr}{r^4}\Big\}
+  =\frac{2\pi}{V_T}\Big\{-\frac13r_0^3+\beta u_0\,r_0^6
+  \Big(-\frac13\Big)\frac1{r^3}\Big|_{r_0}^\infty\Big\}
+  =\frac{2\pi}{V_T}\Big\{-\frac13r_0^3+\frac13\,\beta u_0\,r_0^3\Big\} .
+\end{equation}
+We collect $-\frac13r_0^3$:
+\begin{equation}
+  \boxed{b_2\simeq-\frac{2\pi}{3V_T}\,r_0^3\,\big(1-\beta u_0\big) .}
+  \label{eq:b2-hard-core}
+\end{equation}
+The two terms have a clear origin. The $1$ comes from the hard core, the
+region $r<r_0$. The term $\beta u_0$ comes from the attractive part.
+
+\subsection{The equation of state}
+
+We insert Eq.~\eqref{eq:b2-hard-core} in the virial
+expansion~\eqref{eq:interacting-virial}, with $a_2=-b_2$
+from Eq.~\eqref{eq:interacting-virial-coefficients}. We get the first virial
+correction to the equation of state of the nearly ideal gas:
+\begin{equation}
+  pV=\langle N\rangle kT\Big[1+\frac{2\pi}{3V_T}\,r_0^3\Big(1-\frac{u_0}{kT}\Big)
+  \frac{V_T}v+\dots\Big] .
+\end{equation}
+The thermal volume $V_T$ cancels:
+\begin{equation}
+  \boxed{pV=\langle N\rangle kT\Big[1+\frac{2\pi}3\,\frac{r_0^3}v
+  \Big(1-\frac{u_0}{kT}\Big)+\dots\Big] .}
+  \label{eq:hard-core-state}
+\end{equation}
+
+\subsection{Comparison with the van der Waals equation}
+
+We divide Eq.~\eqref{eq:hard-core-state} by $V$ and use
+$V/\langle N\rangle=v$:
+\begin{equation}
+  p=\frac{kT}v\Big(1+\frac{2\pi}3\frac{r_0^3}v
+  -\frac{2\pi}3\frac{r_0^3}v\frac{u_0}{kT}\Big) .
+\end{equation}
+The last term does not contain $kT$ after the multiplication by $kT/v$. We
+move it to the left-hand side:
+\begin{equation}
+  p+\frac{2\pi}3\,\frac{r_0^3\,u_0}{v^2}
+  =\frac{kT}v\Big(1+\frac{2\pi}3\frac{r_0^3}v\Big) .
+\end{equation}
+We assumed a low density, so $r_0^3/v\ll1$. For small $x$,
+$1+x\simeq(1-x)^{-1}$. With $x=\frac{2\pi}3\frac{r_0^3}v$:
+\begin{equation}
+  p+\frac{2\pi}3\,\frac{r_0^3\,u_0}{v^2}
+  \simeq\frac{kT}v\Big(1-\frac{2\pi}3\frac{r_0^3}v\Big)^{-1}
+  =\frac{kT}{v-\frac{2\pi}3r_0^3} .
+\end{equation}
+We multiply by $v-\frac{2\pi}3r_0^3$:
+\begin{equation}
+  \boxed{\Big(p+\frac A{v^2}\Big)\big(v-B\big)=kT ,\qquad
+  A=\frac{2\pi}3\,r_0^3\,u_0 ,\qquad B=\frac{2\pi}3\,r_0^3 .}
+  \label{eq:vdw-from-virial}
+\end{equation}
+
+This has the same form as the van der Waals
+equation~\eqref{eq:van-der-waals}. That equation was written for one mole,
+with $R$. For $N$ molecules we write $R=Nk$, so
+$(p+a/V^2)(V-b)=NkT$. With $V=Nv$ the left-hand side becomes
+$N\big(p+\frac a{N^2v^2}\big)\big(v-\frac bN\big)$, and we can divide by $N$.
+So the two equations are the same, with
+\begin{equation}
+  A=\frac a{N^2},\qquad B=\frac bN .
+  \label{eq:vdw-parameters-AB}
+\end{equation}
+The parameter $B$ is the excluded volume per particle, due to the hard core.
+Each molecule is like a small sphere of diameter $r_0$, with volume
+$\frac{4\pi}3\big(\frac{r_0}2\big)^3=\frac B4$. The parameter $A$ describes the
+effect of the attractive interaction: indeed it is proportional to $u_0$.
+
+In this way the van der Waals equation follows from a perturbative expansion.
+The parameters $a$ and $b$ are now computed from the microscopic potential. The
+result is justified only when $u_0/kT\ll1$.
+
+A perturbative approach, however, cannot describe a phase transition. To
+study phase transitions with statistical mechanics we need exact results, or at
+least non-perturbative methods. An important example is the theory of Lee and
+Yang.
+% Nel testo del docente (p. 308) qui segue la discussione della violazione della
+% stabilita' di VdW sotto T_c e della costruzione di Maxwell: non e' negli appunti
+% del compagno, lasciata fuori (vedi riepilogo).
+
+\section{The Lee--Yang theorems on phase transitions}
+\label{sec:lee-yang}
+
+The theory of Lee and Yang studies the general structure of the grand
+canonical partition function. We consider again an interacting classical
+system of classical components, with the canonical partition
+function~\eqref{eq:interacting-Z-configuration}:
+\begin{equation}
+  Z_{(N)}=\frac1{N!}\,\frac1{V_T^N}\,\mathcal C(N) .
+\end{equation}
+Now we do not evaluate the configuration integral $\mathcal C(N)$
+perturbatively. We leave it general. The grand canonical partition function
+is
+\begin{equation}
+  \mathcal Q=\sum_{N=0}^\infty z^N\,Z_{(N)}
+  =\sum_{N=0}^\infty\frac1{N!}\Big(\frac z{V_T}\Big)^N\mathcal C(N) .
+\end{equation}
+It is convenient to introduce the variable
+\begin{equation}
+  \boxed{y=\frac z{V_T}=\frac{e^{\beta\mu}}{V_T} .}
+  \label{eq:lee-yang-y}
+\end{equation}
+In terms of $y$,
+\begin{equation}
+  \mathcal Q(T,V,y)=\sum_{N=0}^\infty\frac{y^N}{N!}\,\mathcal C(N) .
+  \label{eq:lee-yang-Q}
+\end{equation}
+
+\subsection{Finite volume}
+
+We assume that the interaction potential has a repulsive core, as in
+Fig.~\ref{fig:model-potentials}. Then every particle has its own
+excluded volume $v_0\propto r_0^3$. As long as the volume $V$ is finite, there
+is a maximum number of particles,
+\begin{equation}
+  M\sim\frac V{r_0^3} ,
+\end{equation}
+and $\mathcal C(N)=0$ for $N>M$. So, at finite $V$, $\mathcal Q$ is a
+polynomial of degree $M$ in $y$:
+\begin{equation}
+  \boxed{\mathcal Q=\sum_{N=0}^M\frac{y^N}{N!}\,\mathcal C(N)=1+\dots}
+  \label{eq:lee-yang-polynomial}
+\end{equation}
+The term of order $y^0$ is $1$. All the other coefficients are positive, by
+Eq.~\eqref{eq:configuration-integral-positive}. The physical values of $y$ are
+real and positive, $y\in\mathbb R^+$, because $y$ is an exponential divided by
+a volume. For these values
+\begin{equation}
+  \mathcal Q>1 ,\qquad y\,\frac{\partial\mathcal Q}{\partial y}>0 .
+  \label{eq:lee-yang-Q-positive}
+\end{equation}
+% Corretto: negli appunti (del docente e del compagno) c'e' y dQ/dy > 1. In
+% generale vale solo > 0: per y -> 0, y dQ/dy ~ y C(1) = yV -> 0.
+A polynomial can be factorized in the complex plane $\mathbb C_y$. Since
+$\mathcal Q=1$ at $y=0$, we can write
+\begin{equation}
+  \boxed{\mathcal Q=\prod_{i=1}^M\Big(1-\frac y{y_i}\Big) ,}
+  \label{eq:lee-yang-roots}
+\end{equation}
+where the $y_i\in\mathbb C$ are the $M$ roots. A polynomial with positive
+coefficients is positive for every $y\geq0$. So none of the roots is real and
+positive:
+\begin{equation}
+  y_i\notin\mathbb R^+\cup\{0\} .
+  \label{eq:lee-yang-no-positive-roots}
+\end{equation}
+
+Now we compute pressure and density. The grand canonical potential is
+$\bar\Omega=-kT\ln\mathcal Q$, Eq.~\eqref{eq:grand-canonical-potential}. The
+pressure is $p=-\bar\Omega/V$, so
+\begin{equation}
+  \frac p{kT}=\frac1V\ln\mathcal Q .
+  \label{eq:lee-yang-pressure}
+\end{equation}
+The density follows from Eq.~\eqref{eq:grand-canonical-number}, divided by $V$:
+\begin{equation}
+  \frac1v=\frac{\langle N\rangle}V=-\frac1{kT}\,\frac1V\,z\,
+  \frac{\partial\bar\Omega}{\partial z}\Big|_{T,V} .
+\end{equation}
+At fixed $T$, $V_T$ is a constant. So $y=z/V_T$ gives
+$z\,\partial_z=y\,\partial_y$:
+\begin{equation}
+  z\frac\partial{\partial z}(\cdot)\Big|_{T,V}=y\frac\partial{\partial y}(\cdot)\Big|_{T,V} ,
+\end{equation}
+and
+\begin{equation}
+  \frac1v=\frac1V\,y\,\frac\partial{\partial y}\ln\mathcal Q\Big|_{T,V} .
+  \label{eq:lee-yang-density}
+\end{equation}
+At finite $V$, $\mathcal Q$ is a polynomial with no zeros on the positive real
+axis. So $\ln\mathcal Q$ has no singularities there, and $p$ and $1/v$ are
+regular functions of $y$. We can also take the derivative $y\,\partial_y$ of
+Eq.~\eqref{eq:lee-yang-pressure} and compare with
+Eq.~\eqref{eq:lee-yang-density}: at finite $V$,
+$1/v=y\,\partial_y(p/kT)$.
+From these properties of $\mathcal Q$ one can show (we do not give the
+derivation) that
+\begin{equation}
+  p>0,\qquad\frac1v>0,\qquad\frac{\partial p}{\partial y}>0,\qquad
+  \frac\partial{\partial y}\Big(\frac1v\Big)>0 ,
+  \label{eq:lee-yang-finite-properties}
+\end{equation}
+and that the stability condition $\partial p/\partial v<0$ is always
+satisfied. These properties hold because, at finite $V$, all the functions and
+their derivatives have no singularities.
+
+\subsection{The thermodynamic limit}
+
+Now we take the thermodynamic limit $V\to\infty$:
+\begin{equation}
+  \frac p{kT}=\lim_{V\to\infty}\Big(\frac1V\ln\mathcal Q(T,V,y)\Big) ,\qquad
+  \frac1v=\lim_{V\to\infty}\Big(\frac1V\,y\,\frac\partial{\partial y}
+  \ln\mathcal Q(T,V,y)\Big) .
+  \label{eq:lee-yang-limit}
+\end{equation}
+In general the limit $V\to\infty$ and the derivative with respect to $y$ do not
+commute. At finite volume there was no limit, so we could exchange them freely.
+This is no longer the case:
+\begin{equation}
+  \frac1v=\lim_{V\to\infty}\Big(\frac1V\,y\,\frac\partial{\partial y}\ln\mathcal Q\Big)
+  \neq y\,\frac\partial{\partial y}\Big(\lim_{V\to\infty}\frac1V\ln\mathcal Q\Big) ,
+\end{equation}
+that is,
+\begin{equation}
+  \frac1v\neq y\,\frac\partial{\partial y}\Big(\frac p{kT}\Big) .
+  \label{eq:lee-yang-no-commute}
+\end{equation}
+
+\subsection{The theorems of Lee and Yang}
+
+For the type of interactions that we are considering, Lee and Yang proved two
+theorems.
+
+\begin{definitionbox}[Lee--Yang theorems]
+\textbf{Theorem 1.} For $y\in\mathbb R^+$, the function
+$\frac1V\ln\mathcal Q(T,V,y)$ tends, for $V\to\infty$, to a continuous and
+monotonically increasing function of $y$. This function does not depend on the
+shape of the volume $V$ (unless the surface of the container grows with $V$
+faster than $V^{2/3}$).
+
+\medskip
+\textbf{Theorem 2.} Consider a region $\mathcal R$ of the complex plane
+$\mathbb C_y$ that contains a portion of the positive real axis and that
+contains no zero of $\mathcal Q$, also in the limit $V\to\infty$. In
+$\mathcal R$ the quantities
+\begin{equation}
+  \frac1V\ln\mathcal Q ,\qquad
+  y\frac\partial{\partial y}\Big(\frac1V\ln\mathcal Q\Big) ,\qquad
+  \Big(y\frac\partial{\partial y}\Big)^2\Big(\frac1V\ln\mathcal Q\Big) ,\qquad\dots
+  \label{eq:lee-yang-analytic}
+\end{equation}
+tend, for $V\to\infty$, to well-defined analytic functions of $y$. In
+$\mathcal R$ the limit $V\to\infty$ and the derivative $y\,\partial_y$ commute.
+\end{definitionbox}
+% La condizione sulla superficie (V^{2/3}) e' solo negli appunti del docente.
+
+By theorem 2, inside a region $\mathcal R$ the relation of the finite volume is
+valid again:
+\begin{equation}
+  \frac1v=y\,\frac\partial{\partial y}\Big(\frac p{kT}\Big) .
+  \label{eq:lee-yang-commute}
+\end{equation}
+All the manipulations of the finite-volume case are valid in $\mathcal R$. So in
+$\mathcal R$ we get a well-defined equation of state, and the stability
+condition~\eqref{eq:phase-isotherm-stability}, $\partial p/\partial v<0$, is
+obeyed. In other words, in every region $\mathcal R$ the system is in a
+specific thermodynamic phase.
+
+\paragraph{The zeros in the thermodynamic limit.} For $V\to\infty$ the maximum
+number of particles $M$ also goes to infinity. So the polynomial $\mathcal Q$
+has infinitely many zeros $y_i$. At every finite $V$ they are all outside the
+positive real axis, by Eq.~\eqref{eq:lee-yang-no-positive-roots}. But their
+positions depend on $T$ and $V$, and in the limit they can accumulate towards
+a point of the positive real axis.
+
 
 \appendix
 \chapter{The saddle-point method}

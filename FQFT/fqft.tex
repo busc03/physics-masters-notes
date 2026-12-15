@@ -12052,6 +12052,1050 @@ We add \eqref{eq:compton-M1-result} and \eqref{eq:compton-M2-result}:
 \end{equation}
 Both terms are positive, because $s > 0$ and $u < 0$.
 
+%Lezione 20
+% NB: lezione scritta solo dalle 4 foto degli appunti di un compagno, senza audio.
+\chapter{Spontaneous symmetry breaking}
+\label{ch:ssb}
+
+\section{Particles as fluctuations around the vacuum}
+\label{sec:ssb-fluctuations}
+
+\paragraph{The question.}
+Consider $N$ real scalar fields $\phi_i$, $i = 1, \dots, N$, with the Lagrangian
+\begin{equation}
+  \mathcal{L} = \sum_{i=1}^{N} \frac12\, \partial_\mu \phi_i\, \partial^\mu \phi_i - V(\phi_i) .
+  \label{eq:ssb-L-N}
+\end{equation}
+% NB (verifica): negli appunti c'e' 1/2 [d phi d phi - V(phi_i)], cioe' l'1/2 sembra moltiplicare anche V.
+% L'hamiltoniana scritta subito dopo ha + V senza 1/2, quindi l'1/2 va solo sul termine cinetico.
+From this Lagrangian we want to understand which particles the theory describes.
+The particles are the excitations of the fields $\phi_i$ around the vacuum.
+So first we must find the vacuum.
+
+\paragraph{The configuration of minimum energy.}
+The conjugate momenta are $\pi_i = \dot\phi_i$, and the Hamiltonian density is
+\begin{equation}
+  \mathcal{H} = \sum_{i=1}^{N} \Bigl[ \frac12\, \dot\phi_i^{\,2} + \frac12\, \nabla\phi_i \cdot \nabla\phi_i \Bigr] + V(\phi_i) .
+  \label{eq:ssb-H}
+\end{equation}
+The vacuum is the configuration of minimum energy.
+The first two terms are squares, so they are never negative.
+They are minimal, and equal to zero, when the fields do not change in time ($\dot\phi_i = 0$) and do not change in space ($\nabla\phi_i = 0$).
+So in the vacuum the fields are constant.
+Then the energy is minimal when the constant values minimize the potential:
+\begin{equation}
+  \frac{\partial V}{\partial \phi_i} = 0 .
+\end{equation}
+
+\paragraph{The fluctuations.}
+For a new theory we always do the same thing.
+We fix the constant values $\phi_i^{(0)}$ that minimize the potential,
+\begin{equation}
+  \frac{\partial V}{\partial \phi_i} \bigg|_{\phi^{(0)}} = 0 ,
+  \label{eq:ssb-min}
+\end{equation}
+and we look at the fluctuations of the fields around the vacuum:
+\begin{equation}
+  \tilde\phi_i = \phi_i - \phi_i^{(0)} .
+  \label{eq:ssb-fluct}
+\end{equation}
+In the quantum theory the constant $\phi_i^{(0)}$ becomes the vacuum expectation value $\mel{0}{\phi_i}{0}$.
+So the quantum field $\tilde\phi_i$ measures how far the field moves away from $\mel{0}{\phi_i}{0}$.
+The quantum fields are these fluctuations.
+
+\paragraph{Expansion of the potential.}
+We expand the potential in a Taylor series around $\phi^{(0)}$:
+\begin{equation}
+  \begin{aligned}
+  V(\phi_i) ={}& V(\phi^{(0)})
+  + \sum_{i=1}^{N} \hlb{\frac{\partial V}{\partial \phi_i} \bigg|_{\phi^{(0)}}}\, \bigl( \phi_i - \phi_i^{(0)} \bigr)
+  + \frac12 \sum_{i,j} \frac{\partial^2 V}{\partial \phi_i\, \partial \phi_j} \bigg|_{\phi^{(0)}} \bigl( \phi_i - \phi_i^{(0)} \bigr) \bigl( \phi_j - \phi_j^{(0)} \bigr) \\
+  & + \sum_{n \geq 3} \frac{1}{n!} \sum_{i_1, \dots, i_n} \frac{\partial^n V}{\partial \phi_{i_1} \cdots \partial \phi_{i_n}} \bigg|_{\phi^{(0)}} \bigl( \phi_{i_1} - \phi_{i_1}^{(0)} \bigr) \cdots \bigl( \phi_{i_n} - \phi_{i_n}^{(0)} \bigr) .
+  \end{aligned}
+  \label{eq:ssb-V-taylor}
+\end{equation}
+The ochre first derivative is zero by the definition \eqref{eq:ssb-min}, because we expand around the vacuum.
+The first term $V(\phi^{(0)})$ is a constant.
+A constant in the Lagrangian does not change the equations of motion, so we can drop it.
+
+\paragraph{The mass matrix.}
+The values $\phi_i^{(0)}$ are constant, so $\partial_\mu \phi_i = \partial_\mu \tilde\phi_i$.
+We put \eqref{eq:ssb-V-taylor} in \eqref{eq:ssb-L-N} and use \eqref{eq:ssb-fluct}:
+\begin{equation}
+  \mathcal{L} = \sum_{i=1}^{N} \frac12\, \partial_\mu \tilde\phi_i\, \partial^\mu \tilde\phi_i
+  - \frac12 \sum_{i,j} \underbrace{\frac{\partial^2 V}{\partial \phi_i\, \partial \phi_j} \bigg|_{\phi^{(0)}}}_{M^2_{ij}(\phi^{(0)})} \tilde\phi_i\, \tilde\phi_j
+  + \dots
+  \label{eq:ssb-L-fluct}
+\end{equation}
+The dots are the terms with three or more fields: they are the interactions.
+The matrix
+\begin{equation}
+  M^2_{ij}(\phi^{(0)}) = \frac{\partial^2 V}{\partial \phi_i\, \partial \phi_j} \bigg|_{\phi^{(0)}}
+  \label{eq:ssb-mass-matrix}
+\end{equation}
+is the \emph{mass matrix}.
+It is the Hessian matrix of $V(\phi_i)$ at the minimum.
+For one free field the quadratic term is $-\frac12 m^2 \phi^2$, so $M^2_{ij}$ plays the role of $m^2$.
+
+\paragraph{Diagonalization.}
+In general $M^2_{ij}$ is not diagonal, so the quadratic term mixes different fields.
+We diagonalize the mass matrix with a change of variables of the $\tilde\phi_i$, that is a rotation.
+A rotation does not change the kinetic term $\sum_i \partial_\mu\tilde\phi_i\, \partial^\mu\tilde\phi_i$, because this is the squared length of a vector.
+% NB: la frase sulla rotazione che lascia invariato il termine cinetico e' mia, negli appunti c'e' solo "rotazione".
+After the rotation each new field has its own term $-\frac12 m_a^2 \tilde\phi_a^2$.
+The eigenvectors of $M^2_{ij}$ are the quantum particles, and the eigenvalues are their squared masses.
+
+So for a complicated theory the recipe is this.
+We find the vacuum, which is the minimum $\phi_i^{(0)}$ of the potential.
+We expand around the minimum.
+If there are many fields, we diagonalize the mass matrix: the eigenvalues are the squared masses, and the eigenvectors are the particles.
+
+\begin{remarkbox}[Negative squared mass]
+If we find an eigenvalue $m^2 < 0$, we are not expanding around a minimum.
+We are expanding around a relative maximum of the potential, and that point is not the vacuum.
+\end{remarkbox}
+
+\section{The double-well potential}
+\label{sec:ssb-double-well}
+
+\paragraph{The Lagrangian.}
+Take one real scalar field with
+\begin{equation}
+  \mathcal{L} = \frac12\, \partial_\mu \phi\, \partial^\mu \phi - \frac{m^2}{2}\, \phi^2 - \frac{\lambda}{4!}\, \phi^4 ,
+  \qquad
+  V(\phi) = \frac{m^2}{2}\, \phi^2 + \frac{\lambda}{4!}\, \phi^4 ,
+  \label{eq:ssb-dw-L}
+\end{equation}
+% NB (verifica): negli appunti V = 1/2 m phi^2 - lambda/4! phi^4; con L = ... - lambda/4! phi^4 deve essere + nel
+% potenziale, e la derivata V' = m^2 phi + lambda/3! phi^3 scritta subito dopo usa il +.
+with $\lambda \geq 0$.
+We need $\lambda \geq 0$ so that the energy is bounded from below: for large $\abs{\phi}$ the term $\phi^4$ dominates, and it must be positive.
+
+\paragraph{The stationary points.}
+The first derivative of the potential is
+\begin{equation}
+  V'(\phi) = m^2 \phi + \frac{\lambda}{3!}\, \phi^3
+  = \phi \Bigl( m^2 + \frac{\lambda}{6}\, \phi^2 \Bigr) = 0 ,
+\end{equation}
+so
+\begin{equation}
+  \phi = 0
+  \qquad \text{or} \qquad
+  \phi = \pm \sqrt{-\frac{6m^2}{\lambda}} .
+  \label{eq:ssb-dw-stationary}
+\end{equation}
+If $m^2 > 0$, the second solution is clearly not a solution, because the square root of a negative number is not real.
+Then the only stationary point is $\phi = 0$.
+If we expand $V$ around $0$, we get back the same potential \eqref{eq:ssb-dw-L}, and the mass of the particle is $m$.
+
+\paragraph{The case $m^2 < 0$.}
+If $m^2 < 0$, then $-6m^2/\lambda > 0$, and all three points in \eqref{eq:ssb-dw-stationary} are possible solutions.
+To decide which ones are minima we compute the second derivative:
+\begin{equation}
+  V''(\phi) = m^2 + \frac{\lambda}{2}\, \phi^2 .
+\end{equation}
+At $\phi = 0$ we have $V''(0) = m^2 < 0$, so $\phi = 0$ is a maximum.
+At $\phi^2 = -6m^2/\lambda$,
+\begin{equation}
+  V''\Bigl( \pm\sqrt{-\tfrac{6m^2}{\lambda}} \Bigr)
+  = m^2 + \frac{\lambda}{2} \Bigl( -\frac{6m^2}{\lambda} \Bigr)
+  = m^2 - 3m^2
+  = -2m^2 > 0 ,
+\end{equation}
+because $m^2 < 0$.
+So the two points $\phi = \pm\sqrt{-6m^2/\lambda}$ are minima.
+The potential has the shape of a double well:
+\begin{equation}
+  \begin{tikzpicture}[baseline=(base)]
+    \coordinate (base) at (0,0.3);
+    \draw[->] (-3,0) -- (3,0) node[right] {$\phi$};
+    \draw[->] (0,-1.4) -- (0,2.2) node[above] {$V(\phi)$};
+    \draw[thick, color=sagehl, domain=-2.45:2.45, samples=120, smooth]
+      plot (\x, {0.45*(\x*\x-2.25)*(\x*\x-2.25)/2.25 - 1.0});
+    \draw[dashed] (-1.5,0) -- (-1.5,-1.0);
+    \draw[dashed] (1.5,0) -- (1.5,-1.0);
+    \node[above] at (-1.5,0) {$-v$};
+    \node[above] at (1.5,0) {$v$};
+    \node[right] at (2.3,1.6) {$m^2 < 0$};
+  \end{tikzpicture}
+  \label{eq:ssb-dw-figure}
+\end{equation}
+If we expanded around $\phi = 0$, the squared mass would be $m^2 < 0$, as in the remark of \S\ref{sec:ssb-fluctuations}.
+
+\paragraph{Expansion around the minimum.}
+We call
+\begin{equation}
+  v = \sqrt{-\frac{6m^2}{\lambda}} ,
+  \qquad\text{so that}\qquad
+  \lambda v^2 = -6m^2 .
+  \label{eq:ssb-dw-v}
+\end{equation}
+We expand around the minimum $+v$.
+We write the field as $v$ plus the fluctuation, and we call the fluctuation again $\phi$: so $\phi \to \phi + v$.
+% NB (verifica): negli appunti c'e' V(phi - sqrt(-6m^2/lambda)) = -m^2/2 [phi - v]^2 + ...; i conti successivi usano
+% [phi + v], cioe' phi -> phi + v. Ho scritto tutto con phi + v (e +m^2/2 come in eq:ssb-dw-L).
+The potential becomes
+\begin{equation}
+  V(\phi + v) = \frac{m^2}{2} (\phi + v)^2 + \frac{\lambda}{4!} (\phi + v)^4 .
+\end{equation}
+The first term is
+\begin{equation}
+  \frac{m^2}{2} (\phi + v)^2 = \frac{m^2}{2}\, v^2 + m^2 v\, \phi + \frac{m^2}{2}\, \phi^2 .
+\end{equation}
+For the second term we use the binomial expansion:
+\begin{equation}
+  \frac{\lambda}{4!} (\phi + v)^4 = \frac{\lambda}{4!} \bigl( \phi^4 + 4\phi^3 v + 6\phi^2 v^2 + 4\phi v^3 + v^4 \bigr) .
+\end{equation}
+Now we collect the terms with the same power of $\phi$.
+We use $4/4! = 1/6$ and $6/4! = 1/4$:
+\begin{equation}
+  V(\phi + v) =
+  \underbrace{\frac{m^2}{2}\, v^2 + \frac{\lambda}{4!}\, v^4}_{\text{const}}
+  + \hlb{\Bigl( m^2 v + \frac{\lambda}{6}\, v^3 \Bigr) \phi}
+  + \Bigl( \frac{m^2}{2} + \frac{\lambda}{4}\, v^2 \Bigr) \phi^2
+  + \frac{\lambda}{6}\, v\, \phi^3
+  + \frac{\lambda}{4!}\, \phi^4 .
+  \label{eq:ssb-dw-expansion}
+\end{equation}
+
+\paragraph{The terms one by one.}
+The constant only changes the Lagrangian by a constant, so we drop it.
+The ochre linear term vanishes, because $v$ is a minimum.
+Indeed, with \eqref{eq:ssb-dw-v},
+\begin{equation}
+  \Bigl( m^2 + \frac{\lambda}{6}\, v^2 \Bigr) v
+  = \Bigl( m^2 + \frac{\lambda}{6} \Bigl( -\frac{6m^2}{\lambda} \Bigr) \Bigr) v
+  = (m^2 - m^2)\, v
+  = 0 .
+\end{equation}
+The coefficient of $\phi^2$ is
+\begin{equation}
+  \frac{m^2}{2} + \frac{\lambda}{4}\, v^2
+  = \frac{m^2}{2} + \frac14 (-6m^2)
+  = \frac{m^2}{2} - \frac{3m^2}{2}
+  = -m^2
+  = \frac12 \bigl( \hl{-2m^2} \bigr) .
+\end{equation}
+So the fluctuation around the minimum is a particle with squared mass $-2m^2 > 0$, equal to $V''(v)$.
+The Lagrangian of the fluctuation is
+\begin{equation}
+  \mathcal{L} = \frac12\, \partial_\mu \phi\, \partial^\mu \phi
+  - \frac12 \bigl( -2m^2 \bigr) \phi^2
+  - \frac{\lambda}{6}\, v\, \phi^3
+  - \frac{\lambda}{4!}\, \phi^4 .
+  \label{eq:ssb-dw-L-shifted}
+\end{equation}
+From this Lagrangian we read the mass of the degree of freedom and the interactions of the theory.
+Besides the quartic interaction $\phi^4$ there is now also a cubic interaction $\phi^3$, with coupling proportional to $\lambda v$.
+
+\section{Fermions and the most general Lagrangian}
+\label{sec:ssb-general}
+
+\paragraph{Yukawa theory with $m^2 < 0$.}
+Now we add a Dirac field with a Yukawa coupling to the scalar field of \S\ref{sec:ssb-double-well}:
+\begin{equation}
+  \mathcal{L} = \frac12\, \partial_\mu \phi\, \partial^\mu \phi - \frac{m^2}{2}\, \phi^2 - \frac{\lambda}{4!}\, \phi^4
+  + \bar\psi \bigl( i\slashed{\partial} - M \bigr) \psi - g\, \phi\, \bar\psi\psi .
+  \label{eq:ssb-yukawa-L}
+\end{equation}
+% NB (verifica): negli appunti la massa del fermione e' m, come la massa del campo scalare. Ho usato M come in
+% eq:yukawa-action, per non confonderla con m^2 < 0 dello scalare.
+If $m^2 < 0$, the vacuum is at $\phi = v$, and we expand around it: $\phi \to \phi + v$.
+The scalar part becomes \eqref{eq:ssb-dw-L-shifted}.
+In the fermion part the Yukawa term gives
+\begin{equation}
+  - g\, (\phi + v)\, \bar\psi\psi = \hlb{- g\, v\, \bar\psi\psi} - g\, \phi\, \bar\psi\psi .
+\end{equation}
+The ochre term has two fermion fields and no scalar field, as a mass term.
+So it adds to the mass of the fermion:
+\begin{equation}
+  \bar\psi \bigl( i\slashed{\partial} - M \bigr) \psi - g\, (\phi + v)\, \bar\psi\psi
+  = \bar\psi \bigl( i\slashed{\partial} - (\hl{M + g v}) \bigr) \psi - g\, \phi\, \bar\psi\psi .
+  \label{eq:ssb-yukawa-mass}
+\end{equation}
+The fermion now has mass $M + gv$, and the Yukawa interaction $g\,\phi\bar\psi\psi$ stays the same.
+
+\paragraph{The most general Lagrangian.}
+With several scalar fields $\phi^i$, $i = 1, \dots, N$, and several Dirac fields $\psi_a$, $a = 1, \dots, m$, the most general Lagrangian has the form
+\begin{equation}
+  \mathcal{L} = \sum_{i,j=1}^{N} \frac12\, h_{ij}(\phi)\, \partial_\mu \phi^i\, \partial^\mu \phi^j
+  - V(\phi)
+  + \sum_{a,b=1}^{m} \bar\psi_a \bigl( i\delta_{ab}\, \slashed{\partial} - M_{ab} \bigr) \psi_b
+  + \sum_{a,b,i} g_{iab}\, \phi^i\, \bar\psi_a \psi_b
+  + \dots
+  \label{eq:ssb-general-L}
+\end{equation}
+% NB (verifica): negli appunti psi_a (i dslash - M_ab) psi_b; ho scritto i delta_ab dslash perche' gli indici tornino.
+Here the kinetic term of the scalars has a matrix $h_{ij}(\phi)$, which can depend on the fields.
+The fermion masses form a matrix $M_{ab}$, and the Yukawa couplings $g_{iab}$ carry three indices.
+
+\paragraph{Expansion around the vacuum.}
+As before, the vacuum satisfies $\partial V / \partial \phi_i = 0$.
+We call $v_i = \langle \phi_i \rangle$ the vacuum expectation values, and we write
+\begin{equation}
+  \phi_i = \tilde\phi_i + v_i .
+\end{equation}
+At quadratic order in the scalar fluctuations, \eqref{eq:ssb-general-L} becomes
+\begin{equation}
+  \begin{aligned}
+  \mathcal{L} \simeq{}& \frac12 \sum_{i,j} h_{ij}(\langle\phi\rangle)\, \partial_\mu \tilde\phi^i\, \partial^\mu \tilde\phi^j
+  - \frac12 \sum_{i,j} \tilde\phi_i\, \frac{\partial^2 V}{\partial \phi_i\, \partial \phi_j} \bigg|_{\langle\phi\rangle} \tilde\phi_j
+  + \dots \\
+  & + \sum_{a,b} \bar\psi_a \bigl( i\delta_{ab}\, \slashed{\partial} - M_{ab} \bigr) \psi_b
+  + \sum_{a,b,i} g_{iab}\, \bigl( \tilde\phi_i + v_i \bigr)\, \bar\psi_a \psi_b .
+  \end{aligned}
+  \label{eq:ssb-general-expanded}
+\end{equation}
+% NB (verifica): negli appunti il termine del potenziale e' scritto senza 1/2; l'1/2 viene dal termine di ordine 2
+% di eq:ssb-V-taylor.
+In the kinetic term the matrix $h_{ij}$ is evaluated in the vacuum, because the corrections have more than two fields.
+As in the Yukawa case \eqref{eq:ssb-yukawa-mass}, the term $g_{iab}\, v_i\, \bar\psi_a\psi_b$ is quadratic in the fermions, so it changes the fermion mass matrix.
+% NB: questa frase sulla matrice di massa dei fermioni e' mia (estende eq:ssb-yukawa-mass); negli appunti c'e' solo la formula.
+
+\paragraph{The masses with a general kinetic term.}
+Now the kinetic matrix $h_{ij}$ is not the identity, so the squared masses are not simply the eigenvalues of the Hessian matrix.
+We call $V''_{ij}$ the Hessian matrix in \eqref{eq:ssb-general-expanded}.
+A mode with squared mass $\mu^2$ behaves as $e^{-ik\cdot x}$ with $k^2 = \mu^2$, so in the field equation each $\partial_\mu\partial^\mu$ becomes $-\mu^2$.
+The field equation of \eqref{eq:ssb-general-expanded} is $-h_{ij}\, \partial_\mu\partial^\mu \tilde\phi^j - V''_{ij}\, \tilde\phi^j = 0$, and it becomes $(\mu^2 h_{ij} - V''_{ij})\, \tilde\phi^j = 0$.
+% NB: la derivazione con l'onda piana e' mia; negli appunti c'e' solo det(lambda h_ij - V''_ij) = 0.
+% Negli appunti l'autovalore si chiama lambda: l'ho chiamato mu^2 per non confonderlo con la costante lambda.
+This has a solution $\tilde\phi^j \neq 0$ only if
+\begin{equation}
+  \det \bigl( \mu^2\, h_{ij} - V''_{ij} \bigr) = 0 .
+  \label{eq:ssb-det}
+\end{equation}
+The solutions $\mu^2$ of this equation are the squared masses.
+If $h_{ij} = \delta_{ij}$, they are the eigenvalues of $V''_{ij}$, as in \S\ref{sec:ssb-fluctuations}.
+
+\section{Wigner and Nambu--Goldstone symmetries}
+\label{sec:ssb-wigner-ng}
+
+\paragraph{A complex scalar field.}
+Consider a complex scalar field with
+\begin{equation}
+  \mathcal{L} = \partial_\mu \bar\phi\, \partial^\mu \phi - m^2\, \bar\phi\phi - \frac{\lambda}{2}\, (\bar\phi\phi)^2 .
+  \label{eq:ssb-complex-L}
+\end{equation}
+% NB (verifica): nella prima riga degli appunti c'e' + lambda/2 (phi-bar phi)^2; piu' sotto V = m^2 phibar phi
+% + lambda/2 (phibar phi)^2 con lambda >= 0, quindi in L il segno e' -.
+This Lagrangian has a global symmetry:
+\begin{equation}
+  \phi \to e^{i\alpha} \phi ,
+\end{equation}
+with $\alpha$ constant.
+Indeed $\bar\phi\phi$ does not change, and $\partial_\mu\bar\phi\, \partial^\mu\phi$ does not change because $\alpha$ does not depend on $x$.
+
+\paragraph{The two cases.}
+The vacuum is described by the vacuum expectation value (VEV) $\langle\phi\rangle$ of the field.
+When we apply the symmetry transformation to the VEV, there are two possibilities:
+\begin{equation}
+  \delta\langle\phi\rangle = 0 \quad \longrightarrow \quad \text{Wigner symmetry},
+  \qquad
+  \delta\langle\phi\rangle \neq 0 \quad \longrightarrow \quad \text{Nambu--Goldstone symmetry}.
+  \label{eq:ssb-wigner-ng}
+\end{equation}
+For a Wigner symmetry the vacuum is invariant.
+For a Nambu--Goldstone symmetry the Lagrangian is invariant, but the vacuum is not: the symmetry is broken by the VEV.
+This is \emph{spontaneous symmetry breaking}.
+
+\section{The Goldstone theorem}
+\label{sec:ssb-goldstone}
+
+\paragraph{The setting.}
+Take $N$ real scalar fields collected in a column vector $\phi = (\phi_1, \dots, \phi_N)^T$, with
+\begin{equation}
+  \mathcal{L} = \frac12\, \partial_\mu \phi^T\, \partial^\mu \phi - V(\phi^T\phi) .
+  \label{eq:ssb-ON-L}
+\end{equation}
+This Lagrangian is invariant under
+\begin{equation}
+  \phi \to \Lambda\, \phi ,
+  \qquad
+  \Lambda \text{ orthogonal: } \Lambda^T \Lambda = \mathbb{1} ,
+\end{equation}
+because $\phi^T\phi \to \phi^T \Lambda^T \Lambda\, \phi = \phi^T\phi$.
+For an infinitesimal transformation $\Lambda = \mathbb{1} + \epsilon$, the variation of the fields is
+\begin{equation}
+  \delta\phi_i = \epsilon_{ij}\, \phi_j .
+  \label{eq:ssb-delta-phi}
+\end{equation}
+At first order, $\Lambda^T\Lambda = \mathbb{1} + \epsilon^T + \epsilon = \mathbb{1}$, so the matrix $\epsilon$ is antisymmetric.
+% NB: il passaggio Lambda = 1 + epsilon con epsilon antisimmetrica e' mio; negli appunti c'e' solo delta phi_i = eps_ij phi_j.
+
+\paragraph{Invariance of the potential.}
+The kinetic term and the potential do not mix under the transformation.
+So each term must be invariant independently, and in particular
+\begin{equation}
+  \delta V = 0 \qquad \text{for every } \phi .
+\end{equation}
+At first order this reads
+\begin{equation}
+  \frac{\partial V}{\partial \phi_i}\, \delta\phi_i = 0 .
+  \label{eq:ssb-dV}
+\end{equation}
+This equation is true for every value of the fields: it is the condition of invariance.
+So we can take its derivative with respect to $\phi_j$:
+\begin{equation}
+  \frac{\partial}{\partial \phi_j} \Bigl( \frac{\partial V}{\partial \phi_i}\, \delta\phi_i \Bigr)
+  = \frac{\partial^2 V}{\partial \phi_i\, \partial \phi_j}\, \delta\phi_i
+  + \hlb{\frac{\partial V}{\partial \phi_i}}\, \frac{\partial (\delta\phi_i)}{\partial \phi_j}
+  = 0 .
+  \label{eq:ssb-ddV}
+\end{equation}
+This is also valid for every $\phi$.
+
+\paragraph{In the vacuum.}
+Now we evaluate \eqref{eq:ssb-ddV} at $\phi = \langle\phi\rangle$, the VEV.
+The vacuum is a minimum, so by \eqref{eq:ssb-min}
+\begin{equation}
+  \hlb{\frac{\partial V}{\partial \phi_i} \bigg|_{\langle\phi\rangle}} = 0 ,
+\end{equation}
+and the ochre term of \eqref{eq:ssb-ddV} vanishes.
+What remains is
+\begin{equation}
+  \frac{\partial^2 V}{\partial \phi_i\, \partial \phi_j}\, \delta\phi_i \bigg|_{\langle\phi\rangle} = 0
+  \quad\Longrightarrow\quad
+  \boxed{\;
+  \frac{\partial^2 V}{\partial \phi_i\, \partial \phi_j} \bigg|_{\langle\phi\rangle} \delta\langle\phi_i\rangle
+  = M^2_{ij}\, \delta\langle\phi_i\rangle = 0
+  \;}
+  \label{eq:ssb-goldstone-eq}
+\end{equation}
+where $M^2_{ij}$ is the mass matrix \eqref{eq:ssb-mass-matrix} and $\delta\langle\phi_i\rangle = \epsilon_{ij} \langle\phi_j\rangle$.
+
+\paragraph{The two cases.}
+For a Wigner symmetry $\delta\langle\phi\rangle = 0$, and \eqref{eq:ssb-goldstone-eq} is trivially true.
+For a Nambu--Goldstone symmetry $\delta\langle\phi\rangle \neq 0$.
+Then \eqref{eq:ssb-goldstone-eq} is an eigenvalue equation: the vector $\delta\langle\phi\rangle$ is an eigenvector of the mass matrix with eigenvalue zero.
+
+\begin{remarkbox}[Goldstone theorem]
+If in a theory the VEV does not preserve a symmetry, the spectrum of the eigenvalues of the mass matrix (the squared masses) contains zero.
+So there is a particle with $m = 0$.
+These massless particles are the \emph{Goldstone bosons}.
+\end{remarkbox}
+
+\paragraph{How many Goldstone bosons.}
+With a rotation we can always choose the VEV along the first axis:
+\begin{equation}
+  \langle\phi\rangle = \begin{pmatrix} v \\ 0 \\ \vdots \\ 0 \end{pmatrix} \quad (N \text{ components}).
+\end{equation}
+A rotation that does not involve the first component leaves this vector unchanged.
+So only the rotations that involve the first component of $\langle\phi\rangle$ are Nambu--Goldstone symmetries.
+The symmetry group is $SO(N)$, which has $\frac12 N(N-1)$ generators.
+The rotations that do not involve the first component are the rotations of the other $N-1$ components, so they form $SO(N-1)$, with $\frac12 (N-1)(N-2)$ generators.
+The difference is
+\begin{equation}
+  \frac12\, N(N-1) - \frac12\, (N-1)(N-2)
+  = \frac12\, (N-1) \bigl[ N - (N-2) \bigr]
+  = \hl{N - 1} .
+\end{equation}
+This is the number of Goldstone bosons.
+
+\paragraph{Broken generators.}
+The same counting holds in general.
+Consider a symmetry group $G$.
+We split its generators into two sets.
+The generators that preserve the vacuum form a subgroup $H$ of $G$.
+The other generators, which change the vacuum, are the \emph{broken generators}; they correspond to the coset of $G$ with respect to $H$.
+Each broken generator gives a Goldstone boson.
+In the example above $G = SO(N)$ and $H = SO(N-1)$.
+
+\section{The Goldstone boson of the complex scalar field}
+\label{sec:ssb-complex}
+
+\paragraph{The minima.}
+We go back to the complex field \eqref{eq:ssb-complex-L}, with $\lambda \geq 0$.
+The potential is
+\begin{equation}
+  V = m^2\, \bar\phi\phi + \frac{\lambda}{2}\, (\bar\phi\phi)^2 .
+  \label{eq:ssb-complex-V}
+\end{equation}
+We treat $\phi$ and $\bar\phi$ as independent variables.
+The first derivative is
+\begin{equation}
+  \frac{\partial V}{\partial \phi} = m^2\, \bar\phi + \lambda\, (\bar\phi\phi)\, \bar\phi
+  = \bar\phi\, \bigl( m^2 + \lambda\, \bar\phi\phi \bigr) = 0 ,
+\end{equation}
+% NB (verifica): negli appunti dV/dphi = m^2 phibar + lambda/2 (phibar phi phibar) con un 2 corretto a mano; la
+% derivata di lambda/2 (phibar phi)^2 da' lambda (phibar phi) phibar, coerente con phibar phi = -m^2/lambda.
+so
+\begin{equation}
+  \phi = 0
+  \qquad \text{or} \qquad
+  \bar\phi\phi = -\frac{m^2}{\lambda} .
+\end{equation}
+The second derivatives are
+\begin{equation}
+  \frac{\partial^2 V}{\partial \phi^2} = \lambda\, \bar\phi^2 ,
+  \qquad
+  \frac{\partial^2 V}{\partial \bar\phi^2} = \lambda\, \phi^2 ,
+  \qquad
+  \frac{\partial^2 V}{\partial \phi\, \partial \bar\phi} = m^2 + 2\lambda\, \bar\phi\phi .
+\end{equation}
+The symmetry is $\phi \to e^{i\alpha}\phi$, which at first order in $\alpha$ is
+\begin{equation}
+  \delta\phi = i\alpha\, \phi .
+  \label{eq:ssb-complex-delta}
+\end{equation}
+
+\paragraph{The two cases.}
+If $m^2 > 0$, the condition $\bar\phi\phi = -m^2/\lambda < 0$ is impossible, because $\bar\phi\phi = \abs{\phi}^2 \geq 0$.
+So the minimum is $\phi = 0$.
+If $m^2 < 0$, the minimum is at $\abs{\phi} = \sqrt{-m^2/\lambda}$, as in the double well of \S\ref{sec:ssb-double-well}.
+
+For $m^2 > 0$ we have $\langle\phi\rangle = 0$.
+Then by \eqref{eq:ssb-complex-delta} $\delta\langle\phi\rangle = i\alpha \cdot 0 = 0$, and the symmetry is a Wigner symmetry.
+
+For $m^2 < 0$ we choose the minimum on the real axis, $\langle\phi\rangle = \sqrt{-m^2/\lambda}$.
+Then
+\begin{equation}
+  \delta\langle\phi\rangle = i\alpha \sqrt{-\frac{m^2}{\lambda}} \neq 0 ,
+\end{equation}
+and the symmetry is a Nambu--Goldstone symmetry.
+So by \eqref{eq:ssb-goldstone-eq} we expect a Goldstone boson.
+% NB: il confronto con il conteggio N - 1 (campo complesso = due campi reali, N = 2) e' mio.
+A complex field is made of two real fields, so $N = 2$ in the counting of \S\ref{sec:ssb-goldstone}, and we expect $N - 1 = 1$ Goldstone boson.
+
+\paragraph{Polar coordinates.}
+To see the Goldstone boson we write the field in polar form:
+\begin{equation}
+  \phi = \frac{1}{\sqrt2}\, \rho\, e^{i\theta} ,
+  \qquad
+  \partial_\mu \phi = \frac{1}{\sqrt2} \bigl( \partial_\mu \rho + i\rho\, \partial_\mu \theta \bigr) e^{i\theta} ,
+  \label{eq:ssb-polar}
+\end{equation}
+where $\rho$ and $\theta$ are two real fields.
+For the conjugate field $\partial_\mu \bar\phi = \frac{1}{\sqrt2} ( \partial_\mu \rho - i\rho\, \partial_\mu \theta ) e^{-i\theta}$.
+The two phases cancel in the kinetic term:
+\begin{equation}
+  \begin{aligned}
+  \partial_\mu \bar\phi\, \partial^\mu \phi
+  &= \frac12 \bigl( \partial_\mu \rho - i\rho\, \partial_\mu \theta \bigr) \bigl( \partial^\mu \rho + i\rho\, \partial^\mu \theta \bigr) \\
+  &= \frac12 \Bigl( \partial_\mu \rho\, \partial^\mu \rho + \hlb{i\rho\, \partial_\mu\rho\, \partial^\mu\theta - i\rho\, \partial_\mu\theta\, \partial^\mu\rho} + \rho^2\, \partial_\mu \theta\, \partial^\mu \theta \Bigr) .
+  \end{aligned}
+\end{equation}
+The two ochre terms cancel.
+In the potential \eqref{eq:ssb-complex-V} we use $\bar\phi\phi = \rho^2/2$, so $(\bar\phi\phi)^2 = \rho^4/4$.
+The Lagrangian becomes
+\begin{equation}
+  \mathcal{L} = \frac12\, \partial_\mu \rho\, \partial^\mu \rho
+  + \frac12\, \rho^2\, \partial_\mu \theta\, \partial^\mu \theta
+  - \frac{m^2}{2}\, \rho^2 - \frac{\lambda}{8}\, \rho^4 .
+  \label{eq:ssb-polar-L}
+\end{equation}
+% NB (verifica): negli appunti -lambda/4 rho^4. Con V = ... + lambda/2 (phibar phi)^2 e phibar phi = rho^2/2 si ha
+% lambda/2 * rho^4/4 = lambda/8 rho^4. Il coefficiente non cambia la conclusione (m_theta = 0).
+The potential depends only on $\rho$.
+The field $\theta$ appears only through its derivatives.
+
+\paragraph{Expansion around the minimum.}
+The minimum of the potential in \eqref{eq:ssb-polar-L} is at a constant value $\rho = v$.
+% NB: il valore v^2 = -2m^2/lambda e' ricavato da me da eq:ssb-polar-L (dV/drho = m^2 rho + lambda/2 rho^3 = 0);
+% e' coerente con <phi> = sqrt(-m^2/lambda) = v/sqrt(2). Negli appunti v non e' scritto.
+From $\partial V/\partial\rho = m^2\rho + \frac{\lambda}{2}\rho^3 = 0$ we get $v^2 = -2m^2/\lambda$, which agrees with $\langle\phi\rangle = v/\sqrt2 = \sqrt{-m^2/\lambda}$.
+We write $\rho$ as the minimum plus the fluctuation $h$:
+\begin{equation}
+  \rho = h + v .
+\end{equation}
+% NB (verifica): negli appunti c'e' "h = (rho + v)", ma subito dopo compare (h + v)^2: quindi rho = h + v.
+Since $v$ is constant, $\partial_\mu\rho = \partial_\mu h$, and
+\begin{equation}
+  \mathcal{L} = \frac12\, \partial_\mu h\, \partial^\mu h - V(h + v) + \frac12\, (h + v)^2\, \partial_\mu \theta\, \partial^\mu \theta .
+\end{equation}
+We can expand the last term:
+\begin{equation}
+  \frac12\, (h + v)^2\, \partial_\mu \theta\, \partial^\mu \theta
+  = \frac{v^2}{2}\, \partial_\mu \theta\, \partial^\mu \theta
+  + v\, h\, \partial_\mu \theta\, \partial^\mu \theta
+  + \frac12\, h^2\, \partial_\mu \theta\, \partial^\mu \theta .
+\end{equation}
+The first term is the kinetic term of $\theta$.
+The other two terms have three and four fields, so they are interactions between $h$ and $\theta$.
+
+\paragraph{The massless boson.}
+A particle with $m \neq 0$ needs a term proportional to $m^2 \varphi^2$ in the Lagrangian, where $\varphi$ is its field.
+Here the field $\theta$ appears only through $\partial_\mu\theta$, and the potential $V(h + v)$ does not contain $\theta$.
+So we never get a term proportional to $\theta^2$, and
+\begin{equation}
+  \hl{m_\theta = 0} .
+\end{equation}
+The field $\theta$ is the massless boson predicted by the Goldstone theorem.
+
+%Lezione 21
+% NB: lezione scritta solo da 3 foto di appunti, senza audio. Le righe in cima alla prima foto
+% (rho = h + v, m_theta = 0) sono gia' nella sezione precedente e non sono ripetute.
+
+\section{The abelian Higgs model}
+\label{sec:higgs-abelian}
+
+\paragraph{The local $U(1)$ symmetry.}
+The Lagrangian \eqref{eq:ssb-complex-L} has a global $U(1)$ symmetry, $\phi \to e^{i\alpha}\phi$ with constant $\alpha$.
+Now suppose that the parameter depends on the point, $\alpha = \alpha(x)$.
+As in \S\ref{sec:local-u1}, the ordinary derivative is not enough.
+We replace it with a covariant derivative:
+\begin{equation}
+  \partial_\mu \phi \;\to\; D_\mu \phi = \bigl( \partial_\mu + ieA_\mu \bigr)\, \phi ,
+  \label{eq:higgs-u1-D}
+\end{equation}
+where $e$ is the coupling constant.
+The transformations are
+\begin{equation}
+  \phi \to e^{ie\alpha(x)}\, \phi ,
+  \qquad
+  \delta A_\mu = -\partial_\mu \alpha .
+  \label{eq:higgs-u1-gauge}
+\end{equation}
+We check that $D_\mu\phi$ transforms like $\phi$.
+The derivative of the phase gives $\partial_\mu\bigl( e^{ie\alpha}\phi \bigr) = e^{ie\alpha} \bigl( \partial_\mu\phi + ie\,\partial_\mu\alpha\, \phi \bigr)$, so
+\begin{equation}
+  D'_\mu \phi'
+  = e^{ie\alpha} \Bigl( \partial_\mu\phi + \hlb{ie\,\partial_\mu\alpha\, \phi} + ieA_\mu\phi \hlb{{}- ie\,\partial_\mu\alpha\, \phi} \Bigr)
+  = e^{ie\alpha}\, D_\mu \phi .
+\end{equation}
+The ochre terms cancel.
+The phase cancels in $(D_\mu\phi)^\dagger D^\mu\phi$, so the Lagrangian
+\begin{equation}
+  \mathcal{L} = (D_\mu\phi)^\dagger (D^\mu\phi) - V(\phi^\dagger\phi) - \frac14\, F_{\mu\nu}F^{\mu\nu} ,
+  \qquad
+  V(\phi^\dagger\phi) = m^2\, \phi^\dagger\phi + \frac{\lambda}{2}\, (\phi^\dagger\phi)^2 ,
+  \label{eq:higgs-u1-L}
+\end{equation}
+is invariant under the local transformations \eqref{eq:higgs-u1-gauge}.
+The potential is the one of \eqref{eq:ssb-complex-V}.
+% NB: la convenzione D = d + ieA segue gli appunti; nel cap. 6 c'e' D = d - iA (segno opposto di A).
+
+\paragraph{The case $m^2 > 0$.}
+If $m^2 > 0$, the minimum is $\langle\phi\rangle = 0$, as in \S\ref{sec:ssb-complex}.
+Then \eqref{eq:higgs-u1-L} describes a complex scalar field of mass $m$ and a massless $U(1)$ gauge potential.
+
+\paragraph{The case $m^2 < 0$.}
+If $m^2 < 0$, the minimum is at
+\begin{equation}
+  \abs{\langle\phi\rangle} = \sqrt{-\frac{m^2}{\lambda}} .
+\end{equation}
+% NB (verifica): negli appunti <phi> = sqrt(-lambda/m^2); dalla sezione precedente e dalla riga
+% successiva (<rho> = sqrt(-2m^2/lambda)) il valore corretto e' sqrt(-m^2/lambda).
+We use the polar form \eqref{eq:ssb-polar}, $\phi = \frac{1}{\sqrt2}\, \rho\, e^{i\theta}$.
+Then $\phi^\dagger\phi = \rho^2/2$ and the potential is
+\begin{equation}
+  V = \frac{m^2}{2}\, \rho^2 + \frac{\lambda}{8}\, \rho^4 .
+\end{equation}
+Its derivative is
+\begin{equation}
+  V'(\rho) = m^2\rho + \frac{\lambda}{2}\, \rho^3 = \Bigl( m^2 + \frac{\lambda}{2}\, \rho^2 \Bigr) \rho = 0 ,
+\end{equation}
+so the minimum is at
+\begin{equation}
+  \langle\rho\rangle = \sqrt{-\frac{2m^2}{\lambda}} = v ,
+  \qquad
+  v^2 = -\frac{2m^2}{\lambda} .
+  \label{eq:higgs-u1-v}
+\end{equation}
+
+\paragraph{Expansion of the potential.}
+We expand around the minimum, $\rho = h + v$:
+\begin{equation}
+  \phi = \frac{1}{\sqrt2}\, (h + v)\, e^{i\theta} .
+  \label{eq:higgs-u1-phi}
+\end{equation}
+The potential becomes
+\begin{equation}
+  V = \frac{m^2}{2}\, (h + v)^2 + \frac{\lambda}{8}\, (h + v)^4 .
+\end{equation}
+We expand the powers:
+\begin{equation}
+  (h + v)^2 = h^2 + 2vh + v^2 ,
+  \qquad
+  (h + v)^4 = h^4 + 4v\, h^3 + 6v^2 h^2 + 4v^3 h + v^4 .
+\end{equation}
+The constant terms do not change the physics.
+The terms linear in $h$ cancel, because we expand around a minimum:
+\begin{equation}
+  m^2 v\, h + \frac{\lambda}{8}\, 4v^3 h
+  = v\, h \Bigl( m^2 + \frac{\lambda}{2}\, v^2 \Bigr) = 0 ,
+\end{equation}
+by \eqref{eq:higgs-u1-v}.
+We keep only the other terms:
+\begin{equation}
+  V = \frac{m^2}{2}\, h^2 + \frac{\lambda}{8} \bigl( h^4 + 4v\, h^3 + 6v^2 h^2 \bigr) + \dots
+  = \Bigl( \frac{m^2}{2} + \frac{3}{4}\, \lambda v^2 \Bigr) h^2 + \frac{\lambda}{2}\, v\, h^3 + \frac{\lambda}{8}\, h^4 + \dots
+\end{equation}
+In the coefficient of $h^2$ we use \eqref{eq:higgs-u1-v}, $\lambda v^2 = -2m^2$:
+\begin{equation}
+  \frac{m^2}{2} + \frac{3}{4} \bigl( -2m^2 \bigr) = \frac{m^2}{2} - \frac{3m^2}{2} = -m^2 .
+\end{equation}
+So
+\begin{equation}
+  V = \underbrace{-m^2\, h^2}_{\text{mass term}} + \frac{\lambda}{2}\, v\, h^3 + \frac{\lambda}{8}\, h^4 + \dots
+\end{equation}
+For a real scalar field the mass term in $\mathcal{L}$ is $-\frac12 m_h^2 h^2$.
+Here $-V \supset m^2 h^2 = -\frac12 (-2m^2)\, h^2$: the factor $2$ of $-2m^2$ cancels the $\frac12$ in $\mathcal{L}$.
+So $h$ is a massive field with
+\begin{equation}
+  \hl{m_h^2 = -2m^2 > 0} ,
+  \label{eq:higgs-mh}
+\end{equation}
+which is positive because $m^2 < 0$.
+
+\paragraph{The covariant derivative.}
+We now compute the kinetic term with \eqref{eq:higgs-u1-phi}.
+The derivative acts on $h$ and on the phase:
+\begin{equation}
+  D_\mu\phi = \bigl( \partial_\mu + ieA_\mu \bigr)\, \phi
+  = \frac{1}{\sqrt2} \Bigl[ \partial_\mu h + i\, (h + v) \bigl( \partial_\mu\theta + eA_\mu \bigr) \Bigr] e^{i\theta} .
+\end{equation}
+The phase $e^{i\theta}$ cancels in the product with the conjugate.
+The mixed terms cancel as in \S\ref{sec:ssb-complex}, because one is $+i$ and the other $-i$:
+\begin{equation}
+  (D_\mu\phi)^\dagger D^\mu\phi
+  = \frac12\, \partial_\mu h\, \partial^\mu h
+  + \frac12\, \bigl( h^2 + 2hv + v^2 \bigr) \bigl( \partial_\mu\theta + eA_\mu \bigr) \bigl( \partial^\mu\theta + eA^\mu \bigr) .
+\end{equation}
+So the full Lagrangian is
+\begin{equation}
+  \mathcal{L} = -\frac14\, F_{\mu\nu}F^{\mu\nu} - \frac12 \bigl( -2m^2 \bigr) h^2 + \order{h^3}
+  + \frac12\, \partial_\mu h\, \partial^\mu h
+  + \frac12\, \bigl( h^2 + 2hv + v^2 \bigr) \bigl( \partial_\mu\theta + eA_\mu \bigr)^2 .
+  \label{eq:higgs-u1-L-exp}
+\end{equation}
+The field $\theta$ appears only in the combination $\partial_\mu\theta + eA_\mu$.
+
+\section{The Brout--Englert--Higgs mechanism}
+\label{sec:higgs-beh}
+
+\paragraph{The gauge choice.}
+In \eqref{eq:higgs-u1-L-exp} the field $\theta$ appears only through $\partial_\mu\theta + eA_\mu$.
+We use the gauge transformation \eqref{eq:higgs-u1-gauge} with $\alpha = -\theta/e$.
+The field becomes real,
+\begin{equation}
+  \phi \to e^{-i\theta}\, \phi = \frac{1}{\sqrt2}\, (h + v) ,
+\end{equation}
+and the gauge potential becomes $A'_\mu = A_\mu - \partial_\mu\alpha = A_\mu + \frac1e\, \partial_\mu\theta$.
+So in the Lagrangian we substitute
+\begin{equation}
+  A_\mu \;\to\; A'_\mu - \frac{1}{e}\, \partial_\mu\theta .
+  \label{eq:higgs-beh-gauge}
+\end{equation}
+Then
+\begin{equation}
+  \partial_\mu\theta + eA_\mu \;\to\; \hlb{\partial_\mu\theta} + eA'_\mu \hlb{{} - \partial_\mu\theta} = eA'_\mu .
+\end{equation}
+So the gauge transformation eats the term with $\theta$.
+% NB (verifica): negli appunti solo "A -> A - (1/e) d theta is a gauge transformation". La scelta
+% alpha = -theta/e, il fatto che phi diventa reale e il controllo che F non cambia sono miei.
+The field strength does not change, because $F_{\mu\nu}$ is gauge invariant: $\partial_\mu\partial_\nu\theta - \partial_\nu\partial_\mu\theta = 0$.
+From now on we call the new field again $A_\mu$.
+
+\paragraph{The massive gauge boson.}
+After \eqref{eq:higgs-beh-gauge} the Lagrangian \eqref{eq:higgs-u1-L-exp} becomes
+\begin{equation}
+  \mathcal{L} = -\frac14\, F_{\mu\nu}F^{\mu\nu}
+  + \frac12\, \partial_\mu h\, \partial^\mu h - \frac12 \bigl( -2m^2 \bigr) h^2
+  + \frac12\, \bigl( h^2 + 2hv + v^2 \bigr)\, e^2 A_\mu A^\mu + \dots
+\end{equation}
+The term with $v^2$ is quadratic in $A_\mu$.
+With \eqref{eq:higgs-u1-v} it is
+\begin{equation}
+  \frac12\, v^2 e^2\, A_\mu A^\mu = \frac12 \Bigl( -\frac{2m^2}{\lambda} \Bigr) e^2\, A_\mu A^\mu .
+\end{equation}
+This is a mass term for the vector field, of the form $\frac12 m_A^2 A_\mu A^\mu$, with
+\begin{equation}
+  \hl{m_A^2 = e^2 v^2 = -\frac{2m^2 e^2}{\lambda}} .
+  \label{eq:higgs-mA}
+\end{equation}
+% NB (verifica): negli appunti la massa e' scritta "(= -m^2 e^2/lambda)". Dal termine
+% 1/2 (-2m^2/lambda) e^2 A A scritto negli appunti stessi viene m_A^2 = -2m^2 e^2/lambda.
+The Lagrangian now describes a massive real scalar $h$ and a massive gauge boson $A_\mu$.
+The terms with $h A_\mu A^\mu$ and $h^2 A_\mu A^\mu$ are interactions between them.
+
+This is the \emph{Brout--Englert--Higgs mechanism}.
+The gauge field eats the Goldstone boson $\theta$, and in this way the gauge field becomes massive, with the mass \eqref{eq:higgs-mA}.
+
+\paragraph{Counting the degrees of freedom.}
+We start with a complex scalar field, which has $2$ degrees of freedom, and a massless gauge boson, which has $2$ degrees of freedom.
+At the end we have $1$ real scalar field, with $1$ degree of freedom, and a massive gauge boson, with $3$ degrees of freedom, that is $3$ polarizations.
+In both cases the total is $4$.
+The degree of freedom of $\theta$ is not lost: it becomes the third polarization of the massive vector.
+
+\paragraph{The symmetry is hidden.}
+It seems that the symmetry is broken.
+But a symmetry is never really broken: it is hidden.
+In this case the term proportional to $\partial_\mu\theta$ is hidden by the gauge choice \eqref{eq:higgs-beh-gauge}.
+
+\paragraph{Short range.}
+A massless gauge boson gives an interaction that decreases with a power of the distance $r$.
+A massive gauge boson adds an exponential factor:
+\begin{equation}
+  \propto \frac{1}{r^2}
+  \quad\longrightarrow\quad
+  \propto \frac{1}{r^2}\, e^{-r m_A} .
+\end{equation}
+% NB (verifica): negli appunti "V propto 1/r^2 -> 1/r^2 e^{-r m_A}". Il potenziale coulombiano
+% va come 1/r (la forza come 1/r^2); ho lasciato 1/r^2 come negli appunti ma senza chiamarlo V. Da chiedere.
+For $r \gg 1/m_A$ the interaction is very small.
+So massive gauge bosons give an interaction of \emph{short range}.
+This is the case of the weak interaction.
+
+\section{Spontaneous breaking of \texorpdfstring{$SU(N)$}{SU(N)}}
+\label{sec:higgs-sun-global}
+
+\paragraph{$N$ complex scalar fields.}
+Consider $N$ complex scalar fields $\phi^a$, with
+\begin{equation}
+  \mathcal{L} = \bigl( \partial_\mu \phi^a \bigr)^\dagger \partial^\mu \phi^a - V\bigl( \phi^{a\dagger} \phi^a \bigr) .
+\end{equation}
+We put them in a column vector,
+\begin{equation}
+  \phi = \begin{pmatrix} \phi^1 \\ \vdots \\ \phi^N \end{pmatrix} ,
+  \qquad
+  \mathcal{L} = \partial_\mu \phi^\dagger\, \partial^\mu \phi - V(\phi^\dagger\phi) ,
+  \qquad
+  V(\phi^\dagger\phi) = m^2\, \phi^\dagger\phi + \frac{\lambda}{2}\, (\phi^\dagger\phi)^2 .
+  \label{eq:higgs-sun-L}
+\end{equation}
+The Lagrangian has the $U(1)$ symmetry $\phi \to e^{i\alpha}\phi$.
+It also has the symmetry
+\begin{equation}
+  \phi \to U\phi ,
+  \qquad
+  U = e^{i\omega^a T^a} \in SU(N) ,
+\end{equation}
+because $\phi^\dagger\phi \to \phi^\dagger U^\dagger U \phi = \phi^\dagger\phi$.
+
+\paragraph{The minimum.}
+If $m^2 > 0$, the minimum is $\phi = 0$.
+Then we have $N$ complex scalar fields with the same mass $m^2$.
+
+If $m^2 < 0$, the minimum is at $\phi^\dagger\phi = -m^2/\lambda$.
+This is a sphere of minima.
+With a transformation $U$ we can always bring $\langle\phi\rangle$ to a vector with only the first component:
+\begin{equation}
+  \langle\phi\rangle = \begin{pmatrix} v \\ 0 \\ \vdots \\ 0 \end{pmatrix} ,
+  \qquad
+  v = \sqrt{-\frac{m^2}{\lambda}} ,
+  \label{eq:higgs-sun-vev}
+\end{equation}
+with $N - 1$ zeros.
+Note that here $v$ is the value of the component $\phi^1$, without the factor $1/\sqrt2$ of \eqref{eq:higgs-u1-v}.
+In the following $\langle\phi\rangle$ also denotes the number $v$ in the first component.
+
+\paragraph{Expansion around the minimum.}
+We shift the fields, $\phi \to \varphi + \langle\phi\rangle$.
+Only the first component is shifted:
+\begin{equation}
+  \phi = \begin{pmatrix} \varphi_1 + \langle\phi\rangle \\ \varphi_i \end{pmatrix} ,
+  \qquad
+  i = 2, \dots, N .
+\end{equation}
+Then
+\begin{equation}
+  \phi^\dagger\phi = \abs{\varphi_1 + \langle\phi\rangle}^2 + \sum_{i=2}^N \varphi_i^\dagger \varphi_i ,
+\end{equation}
+and
+\begin{equation}
+  V = m^2 \abs{\varphi_1 + \langle\phi\rangle}^2 + m^2 \sum_{i=2}^N \varphi_i^\dagger \varphi_i
+  + \frac{\lambda}{2} \Bigl( \abs{\varphi_1 + \langle\phi\rangle}^2 + \sum_{i=2}^N \varphi_i^\dagger \varphi_i \Bigr)^2 .
+\end{equation}
+Since $\langle\phi\rangle = v$ is real,
+\begin{equation}
+  \abs{\varphi_1 + \langle\phi\rangle}^2 = \varphi_1^\dagger\varphi_1 + 2\, \mathrm{Re}(\varphi_1)\, \langle\phi\rangle + \langle\phi\rangle^2 .
+\end{equation}
+The term $m^2\langle\phi\rangle^2$ is a constant, and we drop it.
+From now on the sum over $i = 2, \dots, N$ is understood.
+We get
+\begin{equation}
+  V = m^2\, \varphi_1^\dagger\varphi_1 + 2m^2\, \mathrm{Re}(\varphi_1)\, \langle\phi\rangle + m^2\, \varphi_i^\dagger\varphi_i
+  + \frac{\lambda}{2} \Bigl( \varphi_1^\dagger\varphi_1 + 2\, \mathrm{Re}(\varphi_1)\, \langle\phi\rangle + \langle\phi\rangle^2 + \varphi_i^\dagger\varphi_i \Bigr)^2 .
+\end{equation}
+In the square we keep only the terms of second order in the fields.
+They are the square of $2\,\mathrm{Re}(\varphi_1)\langle\phi\rangle$ and the double products of $\langle\phi\rangle^2$ with $\varphi_1^\dagger\varphi_1$ and $\varphi_i^\dagger\varphi_i$:
+\begin{equation}
+  V = m^2\, \varphi_1^\dagger\varphi_1 + m^2\, \varphi_i^\dagger\varphi_i
+  + \frac{\lambda}{2} \Bigl[ 4\langle\phi\rangle^2\, \bigl( \mathrm{Re}\,\varphi_1 \bigr)^2 + 2\langle\phi\rangle^2 \bigl( \varphi_1^\dagger\varphi_1 + \varphi_i^\dagger\varphi_i \bigr) + \dots \Bigr] .
+\end{equation}
+% NB: il controllo che i termini lineari si cancellano e' mio (negli appunti il termine lineare
+% 2m^2 Re(phi_1)<phi> c'e' nella prima riga e poi non compare piu').
+The terms linear in $\mathrm{Re}\,\varphi_1$ cancel: they are $2m^2\,\mathrm{Re}(\varphi_1)\langle\phi\rangle$ and, from the square, $\frac{\lambda}{2}\, 2\langle\phi\rangle^2 \cdot 2\,\mathrm{Re}(\varphi_1)\langle\phi\rangle$.
+Their sum is $2\,\mathrm{Re}(\varphi_1)\langle\phi\rangle \bigl( m^2 + \lambda\langle\phi\rangle^2 \bigr) = 0$ by \eqref{eq:higgs-sun-vev}.
+We collect the quadratic terms:
+\begin{equation}
+  V = \hlb{\bigl( m^2 + \lambda\langle\phi\rangle^2 \bigr)} \bigl( \varphi_1^\dagger\varphi_1 + \varphi_i^\dagger\varphi_i \bigr)
+  + 2\lambda\langle\phi\rangle^2 \bigl( \mathrm{Re}\,\varphi_1 \bigr)^2 + \dots
+\end{equation}
+By \eqref{eq:higgs-sun-vev}, $\lambda\langle\phi\rangle^2 = -m^2$, so the ochre factor is zero and
+\begin{equation}
+  V = -2m^2 \bigl( \mathrm{Re}\,\varphi_1 \bigr)^2 + \dots
+\end{equation}
+
+\paragraph{The mass spectrum.}
+Only the real field $\mathrm{Re}\,\varphi_1$ has a mass term, with positive coefficient $-2m^2$.
+The $N$ complex fields are $2N$ real fields.
+The other $2N - 1$ real fields, $\mathrm{Im}\,\varphi_1$ and the real and imaginary parts of $\varphi_2, \dots, \varphi_N$, have no mass term.
+So there are $2N - 1$ massless scalars.
+
+\paragraph{The unbroken transformations.}
+We want to understand this number with the Goldstone theorem.
+An element of $SU(N)$ is
+\begin{equation}
+  \phi \to U\phi = e^{i\omega}\phi ,
+  \qquad
+  \delta\phi = i\omega\, \phi ,
+\end{equation}
+where $\omega$ is an $N\times N$ hermitian traceless matrix.
+We write it in blocks:
+\begin{equation}
+  \omega = \begin{pmatrix} \alpha & t \\ t^\dagger & \tilde\omega \end{pmatrix} ,
+\end{equation}
+where $\alpha$ is a real number, $t$ is a row of $N - 1$ complex numbers, and $\tilde\omega$ is an $(N-1)\times(N-1)$ matrix.
+A transformation is unbroken if $\delta\langle\phi\rangle = 0$, and broken if $\delta\langle\phi\rangle \neq 0$.
+On the vacuum \eqref{eq:higgs-sun-vev}:
+\begin{equation}
+  \delta\langle\phi\rangle = i \begin{pmatrix} \alpha & t \\ t^\dagger & \tilde\omega \end{pmatrix} \begin{pmatrix} v \\ 0 \end{pmatrix}
+  = i \begin{pmatrix} \alpha v \\ t^\dagger v \end{pmatrix} .
+\end{equation}
+So the vacuum is invariant if and only if $\alpha = 0$ and $t = 0$.
+Then
+\begin{equation}
+  \omega = \begin{pmatrix} 0 & 0 \\ 0 & \tilde\omega \end{pmatrix} .
+\end{equation}
+% NB (verifica): negli appunti "U = ((0,0),(0,omega~)) in SU(N)". La matrice a blocchi con lo zero in alto
+% e' il generatore omega, non U (U = e^{i omega} ha 1 in alto a sinistra). Il "traceless" di omega~ e' mio.
+Since $\omega$ is traceless and $\alpha = 0$, also $\tilde\omega$ is traceless.
+So $\tilde\omega$ is a generator of $SU(N-1)$, and the unbroken transformations form the subgroup $SU(N-1)$.
+
+\paragraph{Counting the broken generators.}
+$SU(N)$ has $N^2 - 1$ generators, and $SU(N-1)$ has $(N-1)^2 - 1$ generators.
+The number of broken generators is the difference:
+\begin{equation}
+  N^2 - 1 - \bigl[ (N-1)^2 - 1 \bigr] = N^2 - 1 - N^2 + 2N - 1 + 1 = \hl{2N - 1} .
+\end{equation}
+By the Goldstone theorem (\S\ref{sec:ssb-goldstone}) each broken generator gives a Goldstone boson.
+So there are $2N - 1$ Goldstone bosons, which are the $2N - 1$ massless scalars of the mass spectrum.
+
+\section{The Higgs mechanism for \texorpdfstring{$SU(N)$}{SU(N)}}
+\label{sec:higgs-sun-gauge}
+
+\paragraph{The local $SU(N)$ symmetry.}
+Now we make the $SU(N)$ symmetry local, as in chapter~\ref{ch:yang-mills}:
+\begin{equation}
+  \mathcal{L} = (D_\mu\phi)^\dagger (D^\mu\phi) - V(\phi^\dagger\phi) - \frac12\, \Tr\bigl( F_{\mu\nu}F^{\mu\nu} \bigr) ,
+  \label{eq:higgs-sun-L-gauge}
+\end{equation}
+with
+\begin{equation}
+  \phi \to U(x)\, \phi = e^{i\omega^a(x) T^a}\, \phi ,
+  \qquad
+  D_\mu\phi = \bigl( \partial_\mu + igA^a_\mu T^a \bigr)\, \phi ,
+  \qquad
+  F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + ig\, [A_\mu, A_\nu] .
+\end{equation}
+These are \eqref{eq:ym-F-g} and \eqref{eq:ym-L-resc}, with the scalar fields in place of the fermions.
+
+\paragraph{The mass terms of the gauge bosons.}
+The vacuum is $\langle\phi\rangle = (v, 0, \dots, 0)^T$, as in \eqref{eq:higgs-sun-vev}.
+We write the matrix $A_\mu = A^a_\mu T^a$ in the same blocks as $\omega$:
+\begin{equation}
+  A_\mu = \begin{pmatrix} a_\mu & B_\mu \\ B_\mu^\dagger & \tilde A_\mu \end{pmatrix} ,
+\end{equation}
+where $a_\mu$ is a real field, $B_\mu$ is a row of $N - 1$ complex fields, and $\tilde A_\mu$ is an $(N-1)\times(N-1)$ matrix.
+% NB: negli appunti il blocco in basso a destra si chiama A_mu; l'ho chiamato A~_mu per non confonderlo con la matrice intera.
+The vacuum is constant, so $\partial_\mu\langle\phi\rangle = 0$ and
+\begin{equation}
+  D_\mu\langle\phi\rangle = ig \begin{pmatrix} a_\mu & B_\mu \\ B_\mu^\dagger & \tilde A_\mu \end{pmatrix} \begin{pmatrix} v \\ 0 \end{pmatrix}
+  = igv \begin{pmatrix} a_\mu \\ B_\mu^\dagger \end{pmatrix} .
+\end{equation}
+In the kinetic term of \eqref{eq:higgs-sun-L-gauge} this gives
+\begin{equation}
+  \bigl( D_\mu\langle\phi\rangle \bigr)^\dagger D^\mu\langle\phi\rangle
+  = (-igv)(igv) \begin{pmatrix} a_\mu & B_\mu \end{pmatrix} \begin{pmatrix} a^\mu \\ B^{\mu\dagger} \end{pmatrix}
+  = g^2 v^2 \bigl( a_\mu a^\mu + B_\mu B^{\mu\dagger} \bigr) .
+\end{equation}
+These are mass terms for the gauge bosons $a_\mu$ and $B_\mu$.
+For the real field $a_\mu$ the mass term has the form $\frac12 m_a^2\, a_\mu a^\mu$.
+For the complex fields $B_\mu$ it has the form $m_B^2\, B_\mu B^{\mu\dagger}$, without the $\frac12$.
+So
+\begin{equation}
+  \hl{m_a^2 = 2g^2 v^2} ,
+  \qquad
+  \hl{m_B^2 = g^2 v^2} .
+\end{equation}
+% NB (verifica): negli appunti "m_a^2 = -2g^2v^2" (il segno meno sembra un tratto della penna: una massa
+% al quadrato da g^2 v^2 e' positiva). La spiegazione 1/2 per il campo reale e' mia.
+% NB: il conteggio 1 + 2(N-1) = 2N-1 e il fatto che A~ resta senza massa sono miei.
+The block $\tilde A_\mu$ does not appear, so the gauge bosons of the unbroken $SU(N-1)$ stay massless.
+The massive gauge bosons are $1$ real field $a_\mu$ and $N - 1$ complex fields $B_\mu$, that is $1 + 2(N-1) = 2N - 1$ real fields.
+This is the number of broken generators: each massive gauge boson eats one Goldstone boson, as in \S\ref{sec:higgs-beh}.
+
+\section{The transformation of the gauge field and the representations}
+\label{sec:higgs-representations}
+
+\paragraph{The covariant derivative of a scalar multiplet.}
+Under $\phi \to U\phi$ with $U = U(x)$, the ordinary derivative transforms as
+\begin{equation}
+  \partial_\mu\phi \to U\,\partial_\mu\phi + (\partial_\mu U)\,\phi .
+\end{equation}
+The second term means that $\partial_\mu\phi$ does not transform like $\phi$, so $\partial_\mu\phi^\dagger\partial^\mu\phi$ is not gauge invariant.
+We want a covariant derivative with
+\begin{equation}
+  D_\mu\phi \to U\, D_\mu\phi .
+\end{equation}
+Then $(D_\mu\phi)^\dagger D^\mu\phi \to (D_\mu\phi)^\dagger U^\dagger U D^\mu\phi = (D_\mu\phi)^\dagger D^\mu\phi$ is invariant.
+As an operator, this means $D_\mu \to U D_\mu U^\dagger$, with $D_\mu = \partial_\mu + igA_\mu$.
+
+\paragraph{The transformation of $A_\mu$.}
+We impose $D'_\mu\phi' = U D_\mu\phi$, where $D'_\mu$ contains the transformed field $A'_\mu$:
+\begin{equation}
+  D'_\mu(U\phi) = (\partial_\mu U)\,\phi + U\,\partial_\mu\phi + igA'_\mu U\phi
+  = U \bigl( \partial_\mu\phi + igA_\mu\phi \bigr) .
+\end{equation}
+The terms $U\partial_\mu\phi$ cancel on the two sides.
+The rest must hold for every $\phi$, so
+\begin{equation}
+  \partial_\mu U + igA'_\mu U = igUA_\mu
+  \quad\Longrightarrow\quad
+  igA'_\mu U = -\partial_\mu U + igUA_\mu .
+\end{equation}
+We multiply on the right by $U^\dagger$ and use $UU^\dagger = \mathbb{1}$:
+\begin{equation}
+  igA'_\mu = -(\partial_\mu U)\, U^\dagger + igUA_\mu U^\dagger .
+\end{equation}
+We divide by $ig$, with $-1/(ig) = i/g$:
+\begin{equation}
+  \boxed{\; A'_\mu = \frac{i}{g}\, (\partial_\mu U)\, U^\dagger + U A_\mu U^\dagger \;}
+  \label{eq:higgs-A-transf}
+\end{equation}
+For $g = 1$ this is \eqref{eq:ym-A-transf}, obtained there from the fermion Lagrangian.
+
+\paragraph{Fundamental representation.}
+A field that transforms like
+\begin{equation}
+  \phi_i \to U_{ij}\, \phi_j
+\end{equation}
+is in the fundamental representation.
+For $SU(N)$ it is the representation of dimension $N$.
+
+\paragraph{Adjoint representation.}
+The dimension of the adjoint representation of a group $G$ is the dimension of $G$, that is the number of generators.
+The generators $T^a$ form a basis.
+% NB (verifica): negli appunti "T^a fan 2.6Wa" (illeggibile); l'ho letto come "i T^a formano una base".
+With a vector of components $v_a$ we build a matrix:
+\begin{equation}
+  v_a T^a = v ,
+\end{equation}
+so the vector $v_a$ becomes the matrix $v$.
+In the adjoint representation this matrix transforms as
+\begin{equation}
+  v \to U v U^\dagger .
+\end{equation}
+This is the transformation of $A_\mu$ in \eqref{eq:higgs-A-transf}, apart from the derivative term.
+% NB: sigma^mu = (1, sigma^i) e la frase "four-vector come matrice 2x2" sono mie; negli appunti solo la matrice.
+An example is a four-vector $p_\mu$ written as a $2\times2$ matrix with $\sigma^\mu = (\mathbb{1}, \sigma^i)$:
+\begin{equation}
+  p_\mu \sigma^\mu = \begin{pmatrix} p_0 + p_3 & p_1 - ip_2 \\ p_1 + ip_2 & p_0 - p_3 \end{pmatrix} .
+\end{equation}
+
+The way in which we build $D_\mu$ depends on the representation of the field on which it acts.
+
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix
 % =====================================================================
