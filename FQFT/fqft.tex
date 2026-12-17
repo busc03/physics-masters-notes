@@ -13476,6 +13476,575 @@ The field $A_\mu$ does not appear in the mass terms \eqref{eq:sm-mass-terms}, so
 \end{equation}
 as it must be for the photon.
 
+
+%Lezione 23
+\section{The charged \texorpdfstring{$W$}{W} bosons and the electric charge}
+\label{sec:sm-W-charge}
+
+\paragraph{The matrix $W_\mu$ in the basis $t^3$, $t^\pm$.}
+To see how the gauge bosons couple to each other, we write the matrix $W_\mu = W^a_\mu t^a$ with the generators $t^3$ and $t^\pm$.
+We invert \eqref{eq:sm-Wpm}:
+\begin{equation}
+  W^1_\mu = \frac{W^+_\mu + W^-_\mu}{\sqrt2} ,
+  \qquad
+  W^2_\mu = \frac{i\, \bigl( W^+_\mu - W^-_\mu \bigr)}{\sqrt2} .
+\end{equation}
+Then
+\begin{equation}
+  W^1_\mu t^1 + W^2_\mu t^2
+  = \frac{1}{\sqrt2} \Bigl[ W^+_\mu \bigl( t^1 + it^2 \bigr) + W^-_\mu \bigl( t^1 - it^2 \bigr) \Bigr]
+  = \frac{1}{\sqrt2} \bigl( W^+_\mu t^+ + W^-_\mu t^- \bigr) ,
+\end{equation}
+so
+\begin{equation}
+  W_\mu = W^3_\mu\, t^3 + \frac{1}{\sqrt2} \bigl( W^+_\mu\, t^+ + W^-_\mu\, t^- \bigr) .
+  \label{eq:sm-W-basis}
+\end{equation}
+% NB (verifica): negli appunti W_mu = W^+ t^- + W^- t^+ + W^3 t^3 con W^pm = (W^1 pm iW^2)/2. Con queste
+% definizioni i coefficienti non tornano con la matrice di sec:sm-masses (lezione 22) ne' con W^+_{mu nu} degli
+% appunti. Ho usato la definizione gia' in dispensa (eq:sm-Wpm, con 1/sqrt2) e ho ricavato W_mu da quella.
+We write the field strength in the same way:
+\begin{equation}
+  W_{\mu\nu} = W^3_{\mu\nu}\, t^3 + \frac{1}{\sqrt2} \bigl( W^+_{\mu\nu}\, t^+ + W^-_{\mu\nu}\, t^- \bigr) ,
+  \qquad
+  W^\pm_{\mu\nu} = \frac{W^1_{\mu\nu} \mp iW^2_{\mu\nu}}{\sqrt2} .
+\end{equation}
+By \eqref{eq:ym-F-g}, with $W_\mu$ in place of $A_\mu$,
+\begin{equation}
+  W_{\mu\nu} = \partial_\mu W_\nu - \partial_\nu W_\mu + ig\, [W_\mu, W_\nu] .
+  \label{eq:sm-W-F}
+\end{equation}
+
+\paragraph{The component along $t^3$.}
+We need the part of the commutator $[W_\mu, W_\nu]$ along $t^3$.
+From \S\ref{sec:sm-higgs-doublet}, $[t^3, t^\pm] = \pm t^\pm$, while $t^3$, $t^+$ and $t^-$ commute with themselves.
+So the only commutators that give $t^3$ are $[t^+, t^-] = 2t^3$ and $[t^-, t^+] = -2t^3$.
+With \eqref{eq:sm-W-basis}:
+\begin{equation}
+  [W_\mu, W_\nu] \supset \frac12 \Bigl( W^+_\mu W^-_\nu\, [t^+, t^-] + W^-_\mu W^+_\nu\, [t^-, t^+] \Bigr)
+  = \bigl( W^+_\mu W^-_\nu - W^+_\nu W^-_\mu \bigr)\, t^3 .
+\end{equation}
+So
+\begin{equation}
+  W^3_{\mu\nu} = \partial_\mu W^3_\nu - \partial_\nu W^3_\mu + ig\, \bigl( W^+_\mu W^-_\nu - W^+_\nu W^-_\mu \bigr) .
+  \label{eq:sm-W3-F}
+\end{equation}
+% NB (verifica): negli appunti il termine e' +2ig(W^+_mu W^-_nu - W^+_nu W^-_mu). Il 2 viene dalla
+% normalizzazione W^pm = (W^1 pm iW^2)/2 degli appunti; con la normalizzazione 1/sqrt2 di eq:sm-Wpm il
+% fattore e' ig (ho controllato anche con eq:ym-F-comp ed epsilon^{abc}).
+
+\paragraph{$W^3_\mu$ and $B_\mu$ in terms of $Z_\mu$ and $A_\mu$.}
+We invert \eqref{eq:sm-Z} and \eqref{eq:sm-A}.
+We multiply $Z_\mu$ by $\cos\theta_W$ and $A_\mu$ by $\sin\theta_W$, and we add:
+\begin{equation}
+  \cos\theta_W\, Z_\mu + \sin\theta_W\, A_\mu
+  = \bigl( \cos^2\theta_W + \sin^2\theta_W \bigr)\, W^3_\mu
+  + \hlb{\bigl( -\cos\theta_W \sin\theta_W + \sin\theta_W \cos\theta_W \bigr)\, B_\mu}
+  = W^3_\mu .
+\end{equation}
+In the same way, $\cos\theta_W\, A_\mu - \sin\theta_W\, Z_\mu = B_\mu$.
+So
+\begin{equation}
+  W^3_\mu = \cos\theta_W\, Z_\mu + \sin\theta_W\, A_\mu ,
+  \qquad
+  B_\mu = \cos\theta_W\, A_\mu - \sin\theta_W\, Z_\mu .
+  \label{eq:sm-W3-B}
+\end{equation}
+
+\paragraph{The kinetic terms of $Z_\mu$ and $A_\mu$.}
+We call $Z_{\mu\nu} = \partial_\mu Z_\nu - \partial_\nu Z_\mu$ and $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$.
+We put \eqref{eq:sm-W3-B} in \eqref{eq:sm-W3-F} and in $B_{\mu\nu}$:
+\begin{align}
+  W^3_{\mu\nu} &= \cos\theta_W\, Z_{\mu\nu} + \sin\theta_W\, F_{\mu\nu} + ig\, \bigl( W^+_\mu W^-_\nu - W^+_\nu W^-_\mu \bigr) ,
+  \\
+  B_{\mu\nu} &= \cos\theta_W\, F_{\mu\nu} - \sin\theta_W\, Z_{\mu\nu} .
+\end{align}
+$B_{\mu\nu}$ has no commutator term, because $U(1)$ is abelian.
+In the Lagrangian \eqref{eq:sm-L-gauge}, the terms with two fields from $W^3_{\mu\nu}$ and $B_{\mu\nu}$ are
+\begin{align}
+  &-\frac14 \Bigl[ \bigl( \cos\theta_W\, Z_{\mu\nu} + \sin\theta_W\, F_{\mu\nu} \bigr)^2 + \bigl( \cos\theta_W\, F_{\mu\nu} - \sin\theta_W\, Z_{\mu\nu} \bigr)^2 \Bigr]
+  \nonumber\\
+  &\qquad = -\frac14 \Bigl[ \bigl( \cos^2\theta_W + \sin^2\theta_W \bigr) \bigl( Z_{\mu\nu}Z^{\mu\nu} + F_{\mu\nu}F^{\mu\nu} \bigr)
+  \nonumber\\
+  &\qquad\quad + \hlb{2\cos\theta_W\sin\theta_W\, Z_{\mu\nu}F^{\mu\nu} - 2\sin\theta_W\cos\theta_W\, F_{\mu\nu}Z^{\mu\nu}} \Bigr]
+  \nonumber\\
+  &\qquad = \hl{-\frac14\, Z_{\mu\nu}Z^{\mu\nu} - \frac14\, F_{\mu\nu}F^{\mu\nu}} .
+\end{align}
+The mixed terms cancel.
+So $Z_\mu$ and the photon $A_\mu$ have the kinetic terms with the correct normalization $-\frac14$, one for each vector field.
+The cubic and quartic terms give the interactions between $Z_\mu$, $A_\mu$ and $W^\pm_\mu$.
+
+\paragraph{The kinetic term of $W^\pm_\mu$.}
+In \eqref{eq:sm-L-gauge} we have $W^a_{\mu\nu}W^{a\,\mu\nu} = W^3_{\mu\nu}W^{3\,\mu\nu} + W^1_{\mu\nu}W^{1\,\mu\nu} + W^2_{\mu\nu}W^{2\,\mu\nu}$.
+With the definition of $W^\pm_{\mu\nu}$,
+\begin{equation}
+  W^+_{\mu\nu}W^{-\,\mu\nu}
+  = \frac12 \bigl( W^1_{\mu\nu} - iW^2_{\mu\nu} \bigr) \bigl( W^{1\,\mu\nu} + iW^{2\,\mu\nu} \bigr)
+  = \frac12 \bigl( W^1_{\mu\nu}W^{1\,\mu\nu} + W^2_{\mu\nu}W^{2\,\mu\nu} \bigr) ,
+\end{equation}
+because the mixed terms $iW^1_{\mu\nu}W^{2\,\mu\nu} - iW^2_{\mu\nu}W^{1\,\mu\nu}$ cancel.
+So
+\begin{equation}
+  W^a_{\mu\nu}W^{a\,\mu\nu} = W^3_{\mu\nu}W^{3\,\mu\nu} + 2\, W^+_{\mu\nu}W^{-\,\mu\nu} .
+\end{equation}
+
+\paragraph{The component along $t^+$.}
+Now we compute $W^+_{\mu\nu}$.
+In \eqref{eq:sm-W-F} we need the commutators that give $t^+$.
+They are $[t^3, t^+] = t^+$ and $[t^+, t^3] = -t^+$.
+With \eqref{eq:sm-W-basis}:
+\begin{equation}
+  [W_\mu, W_\nu] \supset \frac{1}{\sqrt2} \Bigl( W^3_\mu W^+_\nu\, [t^3, t^+] + W^+_\mu W^3_\nu\, [t^+, t^3] \Bigr)
+  = \frac{1}{\sqrt2} \bigl( W^3_\mu W^+_\nu - W^3_\nu W^+_\mu \bigr)\, t^+ .
+\end{equation}
+The factor $\frac{1}{\sqrt2}$ is the same as in front of $W^+_{\mu\nu}t^+$, so
+\begin{equation}
+  W^+_{\mu\nu} = \partial_\mu W^+_\nu - \partial_\nu W^+_\mu + ig\, \bigl( W^3_\mu W^+_\nu - W^3_\nu W^+_\mu \bigr) .
+\end{equation}
+We replace $W^3_\mu$ with \eqref{eq:sm-W3-B}:
+\begin{equation}
+  W^+_{\mu\nu} = \partial_\mu W^+_\nu - \partial_\nu W^+_\mu
+  + ig \Bigl[ \bigl( \cos\theta_W\, Z_\mu + \hl{\sin\theta_W\, A_\mu} \bigr) W^+_\nu - \bigl( \cos\theta_W\, Z_\nu + \hl{\sin\theta_W\, A_\nu} \bigr) W^+_\mu \Bigr] .
+\end{equation}
+We put the green terms together with the derivatives:
+\begin{equation}
+  W^+_{\mu\nu} = \bigl( \partial_\mu + \hl{ig\sin\theta_W\, A_\mu} \bigr) W^+_\nu - \bigl( \partial_\nu + \hl{ig\sin\theta_W\, A_\nu} \bigr) W^+_\mu
+  + ig\cos\theta_W\, \bigl( Z_\mu W^+_\nu - Z_\nu W^+_\mu \bigr) .
+  \label{eq:sm-Wplus-F}
+\end{equation}
+
+\paragraph{A covariant derivative with the photon.}
+In \eqref{eq:sm-Wplus-F} the derivatives of $W^+$ appear in the combination
+\begin{equation}
+  D_\mu W^+_\nu = \bigl( \partial_\mu + ig\sin\theta_W\, A_\mu \bigr) W^+_\nu .
+\end{equation}
+This is a covariant derivative with the photon field.
+A field with electric charge $q$ must change by a phase under a gauge transformation of electromagnetism.
+For a local transformation
+\begin{equation}
+  W^+_\mu \to e^{iq\alpha(x)}\, W^+_\mu ,
+  \qquad
+  \delta A_\mu = -\partial_\mu\alpha ,
+\end{equation}
+the covariant derivative $\bigl( \partial_\mu + iqA_\mu \bigr) W^+_\nu$ changes by the same phase:
+\begin{equation}
+  \bigl( \partial_\mu + iqA_\mu - iq\,\partial_\mu\alpha \bigr) \bigl( e^{iq\alpha} W^+_\nu \bigr)
+  = e^{iq\alpha} \bigl( \partial_\mu + \hlb{iq\,\partial_\mu\alpha} + iqA_\mu \hlb{- iq\,\partial_\mu\alpha} \bigr) W^+_\nu
+  = e^{iq\alpha} \bigl( \partial_\mu + iqA_\mu \bigr) W^+_\nu .
+\end{equation}
+So \eqref{eq:sm-Wplus-F} tells us that $W^+$ is a charged field, with electric charge
+\begin{equation}
+  q_{W^+} = g\sin\theta_W .
+\end{equation}
+Experimentally the $W^+$ has the charge $+e$ of the positron, where $e$ is the absolute value of the charge of the electron.
+So
+\begin{equation}
+  \boxed{\; g\sin\theta_W = e \;}
+  \label{eq:sm-e}
+\end{equation}
+$W^-_\mu$ is the complex conjugate of $W^+_\mu$, so it has the opposite charge, $-e$.
+In \eqref{eq:sm-W3-F} there is no term of the form $A_\mu Z_\nu$.
+So the $Z$ has no minimal coupling with the photon: the $Z$ is neutral, like $W^3$.
+
+\paragraph{The experimental masses.}
+Experimentally
+\begin{equation}
+  m_W \simeq 80~\text{GeV} ,
+  \qquad
+  m_Z \simeq 91~\text{GeV} .
+\end{equation}
+% NB (verifica): negli appunti "m_W^2 ~ 80 GeV, m_Z^2 ~ 91 GeV": sono le masse, non i quadrati (le unita' sono GeV).
+From \eqref{eq:sm-mW} and \eqref{eq:sm-mZ}, $m_Z^2 = \frac{v^2}{2}(g^2 + g'^2)$ is larger than $m_W^2 = \frac{v^2}{2}\, g^2$.
+So the neutral boson is heavier than the charged ones, as in the experiments.
+
+\section{The Higgs boson}
+\label{sec:sm-higgs-boson}
+
+\paragraph{The potential around the vacuum.}
+Now we check that in the vacuum $\langle H\rangle$ we get three Goldstone bosons, which are eaten by the gauge bosons.
+We expand the potential \eqref{eq:sm-V} around the vacuum.
+We write
+\begin{equation}
+  H = h + \langle H\rangle = \begin{pmatrix} h^+ \\ h^0 + v \end{pmatrix} ,
+\end{equation}
+where $h^+$ and $h^0$ are complex scalar fields: $h^+$ has charge $+1$ and $h^0$ is neutral.
+The conjugate is
+\begin{equation}
+  H^\dagger = \begin{pmatrix} h^- & \bar h^0 + v \end{pmatrix} ,
+  \qquad
+  h^- = (h^+)^* .
+\end{equation}
+Since $v$ is real,
+\begin{equation}
+  H^\dagger H = h^+h^- + \abs{h^0 + v}^2
+  = h^+h^- + \bar h^0 h^0 + v\bigl( h^0 + \bar h^0 \bigr) + v^2
+  = h^+h^- + \bar h^0 h^0 + 2v\, \Re(h^0) + v^2 .
+\end{equation}
+The potential becomes
+\begin{equation}
+  V = \frac{\lambda}{4} \bigl( h^+h^- + \bar h^0 h^0 + 2v\, \Re(h^0) + \hlb{v^2 - v^2} \bigr)^2 .
+\end{equation}
+The constant terms cancel, as they must at the minimum.
+
+\paragraph{The mass of the Higgs boson.}
+The masses come from the terms with two fields.
+In the square, $\bigl( h^+h^- + \bar h^0 h^0 \bigr)^2$ has four fields, and the mixed products with $2v\Re(h^0)$ have three fields.
+These terms are interactions.
+The only term with two fields is the square of $2v\Re(h^0)$:
+\begin{equation}
+  V \supset \frac{\lambda}{4}\, 4v^2\, \bigl( \Re(h^0) \bigr)^2 = \lambda v^2\, \bigl( \Re(h^0) \bigr)^2 .
+\end{equation}
+To read the mass we need the normalization of the kinetic term.
+We write $h^0 = (h_1 + ih_2)/\sqrt2$ with $h_1$, $h_2$ real.
+Then the kinetic term $(D_\mu H)^\dagger (D^\mu H)$ contains $\partial_\mu\bar h^0\, \partial^\mu h^0 = \frac12\, \partial_\mu h_1 \partial^\mu h_1 + \frac12\, \partial_\mu h_2 \partial^\mu h_2$, the standard form for two real fields.
+With $\Re(h^0) = h_1/\sqrt2$,
+\begin{equation}
+  V \supset \frac{\lambda v^2}{2}\, h_1^2 = \frac12\, m_H^2\, h_1^2
+  \quad\Longrightarrow\quad
+  \boxed{\; m_H^2 = \lambda v^2 \;}
+  \label{eq:sm-mH}
+\end{equation}
+% NB (verifica): negli appunti m_H^2 = 2 lambda v^2, cioe' Re(h^0) trattato come un campo reale normalizzato.
+% L'audio dice "the mass of the Higgs is lambda v^2". Con il termine cinetico (DH)^dag(DH) senza 1/2 il campo
+% normalizzato e' h_1 = sqrt2 Re(h^0), e si ottiene lambda v^2. Da confermare col docente.
+The real field $h_1$ is the \emph{Higgs boson}.
+Its mass was measured in 2012:
+\begin{equation}
+  m_H \simeq 125~\text{GeV} .
+\end{equation}
+
+\paragraph{The three Goldstone bosons.}
+The imaginary part of $h^0$ and the two real components of $h^+$ do not appear in the terms with two fields.
+So they are three massless fields: the three Goldstone bosons that we need (\S\ref{sec:sm-gauge-group}).
+They are eaten by the gauge bosons.
+The imaginary part of $h^0$ is eaten by the $Z$, and gives the longitudinal polarization of the massive $Z$.
+The charged field $h^\pm$ is eaten by the $W^\pm$.
+The terms of the potential with three and four fields, and the terms of the kinetic term, give the interactions of the Higgs boson with itself and with the gauge bosons.
+
+\paragraph{The pattern of symmetry breaking.}
+The Higgs field breaks spontaneously
+\begin{equation}
+  SU(2) \times U(1)_Y \to U(1)_{em} .
+\end{equation}
+We write $U(1)_Y$ for the $U(1)$ of the hypercharge, to distinguish it from the $U(1)_{em}$ of electromagnetism.
+The vacuum has zero electric charge (\S\ref{sec:sm-higgs-doublet}), so $U(1)_{em}$ is not broken.
+$U(1)_{em}$ is a manifest symmetry of the theory expanded around the vacuum.
+The phase transformations of $W^\pm$ in \S\ref{sec:sm-W-charge} are transformations of this $U(1)_{em}$: $W^+$ takes a phase and $W^-$ the opposite phase.
+The full symmetry $SU(2) \times U(1)_Y$ is still there, but it is hidden.
+
+\section{The leptons}
+\label{sec:sm-leptons}
+
+\paragraph{Two kinds of matter.}
+There are two kinds of matter fields.
+The \emph{leptons} feel only the electromagnetic and the weak interactions.
+The \emph{quarks} feel also the strong interaction, and their bound states are the hadrons, like the proton and the neutron.
+The leptons are the electron, the muon and the tau, each with its neutrino.
+We start with the electron $e$ and the electron neutrino $\nu_e$.
+The other leptons are copies of them (\S\ref{sec:sm-lepton-masses}).
+
+\paragraph{Left-handed and right-handed fields.}
+In QED the electron is a Dirac field, with a left-handed and a right-handed component.
+In the Standard Model we use the components separately:
+\begin{equation}
+  e,\ \nu_e \;\to\; e_L ,\ \nu_{eL} ,\ e_R .
+\end{equation}
+The neutrinos are purely left-handed: there is no $\nu_{eR}$.
+The charged weak processes involve only left-handed fields.
+There is no process with right-handed particles that involves the weak interaction.
+This is why the Fermi Lagrangian \eqref{eq:sm-fermi-L} contains the factor $(1 - \gamma^5)$.
+So the weak interactions break parity.
+The electrons, instead, appear with both the left-handed and the right-handed component, because electromagnetism does not break parity.
+
+\paragraph{The left-handed doublet.}
+The bosons $W^\pm$ are entirely in $SU(2)$: they are not combinations with $B_\mu$.
+The left-handed fields $e_L$ and $\nu_{eL}$ couple to $W^\pm_\mu$, so they must transform under $SU(2)$.
+A field that does not transform under $SU(2)$ does not couple to $W_\mu$, as a neutral field does not couple to the photon.
+We have two fields, so they form a doublet of $SU(2)$, which transforms as $\psi \to U\psi$:
+\begin{equation}
+  L_e = \begin{pmatrix} \nu_e \\ e \end{pmatrix}_{\!L} ,
+  \qquad
+  L_e \xrightarrow{SU(2)} U L_e .
+  \label{eq:sm-Le}
+\end{equation}
+The right-handed electron does not take part in the processes with $W^\pm$.
+So it is a singlet of $SU(2)$:
+\begin{equation}
+  l_R = e_R ,
+  \qquad
+  e_R \xrightarrow{SU(2)} e_R .
+\end{equation}
+In the following we write $L$ for $L_e$.
+
+\paragraph{The hypercharges.}
+Now we fix how the leptons couple to $U(1)_Y$, with $Q = t^3 + Y$ \eqref{eq:sm-Q}.
+The neutrino is neutral, $Q = 0$, and it is the upper component of the doublet, so $t^3 = +\frac12$.
+Then $Y_L = -\frac12$.
+The hypercharge is the same for the whole doublet, so for $e_L$ we have $t^3 = -\frac12$ and
+\begin{equation}
+  Q_{e_L} = -\frac12 - \frac12 = -1 ,
+\end{equation}
+which is the charge of the electron in units of $e$.
+For $e_R$ we have $t^3 = 0$, because it is a singlet, and the charge must be $-1$ as for $e_L$.
+So the whole charge comes from the hypercharge:
+\begin{equation}
+  Y_L = -\frac12 ,
+  \qquad
+  Y_R = -1 .
+\end{equation}
+
+\paragraph{The covariant derivatives.}
+As in \eqref{eq:sm-DH}, the covariant derivative is $\partial_\mu + igW_\mu + ig'YB_\mu$, with $W_\mu$ only for the fields that transform under $SU(2)$.
+With the hypercharges above,
+\begin{equation}
+  D_\mu L = \Bigl( \partial_\mu + igW_\mu - \frac{ig'}{2}\, B_\mu \Bigr) L ,
+  \qquad
+  D_\mu e_R = \bigl( \partial_\mu - ig'B_\mu \bigr)\, e_R .
+  \label{eq:sm-lepton-D}
+\end{equation}
+
+\paragraph{The Lagrangian of the leptons.}
+We write the fields as two-component spinors, with $\sigma^\mu = (\mathbb{1}, \sigma^i)$ and $\bar\sigma^\mu = (\mathbb{1}, -\sigma^i)$:
+% NB: la definizione di sigma-bar^mu e' mia (negli appunti si usa sigma-bar senza definirla).
+\begin{equation}
+  \mathcal{L}_{\text{leptons}} = iL^\dagger \bar\sigma^\mu D_\mu L + ie_R^\dagger \sigma^\mu D_\mu e_R .
+  \label{eq:sm-L-leptons}
+\end{equation}
+The same Lagrangian can be written with four-component Dirac fields.
+Then we need the projectors on the left-handed and on the right-handed components:
+\begin{equation}
+  \mathcal{L}_{\text{leptons}} = i\bar L\, \gamma^\mu D_\mu \Bigl( \frac{1 - \gamma^5}{2} \Bigr) L + i\bar e\, \gamma^\mu D_\mu \Bigl( \frac{1 + \gamma^5}{2} \Bigr) e .
+\end{equation}
+In the following we use the two-component form \eqref{eq:sm-L-leptons}.
+
+\section{The couplings of the leptons to the gauge bosons}
+\label{sec:sm-lepton-couplings}
+
+\paragraph{The coupling matrix.}
+The couplings are in the covariant derivatives, as in the Maxwell and in the Yang--Mills theory.
+To extract them we leave out $\partial_\mu$, which gives the kinetic term.
+With the matrix of $W_\mu$ from \S\ref{sec:sm-masses}, the coupling part of $D_\mu L$ in \eqref{eq:sm-lepton-D} is
+\begin{align}
+  i\Bigl( gW_\mu - \frac{g'}{2}\, B_\mu \Bigr) L
+  &= \frac{i}{2} \begin{pmatrix} gW^3_\mu - g'B_\mu & \sqrt2\, gW^+_\mu \\ \sqrt2\, \hl{g}\, W^-_\mu & -gW^3_\mu - g'B_\mu \end{pmatrix}
+  \begin{pmatrix} \nu_e \\ e_L \end{pmatrix}
+  \nonumber\\
+  &= \frac{i}{2} \begin{pmatrix} \bigl( gW^3_\mu - g'B_\mu \bigr)\, \nu_e + \sqrt2\, gW^+_\mu\, e_L \\ \sqrt2\, gW^-_\mu\, \nu_e - \bigl( gW^3_\mu + g'B_\mu \bigr)\, e_L \end{pmatrix} .
+\end{align}
+% NB (verifica): negli appunti manca g davanti a sqrt2 W^- (segnalato "CLAUDE MANCA UNA G") e nel vettore
+% risultato la seconda riga e' -(gW^3 - g'B)e_L; il segno giusto e' -(gW^3 + g'B), come nella riga dopo degli appunti.
+We multiply on the left by $L^\dagger\bar\sigma^\mu = \begin{pmatrix} \nu_e^\dagger\bar\sigma^\mu & e_L^\dagger\bar\sigma^\mu \end{pmatrix}$.
+The matrix $\bar\sigma^\mu$ acts only on the spinor index, so for the $SU(2)$ product it is a number:
+\begin{align}
+  L^\dagger\bar\sigma^\mu \begin{pmatrix} \bigl( gW^3_\mu - g'B_\mu \bigr)\, \nu_e + \sqrt2\, gW^+_\mu\, e_L \\ \sqrt2\, gW^-_\mu\, \nu_e - \bigl( gW^3_\mu + g'B_\mu \bigr)\, e_L \end{pmatrix}
+  &= \bigl( gW^3_\mu - g'B_\mu \bigr)\, \nu_e^\dagger\bar\sigma^\mu\nu_e
+  + \sqrt2\, gW^+_\mu\, \nu_e^\dagger\bar\sigma^\mu e_L
+  \nonumber\\
+  &\quad + \sqrt2\, gW^-_\mu\, e_L^\dagger\bar\sigma^\mu \nu_e
+  - \bigl( gW^3_\mu + g'B_\mu \bigr)\, e_L^\dagger\bar\sigma^\mu e_L .
+  \label{eq:sm-L-couplings}
+\end{align}
+In \eqref{eq:sm-L-leptons} this product is multiplied by $i \cdot \frac{i}{2} = -\frac12$.
+% NB (verifica): negli appunti i termini di accoppiamento hanno il fattore i/2 (e dopo -ie, +ig'sin, ...): manca
+% la i davanti a i L^dag sigma-bar D L. Tutti i termini degli appunti vanno moltiplicati per i; li ho scritti cosi'.
+
+\paragraph{The charged current.}
+We define the \emph{charged current}
+\begin{equation}
+  J^{-\,\mu} = \nu_e^\dagger\, \bar\sigma^\mu e_L .
+\end{equation}
+The electron has charge $-1$ and the neutrino is neutral, so $J^-$ has charge $-1$.
+It couples to $W^+$, which has charge $+1$, so the product $W^+_\mu J^{-\,\mu}$ is neutral.
+The third term of \eqref{eq:sm-L-couplings} contains $e_L^\dagger\bar\sigma^\mu\nu_e = (J^{-\,\mu})^\dagger$, so it is the hermitian conjugate of the second one.
+So
+\begin{equation}
+  \mathcal{L}_{\text{leptons}} = iL^\dagger\bar\sigma^\mu\partial_\mu L
+  - \frac{g}{\sqrt2} \bigl( W^+_\mu J^{-\,\mu} + \text{h.c.} \bigr) + \dots
+\end{equation}
+The current $J^-$ mixes the neutrino and the electron.
+This is what we need for the charged weak processes, like the beta decay.
+
+\paragraph{The neutrino couples only to the $Z$.}
+The first term of \eqref{eq:sm-L-couplings} contains $gW^3_\mu - g'B_\mu$.
+With \eqref{eq:sm-thetaW} and \eqref{eq:sm-Z}:
+\begin{equation}
+  gW^3_\mu - g'B_\mu = \sqrt{g^2 + g'^2}\, \bigl( \cos\theta_W\, W^3_\mu - \sin\theta_W\, B_\mu \bigr) = \sqrt{g^2 + g'^2}\, Z_\mu .
+\end{equation}
+So the neutrino term in the Lagrangian is
+\begin{equation}
+  -\frac12\, \sqrt{g^2 + g'^2}\; \nu_e^\dagger\bar\sigma^\mu\nu_e\, Z_\mu .
+\end{equation}
+The neutrino couples only to $Z_\mu$ and not to $A_\mu$, as it must be, because the neutrino is neutral.
+
+\paragraph{The left-handed electron.}
+The last term of \eqref{eq:sm-L-couplings}, multiplied by $-\frac12$, is $\frac12 \bigl( gW^3_\mu + g'B_\mu \bigr)\, e_L^\dagger\bar\sigma^\mu e_L$.
+We replace $W^3_\mu$ and $B_\mu$ with \eqref{eq:sm-W3-B}:
+\begin{equation}
+  gW^3_\mu + g'B_\mu = g\cos\theta_W\, Z_\mu + \hl{g\sin\theta_W\, A_\mu} + \hl{g'\cos\theta_W\, A_\mu} - g'\sin\theta_W\, Z_\mu .
+\end{equation}
+By \eqref{eq:sm-thetaW},
+\begin{equation}
+  g\sin\theta_W = \frac{gg'}{\sqrt{g^2 + g'^2}} = g'\cos\theta_W ,
+\end{equation}
+and by \eqref{eq:sm-e} both are equal to $e$.
+So the two green terms give $2e\, A_\mu$, and the factor $2$ cancels the $\frac12$:
+\begin{equation}
+  \frac12 \bigl( gW^3_\mu + g'B_\mu \bigr)\, e_L^\dagger\bar\sigma^\mu e_L
+  = e\, e_L^\dagger\bar\sigma^\mu e_L\, A_\mu
+  + \frac12 \bigl( g\cos\theta_W - g'\sin\theta_W \bigr)\, e_L^\dagger\bar\sigma^\mu e_L\, Z_\mu .
+\end{equation}
+The left-handed electron couples to the photon with the charge $e$ of the electron.
+It couples also to the $Z$, with the coefficient
+\begin{equation}
+  \frac12 \bigl( g\cos\theta_W - g'\sin\theta_W \bigr) = \frac12\, \frac{g^2 - g'^2}{\sqrt{g^2 + g'^2}} .
+\end{equation}
+
+\paragraph{The right-handed electron.}
+For $e_R$ the covariant derivative \eqref{eq:sm-lepton-D} has only $B_\mu$, with no $W_\mu$.
+The coupling term in \eqref{eq:sm-L-leptons} is
+\begin{equation}
+  ie_R^\dagger\sigma^\mu \bigl( -ig'B_\mu \bigr) e_R = g'\, e_R^\dagger\sigma^\mu e_R\, B_\mu .
+\end{equation}
+With $B_\mu = \cos\theta_W\, A_\mu - \sin\theta_W\, Z_\mu$ from \eqref{eq:sm-W3-B}, and $g'\cos\theta_W = e$:
+\begin{equation}
+  g'\, e_R^\dagger\sigma^\mu e_R\, B_\mu
+  = \hl{e}\, e_R^\dagger\sigma^\mu e_R\, A_\mu - g'\sin\theta_W\, e_R^\dagger\sigma^\mu e_R\, Z_\mu .
+\end{equation}
+% NB (verifica): negli appunti l'ultimo termine e' scritto con "R_mu"; dal passaggio prima e' Z_mu.
+
+\paragraph{The coupling to the photon is QED.}
+We collect the terms with $A_\mu$:
+\begin{equation}
+  \mathcal{L}_{\text{leptons}} \supset e\, \bigl( e_L^\dagger\bar\sigma^\mu e_L + e_R^\dagger\sigma^\mu e_R \bigr)\, A_\mu .
+\end{equation}
+The left-handed and the right-handed components have exactly the same coupling to the photon.
+So the coupling to the photon conserves parity.
+We put the two components in a four-component Dirac field,
+\begin{equation}
+  \psi_e = \begin{pmatrix} e_L \\ e_R \end{pmatrix} .
+\end{equation}
+With the gamma matrices in the chiral basis, $\bar\psi_e\gamma^\mu\psi_e = e_L^\dagger\bar\sigma^\mu e_L + e_R^\dagger\sigma^\mu e_R$, so
+% NB: la base chirale delle gamma e' una precisazione mia: serve per scrivere psi_e = (e_L, e_R).
+\begin{equation}
+  \mathcal{L}_{\text{leptons}} \supset e\, \bar\psi_e\gamma^\mu\psi_e\, A_\mu .
+\end{equation}
+This is the QED coupling of a Dirac field with charge $-e$: it comes from the covariant derivative $D_\mu\psi_e = (\partial_\mu - ieA_\mu)\psi_e$, the same for both components.
+% NB (verifica): negli appunti -ie psibar gamma psi A (manca la i del termine cinetico, vedi sopra). Rispetto a
+% eq:qed-cov-der (D = d + iA per l'elettrone) qui il segno della carica e' opposto: in questo capitolo
+% D = d + igW + ig'YB da' D = d + ieQA. E' una convenzione sul segno di e; da chiarire col docente.
+If we switch off the weak interactions, that is the fields $W^\pm_\mu$ and $Z_\mu$, we get back the QED Lagrangian for the electron.
+The $Z$, instead, couples in a different way to the two components: with $\frac12 (g\cos\theta_W - g'\sin\theta_W)$ to $e_L$ and with $-g'\sin\theta_W$ to $e_R$.
+The neutrino couples to $W^\pm$ through $J^-$ and to $Z$, but not to the photon.
+
+\section{The masses of the leptons}
+\label{sec:sm-lepton-masses}
+
+\paragraph{A mass term is not allowed.}
+The electrons have a mass.
+In the Standard Model the neutrinos have no mass.
+% NB: l'audio dice che le oscillazioni dei neutrini richiedono una massa e sono fisica oltre il Modello Standard.
+The neutrino oscillations, discovered after the 1970s, require a mass for the neutrinos, so they need an extension of the Standard Model.
+Here we use the Standard Model with massless neutrinos.
+
+We want to give a mass to the electron.
+In components, the Dirac mass term is
+\begin{equation}
+  m\, \bar\psi\psi = m\, \bigl( \psi_L^\dagger\psi_R + \psi_R^\dagger\psi_L \bigr) .
+\end{equation}
+So we could try to add to the Lagrangian
+\begin{equation}
+  \mathcal{L}_{\text{leptons}} = iL^\dagger\bar\sigma^\mu D_\mu L + ie_R^\dagger\sigma^\mu D_\mu e_R - m\, \bigl( e_L^\dagger e_R + e_R^\dagger e_L \bigr) .
+\end{equation}
+% NB (verifica): negli appunti il termine di massa ha il segno +; ho messo - come in psibar(i dslash - m)psi.
+Written in this way, the mass term breaks the symmetry.
+Under $U(1)_Y$ a field with hypercharge $Y$ takes the phase $e^{iY\beta}$.
+In $e_L^\dagger e_R$, the field $e_L^\dagger$ has $-Y_L = +\frac12$ and $e_R$ has $Y_R = -1$, so
+\begin{equation}
+  e_L^\dagger e_R \to e^{i(\frac12 - 1)\beta}\, e_L^\dagger e_R = e^{-i\beta/2}\, e_L^\dagger e_R .
+\end{equation}
+The term is not invariant under $U(1)_Y$.
+It is not invariant under $SU(2)$ either: an $SU(2)$ transformation mixes $e_L$ with $\nu_{eL}$ in the doublet \eqref{eq:sm-Le}, while $e_R$ does not change.
+A gauge symmetry can be broken spontaneously, but not explicitly.
+If we break a local symmetry explicitly, the theory is no longer unitary.
+So we cannot write this mass term.
+
+\paragraph{The Yukawa term.}
+We collect the fields that we have:
+\begin{equation}
+  H = \begin{pmatrix} H^+ \\ H^0 \end{pmatrix} ,
+  \quad
+  \langle H\rangle = \begin{pmatrix} 0 \\ v \end{pmatrix} ,
+  \qquad
+  Y_H = \frac12 ,
+  \quad
+  Y_L = -\frac12 ,
+  \quad
+  Y_R = -1 ,
+\end{equation}
+with the Lagrangian \eqref{eq:sm-L-gauge} of the gauge fields and of the Higgs field.
+We look for a term with $H$, $L$ and $e_R$, as the Yukawa coupling $\phi\bar\psi\psi$ of \S\ref{sec:ssb-general}.
+The only term that we can write is
+\begin{equation}
+  G\, L^\dagger H\, e_R .
+\end{equation}
+We check that it is invariant.
+Under $SU(2)$, $H \to UH$ and $L^\dagger \to L^\dagger U^\dagger$, so $L^\dagger H \to L^\dagger U^\dagger U H = L^\dagger H$, and $e_R$ does not change.
+Under $U(1)_Y$ the three fields take the phases
+\begin{equation}
+  L^\dagger \to e^{+i\beta/2} L^\dagger ,
+  \qquad
+  H \to e^{+i\beta/2} H ,
+  \qquad
+  e_R \to e^{-i\beta} e_R ,
+\end{equation}
+and $\frac12 + \frac12 - 1 = 0$.
+Under Lorentz transformations $L^\dagger e_R$ is invariant, as the products $\psi_L^\dagger\psi_R$ of the mass term.
+So $G\, L^\dagger H e_R$ respects all the symmetries.
+$G$ is a new coupling constant.
+We use the capital letter because $g$ is already the coupling of $SU(2)$.
+$G$ is dimensionless: the two spinors have dimension $\frac32$ and $H$ has dimension $1$, so the term has dimension $\frac32 + \frac32 + 1 = 4$, as the Lagrangian.
+We must add also the hermitian conjugate, $G\, e_R^\dagger H^\dagger L$.
+
+\paragraph{The mass of the electron.}
+In the vacuum we replace $H$ with $\langle H\rangle$:
+\begin{equation}
+  G\, L^\dagger\langle H\rangle\, e_R = G \begin{pmatrix} \nu_{eL}^\dagger & e_L^\dagger \end{pmatrix} \begin{pmatrix} 0 \\ v \end{pmatrix} e_R
+  = G v\, e_L^\dagger e_R .
+\end{equation}
+So the Lagrangian becomes
+\begin{equation}
+  \mathcal{L}_{\text{leptons}} = iL^\dagger\bar\sigma^\mu D_\mu L + ie_R^\dagger\sigma^\mu D_\mu e_R
+  - G\, \bigl( L^\dagger H e_R + \text{h.c.} \bigr) ,
+\end{equation}
+and with $H = h + \langle H\rangle$ the Yukawa term gives
+\begin{equation}
+  - G\, \bigl( L^\dagger\langle H\rangle e_R + \text{h.c.} \bigr) + \dots
+  = - Gv\, \bigl( e_L^\dagger e_R + e_R^\dagger e_L \bigr) + \dots
+\end{equation}
+% NB (verifica): l'ultima parte degli appunti e' incompleta ("CLAUDE MI SONO PERSO"): ho completato dall'audio
+% (invarianza, dimensione di G, h.c., famiglie). Il segno - davanti a G e' scelto per avere m_e = Gv > 0.
+The dots are the interactions of the leptons with the fluctuation $h$.
+This is the mass term of the electron, with
+\begin{equation}
+  \boxed{\; m_e = G v \;}
+  \label{eq:sm-me}
+\end{equation}
+The neutrino has no right-handed partner, so it gets no mass.
+The Higgs doublet gives the mass to the $W^\pm$, to the $Z$ and to the electron.
+
+\paragraph{Three families.}
+The electron and its neutrino have two copies: the muon $\mu$ with $\nu_\mu$, and the tau $\tau$ with $\nu_\tau$.
+They have exactly the same charges: $\mu$ and $\tau$ have charge $-1$ as the electron, and the same hypercharges.
+So the Lagrangian of the leptons is a sum of three copies:
+\begin{equation}
+  \mathcal{L}_{\text{lept}} = \sum_{i = e, \mu, \tau} \mathcal{L}_i ,
+  \qquad
+  \mathcal{L}_i = iL_i^\dagger\bar\sigma^\mu D_\mu L_i + il_{R,i}^\dagger\sigma^\mu D_\mu l_{R,i} - G_i \bigl( L_i^\dagger H\, l_{R,i} + \text{h.c.} \bigr) ,
+\end{equation}
+with the doublets $L_i = (\nu_i, l_i)_L$ and the singlets $l_{R,i} = e_R, \mu_R, \tau_R$.
+The three families differ only in the Yukawa constants $G_e$, $G_\mu$, $G_\tau$.
+So by \eqref{eq:sm-me} they have different masses, $m_i = G_i v$.
+
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix
 % =====================================================================

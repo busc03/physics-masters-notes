@@ -15505,6 +15505,135 @@ positive real axis, by Eq.~\eqref{eq:lee-yang-no-positive-roots}. But their
 positions depend on $T$ and $V$, and in the limit they can accumulate towards
 a point of the positive real axis.
 
+%Lezione 23 (completamento, 17/12): fine dei teoremi di Lee--Yang
+% Fonte: solo appunti del docente, lez23.pdf pp. 314--316 (eq. 1294--1296),
+% integrati su richiesta di Lorenzo. Esclusa per sua scelta l'isoterma p--v
+% (eq. 1297).
+\paragraph{Three regions and three phases.} Consider, as an example, the
+situation of Fig.~\ref{fig:lee-yang-regions}. The zeros $y_i$ accumulate,
+for $V\to\infty$, at two points $\bar y_1$ and $\bar y_2$ of the positive real
+axis. These two points divide the positive real axis into three parts. Around
+each part we can draw a region of $\mathbb C_y$ that contains no zero: the
+region $\mathcal R_1$ contains the interval $0<y<\bar y_1$, the region
+$\mathcal R_2$ contains the interval $\bar y_1<y<\bar y_2$, and the region
+$\mathcal R_3$ contains the interval $y>\bar y_2$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  % axes
+  \draw[->] (-1.2,0)--(7.4,0) node[right] {$\operatorname{Re}y$};
+  \draw[->] (0,-1.9)--(0,2.2) node[above] {$\operatorname{Im}y$};
+  \node at (6.9,1.9) {$\mathbb C_y$};
+  % regions
+  \fill[accent!18] (0,0) ellipse (1.2 and 0.75);
+  \draw[accent,thick] (0,0) ellipse (1.2 and 0.75);
+  \fill[accent!18] (2.6,0) ellipse (1.15 and 0.75);
+  \draw[accent,thick] (2.6,0) ellipse (1.15 and 0.75);
+  \fill[accent!18] (4.05,0) .. controls (5,0.8) and (6,1.1) .. (7.1,1.2)
+    -- (7.1,-1.2) .. controls (6,-1.1) and (5,-0.8) .. (4.05,0);
+  \draw[accent,thick] (4.05,0) .. controls (5,0.8) and (6,1.1) .. (7.1,1.2);
+  \draw[accent,thick] (4.05,0) .. controls (5,-0.8) and (6,-1.1) .. (7.1,-1.2);
+  \draw[->] (-1.2,0)--(7.4,0);
+  \node at (0.55,0.35) {$\mathcal R_1$};
+  \node at (2.6,0.35) {$\mathcal R_2$};
+  \node at (5.6,0.35) {$\mathcal R_3$};
+  % zeros accumulating at bar y_1 and bar y_2
+  \foreach \x/\y in {1.32/0.9,1.4/0.6,1.33/0.45,1.38/0.3,1.36/0.18,1.37/0.1,
+                     1.32/-0.9,1.4/-0.6,1.33/-0.45,1.38/-0.3,1.36/-0.18,1.37/-0.1,
+                     3.95/1.0,3.9/0.7,3.98/0.5,3.92/0.32,3.96/0.2,3.95/0.1,
+                     3.95/-1.0,3.9/-0.7,3.98/-0.5,3.92/-0.32,3.96/-0.2,3.95/-0.1,
+                     -0.9/1.3,0.6/1.6,2.3/1.5,5.2/1.7,-0.8/-1.4,0.9/-1.5,
+                     2.6/-1.6,5.4/-1.7,-1.5/0.6,-1.4/-0.5}
+    \fill (\x,\y) circle (0.9pt);
+  \fill[accent] (1.37,0) circle (2pt) node[below=11pt,fill=white,inner sep=1pt] {$\bar y_1$};
+  \fill[accent] (3.95,0) circle (2pt) node[below=11pt,fill=white,inner sep=1pt] {$\bar y_2$};
+\end{tikzpicture}
+\caption{Zeros $y_i$ of $\mathcal Q$ (black dots) in the complex plane
+$\mathbb C_y$ for large $V$ (qualitative). The zeros accumulate at the points
+$\bar y_1$ and $\bar y_2$ of the positive real axis. The shaded regions
+$\mathcal R_1$, $\mathcal R_2$, $\mathcal R_3$ contain no zero.}
+\label{fig:lee-yang-regions}
+\end{figure}
+
+The theorems of Lee and Yang are valid separately in each of the three regions
+$\mathcal R_1$, $\mathcal R_2$, $\mathcal R_3$. So in the three regions the
+system is in three different thermodynamic phases.
+
+\paragraph{Pressure and density at the points $\bar y_i$.} By theorem 1, the
+limit $p/kT$ of Eq.~\eqref{eq:lee-yang-limit} is a continuous function of $y$
+on the whole positive real axis. So the pressure $p$ is continuous also at the
+points $\bar y_1$ and $\bar y_2$. Theorem 2, instead, applies separately in
+each region $\mathcal R_i$. The density
+\begin{equation}
+  \frac1v=\lim_{V\to\infty}\Big(y\,\frac\partial{\partial y}\,\frac1V\ln\mathcal Q\Big)
+\end{equation}
+is therefore, in general, \emph{not} continuous at the points $\bar y_i$.
+Inside one region, Eq.~\eqref{eq:lee-yang-commute} gives
+$1/v=y\,\partial_y(p/kT)$ at fixed $T$. The pressure is continuous at
+$\bar y_1$, but its slope $\partial p/\partial y$ on the left of $\bar y_1$
+(region $\mathcal R_1$) and on the right of $\bar y_1$ (region $\mathcal R_2$)
+can be different. A jump of the slope of $p$ is a jump of the density $1/v$.
+% Il collegamento "salto della pendenza di p = salto di 1/v" tramite
+% eq:lee-yang-commute e' un passaggio esplicitato, non scritto nelle fonti.
+The same holds at $\bar y_2$. Fig.~\ref{fig:lee-yang-p-density} shows this
+situation schematically.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \begin{scope}
+    \draw[->] (0,0)--(4.6,0) node[right] {$y$};
+    \draw[->] (0,0)--(0,3.2) node[above] {$p$};
+    \draw[accent,very thick] (0.2,1.0) .. controls (0.8,1.05) and (1.2,1.15) .. (1.5,1.25);
+    \draw[accent,very thick] (1.5,1.25) .. controls (1.8,1.5) and (2.9,1.85) .. (3.3,2.15);
+    \draw[accent,very thick] (3.3,2.15) .. controls (3.45,2.6) and (4.0,2.85) .. (4.2,3.05);
+    \draw[dashed] (1.5,1.25)--(1.5,0) node[below] {$\bar y_1$};
+    \draw[dashed] (3.3,2.15)--(3.3,0) node[below] {$\bar y_2$};
+  \end{scope}
+  \begin{scope}[xshift=6.6cm]
+    \draw[->] (0,0)--(4.6,0) node[right] {$y$};
+    \draw[->] (0,0)--(0,3.2) node[above] {$1/v$};
+    \draw[accent,very thick] (0.2,0.35) .. controls (0.8,0.45) and (1.2,0.55) .. (1.5,0.65);
+    \draw[accent,very thick] (1.5,1.2) .. controls (2.3,1.35) and (2.9,1.5) .. (3.3,1.65);
+    \draw[accent,very thick] (3.3,2.5) .. controls (3.7,2.65) and (4.0,2.85) .. (4.2,3.0);
+    \draw[dotted] (0,0.65) node[left] {$1/v_a$}--(1.5,0.65);
+    \draw[dotted] (0,1.2) node[left] {$1/v_b$}--(1.5,1.2);
+    \draw[dotted] (0,1.65) node[left] {$1/v_c$}--(3.3,1.65);
+    \draw[dotted] (0,2.5) node[left] {$1/v_d$}--(3.3,2.5);
+    \draw[dashed] (1.5,1.2)--(1.5,0) node[below] {$\bar y_1$};
+    \draw[dashed] (3.3,2.5)--(3.3,0) node[below] {$\bar y_2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Pressure $p$ and density $1/v$ as functions of $y$ at fixed $T$
+(qualitative). The pressure is continuous at $\bar y_1$ and $\bar y_2$. The
+density jumps from $1/v_a$ to $1/v_b$ at $\bar y_1$ and from $1/v_c$ to
+$1/v_d$ at $\bar y_2$.}
+\label{fig:lee-yang-p-density}
+\end{figure}
+
+\paragraph{The critical temperature.} The positions of the zeros depend on $T$.
+So, when $T$ changes, it can happen that at a critical value $T_c$ of the
+temperature one accumulation point, for example $\bar y_1$, leaves the
+positive real axis. In this case the regions $\mathcal R_1$ and
+$\mathcal R_2$ join into one region, and the phase transition between phase 1
+and phase 2 no longer exists.
+
+\paragraph{Chemical potentials at the transition.} In each phase
+$\mathcal R_i$ the equation of state is a specific function. It determines a
+specific expression $y(T,v)$, and therefore, through
+Eq.~\eqref{eq:lee-yang-y}, a specific expression $\mu(T,v)$, if we see the
+chemical potential $\mu$ as a dependent variable. At a transition point
+$\bar y_i$ the two phases have the same value of $y$ at the same $T$. Since
+$y=e^{\beta\mu}/V_T$ and $V_T$ depends only on $T$, the two phases also have
+the same chemical potential $\mu$. This is exactly the condition for the
+coexistence of two phases, Eq.~\eqref{eq:phase-coexistence-curve}.
+
+\paragraph{The lattice gas.} Lee and Yang (Phys.\ Rev.\ \textbf{87} (1952)
+410) proved this mechanism rigorously for an interacting model called the
+\emph{lattice gas model}. The lattice gas model is isomorphic to the Ising
+model, which we study in Chapter~\ref{chap:ising}.
+
 
 %Lezione 24
 \chapter{The Ising model}
