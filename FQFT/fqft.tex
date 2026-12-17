@@ -2380,6 +2380,7 @@ In momentum space this invariance becomes a delta function of the momenta, that 
 
 
 \chapter{Fermion fields}
+\label{ch:fermions}
 
 \section{Grassmann variables}
 
@@ -13095,6 +13096,385 @@ An example is a four-vector $p_\mu$ written as a $2\times2$ matrix with $\sigma^
 \end{equation}
 
 The way in which we build $D_\mu$ depends on the representation of the field on which it acts.
+
+
+% Completamento della sezione 9.11 (ultima pagina, numerata 21, degli appunti della lezione 21).
+% NB: scritto solo dalla foto, senza audio.
+\paragraph{The covariant derivative in the adjoint representation.}
+Now we build $D_\mu\phi$ for a field $\phi$ that transforms in the adjoint representation.
+To keep the formulas short we set $g = 1$, so \eqref{eq:higgs-A-transf} becomes
+\begin{equation}
+  A'_\mu = i\, (\partial_\mu U)\, U^\dagger + U A_\mu U^\dagger .
+  \label{eq:adj-A-transf}
+\end{equation}
+We write the field as a matrix, $\phi = \phi^a T^a$.
+As a matrix it transforms like the matrix $v$ above:
+\begin{equation}
+  \phi \to U \phi U^\dagger .
+\end{equation}
+The ordinary derivative acts on the three factors $U$, $\phi$ and $U^\dagger$:
+\begin{equation}
+  \partial_\mu\phi \to (\partial_\mu U)\, \phi\, U^\dagger + U\, (\partial_\mu\phi)\, U^\dagger + U\phi\, (\partial_\mu U^\dagger) .
+\end{equation}
+We want only the middle term, so the first and the last term must be cancelled.
+
+\paragraph{First try: $(\partial_\mu + iA_\mu)\phi$.}
+With \eqref{eq:adj-A-transf}, the term $iA_\mu\phi$ transforms as
+\begin{equation}
+  iA'_\mu\phi' = i \bigl( i(\partial_\mu U) U^\dagger + U A_\mu U^\dagger \bigr)\, U\phi U^\dagger
+  = -(\partial_\mu U)\, \phi\, U^\dagger + iU A_\mu \phi\, U^\dagger ,
+\end{equation}
+where we use $U^\dagger U = \mathbb{1}$.
+We add it to the transformation of $\partial_\mu\phi$:
+\begin{equation}
+  (\partial_\mu + iA_\mu)\phi \to
+  \hlb{(\partial_\mu U)\, \phi\, U^\dagger} + \hl{U (\partial_\mu\phi) U^\dagger} + \hlc{U\phi\, (\partial_\mu U^\dagger)}
+  \hlb{- (\partial_\mu U)\, \phi\, U^\dagger} + \hl{iU A_\mu\phi\, U^\dagger} .
+\end{equation}
+The ochre terms cancel, and the green terms give $U\bigl( (\partial_\mu + iA_\mu)\phi \bigr) U^\dagger$.
+But the blue term $U\phi\,(\partial_\mu U^\dagger)$ remains.
+So $(\partial_\mu + iA_\mu)\phi$ does not transform like $\phi$.
+
+\paragraph{The term that we add.}
+To cancel the blue term we add $-i\phi A_\mu$, with $A_\mu$ on the right of $\phi$.
+It transforms as
+\begin{equation}
+  -i\phi' A'_\mu = -iU\phi U^\dagger \bigl( i(\partial_\mu U) U^\dagger + U A_\mu U^\dagger \bigr)
+  = \hlc{U\phi\, U^\dagger (\partial_\mu U)\, U^\dagger} - iU\phi A_\mu U^\dagger .
+  \label{eq:adj-extra-term}
+\end{equation}
+To compare the blue term here with the blue term above, we use the unitarity of $U$.
+We differentiate $U^\dagger U = \mathbb{1}$:
+\begin{equation}
+  \partial_\mu \bigl( U^\dagger U \bigr) = 0
+  \quad\Longrightarrow\quad
+  (\partial_\mu U^\dagger)\, U + U^\dagger\, \partial_\mu U = 0
+  \quad\Longrightarrow\quad
+  U^\dagger\, \partial_\mu U = -(\partial_\mu U^\dagger)\, U .
+\end{equation}
+Then the blue term in \eqref{eq:adj-extra-term} is
+\begin{equation}
+  U\phi\, U^\dagger (\partial_\mu U)\, U^\dagger
+  = -U\phi\, (\partial_\mu U^\dagger)\, U U^\dagger
+  = -U\phi\, (\partial_\mu U^\dagger) ,
+\end{equation}
+and it cancels the blue term $U\phi\,(\partial_\mu U^\dagger)$ of the first try.
+The last term of \eqref{eq:adj-extra-term} is $U(-i\phi A_\mu)U^\dagger$.
+So the combination
+\begin{equation}
+  \boxed{\; D_\mu\phi = \partial_\mu\phi + iA_\mu\phi - i\phi A_\mu = \partial_\mu\phi + i\, [A_\mu, \phi] \;}
+  \label{eq:adj-cov-der}
+\end{equation}
+transforms like $\phi$:
+\begin{equation}
+  D_\mu\phi \to U\, (D_\mu\phi)\, U^\dagger .
+\end{equation}
+% NB: la forma con il commutatore i[A_mu, phi] e' una riscrittura mia di d phi + iA phi - i phi A degli appunti.
+
+\paragraph{An invariant Lagrangian.}
+% NB (verifica): negli appunti il campo e' chiamato "scalare", ma la lagrangiana usa phi-bar e D-slash,
+% cioe' un campo di Dirac nella rappresentazione aggiunta. Ho scritto "Dirac field"; da chiarire.
+% Negli appunti la trasformazione e' scritta tr[phibar U^dag U D U^dag U phi U^dag] (poco leggibile);
+% ho scritto i fattori U e U^dag di ogni pezzo.
+For a Dirac field in the adjoint representation we can write the Lagrangian as a trace:
+\begin{equation}
+  \mathcal{L} = \Tr\bigl[ \bar\phi\, \bigl( i\slashed{D} - m \bigr)\, \phi \bigr] .
+\end{equation}
+Both $\bar\phi$ and $(i\slashed{D} - m)\phi$ transform with $U$ on the left and $U^\dagger$ on the right, so
+\begin{equation}
+  \mathcal{L} \to \Tr\bigl[ U\bar\phi\, U^\dagger\; U \bigl( i\slashed{D} - m \bigr)\phi\, U^\dagger \bigr]
+  = \Tr\bigl[ U\bar\phi\, \bigl( i\slashed{D} - m \bigr)\phi\, U^\dagger \bigr]
+  = \Tr\bigl[ \bar\phi\, \bigl( i\slashed{D} - m \bigr)\phi \bigr] .
+\end{equation}
+In the last step we use the cyclic property of the trace, $\Tr(UMU^\dagger) = \Tr(MU^\dagger U) = \Tr(M)$.
+So the trace is invariant, and $\mathcal{L}$ is invariant.
+
+%Lezione 22
+% NB: lezione scritta solo dalle 2 foto degli appunti, senza audio.
+\chapter{The Standard Model}
+\label{ch:sm}
+
+\section{The Fermi theory of the weak interactions}
+\label{sec:sm-fermi}
+
+\paragraph{The Fermi Lagrangian.}
+% NB (verifica): negli appunti L = G_F/sqrt2 psibar_nu gamma^mu(1-gamma5) psi_p psibar_e gamma_mu(1-gamma5) psi_n.
+% Cosi' il termine distrugge un protone e crea un elettrone e un neutrino: la carica non si conserva.
+% Ho scritto la forma standard (psibar_p ... psi_n)(psibar_e ... psi_nu). Da controllare.
+The weak interactions at low energy are described by a four-fermion interaction, the Fermi Lagrangian:
+\begin{equation}
+  \mathcal{L}_{\text{Fermi}} = \frac{G_F}{\sqrt2}\,
+  \bigl[ \bar\psi_p\, \gamma^\mu \bigl( 1 - \gamma^5 \bigr)\, \psi_n \bigr]
+  \bigl[ \bar\psi_e\, \gamma_\mu \bigl( 1 - \gamma^5 \bigr)\, \psi_\nu \bigr] .
+  \label{eq:sm-fermi-L}
+\end{equation}
+The four fields meet at one point, so the interaction is a single vertex with four fermion lines.
+An example is the process $\bar\nu + p \to n + e^+$:
+% NB (verifica): negli appunti la reazione e' scritta "nu + p -> n + e+"; per il numero leptonico serve
+% un antineutrino, quindi ho scritto nu-bar.
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \node[l10dot] (v) at (0,0) {};
+    \draw[l10fer] (-1.3,-1.0) node[left] {$p$} -- (v);
+    \draw[l10fer] (v) -- (-1.3,1.0) node[left] {$\bar\nu$};
+    \draw[l10fer] (v) -- (1.3,-1.0) node[right] {$n$};
+    \draw[l10fer] (1.3,1.0) node[right] {$e^+$} -- (v);
+  \end{tikzpicture}
+\end{equation}
+
+\paragraph{The dimension of $G_F$.}
+In units $\hbar = c = 1$ the fermion field has dimension $[\psi] = M^{3/2}$.
+The action must be dimensionless, $[S] = 1$.
+Since $S = \int \dd[4]{x}\, \mathcal{L}$ and $[\dd[4]{x}] = M^{-4}$, the Lagrangian has $[\mathcal{L}] = M^4$.
+The four fields in \eqref{eq:sm-fermi-L} give $M^{4 \cdot 3/2} = M^6$, so
+\begin{equation}
+  [G_F]\, M^6 = M^4
+  \quad\Longrightarrow\quad
+  [G_F] = M^{-2} .
+\end{equation}
+
+\paragraph{The cross section grows with the energy.}
+For a two-particle process at high energy, the cross section is
+\begin{equation}
+  \dd\sigma \simeq \frac{1}{s}\, \abs{\mathcal{M}}^2 ,
+\end{equation}
+where $s$ is the square of the total energy in the centre-of-mass frame and $\abs{\mathcal{M}}^2$ is dimensionless.
+At first order the amplitude contains one power of $G_F$, so $\abs{\mathcal{M}}^2$ contains $G_F^2$, which has dimension $M^{-4}$.
+To make $\abs{\mathcal{M}}^2$ dimensionless we need a factor $M^4$, and the only energy scale of the process is $s$, with $[s] = M^2$.
+So $\abs{\mathcal{M}}^2 \sim G_F^2\, s^2$, and
+\begin{equation}
+  \sigma \sim \frac{1}{s}\, G_F^2\, s^2 = G_F^2\, s .
+\end{equation}
+The cross section grows with $s$: the process becomes more and more probable at higher energies, without a limit.
+This is the problem of the Fermi theory mentioned in chapter~\ref{ch:fermions} for the four-fermion terms: the theory is sick at high energies.
+The Fermi theory works well only at \emph{low energy}.
+
+\section{The gauge group \texorpdfstring{$SU(2) \times U(1)$}{SU(2) x U(1)}}
+\label{sec:sm-gauge-group}
+
+\paragraph{Four gauge bosons.}
+In 1967 Weinberg described the weak and the electromagnetic interactions with four gauge bosons.
+Four gauge bosons need a symmetry group of dimension $4$, that is a group with four generators.
+The group $(U(1))^4$ does not work.
+The gauge bosons of $U(1)$ do not interact with each other, while the gauge bosons of the weak interactions must interact with each other.
+So the group is
+\begin{equation}
+  SU(2) \times U(1) ,
+\end{equation}
+with $3 + 1 = 4$ generators.
+There are two kinds of gauge fields: the field $B_\mu$ of $U(1)$ and the three fields $W^a_\mu$, $a = 1, 2, 3$, of $SU(2)$.
+
+\paragraph{The gauge Lagrangian.}
+The field strength of $B_\mu$ is the abelian one,
+\begin{equation}
+  B_{\mu\nu} = \partial_\mu B_\nu - \partial_\nu B_\mu .
+\end{equation}
+For $SU(2)$ the structure constants are $f^{abc} = \epsilon^{abc}$, so \eqref{eq:ym-F-comp} gives
+\begin{equation}
+  W^a_{\mu\nu} = \partial_\mu W^a_\nu - \partial_\nu W^a_\mu - g\, \epsilon^{abc}\, W^b_\mu W^c_\nu .
+\end{equation}
+The kinetic terms of the gauge fields are
+\begin{equation}
+  \mathcal{L}_{\text{gauge}} = -\frac14\, B_{\mu\nu}B^{\mu\nu} - \frac14\, W^a_{\mu\nu}W^{a\,\mu\nu} + \dots
+\end{equation}
+The dots are the terms with the matter fields.
+
+\paragraph{We need three Goldstone bosons.}
+We want three of the four gauge fields to be massive.
+In the Higgs mechanism (\S\ref{sec:higgs-beh}) each massive gauge boson eats one Goldstone boson.
+So we need three Goldstone bosons.
+
+\section{The Higgs doublet and the hypercharge}
+\label{sec:sm-higgs-doublet}
+
+\paragraph{The Higgs doublet.}
+We introduce a doublet of complex scalar fields,
+\begin{equation}
+  H = \begin{pmatrix} H^+ \\ H^0 \end{pmatrix} ,
+  \qquad
+  H \xrightarrow{SU(2)} U H .
+\end{equation}
+
+\paragraph{The generators $t^3$ and $t^\pm$.}
+We use the generators of $SU(2)$ in the fundamental representation, $t^a = \sigma^a/2$, and we introduce the combinations
+\begin{equation}
+  t^3 = \frac{\sigma^3}{2} ,
+  \qquad
+  t^\pm = t^1 \pm i t^2 .
+\end{equation}
+From $[t^a, t^b] = i\epsilon^{abc} t^c$ we get
+\begin{equation}
+  [t^3, t^\pm] = [t^3, t^1] \pm i\, [t^3, t^2] = i t^2 \pm i\, (-i t^1) = \pm \bigl( t^1 \pm i t^2 \bigr) = \pm t^\pm ,
+\end{equation}
+and
+\begin{equation}
+  [t^+, t^-] = [t^1 + it^2, t^1 - it^2] = -i\, [t^1, t^2] + i\, [t^2, t^1] = -2i\, [t^1, t^2] = -2i \cdot i t^3 = 2t^3 .
+\end{equation}
+
+\paragraph{The analogy with the electric charge.}
+% NB (verifica): negli appunti solo la tabella "t^3 -> 0, t^+ -> +Q, t^- -> -Q; in generale generatori di
+% Cartan -> 0, E_alpha (roots) -> +Q, E_-alpha -> -Q". La lettura "carica 0, +Q, -Q" nel commutatore con t^3
+% e' mia.
+The commutator with $t^3$ gives $0$ for $t^3$, $+t^+$ for $t^+$ and $-t^-$ for $t^-$.
+So we can compare the three generators with three objects of electric charge $0$, $+Q$ and $-Q$:
+$t^3$ corresponds to $0$, $t^+$ to $+Q$, and $t^-$ to $-Q$.
+In general, the generators of the Cartan subalgebra correspond to $0$, the generators $E_\alpha$ of the roots correspond to $+Q$, and the generators $E_{-\alpha}$ correspond to $-Q$.
+
+\paragraph{The hypercharge.}
+We associate the $U(1)$ factor with the \emph{hypercharge} $Y$.
+The electric charge is
+\begin{equation}
+  Q = t^3 + Y .
+  \label{eq:sm-Q}
+\end{equation}
+The covariant derivative of the Higgs doublet contains both gauge fields:
+\begin{equation}
+  D_\mu H = \bigl( \partial_\mu + igW_\mu + ig' Y B_\mu \bigr)\, H ,
+  \qquad
+  W_\mu = W^a_\mu\, t^a ,
+  \label{eq:sm-DH}
+\end{equation}
+where $g$ is the coupling of $SU(2)$ and $g'$ is the coupling of $U(1)$.
+% NB: "W_mu = W^a_mu t^a" e' implicito negli appunti (si usa dopo nella matrice).
+
+\paragraph{The Lagrangian.}
+The Lagrangian of the gauge fields and of the Higgs field is
+\begin{equation}
+  \mathcal{L}_{\text{gauge}} = -\frac14\, B_{\mu\nu}B^{\mu\nu} - \frac14\, W^a_{\mu\nu}W^{a\,\mu\nu}
+  + (D_\mu H)^\dagger (D^\mu H) - V(H) ,
+  \label{eq:sm-L-gauge}
+\end{equation}
+with the potential
+% NB (verifica): negli appunti il coefficiente sembra "1/4" (scritto come gli 1/4 dei termini cinetici);
+% ho scritto lambda/4 perche' serve una costante di accoppiamento. Da controllare.
+\begin{equation}
+  V(H) = \frac{\lambda}{4}\, \bigl( H^\dagger H - v^2 \bigr)^2 .
+  \label{eq:sm-V}
+\end{equation}
+
+\paragraph{The vacuum and the hypercharge of the Higgs field.}
+The potential \eqref{eq:sm-V} is minimum for $H^\dagger H = v^2$.
+We choose the vacuum
+\begin{equation}
+  \langle H \rangle = \begin{pmatrix} 0 \\ v \end{pmatrix} .
+\end{equation}
+On the vacuum $t^3$ acts as
+\begin{equation}
+  t^3 \langle H \rangle = \frac12 \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} 0 \\ v \end{pmatrix}
+  = -\frac12 \begin{pmatrix} 0 \\ v \end{pmatrix}
+  = -\frac12\, \langle H \rangle .
+\end{equation}
+On a generic doublet $t^3 H = \frac12 (H^+, -H^0)^T$ is not proportional to $H$, so $H$ is not an eigenvector of $t^3$.
+The vacuum $\langle H\rangle$ is an eigenvector, with eigenvalue $-\frac12$.
+The vacuum must have zero electric charge, so \eqref{eq:sm-Q} gives
+\begin{equation}
+  Q = -\frac12 + Y = 0
+  \quad\Longrightarrow\quad
+  \hl{Y = \frac12} .
+\end{equation}
+This is the hypercharge of the Higgs field.
+
+\section{The masses of the \texorpdfstring{$W$}{W} and \texorpdfstring{$Z$}{Z} bosons}
+\label{sec:sm-masses}
+
+\paragraph{The covariant derivative on the vacuum.}
+We write the Higgs field as the vacuum plus a fluctuation, $H = h + \langle H\rangle$.
+The mass terms of the gauge bosons come from $D_\mu\langle H\rangle$.
+The vacuum is constant, so $\partial_\mu\langle H\rangle = 0$, and with $Y = \frac12$ in \eqref{eq:sm-DH}
+\begin{equation}
+  D_\mu\langle H\rangle = i \Bigl( gW_\mu + \frac{g'}{2}\, B_\mu\, \mathbb{1} \Bigr) \begin{pmatrix} 0 \\ v \end{pmatrix} .
+\end{equation}
+With the Pauli matrices, the matrix $W_\mu = W^a_\mu \sigma^a/2$ is
+\begin{equation}
+  W^a_\mu t^a = \frac12 \begin{pmatrix} W^3_\mu & W^1_\mu - iW^2_\mu \\ W^1_\mu + iW^2_\mu & -W^3_\mu \end{pmatrix}
+  = \frac12 \begin{pmatrix} W^3_\mu & \sqrt2\, W^+_\mu \\ \sqrt2\, W^-_\mu & -W^3_\mu \end{pmatrix} ,
+\end{equation}
+where we define
+% NB: la definizione esplicita di W^+- e' ricavata dalla matrice degli appunti.
+\begin{equation}
+  W^\pm_\mu = \frac{W^1_\mu \mp iW^2_\mu}{\sqrt2} .
+  \label{eq:sm-Wpm}
+\end{equation}
+The fields $W^a_\mu$ are real, so $(W^+_\mu)^* = W^-_\mu$.
+Then
+\begin{equation}
+  D_\mu\langle H\rangle
+  = \frac{i}{2} \begin{pmatrix} gW^3_\mu + g'B_\mu & \sqrt2\, gW^+_\mu \\ \sqrt2\, gW^-_\mu & -gW^3_\mu + g'B_\mu \end{pmatrix}
+  \begin{pmatrix} 0 \\ v \end{pmatrix}
+  = \frac{iv}{2} \begin{pmatrix} \sqrt2\, gW^+_\mu \\ -gW^3_\mu + g'B_\mu \end{pmatrix} .
+\end{equation}
+
+\paragraph{The mass terms.}
+We put this in the kinetic term of \eqref{eq:sm-L-gauge}, with $(D_\mu H)^\dagger = (D_\mu H)^{*T}$.
+The complex conjugate changes $i$ into $-i$ and $W^+_\mu$ into $W^-_\mu$:
+\begin{equation}
+  \bigl( D_\mu\langle H\rangle \bigr)^\dagger D^\mu\langle H\rangle
+  = \frac{-iv}{2}\, \frac{iv}{2}
+  \begin{pmatrix} \sqrt2\, gW^-_\mu & -gW^3_\mu + g'B_\mu \end{pmatrix}
+  \begin{pmatrix} \sqrt2\, gW^{+\mu} \\ -gW^{3\mu} + g'B^\mu \end{pmatrix} .
+\end{equation}
+So the Lagrangian contains
+\begin{equation}
+  \mathcal{L}_{\text{gauge}} \supset
+  \frac{v^2}{4} \Bigl( \underbrace{2g^2\, W^-_\mu W^{+\mu}}_{2 \text{ fields}} + \underbrace{\bigl( gW^3_\mu - g'B_\mu \bigr)^2}_{1 \text{ field}} \Bigr) .
+  \label{eq:sm-mass-terms}
+\end{equation}
+The first term contains the two fields $W^+$ and $W^-$.
+For a complex vector field the mass term is $m_W^2\, W^-_\mu W^{+\mu}$, without the $\frac12$, as in \S\ref{sec:higgs-sun-gauge}.
+So
+\begin{equation}
+  \frac{v^2}{4}\, 2g^2 = m_W^2
+  \quad\Longrightarrow\quad
+  \boxed{\; m_W^2 = \frac{v^2 g^2}{2} \;}
+  \label{eq:sm-mW}
+\end{equation}
+The second term contains only one combination of $W^3_\mu$ and $B_\mu$.
+This combination is the field $Z_\mu$.
+
+\paragraph{The Weinberg angle.}
+With the two couplings $g$ and $g'$ we define the angle $\theta_W$:
+\begin{equation}
+  \cos\theta_W = \frac{g}{\sqrt{g^2 + g'^2}} ,
+  \qquad
+  \sin\theta_W = \frac{g'}{\sqrt{g^2 + g'^2}} .
+  \label{eq:sm-thetaW}
+\end{equation}
+We can call them sine and cosine of an angle because the sum of their squares is $1$.
+Then
+\begin{equation}
+  gW^3_\mu - g'B_\mu = \sqrt{g^2 + g'^2}\; \bigl( \cos\theta_W\, W^3_\mu - \sin\theta_W\, B_\mu \bigr)
+  = \sqrt{g^2 + g'^2}\; Z_\mu ,
+\end{equation}
+with
+\begin{equation}
+  \boxed{\; Z_\mu = \cos\theta_W\, W^3_\mu - \sin\theta_W\, B_\mu \;}
+  \label{eq:sm-Z}
+\end{equation}
+The field $Z_\mu$ is properly normalized: it is obtained from $(W^3_\mu, B_\mu)$ with a rotation of angle $\theta_W$, an explicit $O(2)$ symmetry.
+% NB: "explicit O(2) symmetry" e' negli appunti; la frase "rotazione di angolo theta_W" e' mia.
+
+\paragraph{The mass of the $Z$.}
+The second term of \eqref{eq:sm-mass-terms} is $\frac{v^2}{4}(g^2 + g'^2)\, Z_\mu Z^\mu$.
+$Z_\mu$ is a real field, so its mass term has the form $\frac12 m_Z^2\, Z_\mu Z^\mu$:
+\begin{equation}
+  \frac12\, m_Z^2 = \frac{v^2}{4}\, \bigl( g^2 + g'^2 \bigr)
+  \quad\Longrightarrow\quad
+  \boxed{\; m_Z^2 = \frac{v^2}{2}\, \bigl( g^2 + g'^2 \bigr) \;}
+  \label{eq:sm-mZ}
+\end{equation}
+
+\paragraph{The photon.}
+The combination orthogonal to $Z_\mu$ is
+\begin{equation}
+  \boxed{\; A_\mu = \sin\theta_W\, W^3_\mu + \cos\theta_W\, B_\mu \;}
+  \label{eq:sm-A}
+\end{equation}
+Electromagnetism is described by this orthogonal combination.
+The field $A_\mu$ does not appear in the mass terms \eqref{eq:sm-mass-terms}, so
+\begin{equation}
+  \hl{m_A^2 = 0} ,
+\end{equation}
+as it must be for the photon.
 
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix

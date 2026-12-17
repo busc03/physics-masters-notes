@@ -15506,6 +15506,175 @@ positions depend on $T$ and $V$, and in the limit they can accumulate towards
 a point of the positive real axis.
 
 
+%Lezione 24
+\chapter{The Ising model}
+\markboth{The Ising model}{The Ising model}
+\label{chap:ising}
+
+\section{Continuous transitions and spontaneous symmetry breaking}
+\label{sec:symmetry-breaking}
+
+In this chapter we study \emph{continuous} phase transitions. For these
+transitions two ideas are central: spontaneous symmetry breaking and the order
+parameter.
+
+\subsection{Symmetry group and order parameter}
+
+We start from the microscopic Hamiltonian $\hat H$ of the system. We assume
+that $\hat H$ is invariant under a symmetry group $G$. The group $G$ can be,
+for example, the group of rotations. Then, in a continuous transition, two
+situations are possible. They are separated by a critical temperature $T_c$.
+
+For $T>T_c$ the macroscopic state of the system is invariant under the
+transformations of $G$. The macroscopic state keeps the full symmetry of
+$\hat H$. We say that the system is in the \emph{symmetric phase}, or
+\emph{disordered phase}.
+
+For $T<T_c$ the macroscopic state is invariant only under a subgroup
+$G'\subset G$. The subgroup $G'$ is called the \emph{stability subgroup}. We
+say that the system is in the \emph{ordered phase}. The Hamiltonian is still
+invariant under all of $G$, but the macroscopic state is not. So the symmetry
+$G$ is broken by the state, not by $\hat H$. This is \emph{spontaneous
+symmetry breaking}.
+
+\begin{definitionbox}[Order parameter]
+An \emph{order parameter} $P$ is an observable that is \emph{not} invariant
+under $G$. In the symmetric phase the state is invariant under $G$, so the
+average of $P$ must vanish. In the ordered phase the average of $P$ can be
+different from zero:
+\begin{equation}
+  \boxed{\langle P\rangle=0\quad\text{in the symmetric phase},\qquad
+  \langle P\rangle\neq0\quad\text{in the ordered phase}.}
+  \label{eq:order-parameter}
+\end{equation}
+\end{definitionbox}
+
+So the value of $\langle P\rangle$ tells us in which phase the macroscopic
+state is. If $\langle P\rangle\neq0$, the symmetry $G$ is broken.
+
+\subsection{The ferromagnetic transition}
+
+The typical example is the transition from a ferromagnet to a paramagnet. It
+happens at the critical temperature of Curie, $T_c$, with no external magnetic
+field. Here the order parameter is the magnetization $\vec M$. The
+magnetization is a vector, so it is not invariant under rotations.
+
+Above $T_c$ the system is a paramagnet. The symmetry group is the rotation
+group, $G=\mathrm{SO}(3)$, and there is no preferred direction for the spins.
+A vector with no preferred direction has zero average, so
+$\langle\vec M\rangle=0$. Below $T_c$ the system is a ferromagnet. The spins
+choose a preferred direction, and the average magnetization is different from
+zero, $\langle\vec M\rangle=\vec m\neq0$. This is the \emph{spontaneous
+magnetization}. The state is now invariant only under the rotations around the
+direction of $\vec m$. These rotations form the subgroup $G'=\mathrm{SO}(2)$.
+Fig.~\ref{fig:ferromagnetic-transition} summarizes the two phases.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \fill[accent!12] (0,-2.3) rectangle (4,0.9);
+  \draw[->] (-0.3,0)--(9.3,0) node[right] {$T$};
+  \draw[dashed] (4,-2.4)--(4,1.1);
+  \fill[accent] (4,0) circle (2pt);
+  \node[below right] at (4,0) {$T_c$};
+  \node[align=center] at (2,0.5) {ordered phase};
+  \node[align=center] at (6.6,0.5) {symmetric (disordered) phase};
+  \node[align=center] at (2,-1.2)
+    {$G'=\mathrm{SO}(2)$\\ preferred direction\\
+     $\langle\vec M\rangle=\vec m\neq0$};
+  \node[align=center] at (6.6,-1.2)
+    {$G=\mathrm{SO}(3)$\\ no preferred direction\\
+     $\langle\vec M\rangle=0$};
+\end{tikzpicture}
+\caption{The ferromagnetic transition at zero external field. Below the Curie
+temperature $T_c$ the rotation symmetry $\mathrm{SO}(3)$ is broken to
+$\mathrm{SO}(2)$ and the spontaneous magnetization is different from zero.}
+\label{fig:ferromagnetic-transition}
+\end{figure}
+
+The \emph{Ising model} is a very simplified model of real ferromagnets. We
+describe it in the next sections. The model is very simple, but it captures
+many features of the real transition. The reason is a general property of
+continuous transitions: universality.
+
+\subsection{Universality and critical indices}
+\label{sec:universality}
+
+Universality is a property of the behaviour of the system when the temperature
+approaches the critical temperature $T_c$. To measure the distance from $T_c$
+we define the \emph{reduced temperature}
+\begin{equation}
+  \boxed{t\equiv\frac{T-T_c}{T_c} .}
+  \label{eq:reduced-temperature}
+\end{equation}
+The reduced temperature $t$ is dimensionless. In the ordered phase $T<T_c$, so
+$t<0$. In the symmetric phase $t>0$.
+
+Near $T_c$, the thermodynamic quantities behave as powers of $|t|$, for
+$|t|\to0$. In the ferromagnetic transition we approach $T_c$ from the ordered
+phase, $T\to T_c^-$. The spontaneous magnetization
+$M=|\langle\vec M\rangle|$ goes to zero as
+\begin{equation}
+  M\propto(-t)^\beta=|t|^\beta ,\qquad t<0 .
+  \label{eq:critical-index-beta}
+\end{equation}
+Fig.~\ref{fig:spontaneous-magnetization} shows this behaviour.
+
+\begin{remarkbox}
+Here $\beta$ is \emph{not} $1/kT$. It is a critical index: the exponent of
+the magnetization near $T_c$.
+\end{remarkbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(5.4,0) node[right] {$T$};
+  \draw[->] (0,0)--(0,2.8) node[above] {$M$};
+  \draw[accent,very thick,domain=0:3.5,samples=80]
+    plot (\x,{2.2*(1-\x/3.5)^(0.33)});
+  \draw[accent,very thick] (3.5,0)--(5.1,0);
+  \fill[accent] (3.5,0) circle (2pt);
+  \node[below] at (3.5,0) {$T_c$\,($t=0$)};
+\end{tikzpicture}
+\caption{Spontaneous magnetization $M=|\langle\vec M\rangle|$ as a function of
+$T$ (qualitative). $M$ vanishes at $T_c$ as $|t|^\beta$ and stays zero in the
+symmetric phase.}
+\label{fig:spontaneous-magnetization}
+\end{figure}
+
+Other quantities diverge at $T_c$. The magnetic susceptibility is the response
+of the magnetization to the external field $B$,
+\begin{equation}
+  \chi=\frac{\partial M}{\partial B} .
+\end{equation}
+The magnetic susceptibility $\chi$ and the specific heat $c_V$ diverge as
+\begin{equation}
+  \boxed{\chi\propto|t|^{-\gamma} ,\qquad c_V\propto|t|^{-\alpha} .}
+  \label{eq:critical-indices-gamma-alpha}
+\end{equation}
+
+\begin{definitionbox}[Critical indices and universality classes]
+The exponents $\alpha$, $\beta$, $\gamma$ of
+Eqs.~\eqref{eq:critical-index-beta} and
+\eqref{eq:critical-indices-gamma-alpha} are called the \emph{critical
+indices} of the transition. They describe the behaviour of the system near the
+critical point.
+
+The critical indices do \emph{not} depend on the details of the microscopic
+Hamiltonian $\hat H$. They depend only on two general features of the
+system. The first feature is the dimensionality $d$ of the system. The second
+feature is the symmetry breaking pattern $G\to G'$, that is, the group $G$ of
+the symmetric phase and the stability subgroup $G'$ of the ordered phase.
+Systems with the same $d$ and the same pattern $G\to G'$ have the same set of
+critical indices. They form a \emph{universality class}. The systems of one
+class can be very different in their microscopic composition.
+\end{definitionbox}
+
+So a very simplified model, such as the Ising model, can describe a real
+system near $T_c$, if the model and the real system have the same
+dimensionality $d$ and the same pattern $G\to G'$.
+
+
 \appendix
 \chapter{The saddle-point method}
 \markboth{The saddle-point method}{The saddle-point method}
