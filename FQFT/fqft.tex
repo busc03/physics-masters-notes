@@ -14045,6 +14045,540 @@ with the doublets $L_i = (\nu_i, l_i)_L$ and the singlets $l_{R,i} = e_R, \mu_R,
 The three families differ only in the Yukawa constants $G_e$, $G_\mu$, $G_\tau$.
 So by \eqref{eq:sm-me} they have different masses, $m_i = G_i v$.
 
+%Lezione 24
+\section{The quarks}
+\label{sec:sm-quarks}
+
+\paragraph{The hadronic sector.}
+Now we add the quarks to the Standard Model.
+The quarks and their Lagrangian form the \emph{hadronic sector}, because the bound states of quarks are the hadrons.
+In the following, the subscript ``had'' means hadrons and the subscript ``lep'' means leptons.
+% NB (verifica): negli appunti i pedici sono H (= hadrons) e L (= leptons). Li ho scritti "had" e "lep"
+% perche' H e' gia' il doppietto di Higgs e L indica gia' le componenti left-handed.
+
+\paragraph{The doublet and the singlets.}
+We start with the up quark $u$ and the down quark $d$.
+As for the leptons in \S\ref{sec:sm-leptons}, the left-handed components form a doublet of $SU(2)$, and the right-handed components are singlets:
+\begin{equation}
+  Q_L = \begin{pmatrix} u \\ d \end{pmatrix}_{\!L} ,
+  \qquad
+  u_R ,\quad d_R .
+  \label{eq:sm-QL}
+\end{equation}
+$Q_L$ is the left-handed doublet; $u_R$ and $d_R$ are the right-handed singlets of the up and of the down quark.
+Unlike the neutrino, both quarks have a right-handed component.
+
+\paragraph{The electric charges and the hypercharges.}
+The proton is $p = uud$ and the neutron is $n = udd$.
+The proton has charge $+1$ and the neutron is neutral, so the quarks carry a fractional electric charge:
+\begin{equation}
+  Q_u = \frac23 ,
+  \qquad
+  Q_d = -\frac13 .
+\end{equation}
+For the upper component of the doublet, $t^3 = +\frac12$.
+With $Q = t^3 + Y$ \eqref{eq:sm-Q}:
+\begin{equation}
+  Q_{u_L} = \frac23 = \frac12 + Y
+  \quad\Longrightarrow\quad
+  \hl{Y_{Q_L} = \frac16} .
+\end{equation}
+This is the hypercharge of the doublet.
+The hypercharge is the same for the two components of a doublet.
+So for $d_L$, with $t^3 = -\frac12$,
+\begin{equation}
+  Q_{d_L} = -\frac12 + \frac16 = -\frac13 ,
+\end{equation}
+which is the correct charge of the down quark.
+For the singlets $t^3 = 0$, so the whole charge comes from the hypercharge:
+\begin{equation}
+  Q_{u_R} = Y_{u_R} = \frac23 ,
+  \qquad
+  Q_{d_R} = Y_{d_R} = -\frac13 .
+\end{equation}
+
+\paragraph{The covariant derivatives.}
+The covariant derivative is $\partial_\mu + igW_\mu + ig'YB_\mu$, as in \eqref{eq:sm-DH}, with $W_\mu$ only for the doublet.
+With the hypercharges above,
+\begin{gather}
+  D_\mu Q_L = \Bigl( \partial_\mu + igW_\mu + \frac{ig'}{6}\, B_\mu \Bigr) Q_L ,
+  \nonumber\\
+  D_\mu u_R = \Bigl( \partial_\mu + \frac{2ig'}{3}\, B_\mu \Bigr) u_R ,
+  \qquad
+  D_\mu d_R = \Bigl( \partial_\mu - \frac{ig'}{3}\, B_\mu \Bigr) d_R .
+  \label{eq:sm-quark-D}
+\end{gather}
+
+\paragraph{The Lagrangian of the quarks.}
+As in \eqref{eq:sm-L-leptons}, we write the kinetic terms with two-component spinors:
+\begin{equation}
+  \mathcal{L} = \mathcal{L}_{\text{leptons}}
+  + \Bigl[ iQ_L^\dagger\bar\sigma^\mu D_\mu Q_L + iu_R^\dagger\sigma^\mu D_\mu u_R + id_R^\dagger\sigma^\mu D_\mu d_R \Bigr]\, \mathbb{1}_c .
+  \label{eq:sm-L-quarks}
+\end{equation}
+The factor $\mathbb{1}_c$ is an identity matrix: it acts on an index of the quarks that the leptons do not have.
+% NB (verifica): negli appunti accanto a 1_c c'e' una nota poco leggibile ("matrice ..."). Ho interpretato
+% 1_c come la matrice identita' sull'indice di colore dei quark: da confermare.
+
+\section{The currents of the quarks}
+\label{sec:sm-quark-currents}
+
+\paragraph{The charged current.}
+The charged current comes from the off-diagonal part of $W_\mu$ in $D_\mu Q_L$.
+With the matrix of $W_\mu$ from \S\ref{sec:sm-masses}, the part with $W^+_\mu$ is
+\begin{equation}
+  i\, \frac{i}{2} \begin{pmatrix} 0 & \sqrt2\, gW^+_\mu \\ 0 & 0 \end{pmatrix} \begin{pmatrix} u \\ d \end{pmatrix}_{\!L}
+  = -\frac{g}{\sqrt2}\, W^+_\mu \begin{pmatrix} d_L \\ 0 \end{pmatrix} ,
+\end{equation}
+where the first $i$ is the one in front of the kinetic term in \eqref{eq:sm-L-quarks}.
+We multiply on the left by $Q_L^\dagger\bar\sigma^\mu = \begin{pmatrix} u_L^\dagger\bar\sigma^\mu & d_L^\dagger\bar\sigma^\mu \end{pmatrix}$ and we get $-\frac{g}{\sqrt2}\, W^+_\mu\, u_L^\dagger\bar\sigma^\mu d_L$.
+So we define the charged current of the quarks
+\begin{equation}
+  J^{-\,\mu}_{\text{had}} = u_L^\dagger\, \bar\sigma^\mu d_L ,
+  \qquad
+  \mathcal{L} \supset -\frac{g}{\sqrt2} \bigl( W^+_\mu\, J^{-\,\mu}_{\text{had}} + \text{h.c.} \bigr) .
+  \label{eq:sm-J-had}
+\end{equation}
+% NB (verifica): negli appunti la corrente e' J^mu_- = -g u_L^dag sigma-bar d_L, cioe' con la costante di
+% accoppiamento dentro la corrente. Ho tenuto la convenzione gia' usata per i leptoni in sec:sm-lepton-couplings
+% (corrente senza costante, coefficiente -g/sqrt2 davanti), che e' anche quello che esce dal conto con eq:sm-W-basis.
+This charged current couples the quarks to $W^+_\mu$.
+The current $J^-_{\text{had}}$ has charge $-1$: $d$ has charge $-\frac13$ and $u^\dagger$ gives $-\frac23$.
+The lepton current of \S\ref{sec:sm-lepton-couplings}, $J^{-\,\mu}_{\text{lep}} = \nu_e^\dagger\bar\sigma^\mu e_L$, has the same structure.
+
+\paragraph{The Fermi theory from the exchange of a $W$.}
+The Lagrangian contains both currents with the same coupling:
+\begin{equation}
+  \mathcal{L} \supset -\frac{g}{\sqrt2}\, W^+_\mu \bigl( J^{-\,\mu}_{\text{lep}} + J^{-\,\mu}_{\text{had}} \bigr) + \text{h.c.}
+\end{equation}
+So a process with leptons and quarks can go through the exchange of a $W$ between a lepton current and a quark current.
+An example is $\bar\nu_e + u \to e^+ + d$:
+% NB (verifica): le etichette del diagramma negli appunti sono poco leggibili (sembrano nu-bar, e+, u, d).
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}}]
+    \node[l10dot] (a) at (0,0.8) {};
+    \node[l10dot] (b) at (0,-0.8) {};
+    \draw[l10fer] (a) -- (-1.6,1.4) node[left] {$\bar\nu_e$};
+    \draw[l10fer] (1.6,1.4) node[right] {$e^+$} -- (a);
+    \draw[l10fer] (-1.6,-1.4) node[left] {$u$} -- (b);
+    \draw[l10fer] (b) -- (1.6,-1.4) node[right] {$d$};
+    \draw[gl] (a) -- node[right=3pt] {$W$} (b);
+  \end{tikzpicture}
+\end{equation}
+The $W$ propagator contains $\eta_{\mu\nu}/(p^2 - m_W^2)$, where $p$ is the momentum carried by the $W$.
+With one vertex from each current, the exchange gives a term of the form
+\begin{equation}
+  \frac{g^2}{2}\, J^{-\,\mu}_{\text{lep}}\, \frac{\eta_{\mu\nu}}{p^2 - m_W^2}\, \bigl( J^{-\,\nu}_{\text{had}} \bigr)^\dagger
+  \;\simeq\; -\frac{g^2}{2m_W^2}\, J^{-\,\mu}_{\text{lep}}\, \bigl( J^{-}_{\text{had}\,\mu} \bigr)^\dagger ,
+  \qquad
+  p^2 \ll m_W^2 .
+\end{equation}
+% NB (verifica): negli appunti "-g J_L eta/(p^2 - m_W^2) J_H ~ g/m_W^2 J_L J_H" con g dentro le correnti.
+% Il fattore 1/2 viene dalla normalizzazione -g/sqrt2 di eq:sm-J-had; conta solo l'ordine di grandezza.
+At low energy the momentum dependence disappears, and the result is a product of two currents at the same point.
+This is the four-fermion interaction of the Fermi theory (\S\ref{sec:sm-fermi}), with
+\begin{equation}
+  G_F \sim \frac{g^2}{m_W^2} .
+\end{equation}
+In fact $[G_F] = M^{-2}$, as we found in \S\ref{sec:sm-fermi}: $g$ is dimensionless and $m_W^2$ has dimension $M^2$.
+The Fermi theory is the low-energy limit of the exchange of a massive $W$.
+
+\paragraph{The neutral currents.}
+The neutral currents come from the diagonal part of $W_\mu$, that is from $W^3_\mu$, and from $B_\mu$.
+For the doublet, the diagonal part of the coupling term in \eqref{eq:sm-L-quarks} is
+\begin{align}
+  &i\, Q_L^\dagger\bar\sigma^\mu \cdot i
+  \begin{pmatrix} \frac{g}{2}W^3_\mu + \frac{g'}{6}B_\mu & 0 \\ 0 & -\frac{g}{2}W^3_\mu + \frac{g'}{6}B_\mu \end{pmatrix}
+  \begin{pmatrix} u \\ d \end{pmatrix}_{\!L}
+  \nonumber\\
+  &\qquad = -\begin{pmatrix} u_L^\dagger\bar\sigma^\mu & d_L^\dagger\bar\sigma^\mu \end{pmatrix}
+  \begin{pmatrix} \bigl( \frac{g}{2}W^3_\mu + \frac{g'}{6}B_\mu \bigr)\, u_L \\ \bigl( -\frac{g}{2}W^3_\mu + \frac{g'}{6}B_\mu \bigr)\, d_L \end{pmatrix}
+  \nonumber\\
+  &\qquad = -\Bigl[ \Bigl( \frac{g}{2}W^3_\mu + \frac{g'}{6}B_\mu \Bigr)\, u_L^\dagger\bar\sigma^\mu u_L
+  + \Bigl( -\frac{g}{2}W^3_\mu + \frac{g'}{6}B_\mu \Bigr)\, d_L^\dagger\bar\sigma^\mu d_L \Bigr] .
+\end{align}
+We replace $W^3_\mu = \cos\theta_W\, Z_\mu + \sin\theta_W\, A_\mu$ and $B_\mu = -\sin\theta_W\, Z_\mu + \cos\theta_W\, A_\mu$ from \eqref{eq:sm-W3-B}.
+We keep the terms with $A_\mu$ and we collect the terms with $Z_\mu$ in a bracket:
+\begin{equation}
+  -A_\mu \Bigl[ \Bigl( \frac{g}{2}\sin\theta_W + \frac{g'}{6}\cos\theta_W \Bigr)\, u_L^\dagger\bar\sigma^\mu u_L
+  + \Bigl( -\frac{g}{2}\sin\theta_W + \frac{g'}{6}\cos\theta_W \Bigr)\, d_L^\dagger\bar\sigma^\mu d_L \Bigr]
+  + Z_\mu \bigl[ \dots \bigr] .
+\end{equation}
+Recall that $g\sin\theta_W = g'\cos\theta_W = e$ (\S\ref{sec:sm-lepton-couplings} and \eqref{eq:sm-e}), where $e$ is the electric charge.
+So
+\begin{equation}
+  -A_\mu \Bigl[ e\, \underbrace{\Bigl( \frac12 + \frac16 \Bigr)}_{Q_u = 2/3}\, u_L^\dagger\bar\sigma^\mu u_L
+  + e\, \underbrace{\Bigl( -\frac12 + \frac16 \Bigr)}_{Q_d = -1/3}\, d_L^\dagger\bar\sigma^\mu d_L \Bigr]
+  + Z_\mu \bigl[ \dots \bigr] .
+\end{equation}
+Each quark couples to the photon with its own electric charge, $eQ_u$ and $eQ_d$.
+
+The terms with $Z_\mu$ form the neutral current of the quarks:
+\begin{equation}
+  J^\mu_{0,\text{had}} = \alpha\, u_L^\dagger\bar\sigma^\mu u_L + \alpha'\, d_L^\dagger\bar\sigma^\mu d_L
+  + \alpha''\, u_R^\dagger\sigma^\mu u_R + \alpha'''\, d_R^\dagger\sigma^\mu d_R ,
+  \label{eq:sm-J0-had}
+\end{equation}
+where $\alpha$, $\alpha'$, $\alpha''$ and $\alpha'''$ are constants.
+We do not need their values here.
+
+\paragraph{The coupling to the photon does not break parity.}
+The left-handed and the right-handed components of a spinor must couple to the photon in the same way.
+The reason is that electromagnetism is invariant under parity.
+For the up quark we can check it.
+From \eqref{eq:sm-quark-D}, the coupling term of $u_R$ is
+\begin{equation}
+  iu_R^\dagger\sigma^\mu \Bigl( \frac{2ig'}{3}\, B_\mu \Bigr) u_R
+  = -\frac23\, g'\, B_\mu\, u_R^\dagger\sigma^\mu u_R
+  \supset -\frac23\, g'\cos\theta_W\, A_\mu\, u_R^\dagger\sigma^\mu u_R
+  = -e\, Q_u\, A_\mu\, u_R^\dagger\sigma^\mu u_R ,
+\end{equation}
+with the same coefficient $-eQ_u$ as for $u_L$.
+% NB: il controllo esplicito per u_R e' un passaggio mio; negli appunti c'e' solo l'osservazione sulla parita'.
+In the same way $d_R$ has the coefficient $-eQ_d$, as $d_L$.
+
+\section{The Cabibbo angle and the GIM mechanism}
+\label{sec:sm-cabibbo-gim}
+
+\paragraph{Strangeness-violating processes.}
+In the charged currents we also observe processes that violate the strangeness, that is processes in which the strange quark $s$ is created or destroyed.
+With only the doublet \eqref{eq:sm-QL} they are not possible, because $J^-_{\text{had}}$ contains only $u$ and $d$.
+To describe them, the lower component of the doublet is a combination of $d$ and $s$:
+\begin{equation}
+  \begin{pmatrix} u \\ d^c \end{pmatrix}_{\!L} ,
+  \qquad
+  d^c_L = \cos\theta_c\, d_L + \sin\theta_c\, s_L ,
+  \label{eq:sm-dc}
+\end{equation}
+where $s_L$ is the left-handed strange quark.
+The angle $\theta_c$ is the \emph{Cabibbo angle}:
+\begin{equation}
+  \theta_c \simeq 13^\circ .
+\end{equation}
+The charged current becomes
+\begin{equation}
+  J^{-\,\mu}_{\text{had}} = u_L^\dagger\bar\sigma^\mu d^c_L
+  = \cos\theta_c\, u_L^\dagger\bar\sigma^\mu d_L + \sin\theta_c\, u_L^\dagger\bar\sigma^\mu s_L .
+\end{equation}
+The second term changes a strange quark into an up quark: it gives the strangeness-violating processes.
+% NB: negli appunti J^mu_- = -g cos(theta_c) u^dag sigma-bar d_L - g sin(theta_c) u^dag sigma-bar s_L, con la
+% costante dentro la corrente (vedi NB di eq:sm-J-had).
+
+\paragraph{The problem with the neutral current.}
+Now we write the neutral current \eqref{eq:sm-J0-had} with $d^c_L$ in place of $d_L$, and we expand $d^c_L$ with \eqref{eq:sm-dc}:
+\begin{equation}
+  d^{c\,\dagger}_L\bar\sigma^\mu d^c_L
+  = \cos^2\theta_c\, d_L^\dagger\bar\sigma^\mu d_L + \sin^2\theta_c\, s_L^\dagger\bar\sigma^\mu s_L
+  + \sin\theta_c\cos\theta_c\, \bigl( d_L^\dagger\bar\sigma^\mu s_L + s_L^\dagger\bar\sigma^\mu d_L \bigr) .
+  \label{eq:sm-dc-neutral}
+\end{equation}
+The last terms couple $d_L$ and $s_L$ with the neutral current, that is through a vertex with $Z_\mu$.
+So there would be interactions mediated by $Z_\mu$ that do not conserve the strangeness $S$, like
+\begin{equation}
+  \begin{tikzpicture}[baseline=-0.6ex,
+      gl/.style={thick, decorate, decoration={snake, amplitude=1.5pt, segment length=5pt}}]
+    \node[l10dot] (a) at (-0.8,0) {};
+    \node[l10dot] (b) at (0.8,0) {};
+    \draw[l10fer] (-1.8,0.9) node[left] {$d$} -- (a);
+    \draw[l10fer] (a) -- (-1.8,-0.9) node[left] {$\bar d$};
+    \draw[gl] (a) -- node[above=3pt] {$Z$} (b);
+    \draw[l10fer] (b) -- (1.8,0.9) node[right] {$d$};
+    \draw[l10fer] (1.8,-0.9) node[right] {$\bar s$} -- (b);
+  \end{tikzpicture}
+\end{equation}
+% NB (verifica): nel diagramma degli appunti l'etichetta in alto a destra e' poco leggibile (u o d?). Per un
+% vertice di corrente neutra d-s serve d (o s), quindi ho scritto d.
+These processes are highly suppressed in nature, and they are not observed.
+
+\paragraph{The GIM mechanism.}
+The solution is the GIM mechanism (Glashow, Iliopoulos, Maiani).
+We introduce a new quark $c$, the charm quark, which was not yet detected at that time.
+The charm quark forms a new doublet with the same quantum numbers as the doublet $(u, d^c)_L$:
+\begin{equation}
+  \begin{pmatrix} c \\ s^c \end{pmatrix}_{\!L} ,
+  \qquad
+  Q_c = \frac23 ,\quad Q_{s^c} = -\frac13 ,
+  \qquad
+  s^c_L = -\sin\theta_c\, d_L + \cos\theta_c\, s_L .
+\end{equation}
+$s^c_L$ is the combination of $d_L$ and $s_L$ orthogonal to $d^c_L$.
+The charged current becomes
+\begin{equation}
+  J^{-\,\mu}_{\text{had}} = u_L^\dagger\bar\sigma^\mu d^c_L + c_L^\dagger\bar\sigma^\mu s^c_L .
+\end{equation}
+% NB (verifica): negli appunti accanto a questa corrente c'e' "(never observed)": non mi e' chiaro a cosa si
+% riferisca (forse al quark c non ancora osservato). Non l'ho riportato.
+
+\paragraph{The flavour-changing terms cancel.}
+$d^c_L$ and $s^c_L$ are both lower components of a doublet with the same hypercharge, so they enter the neutral current with the same constant.
+The neutral current contains
+\begin{equation}
+  J^\mu_0 \supset d^{c\,\dagger}_L\bar\sigma^\mu d^c_L + s^{c\,\dagger}_L\bar\sigma^\mu s^c_L .
+\end{equation}
+With $s^c_L = -\sin\theta_c\, d_L + \cos\theta_c\, s_L$,
+\begin{equation}
+  s^{c\,\dagger}_L\bar\sigma^\mu s^c_L
+  = \sin^2\theta_c\, d_L^\dagger\bar\sigma^\mu d_L + \cos^2\theta_c\, s_L^\dagger\bar\sigma^\mu s_L
+  - \sin\theta_c\cos\theta_c\, \bigl( d_L^\dagger\bar\sigma^\mu s_L + s_L^\dagger\bar\sigma^\mu d_L \bigr) .
+\end{equation}
+We add \eqref{eq:sm-dc-neutral}:
+\begin{align}
+  d^{c\,\dagger}_L\bar\sigma^\mu d^c_L + s^{c\,\dagger}_L\bar\sigma^\mu s^c_L
+  &= \hlc{\bigl( \cos^2\theta_c + \sin^2\theta_c \bigr)\, d_L^\dagger\bar\sigma^\mu d_L}
+  + \hld{\bigl( \sin^2\theta_c + \cos^2\theta_c \bigr)\, s_L^\dagger\bar\sigma^\mu s_L}
+  \nonumber\\
+  &\quad + \hlb{\bigl( \sin\theta_c\cos\theta_c - \sin\theta_c\cos\theta_c \bigr) \bigl( d_L^\dagger\bar\sigma^\mu s_L + s_L^\dagger\bar\sigma^\mu d_L \bigr)}
+  \nonumber\\
+  &= \hl{d_L^\dagger\bar\sigma^\mu d_L + s_L^\dagger\bar\sigma^\mu s_L} .
+\end{align}
+The mixed terms cancel in the Lagrangian.
+So the $Z$ does not change $d$ into $s$, and the neutral processes that violate the strangeness disappear.
+
+\section{The three families of quarks and their masses}
+\label{sec:sm-quark-families}
+
+\paragraph{The three families.}
+As the leptons (\S\ref{sec:sm-lepton-masses}), the quarks come in three families.
+We label them with the index $\alpha = 1, 2, 3$:
+\begin{equation}
+  Q_{L,\alpha} = \Biggl( \begin{pmatrix} u \\ d \end{pmatrix}_{\!L} ,\ \begin{pmatrix} c \\ s \end{pmatrix}_{\!L} ,\ \begin{pmatrix} t \\ b \end{pmatrix}_{\!L} \Biggr) ,
+  \qquad
+  Y = \frac16 ,
+\end{equation}
+\begin{equation}
+  u_{R,\alpha} = \bigl( u_R ,\ c_R ,\ t_R \bigr) ,
+  \quad
+  Y = \frac23 ,
+  \qquad
+  d_{R,\alpha} = \bigl( d_R ,\ s_R ,\ b_R \bigr) ,
+  \quad
+  Y = -\frac13 .
+\end{equation}
+The new quarks are the top $t$ and the bottom $b$.
+The quarks that appear in these doublets are not the physical quarks.
+So we need mass terms that are off-diagonal in the Yukawa coupling.
+
+\paragraph{The Yukawa coupling of the down quarks.}
+As for the electron in \S\ref{sec:sm-lepton-masses}, the masses come from a Yukawa coupling with the Higgs doublet.
+Now the coupling constant is a matrix $G_{\alpha\beta}$, which can mix different families:
+\begin{equation}
+  \mathcal{L}_Q \sim \sum_\alpha \mathcal{L}_{Q_\alpha}
+  - \sum_{\alpha,\beta} \Bigl( G_{\alpha\beta}\, Q_{L,\alpha}^\dagger H\, d_{R,\beta} + G^*_{\alpha\beta}\, d_{R,\beta}^\dagger H^\dagger Q_{L,\alpha} \Bigr) ,
+  \label{eq:sm-yuk-down}
+\end{equation}
+where $\mathcal{L}_{Q_\alpha}$ are the kinetic terms \eqref{eq:sm-L-quarks} of the family $\alpha$.
+% NB (verifica): negli appunti il termine di Yukawa ha il segno +. Ho messo - come per i leptoni
+% (sec:sm-lepton-masses), cosi' la matrice di massa e' M = vG con il segno del termine di massa di Dirac.
+In the vacuum $\langle H\rangle = (0, v)^T$:
+\begin{equation}
+  \begin{pmatrix} u_L^\dagger & d_L^\dagger \end{pmatrix} \begin{pmatrix} 0 \\ v \end{pmatrix} d_R = v\, d_L^\dagger d_R .
+\end{equation}
+This is a mass term for the lower component of the doublets.
+The matrix $vG_{\alpha\beta}$ is the mass matrix of the down quarks $d$, $s$, $b$.
+The off-diagonal terms of the mass matrix are not physical: to get the masses we must diagonalize the matrix (\S\ref{sec:sm-ckm}).
+
+\paragraph{The conjugate Higgs doublet.}
+The term \eqref{eq:sm-yuk-down} gives no mass to the upper component $u$.
+For it we use the conjugate doublet
+\begin{equation}
+  \tilde H = i\sigma_2 H^* .
+\end{equation}
+Under $SU(2)$, $H \to UH$ and $H^* \to U^*H^*$.
+We use $\sigma_2\sigma_2 = \mathbb{1}$ and $\sigma_2 U^*\sigma_2 = U$, valid for every matrix $U$ of $SU(2)$:
+\begin{equation}
+  \tilde H \to i\sigma_2 U^* H^* = i\, \underbrace{\sigma_2 U^* \sigma_2}_{U}\, \sigma_2 H^* = U\, i\sigma_2 H^* = U\tilde H .
+\end{equation}
+So $\tilde H$ is also a doublet of $SU(2)$.
+In the vacuum, with $i\sigma_2 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ and $v$ real,
+\begin{equation}
+  \langle\tilde H\rangle = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \begin{pmatrix} 0 \\ v \end{pmatrix} = \begin{pmatrix} v \\ 0 \end{pmatrix} .
+\end{equation}
+The vacuum value is now in the upper component.
+
+\paragraph{The full Lagrangian of the Standard Model.}
+We add a Yukawa term with $\tilde H$ and the right-handed up quarks, with a second matrix $\tilde G_{\alpha\beta}$.
+The full Lagrangian of the Standard Model is
+\begin{equation}
+  \boxed{\;
+  \mathcal{L}_{\text{SM}} = \mathcal{L} - \sum_{\alpha,\beta} \Bigl( \tilde G_{\alpha\beta}\, Q_{L,\alpha}^\dagger \tilde H\, u_{R,\beta} + \tilde G^*_{\alpha\beta}\, u_{R,\beta}^\dagger \tilde H^\dagger Q_{L,\alpha} \Bigr)
+  \;}
+  \label{eq:sm-L-full}
+\end{equation}
+where $\mathcal{L}$ is the Lagrangian written up to now: the gauge and Higgs part \eqref{eq:sm-L-gauge}, the leptons, and the quarks with \eqref{eq:sm-yuk-down}.
+In the vacuum the new term gives
+\begin{equation}
+  Q_L^\dagger\langle\tilde H\rangle u_R = \begin{pmatrix} u_L^\dagger & d_L^\dagger \end{pmatrix} \begin{pmatrix} v \\ 0 \end{pmatrix} u_R = v\, u_L^\dagger u_R ,
+\end{equation}
+which is a mass term for the upper component of the doublets of $SU(2)$.
+
+\section{The physical quarks and the CKM matrix}
+\label{sec:sm-ckm}
+
+\paragraph{The mass matrices.}
+From \eqref{eq:sm-yuk-down} and \eqref{eq:sm-L-full} we get two mass matrices:
+\begin{equation}
+  M_{\alpha\beta} = v\, G_{\alpha\beta} ,
+  \qquad
+  \tilde M_{\alpha\beta} = v\, \tilde G_{\alpha\beta} .
+\end{equation}
+$M$ is the mass matrix of the down quarks and $\tilde M$ is the mass matrix of the up quarks.
+
+\paragraph{The biunitary transformation.}
+A hermitian matrix $A$ can be diagonalized with a transformation $S^\dagger AS = A_d$, where $S$ is unitary and $A_d$ is diagonal with real eigenvalues.
+The matrices $M$ and $\tilde M$ are generic complex matrices, not hermitian.
+For generic matrices the transformation is \emph{biunitary}: there are two unitary matrices $V_L$ and $V_R$ such that
+\begin{equation}
+  V_L^\dagger M V_R = \operatorname{diag}(m_d, m_s, m_b) ,
+  \qquad
+  \tilde V_L^\dagger \tilde M \tilde V_R = \operatorname{diag}(m_u, m_c, m_t) .
+  \label{eq:sm-biunitary}
+\end{equation}
+The proof is in \S\ref{sec:sm-biunitary-proof}.
+% NB (verifica): negli appunti "Every square matrix can be diagonalized with S^dag A S = A_d with real
+% eigenvalues (if A hermitian)". Ho scritto la frase solo per le matrici hermitiane, come dice la parentesi.
+
+\paragraph{The physical quarks.}
+We insert $\mathbb{1} = V_L V_L^\dagger$ and $\mathbb{1} = V_R V_R^\dagger$ in the mass term of the down quarks:
+\begin{equation}
+  d_L^\dagger\, M\, d_R
+  = \underbrace{d_L^\dagger V_L}_{d_L'^\dagger}\; \underbrace{V_L^\dagger M V_R}_{\text{diagonal}}\; \underbrace{V_R^\dagger d_R}_{d_R'} .
+\end{equation}
+The new vectors
+\begin{equation}
+  d_L' = V_L^\dagger d_L ,
+  \qquad
+  d_R' = V_R^\dagger d_R
+\end{equation}
+have a diagonal mass matrix.
+In the same way for the up quarks
+\begin{equation}
+  u_L' = \tilde V_L^\dagger u_L ,
+  \qquad
+  u_R' = \tilde V_R^\dagger u_R .
+\end{equation}
+% NB (verifica): negli appunti u_R' = V-tilde_R u_R (senza dagger), mentre per i down c'e' il dagger. Ho messo
+% il dagger anche qui, per coerenza con d_R' = V_R^dag d_R.
+The physical quarks are linear combinations of the quarks that appear in the Lagrangian.
+
+\paragraph{The CKM matrix.}
+Now we write the charged currents with the physical quarks.
+From $u_L = \tilde V_L u_L'$ and $d_L = V_L d_L'$,
+\begin{equation}
+  u_L^\dagger\bar\sigma^\mu d_L \to u_L'^\dagger\, \tilde V_L^\dagger V_L\, \bar\sigma^\mu d_L' ,
+  \qquad
+  d_L^\dagger\bar\sigma^\mu u_L \to d_L'^\dagger\, V_L^\dagger \tilde V_L\, \bar\sigma^\mu u_L' .
+\end{equation}
+The two unitary matrices do not cancel, because one comes from the up quarks and the other from the down quarks.
+Their product is the \emph{Cabibbo--Kobayashi--Maskawa matrix}:
+\begin{equation}
+  \boxed{\; \tilde V_L^\dagger V_L = V_{\text{CKM}} \;}
+  \label{eq:sm-ckm}
+\end{equation}
+$V_{\text{CKM}}$ is unitary, because it is a product of unitary matrices.
+It generalizes the Cabibbo angle to three families.
+
+\paragraph{The parameters of the CKM matrix.}
+A generic unitary matrix in three dimensions can be written as
+\begin{equation}
+  V_{\text{CKM}} = R_1 \Phi_1 R_2 \Phi_2 R_3 \Phi_3 ,
+  \qquad
+  \Phi_i = \operatorname{diag}\bigl( e^{i\phi_1^{(i)}}, e^{i\phi_2^{(i)}}, e^{i\phi_3^{(i)}} \bigr) ,
+\end{equation}
+where $R_1$, $R_2$, $R_3$ are rotations and $\Phi_i$ are diagonal matrices of phases.
+The phases reduce to a single phase $\delta$, and
+\begin{equation}
+  V_{\text{CKM}} = R_1\, \Phi\, R_2\, \Phi^*\, R_3 ,
+  \qquad
+  \Phi = \operatorname{diag}\bigl( e^{i\delta/2}, 1, e^{-i\delta/2} \bigr) .
+  \label{eq:sm-ckm-param}
+\end{equation}
+% NB (verifica): negli appunti la terza fase di Phi sembra e^{i delta/2}; con Phi^* in mezzo ho letto
+% e^{-i delta/2}. Negli appunti non c'e' il motivo per cui le altre fasi spariscono.
+If $\delta = 0$, $V_{\text{CKM}}$ is real.
+If $\delta \neq 0$, $V_{\text{CKM}}$ is complex.
+
+\paragraph{CP violation.}
+Any good theory is invariant under CPT.
+There is no need, instead, to be symmetric under C, P and T separately.
+Under CP, the Lagrangian of the hadronic sector goes into itself with $V_{\text{CKM}}$ replaced by its complex conjugate:
+\begin{equation}
+  \mathcal{L} \xrightarrow{\text{CP}} \mathcal{L}\Big|_{V_{\text{CKM}} \to V_{\text{CKM}}^*} .
+\end{equation}
+This happens only in the weak interactions of the hadronic sector.
+So if $V_{\text{CKM}}$ is real, that is $\delta = 0$, CP is preserved.
+A phase $\delta \neq 0$ breaks CP.
+
+\section{Proof of the biunitary transformation}
+\label{sec:sm-biunitary-proof}
+
+\paragraph{What we want to prove.}
+For every complex square matrix $M$ there are two unitary matrices $S$ and $T$ such that
+\begin{equation}
+  S^\dagger M T = M_d ,
+\end{equation}
+with $M_d$ diagonal and real.
+The idea is to write $M$ as a product
+\begin{equation}
+  M = H V ,
+  \label{eq:sm-polar}
+\end{equation}
+with $H$ hermitian and $V$ unitary.
+
+\paragraph{The matrix $MM^\dagger$.}
+$MM^\dagger$ is positive.
+For every vector $v$,
+\begin{equation}
+  v^\dagger MM^\dagger v = \bigl( M^\dagger v \bigr)^\dagger \bigl( M^\dagger v \bigr) = \norm{M^\dagger v}^2 > 0 .
+\end{equation}
+% NB (verifica): negli appunti "> 0"; in generale e' ">= 0", e serve "> 0" (nessuna massa nulla) per
+% invertire H piu' avanti.
+$MM^\dagger$ is also hermitian, so it can be diagonalized with a unitary matrix $S$.
+Its eigenvalues are real and positive, so we can write them as squares:
+\begin{equation}
+  S^\dagger \bigl( MM^\dagger \bigr) S = M_d^2 ,
+\end{equation}
+with $M_d$ diagonal, real and positive.
+If \eqref{eq:sm-polar} holds, then $MM^\dagger = HVV^\dagger H^\dagger = HH^\dagger = H^2$.
+So we choose
+\begin{equation}
+  H = S M_d S^\dagger ,
+  \qquad
+  H^2 = S M_d S^\dagger S M_d S^\dagger = S M_d^2 S^\dagger = MM^\dagger .
+\end{equation}
+This $H$ is hermitian, because $M_d$ is real.
+
+\paragraph{$V$ is unitary.}
+We define
+\begin{equation}
+  V = H^{-1} M ,
+  \qquad
+  V^\dagger = M^\dagger H^{-1} ,
+\end{equation}
+where $H^{-1}$ is also hermitian.
+Then
+\begin{equation}
+  VV^\dagger = H^{-1} MM^\dagger H^{-1}
+  = H^{-1} \bigl( S M_d S^\dagger \bigr) \bigl( S M_d S^\dagger \bigr) H^{-1}
+  = H^{-1} H H H^{-1} = \mathbb{1} .
+\end{equation}
+So $V$ is unitary, and $M = HV$ as in \eqref{eq:sm-polar}.
+
+\paragraph{The two unitary matrices.}
+$H = S M_d S^\dagger$ gives $S^\dagger H S = M_d$.
+With $H = MV^\dagger$ from \eqref{eq:sm-polar},
+\begin{equation}
+  S^\dagger H S = S^\dagger M V^\dagger S = M_d .
+\end{equation}
+We call $T = V^\dagger S$.
+$T$ is unitary, because it is a product of unitary matrices.
+Therefore
+\begin{equation}
+  \boxed{\; S^\dagger M T = M_d \;}
+\end{equation}
+with $S$ and $T$ generic unitary matrices.
+This is the biunitary transformation \eqref{eq:sm-biunitary}, with $S = V_L$ and $T = V_R$.
+
 % =====================================================================
 % APPENDICI: le lezioni nuove vanno PRIMA di \appendix
 % =====================================================================
