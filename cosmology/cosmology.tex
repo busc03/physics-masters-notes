@@ -17622,6 +17622,538 @@ figura~\ref{fig:potenziale-due-modi}, che sono una versione
 semplificata.
 \end{notebox}
 
+\section{L'evoluzione delle perturbazioni di materia}
+\label{sec:evoluzione-perturbazioni-materia}
+
+\subsection{L'equazione di Poisson nello spazio di Fourier}
+
+Il punto di partenza è l'equazione di tipo Poisson
+\eqref{eq:poisson-relativistica}. Moltiplicando per \(c^2\),
+\[
+ c^2\nabla^2\Phi=-4\pi G\,a^2\,\bar\varepsilon\,\Delta ,
+\]
+dove \(\Delta\) è il contrasto di densità comovente
+\eqref{eq:contrasto-comovente}. Poniamo lo sforzo anisotropo nullo,
+\(\Pi=0\): allora \(\Phi=-\Psi\) \eqref{eq:potenziali-senza-sforzi} e
+\[
+ c^2\nabla^2\Psi=4\pi G\,a^2\,\bar\varepsilon\,\Delta .
+\]
+Passiamo allo spazio di Fourier, dove \(\nabla^2\to-|\boldsymbol k|^2\):
+\[
+ -c^2|\boldsymbol k|^2\,\Psi_{\boldsymbol k}
+ =4\pi G\,a^2\,\bar\varepsilon\,\Delta_{\boldsymbol k}
+ \quad\Longrightarrow\quad
+ |\boldsymbol k|^2\,\Psi_{\boldsymbol k}
+ =-\frac{4\pi G}{c^2}\,a^2\,\bar\varepsilon\,\Delta_{\boldsymbol k} .
+\]
+Il coefficiente di \(\Delta_{\boldsymbol k}\) si esprime con il parametro
+di Hubble conforme. Dalla prima equazione di Friedmann
+\eqref{eq:friedmann-specie}, senza curvatura e senza costante
+cosmologica, \(H^2=8\pi G\bar\varepsilon/(3c^2)\). Moltiplicando per
+\(a^2\) e usando \(\mathcal H=aH\),
+\[
+ \mathcal H^2=\frac{8\pi G}{3c^2}\,a^2\,\bar\varepsilon
+ \quad\Longrightarrow\quad
+ \frac{4\pi G}{c^2}\,a^2\,\bar\varepsilon=\frac32\,\mathcal H^2 .
+\]
+Quindi
+\begin{equation}
+ \boxed{\Psi_{\boldsymbol k}=-\frac32\,\mathcal H^2\,
+ \frac{\Delta_{\boldsymbol k}}{|\boldsymbol k|^2} .}
+ \label{eq:poisson-hubble}
+\end{equation}
+
+Vediamo ora come diventa l'equazione quando si esplicita che l'universo
+è dominato dalla materia. In questo caso la sorgente è solo la materia,
+con densità di energia \(\bar\varepsilon_{\mathrm m}\) e contrasto di
+densità \(\Delta_{\mathrm m}\):
+\[
+ -c^2|\boldsymbol k|^2\,\Psi_{\boldsymbol k}
+ =4\pi G\,a^2\,\bar\varepsilon_{\mathrm m}\,\Delta_{\mathrm m} .
+\]
+Per la materia \(w=0\), quindi
+\(\bar\varepsilon_{\mathrm m}=\bar\varepsilon_{\mathrm m,0}\,a^{-3}\)
+\eqref{eq:densita-energia-fattore-scala}. Scrivendo
+\(\bar\varepsilon_{\mathrm m,0}=\Omega_{\mathrm m,0}\,\bar\varepsilon_{\mathrm c}\)
+con la densità di energia critica
+\(\bar\varepsilon_{\mathrm c}=3H_0^2c^2/(8\pi G)\),
+\[
+ \bar\varepsilon_{\mathrm m}
+ =\bar\varepsilon_{\mathrm m,0}\,a^{-3}
+ =\Omega_{\mathrm m,0}\,a^{-3}\,\frac{3H_0^2c^2}{8\pi G} .
+\]
+Sostituendo, il secondo membro diventa
+\[
+ 4\pi G\,a^2\,\Omega_{\mathrm m,0}\,a^{-3}\,\frac{3H_0^2c^2}{8\pi G}\,
+ \Delta_{\mathrm m}
+ =\frac32\,H_0^2c^2\,\Omega_{\mathrm m,0}\,a^{-1}\,\Delta_{\mathrm m} ,
+\]
+e dividendo per \(c^2\) si ottiene
+\begin{equation}
+ \boxed{-|\boldsymbol k|^2\,\Psi_{\boldsymbol k}
+ =\frac32\,H_0^2\,\Omega_{\mathrm m,0}\,a^{-1}\,\Delta_{\mathrm m} .}
+ \label{eq:poisson-materia}
+\end{equation}
+
+\subsection{L'evoluzione di \(\Delta_{\mathrm m}\) nei quattro regimi}
+
+Ora vogliamo studiare come evolve il contrasto di densità della
+materia \(\Delta_{\mathrm m}\). Durante il dominio della materia (MD) la
+sorgente del potenziale è la sola perturbazione di densità della
+materia:
+\[
+ \text{MD:}\qquad
+ c^2\nabla^2\Psi=4\pi G\,a^2\,\bar\varepsilon\,\Delta ,
+ \qquad
+ \bar\varepsilon\,\Delta=\bar\varepsilon_{\mathrm m}\Delta_{\mathrm m} .
+\]
+Durante il dominio della radiazione (RD) contribuiscono invece sia la
+materia sia la radiazione, e il potenziale si può dividere in due
+pezzi, uno generato dalla materia e uno dalla radiazione:
+\[
+ \text{RD:}\qquad
+ c^2\nabla^2\Psi=4\pi G\,a^2\,\bar\varepsilon\,\Delta
+ =4\pi G\,a^2\left(\bar\varepsilon_{\mathrm m}\Delta_{\mathrm m}
+ +\bar\varepsilon_{\mathrm r}\Delta_{\mathrm r}\right)
+ =c^2\left(\nabla^2\Psi_{\mathrm m}+\nabla^2\Psi_{\mathrm r}\right) .
+\]
+Il potenziale generato dalla radiazione, dentro l'orizzonte, oscilla e
+decade \eqref{eq:potenziale-radiazione-soluzione}. Per tempi
+sufficientemente lunghi resta quindi solo il contributo della materia:
+\[
+ c^2\nabla^2\Psi\simeq4\pi G\,a^2\,\bar\varepsilon_{\mathrm m}\Delta_{\mathrm m} .
+\]
+
+Ci sono quattro casi: due epoche, e per ciascuna modi fuori o dentro
+l'orizzonte.
+
+Durante il dominio della materia, per un modo fuori dall'orizzonte,
+\(c|\boldsymbol k|\ll\mathcal H\), si usa l'equazione di Poisson
+\eqref{eq:poisson-hubble}. Il potenziale è costante, quindi
+\(\Delta_{\mathrm m}\propto\mathcal H^{-2}\). Poiché durante MD
+\(\mathcal H\propto a^{-1/2}\),
+\[
+ \text{MD},\ c|\boldsymbol k|\ll\mathcal H:\qquad
+ \Delta_{\mathrm m}\propto\mathcal H^{-2}\propto a .
+\]
+Per un modo dentro l'orizzonte, \(c|\boldsymbol k|\gg\mathcal H\), vale
+la trattazione newtoniana, e il modo crescente di
+\eqref{eq:crescita-materia-a} dà
+\[
+ \text{MD},\ c|\boldsymbol k|\gg\mathcal H:\qquad
+ \Delta_{\mathrm m}\propto a .
+\]
+Durante il dominio della radiazione, fuori dall'orizzonte, il
+ragionamento è lo stesso del primo caso: il potenziale è costante e
+\(\Delta_{\mathrm m}\propto\mathcal H^{-2}\). Ora però
+\(\mathcal H\propto a^{-1}\), quindi
+\[
+ \text{RD},\ c|\boldsymbol k|\ll\mathcal H:\qquad
+ \Delta_{\mathrm m}\propto\mathcal H^{-2}\propto a^2 .
+\]
+Dentro l'orizzonte, infine, vale il risultato newtoniano
+\eqref{eq:crescita-radiazione}, \(\delta=C_-+C_+\ln a\). Trascurando il
+termine costante,
+\[
+ \text{RD},\ c|\boldsymbol k|\gg\mathcal H:\qquad
+ \Delta_{\mathrm m}\propto\ln a .
+\]
+Durante il dominio della materia, quindi, le perturbazioni di materia
+crescono come \(a\) su tutte le scale. Durante il dominio della
+radiazione crescono come \(a^2\) finché sono fuori dall'orizzonte, e
+solo come \(\ln a\) quando sono entrate.
+
+\subsection{Funzione di crescita e funzione di trasferimento}
+
+In generale \(\Delta_{\mathrm m}\) dipende da \(\boldsymbol k\) e da \(a\),
+cioè dal tempo. Si può quindi scrivere
+\begin{equation}
+ \boxed{\Delta_{\mathrm m}(\boldsymbol k,a)
+ =\frac{G(a)}{G(a_{\mathrm{in}})}\,T(\boldsymbol k)\,
+ \Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}}) ,}
+ \label{eq:crescita-trasferimento}
+\end{equation}
+dove \(a_{\mathrm{in}}\) è un istante iniziale, durante il dominio della
+radiazione, in cui il modo è ancora fuori dall'orizzonte. \(G(a)\) è la
+\emph{funzione di crescita} (\emph{growth function}) e dipende solo dal
+tempo; \(T(\boldsymbol k)\) è la \emph{funzione di trasferimento}
+(\emph{transfer function}) e dipende solo dalla scala. Studiamo queste
+due funzioni nei due casi limite, confrontando ogni modo con la scala
+che entra nell'orizzonte all'equivalenza,
+\[
+ k_{\mathrm{eq}}=\frac{\mathcal H(a_{\mathrm{eq}})}c .
+\]
+
+\subsubsection{Modi grandi, \(k\ll k_{\mathrm{eq}}\)}
+
+Un modo con \(k\ll k_{\mathrm{eq}}\) è ancora fuori dall'orizzonte
+all'equivalenza, ed entra durante il dominio della materia. Spezziamo
+il rapporto fra il valore a un tempo \(a\) durante MD e quello iniziale
+in due fattori:
+\[
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a)}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})}
+ =\frac{\Delta_{\mathrm m}(\boldsymbol k,a)}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{eq}})}\,
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{eq}})}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})} .
+\]
+Le proporzionalità dei quattro regimi danno ciascun fattore. Da
+\(a_{\mathrm{eq}}\) ad \(a\) siamo in MD e \(\Delta_{\mathrm m}\propto a\),
+dentro o fuori dall'orizzonte; da \(a_{\mathrm{in}}\) ad
+\(a_{\mathrm{eq}}\) siamo in RD fuori dall'orizzonte e
+\(\Delta_{\mathrm m}\propto a^2\). Quindi
+\[
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a)}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})}
+ =\frac a{a_{\mathrm{eq}}}\,\frac{a_{\mathrm{eq}}^2}{a_{\mathrm{in}}^2}
+ =\frac{a\,a_{\mathrm{eq}}}{a_{\mathrm{in}}^2} .
+\]
+Per \eqref{eq:crescita-trasferimento} lo stesso rapporto vale
+\(G(a)\,T(\boldsymbol k)/G(a_{\mathrm{in}})\). Il risultato non dipende da
+\(\boldsymbol k\), quindi
+\begin{equation}
+ T(\boldsymbol k)=1 ,
+ \qquad
+ \frac{G(a)}{G(a_{\mathrm{in}})}=\frac{a\,a_{\mathrm{eq}}}{a_{\mathrm{in}}^2}
+ \qquad\text{per }k\ll k_{\mathrm{eq}} .
+ \label{eq:funzione-crescita}
+\end{equation}
+
+\subsubsection{Modi piccoli, \(k\gg k_{\mathrm{eq}}\)}
+
+Un modo con \(k\gg k_{\mathrm{eq}}\) entra nell'orizzonte durante il
+dominio della radiazione. Chiamiamo \(a_k\) l'istante in cui il modo
+\(\boldsymbol k\) entra nell'orizzonte, \(ck=\mathcal H(a_k)\). Il rapporto
+ora va spezzato in tre fattori:
+\[
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a)}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})}
+ =\frac{\Delta_{\mathrm m}(\boldsymbol k,a)}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{eq}})}\,
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{eq}})}{\Delta_{\mathrm m}(\boldsymbol k,a_k)}\,
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a_k)}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})} .
+\]
+Da \(a_{\mathrm{in}}\) ad \(a_k\) il modo è fuori dall'orizzonte in RD,
+e cresce come \(a^2\); da \(a_k\) ad \(a_{\mathrm{eq}}\) è dentro
+l'orizzonte in RD, e cresce come \(\ln a\); da \(a_{\mathrm{eq}}\) in poi
+cresce come \(a\). Per il fattore centrale si usa
+\[
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{eq}})}{\Delta_{\mathrm m}(\boldsymbol k,a_k)}
+ \simeq\ln\frac{a_{\mathrm{eq}}}{a_k} ,
+\]
+che vale circa se si trascura il termine costante della soluzione
+\eqref{eq:crescita-radiazione} e se davvero \(k\gg k_{\mathrm{eq}}\).
+Allora
+\[
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a)}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})}
+ \simeq\frac a{a_{\mathrm{eq}}}\,\ln\!\left(\frac{a_{\mathrm{eq}}}{a_k}\right)
+ \frac{a_k^2}{a_{\mathrm{in}}^2}
+ =\frac{a\,a_{\mathrm{eq}}}{a_{\mathrm{in}}^2}\,
+ \frac{a_k^2}{a_{\mathrm{eq}}^2}\,\ln\!\left(\frac{a_{\mathrm{eq}}}{a_k}\right) ,
+\]
+dove nel secondo passaggio si è moltiplicato e diviso per
+\(a_{\mathrm{eq}}^2\). Il primo fattore è la funzione di crescita
+\eqref{eq:funzione-crescita}:
+\[
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a)}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})}
+ \simeq\frac{G(a)}{G(a_{\mathrm{in}})}\,
+ \frac{a_k^2}{a_{\mathrm{eq}}^2}\,\ln\!\left(\frac{a_{\mathrm{eq}}}{a_k}\right) .
+\]
+Resta da scrivere \(a_k\) in funzione di \(k\). Durante il dominio della
+radiazione \(\mathcal H\propto a^{-1}\), quindi \(a_k\propto
+\mathcal H^{-1}(a_k)\propto k^{-1}\). Più precisamente, confrontando
+\(ck=\mathcal H(a_k)\) con \(ck_{\mathrm{eq}}=\mathcal H(a_{\mathrm{eq}})\),
+\[
+ \frac k{k_{\mathrm{eq}}}=\frac{\mathcal H(a_k)}{\mathcal H(a_{\mathrm{eq}})}
+ =\frac{a_{\mathrm{eq}}}{a_k} .
+\]
+Quindi
+\[
+ \frac{\Delta_{\mathrm m}(\boldsymbol k,a)}{\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})}
+ \simeq\frac{G(a)}{G(a_{\mathrm{in}})}\,
+ \frac{k_{\mathrm{eq}}^2}{k^2}\,\ln\!\left(\frac k{k_{\mathrm{eq}}}\right) .
+\]
+La parte che dipende dal tempo è di nuovo \(G(a)/G(a_{\mathrm{in}})\), e
+quello che resta è la funzione di trasferimento:
+\begin{equation}
+ \boxed{T(k)\simeq\left(\frac{k_{\mathrm{eq}}}k\right)^2
+ \ln\!\left(\frac k{k_{\mathrm{eq}}}\right)
+ \propto k^{-2}\ln k
+ \qquad\text{per }k\gg k_{\mathrm{eq}} .}
+ \label{eq:funzione-trasferimento}
+\end{equation}
+I modi piccoli sono soppressi rispetto a quelli grandi, perché
+durante il dominio della radiazione, una volta entrati nell'orizzonte,
+crescono solo in modo logaritmico. La figura~\ref{fig:crescita-trasferimento}
+riassume gli andamenti di \(G\) e di \(T\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+ % funzione di crescita
+ \begin{scope}
+  \draw[->,thick] (0,0) -- (5.6,0) node[below] {\(\ln a\)};
+  \draw[->,thick] (0,0) -- (0,3.6)
+   node[above] {\(G(a)/G(a_{\mathrm{in}})\)};
+  \draw[accent,very thick] (0,0) -- (2.0,2.0) -- (5.2,3.1);
+  \draw[dashed] (2.0,0) node[below] {\(\ln a_{\mathrm{eq}}\)} -- (2.0,2.0);
+  \node[accent!70!black,left] at (1.2,1.4) {\(\propto a^2\)};
+  \node[accent!70!black,above] at (3.8,2.75) {\(\propto a\)};
+  \node[below] at (1.0,-0.45) {RD};
+  \node[below] at (3.7,-0.45) {MD};
+ \end{scope}
+ % funzione di trasferimento
+ \begin{scope}[xshift=7.2cm]
+  \draw[->,thick] (0,0) -- (5.6,0) node[below] {\(k\)};
+  \draw[->,thick] (0,0) -- (0,3.6) node[above] {\(T(k)\)};
+  \draw[deeppurple,very thick] (0,2.6) -- (2.6,2.6)
+   .. controls (3.0,2.6) and (3.1,2.4) .. (3.4,2.1) -- (5.2,0.6);
+  \draw[dashed] (2.9,0) node[below] {\(k_{\mathrm{eq}}\)} -- (2.9,2.6);
+  \node[deeppurple,above] at (1.3,2.6) {\(\propto k^0\)};
+  \node[deeppurple,right] at (4.3,1.6) {\(\propto k^{-2}\ln k\)};
+ \end{scope}
+\end{tikzpicture}
+\caption{A sinistra, la funzione di crescita in funzione di \(\ln a\),
+in scala logaritmica: cresce come \(a^2\) durante il dominio della
+radiazione e come \(a\) durante il dominio della materia. A destra, la
+funzione di trasferimento, anch'essa in scala logaritmica: è costante
+per \(k\ll k_{\mathrm{eq}}\) e va come \(k^{-2}\ln k\) per
+\(k\gg k_{\mathrm{eq}}\) \eqref{eq:funzione-trasferimento}.}
+\label{fig:crescita-trasferimento}
+\end{figure}
+
+\subsection{Il potenziale in funzione di \(G\) e \(T\)}
+
+Il potenziale si può scrivere in modo analogo, a partire dall'equazione
+di Poisson. Prendiamo il secondo membro dell'equazione nella forma con
+la sola materia, sostituiamo
+\(\bar\varepsilon_{\mathrm m}=\bar\varepsilon_{\mathrm m,0}a^{-3}\) e
+\eqref{eq:crescita-trasferimento}:
+\[
+ 4\pi G\,a^2\,\bar\varepsilon_{\mathrm m}\,\Delta_{\mathrm m}
+ =4\pi G\,a^2\,\bar\varepsilon_{\mathrm m,0}\,a^{-3}\,
+ \frac{G(a)}{G(a_{\mathrm{in}})}\,T(\boldsymbol k)\,
+ \Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}}) .
+\]
+Poiché \(a^2a^{-3}=1/a\), il fattore \(1/a\) si può spostare accanto a
+\(G(a)\). Moltiplichiamo e dividiamo poi per
+\(a_{\mathrm{in}}^3\), e raccogliamo:
+\[
+\begin{aligned}
+ 4\pi G\,a^2\,\bar\varepsilon_{\mathrm m}\,\Delta_{\mathrm m}
+ &=4\pi G\,\frac{a_{\mathrm{in}}^3}{a_{\mathrm{in}}^3}\,
+ \bar\varepsilon_{\mathrm m,0}\,
+ \frac{G(a)/a}{G(a_{\mathrm{in}})}\,T(\boldsymbol k)\,
+ \Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})\\
+ &=4\pi G\,a_{\mathrm{in}}^2\,\bar\varepsilon_{\mathrm m,0}\,
+ a_{\mathrm{in}}^{-3}\,
+ \frac{G(a)/a}{G(a_{\mathrm{in}})/a_{\mathrm{in}}}\,T(\boldsymbol k)\,
+ \Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}}) .
+\end{aligned}
+\]
+Nell'ultimo passaggio uno dei fattori \(a_{\mathrm{in}}\) al numeratore
+è stato spostato sotto \(G(a_{\mathrm{in}})\). Ora la combinazione
+\(4\pi G\,a_{\mathrm{in}}^2\,\bar\varepsilon_{\mathrm m,0}\,a_{\mathrm{in}}^{-3}\,
+\Delta_{\mathrm m}(\boldsymbol k,a_{\mathrm{in}})\) è proprio il secondo
+membro dell'equazione di Poisson scritta all'istante
+\(a_{\mathrm{in}}\), cioè \(-c^2|\boldsymbol k|^2\,\Psi(\boldsymbol k,a_{\mathrm{in}})\),
+mentre il primo membro è \(-c^2|\boldsymbol k|^2\,\Psi(\boldsymbol k,a)\).
+Confrontando, il fattore \(-c^2|\boldsymbol k|^2\) si semplifica e
+\begin{equation}
+ \boxed{\Psi(\boldsymbol k,a)
+ =\frac{G(a)/a}{G(a_{\mathrm{in}})/a_{\mathrm{in}}}\,T(\boldsymbol k)\,
+ \Psi(\boldsymbol k,a_{\mathrm{in}}) .}
+ \label{eq:potenziale-crescita-trasferimento}
+\end{equation}
+Il potenziale ha quindi la stessa scomposizione del contrasto di
+densità \eqref{eq:crescita-trasferimento}, ma la funzione di crescita
+è divisa per \(a\).
+
+\section{Le proprietà statistiche del contrasto di densità}
+\label{sec:proprieta-statistiche}
+
+\subsection{Media di ensemble e media di volume}
+
+Per un campo \(f\) si possono definire due medie diverse. La prima è
+la \emph{media di ensemble}
+\begin{equation}
+ \langle f\rangle=\int\mathcal Df\;\mathbb P[f]\,f ,
+ \label{eq:media-ensemble}
+\end{equation}
+dove \(\mathbb P[f]\) è un funzionale distribuzione di probabilità:
+assegna una probabilità a ogni possibile configurazione del campo. La
+seconda è la \emph{media di volume}
+\begin{equation}
+ \bar f=\frac1V\int_V\mathrm d^3x\,f(\boldsymbol x) .
+ \label{eq:media-volume}
+\end{equation}
+La media di ensemble è una media sulle possibili realizzazioni
+dell'universo. È come se facessimo un esperimento e poi lo ripetessimo
+tante volte, facendo la media dei risultati. Abbiamo però un solo
+universo, e non possiamo produrne tanti per poi fare la media.
+
+Per superare il problema si fa un'ipotesi, l'\emph{ipotesi di
+ergodicità}: al crescere del volume la media di volume tende alla media
+di ensemble,
+\begin{equation}
+ \frac1V\int_V\mathrm d^3x\,f(\boldsymbol x)
+ \;\xrightarrow[V\to\infty]{}\;
+ \int\mathcal Df\;\mathbb P[f]\,f .
+ \label{eq:ipotesi-ergodica}
+\end{equation}
+Questa ipotesi dà origine a una fluttuazione, la \emph{varianza
+cosmica}. È un errore non eliminabile, dovuto al fatto che il volume
+\(V\) non può essere infinito e che facciamo una sola misura su una
+sola realizzazione: non possiamo ottenere la vera media di ensemble.
+Può darsi che il nostro universo sia una realizzazione che si discosta
+un po' dalla media delle realizzazioni.
+
+\subsection{La varianza del contrasto di densità}
+
+Come esempio prendiamo il contrasto di densità della materia
+\(\Delta_{\mathrm m}\). La sua media di ensemble è nulla,
+\[
+ \langle\Delta_{\mathrm m}\rangle=0 ,
+\]
+perché il contrasto di densità è calcolato rispetto alla densità media.
+Questo è sempre vero. Non vale invece per la media di volume
+\(\bar\Delta_{\mathrm m}\): anche se \(V\) è grande, in quella regione di
+universo la media di volume in generale non è nulla.
+
+La varianza è
+\[
+ \sigma^2_{\Delta_{\mathrm m}}
+ =\langle\Delta_{\mathrm m}^2\rangle-\langle\Delta_{\mathrm m}\rangle^2
+ =\langle\Delta_{\mathrm m}^2\rangle ,
+\]
+perché \(\langle\Delta_{\mathrm m}\rangle=0\). Per l'ipotesi di
+ergodicità \eqref{eq:ipotesi-ergodica} la media di ensemble si può
+sostituire con quella di volume:
+\[
+ \sigma^2_{\Delta_{\mathrm m}}
+ =\frac1V\int_V\mathrm d^3x\,\Delta_{\mathrm m}^2(\boldsymbol x) .
+\]
+Sviluppiamo \(\Delta_{\mathrm m}\) in serie di Fourier come in
+\eqref{eq:serie-fourier-k}; poiché \(V\Delta^3k/(2\pi)^3=1\),
+\(\Delta_{\mathrm m}(\boldsymbol x)=\sum_{\boldsymbol k}
+\Delta_{\mathrm m}(\boldsymbol k)\,e^{i\boldsymbol k\cdot\boldsymbol x}\).
+Il contrasto di densità è reale, quindi
+\(\Delta_{\mathrm m}^2=\Delta_{\mathrm m}\Delta_{\mathrm m}^*\), e
+\[
+ \sigma^2_{\Delta_{\mathrm m}}
+ =\frac1V\int_V\mathrm d^3x
+ \left[\sum_{\boldsymbol k_1}\Delta_{\mathrm m}(\boldsymbol k_1)\,
+ e^{i\boldsymbol k_1\cdot\boldsymbol x}\right]
+ \left[\sum_{\boldsymbol k_2}\Delta_{\mathrm m}(\boldsymbol k_2)\,
+ e^{i\boldsymbol k_2\cdot\boldsymbol x}\right]^* .
+\]
+Portando fuori le somme e i coefficienti, che non dipendono da
+\(\boldsymbol x\),
+\[
+ \sigma^2_{\Delta_{\mathrm m}}
+ =\sum_{\boldsymbol k_1,\boldsymbol k_2}
+ \Delta_{\mathrm m}(\boldsymbol k_1)\,\Delta_{\mathrm m}^*(\boldsymbol k_2)\,
+ \frac1V\int_V\mathrm d^3x\,
+ e^{i\boldsymbol x\cdot(\boldsymbol k_1-\boldsymbol k_2)} .
+\]
+L'integrale è la relazione di ortogonalità delle onde piane usata per
+ricavare \eqref{eq:coefficienti-fourier}:
+\[
+ \frac1V\int_V\mathrm d^3x\,
+ e^{i\boldsymbol x\cdot(\boldsymbol k_1-\boldsymbol k_2)}
+ =\delta_{\boldsymbol k_1\boldsymbol k_2} .
+\]
+È una delta di Kronecker, e non di Dirac, perché i vettori d'onda sono
+discreti: compaiono in una somma. Resta un solo termine per ogni
+\(\boldsymbol k_1\), e
+\begin{equation}
+ \boxed{\sigma^2_{\Delta_{\mathrm m}}
+ =\sum_{\boldsymbol k}\left|\Delta_{\mathrm m}(\boldsymbol k)\right|^2 .}
+ \label{eq:parseval}
+\end{equation}
+È il \emph{teorema di Parseval}: la varianza calcolata nello spazio
+delle posizioni è uguale alla somma dei moduli quadri dei coefficienti
+di Fourier.
+
+\subsection{La funzione di correlazione}
+
+Vogliamo generalizzare questo risultato confrontando fra loro i valori
+di \(\Delta_{\mathrm m}\), calcolati o misurati, in due punti diversi
+\(\boldsymbol x_1\) e \(\boldsymbol x_2\). Si definisce la
+\emph{funzione di correlazione}
+\begin{equation}
+ \xi_{\Delta_{\mathrm m}\Delta_{\mathrm m}}(\boldsymbol x_1,\boldsymbol x_2)
+ \equiv\xi(\boldsymbol x_1,\boldsymbol x_2)
+ =\langle\Delta_{\mathrm m}(\boldsymbol x_1)\,\Delta_{\mathrm m}(\boldsymbol x_2)\rangle
+ =\int\mathcal D\Delta_{\mathrm m}\;\mathbb P[\Delta_{\mathrm m}]\,
+ \Delta_{\mathrm m}(\boldsymbol x_1)\,\Delta_{\mathrm m}(\boldsymbol x_2) ,
+ \label{eq:funzione-correlazione}
+\end{equation}
+dove la seconda scrittura serve solo a semplificare la notazione. Se
+\(\boldsymbol x_1=\boldsymbol x_2\) si ritrova la varianza:
+\(\xi(\boldsymbol x_1,\boldsymbol x_1)=\sigma^2_{\Delta_{\mathrm m}}\).
+
+Per il principio cosmologico \(\xi\) non può dipendere dai due punti in
+modo qualsiasi. L'omogeneità, cioè l'invarianza per traslazioni,
+richiede che \(\xi\) dipenda solo dalla separazione
+\(\boldsymbol s=\boldsymbol x_2-\boldsymbol x_1\). L'isotropia, cioè
+l'invarianza per rotazioni, richiede che dipenda solo dal modulo
+\(s=|\boldsymbol s|\) e non dalla direzione. Quindi
+\(\xi(\boldsymbol x_1,\boldsymbol x_2)=\xi(s)\).
+
+\subsection{L'integrale della funzione di correlazione}
+
+Calcoliamo che cosa succede se si integra la funzione di correlazione
+su tutto l'universo. Scriviamo la media del prodotto come media di
+volume:
+\[
+ \int\mathrm d^3s\;
+ \overline{\Delta_{\mathrm m}(\boldsymbol x)\,\Delta_{\mathrm m}(\boldsymbol x+\boldsymbol s)}
+ =\int\mathrm d^3s\left[\frac1V\int\mathrm d^3x\,
+ \Delta_{\mathrm m}(\boldsymbol x)\,\Delta_{\mathrm m}(\boldsymbol x+\boldsymbol s)\right] .
+\]
+Cambiamo variabili, \(\boldsymbol x_1=\boldsymbol x\) e
+\(\boldsymbol x_2=\boldsymbol x+\boldsymbol s\). A \(\boldsymbol x\) fisso,
+\(\mathrm d^3s=\mathrm d^3x_2\), e l'integrale si separa:
+\[
+ \int\mathrm d^3s\;
+ \overline{\Delta_{\mathrm m}(\boldsymbol x)\,\Delta_{\mathrm m}(\boldsymbol x+\boldsymbol s)}
+ =\underbrace{\frac1V\int_V\mathrm d^3x_1\,\Delta_{\mathrm m}(\boldsymbol x_1)}
+ _{\bar\Delta_{\mathrm m}}
+ \int\mathrm d^3x_2\,\Delta_{\mathrm m}(\boldsymbol x_2) .
+\]
+Mandiamo ora il volume all'infinito. Per l'ipotesi di ergodicità
+\eqref{eq:ipotesi-ergodica} la media di volume del prodotto tende alla
+funzione di correlazione,
+\[
+ \overline{\Delta_{\mathrm m}(\boldsymbol x)\,\Delta_{\mathrm m}(\boldsymbol x+\boldsymbol s)}
+ \;\xrightarrow[V\to\infty]{}\;\xi(s) ,
+\]
+e nello stesso limite la media di volume del contrasto di densità tende
+alla media di ensemble, che è nulla:
+\(\bar\Delta_{\mathrm m}\to\langle\Delta_{\mathrm m}\rangle=0\). Quindi
+\begin{equation}
+ \boxed{\int\mathrm d^3s\;\xi(s)=0 .}
+ \label{eq:vincolo-integrale}
+\end{equation}
+
+Per \(s=0\), \(\xi(0)\) è una varianza, quindi è positiva. Se però
+l'integrale su tutto lo spazio è nullo, \(\xi(s)\) prima o poi deve
+diventare negativa. Si può immaginare una funzione come quella della
+figura~\ref{fig:funzione-correlazione}: positiva a piccole separazioni,
+poi negativa, con oscillazioni che si smorzano.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+ \draw[->,thick] (0,0) -- (7.2,0) node[below] {\(s\)};
+ \draw[->,thick] (0,-1.0) -- (0,3.0) node[above] {\(\xi(s)\)};
+ \draw[accent,very thick,domain=0:6.8,samples=200]
+  plot (\x,{2.5*exp(-0.45*\x)*cos(\x*360/3.6)});
+ \node[left] at (0,2.5) {\(\sigma^2_{\Delta_{\mathrm m}}\)};
+\end{tikzpicture}
+\caption{Andamento qualitativo della funzione di correlazione. In
+\(s=0\) vale la varianza, che è positiva; poiché il suo integrale su
+tutto lo spazio è nullo \eqref{eq:vincolo-integrale}, a separazioni
+maggiori \(\xi(s)\) diventa negativa.}
+\label{fig:funzione-correlazione}
+\end{figure}
+
 
 \appendix
 \titleformat{\chapter}[display]
