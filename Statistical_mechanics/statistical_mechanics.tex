@@ -15804,6 +15804,759 @@ system near $T_c$, if the model and the real system have the same
 dimensionality $d$ and the same pattern $G\to G'$.
 
 
+%Lezione 25
+% Fonti: appunti di Lorenzo (lessons_MS.pdf, 4 pp.; lessons_MS 2.pdf, 3 pp.),
+% trascrizioni "Nuova registrazione 10" e "11". Verifica su fonti/07_Modello_di_Ising.md
+% (sezioni "Sviluppo ad alta temperatura", "Espansione a basse temperature",
+% "Dualita' di Kramers Wannier", "Determinazione esatta della temperatura critica").
+% NB: la definizione del modello di Ising, la simmetria Z_2 e la soluzione in d=1
+% con la matrice di trasferimento non sono ancora nella dispensa: quando entrano,
+% aggiungere qui i \eqref (vedi i commenti "TODO eqref").
+
+% Diagrammi del triangolo: #1,#2,#3 = 1 se il link 12, 23, 31 e' occupato.
+\newcommand{\isingtri}[3]{%
+  \begin{tikzpicture}[baseline={(0,0.25)},scale=0.5]
+    \coordinate (a) at (0,0); \coordinate (b) at (1,0); \coordinate (c) at (0.5,0.87);
+    \draw[gray,dashed] (a)--(b)--(c)--cycle;
+    \ifnum#1=1 \draw[accent,very thick] (a)--(b);\fi
+    \ifnum#2=1 \draw[accent,very thick] (b)--(c);\fi
+    \ifnum#3=1 \draw[accent,very thick] (c)--(a);\fi
+    \foreach \p in {a,b,c} \fill (\p) circle (1.8pt);
+  \end{tikzpicture}}
+
+\section{The Ising model on a graph: high-temperature expansion}
+\label{sec:ising-high-temperature}
+
+In one dimension the Ising model can be solved exactly, but it has no phase
+transition. % TODO eqref: soluzione in d=1 con la matrice di trasferimento.
+In more dimensions an exact solution is much harder. So we look for other
+methods to compute the partition function. The first method is the
+\emph{high-temperature expansion}. In one dimension the expansion gives back
+the exact result. In other dimensions it is only an approximation, but it turns
+out to be very useful.
+
+\subsection{The model on a graph}
+
+The high-temperature expansion works for the Ising model defined on any graph
+$G$. The graph $G$ has $N$ nodes. On each node $i$ there is a spin variable
+\begin{equation}
+  s_i=\pm1 ,\qquad i=1,\dots,N .
+\end{equation}
+The graph has $L$ links. A link $\langle ij\rangle$ connects the node $i$ to
+the node $j$. Two spins interact only if their nodes are connected by a link.
+We work at zero external field, so the Hamiltonian is
+\begin{equation}
+  \hat H=-J\sum_{\langle ij\rangle}s_is_j .
+\end{equation}
+
+Our main interest is a \emph{regular} graph. In a regular graph the same
+number $q$ of links enters each node. Examples are the square lattice, with
+$q=4$, and the triangular lattice, with $q=6$
+(Fig.~\ref{fig:ising-graphs}). In a regular graph we count the links in this
+way. Each of the $N$ nodes has $q$ links. In the product $Nq$ each link is
+counted twice, once from each of its two nodes. So we divide by two:
+\begin{equation}
+  \boxed{L=\frac{Nq}2 .}
+  \label{eq:ising-graph-links}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  % grafo generico
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (p1) at (0,0); \coordinate (p2) at (1.2,0.3);
+    \coordinate (p3) at (2.1,-0.4); \coordinate (p4) at (1.6,-1.4);
+    \coordinate (p5) at (0.4,-1.2); \coordinate (p6) at (-0.6,0.8);
+    \coordinate (p7) at (2.8,0.6);
+    \draw[thick] (p1)--(p2)--(p3)--(p4)--(p5)--(p1)--(p6) (p2)--(p7) (p2)--(p4);
+    \foreach \p in {p1,p2,p3,p4,p5,p6,p7} \fill (\p) circle (2pt);
+    \draw[accent,very thick] (p1)--(p2);
+    \node[above left] at (p1) {$s_i$};
+    \node[above] at (p2) {$s_j$};
+    \node[below,accent] at (0.6,0.1) {$\langle ij\rangle$};
+    \node at (1.1,-2.2) {generic graph};
+  \end{scope}
+  % reticolo quadrato
+  \begin{scope}[shift={(4.6,-1.6)}]
+    \foreach \x in {0,...,4} \draw (\x*0.6,-0.3)--(\x*0.6,2.7);
+    \foreach \y in {0,...,4} \draw (-0.3,\y*0.6)--(2.7,\y*0.6);
+    \foreach \x in {0,...,4} \foreach \y in {0,...,4} \fill (\x*0.6,\y*0.6) circle (1.3pt);
+    \fill[accent] (1.2,1.2) circle (2.4pt);
+    \draw[accent,very thick] (0.6,1.2)--(1.8,1.2) (1.2,0.6)--(1.2,1.8);
+    \node at (1.2,-0.6) {square lattice, $q=4$};
+  \end{scope}
+  % reticolo triangolare (un esagono di triangoli)
+  \begin{scope}[shift={(9.6,-0.4)}]
+    \foreach \a in {0,60,...,300} {
+      \draw (0,0)--(\a:1);
+      \draw (\a:1)--(\a+60:1);
+      \fill (\a:1) circle (1.5pt);
+    }
+    \fill[accent] (0,0) circle (2.4pt);
+    \foreach \a in {0,60,...,300} \draw[accent,very thick] (0,0)--(\a:1);
+    \node at (0,-1.4) {triangular lattice, $q=6$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The Ising model is defined on a graph. A spin $s_i$ sits on each node
+and a link $\langle ij\rangle$ connects two interacting spins. In a regular
+graph the same number $q$ of links enters each node.}
+\label{fig:ising-graphs}
+\end{figure}
+
+\subsection{The expansion in closed polygons}
+
+The partition function is
+\begin{equation}
+  Z=\sum_{\{s_i\}}e^{-\beta\hat H}
+  =\sum_{\{s_i\}}e^{\beta J\sum_{\langle ij\rangle}s_is_j}
+  =\sum_{\{s_i\}}\prod_{\langle ij\rangle}e^{Ks_is_j} .
+  \label{eq:ising-Z-links}
+\end{equation}
+So each link $\langle ij\rangle$ gives a factor $e^{Ks_is_j}$, with
+\begin{equation}
+  \boxed{K\equiv\beta J=\frac J{kT} .}
+  \label{eq:ising-coupling-K}
+\end{equation}
+The parameter $K$ is dimensionless. It compares the interaction energy $J$
+with the thermal energy $kT$. So $K$ tells us if the interaction is strong or
+weak. $K\ll1$ means high temperature and weak coupling. $K\gg1$ means low
+temperature and strong coupling. From now on we use $K$.
+
+The spin $s_i$ is only $+1$ or $-1$, so the product $s_is_j$ is also only
+$+1$ or $-1$. Then the exponential of each link can be written as
+\begin{equation}
+  e^{Ks_is_j}=\cosh K+s_is_j\sinh K
+  =\cosh K\,\big(1+s_is_j\,v\big) ,\qquad
+  \boxed{v\equiv\tanh K .}
+  \label{eq:ising-link-identity}
+\end{equation}
+It is easy to check this identity. If $s_is_j=+1$, the right-hand side is
+$\cosh K+\sinh K=e^K$. If $s_is_j=-1$, it is $\cosh K-\sinh K=e^{-K}$. For
+small $K$ we have $\tanh K\simeq K$. So $K\ll1$ also means $v\ll1$: the
+parameter $v$ is small in the high-temperature regime.
+
+We insert the identity~\eqref{eq:ising-link-identity} in
+Eq.~\eqref{eq:ising-Z-links}. The factor $\cosh K$ is the same for every link
+and does not depend on the spins. There are $L$ links, so we get $L$ factors
+$\cosh K$:
+\begin{equation}
+  Z=\sum_{\{s_i\}}\prod_{\langle ij\rangle}\cosh K\,\big(1+s_is_j\,v\big)
+  =\hl{(\cosh K)^L}\sum_{\{s_i\}}\prod_{\langle ij\rangle}\big(1+s_is_j\,v\big) .
+  \label{eq:ising-ht-product}
+\end{equation}
+We want to expand this expression for small $v$. So we expand the product.
+The product has $L$ factors, one for each link. From each factor we pick
+either the term $1$ or the term $s_is_j\,v$. We use a graphical notation for
+this choice:
+\begin{equation}
+  1\;\longleftrightarrow\;
+  \tikz[baseline=-0.6ex]{\draw[gray,dashed] (0,0)--(1,0);
+    \fill (0,0) circle (1.8pt) (1,0) circle (1.8pt);}
+  \quad\text{(empty link)},\qquad
+  s_is_j\,v\;\longleftrightarrow\;
+  \tikz[baseline=-0.6ex]{\draw[accent,very thick] (0,0)--(1,0);
+    \fill (0,0) circle (1.8pt) (1,0) circle (1.8pt);}
+  \quad\text{(occupied link)}.
+\end{equation}
+Each term of the expanded product is then a drawing on the graph: some links
+are occupied and the others are empty.
+
+\begin{examplebox}[Example: the triangle]
+Take the graph $G$ made of three nodes on a closed chain, so $N=3$ and $L=3$.
+The product over the links is
+\begin{equation}
+  \prod_{\langle ij\rangle}\big(1+s_is_j\,v\big)
+  =\big(1+s_1s_2\,v\big)\big(1+s_2s_3\,v\big)\big(1+s_3s_1\,v\big) .
+\end{equation}
+It contains $2^3=8$ terms. In the graphical notation,
+\begin{equation}
+  \underbrace{\isingtri000}_{1}
+  +\underbrace{\isingtri100+\isingtri010+\isingtri001}_{\text{order }v}
+  +\underbrace{\isingtri110+\isingtri011+\isingtri101}_{\text{order }v^2}
+  +\underbrace{\isingtri111}_{\text{order }v^3} .
+\end{equation}
+The first diagram has all links empty: it is the term $1$. The last diagram
+has all three links occupied: it is the term
+$(s_1s_2v)(s_2s_3v)(s_3s_1v)$.
+\end{examplebox}
+
+Now we must sum over the configurations of the spins, that is, over
+$s_i=\pm1$ for every node. In a term of the expansion the spin $s_i$ appears
+once for each occupied link that enters the node $i$. Let $n$ be this number
+of links. The sum over the two values of $s_i$ gives
+\begin{equation}
+  \sum_{s_i=\pm1}(s_i)^n=
+  \begin{cases}
+    2 & n\text{ even},\\
+    0 & n\text{ odd}.
+  \end{cases}
+  \label{eq:ising-spin-sum}
+\end{equation}
+For $n$ even, the two values give $1+1=2$. For $n$ odd, they give $1-1=0$. So
+a diagram survives the sum only if \emph{an even number of occupied links
+enters each node}. All the other diagrams give zero.
+
+In the triangle we can check this rule term by term. A diagram of order $v$,
+for example the first one, gives
+\begin{equation}
+  \sum_{s_1,s_2,s_3}v\,s_1s_2=0 ,
+\end{equation}
+because $s_1$ appears only once, and the sum over $s_1$ gives zero. A diagram
+of order $v^2$, for example $v^2s_1s_2\,s_2s_3=v^2s_1s_3$, also gives zero:
+$s_2^2=1$, but $s_1$ and $s_3$ appear only once. In the diagram of order
+$v^3$ each spin appears twice:
+\begin{equation}
+  \sum_{s_1,s_2,s_3}v^3\,s_1s_2\,s_2s_3\,s_3s_1
+  =\sum_{s_1,s_2,s_3}v^3\,s_1^2s_2^2s_3^2=2^3\,v^3 .
+\end{equation}
+So for the triangle only the empty diagram and the full triangle survive.
+
+Which diagrams survive in general? Suppose that we occupy one link. At each
+of its two ends, one occupied link enters, and one is an odd number. So at
+each end we must occupy another link. This new link has another end, and
+there we must occupy another link again, and so on. The process stops only
+when the path comes back and closes. So the surviving diagrams are
+\emph{closed polygons}. An open path always has two ends with one occupied
+link, and it gives zero. The closed polygons can also be several separate
+polygons, or polygons that touch or cross each other at a node
+(Fig.~\ref{fig:ising-closed-polygons}): at every node the number of occupied
+links is still even.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.6,every node/.style={font=\small}]
+  \foreach \x in {0,...,11} \draw[gray!60] (\x,-0.5)--(\x,6.5);
+  \foreach \y in {0,...,6} \draw[gray!60] (-0.5,\y)--(11.5,\y);
+  % quadrato elementare
+  \draw[accent,very thick] (1,1) rectangle (2,2);
+  % rettangolo 2x1
+  \draw[accent,very thick] (1,4) rectangle (3,5);
+  % due poligoni che si toccano in un nodo
+  \draw[accent,very thick] (5,1) rectangle (6,2);
+  \draw[accent,very thick] (6,2) rectangle (7,3);
+  % poligono piu' grande
+  \draw[accent,very thick] (5,4)--(8,4)--(8,6)--(7,6)--(7,5)--(5,5)--cycle;
+  % percorso aperto (non contribuisce)
+  \draw[ochrehl,very thick,dashed] (9,1)--(10,1)--(10,3)--(11,3);
+  \fill[ochrehl] (9,1) circle (3pt) (11,3) circle (3pt);
+  \node[ochrehl] at (10,-1.1) {open: gives $0$};
+\end{tikzpicture}
+\caption{Diagrams on the square lattice. The closed polygons (sage) survive
+the sum over the spins, also when they are separate or touch at a node. The
+open path (ochre) has two ends where only one occupied link enters, so it
+gives zero.}
+\label{fig:ising-closed-polygons}
+\end{figure}
+
+Now we compute the value of a closed polygon of length $\ell$, that is, a
+polygon with $\ell$ occupied links. Each occupied link brings a factor $v$,
+so we get $v^\ell$. The spin variables appear an even number of times at every
+node, also at the nodes outside the polygon, where they appear zero times. So
+by Eq.~\eqref{eq:ising-spin-sum} the sum over each of the $N$ spins gives a
+factor $2$. In total the polygon gives
+\begin{equation}
+  2^N\,v^\ell .
+\end{equation}
+The value depends only on the length $\ell$, and not on the shape of the
+polygon. So we collect the polygons with the same length. Let $g_\ell$ be the
+number of closed polygons of length $\ell$ that we can draw on the graph $G$.
+Then Eq.~\eqref{eq:ising-ht-product} becomes
+\begin{equation}
+  \boxed{Z=2^N(\cosh K)^L\sum_{\ell=0}^{L}g_\ell\,v^\ell ,\qquad v=\tanh K .}
+  \label{eq:ising-ht-expansion}
+\end{equation}
+The computation of the partition function becomes a combinatorial problem:
+we must count the closed polygons of each length on the graph. The result is
+a power series in $v$. Since $v$ is small at high temperature,
+Eq.~\eqref{eq:ising-ht-expansion} is the \emph{high-temperature expansion}.
+
+\begin{examplebox}[Example: the closed chain in one dimension]
+Take a closed chain of $N$ sites. A closed chain has as many links as sites,
+so $L=N$. On the chain there are only two closed polygons. The first one is
+the empty diagram, with $\ell=0$. The second one is the whole chain, with
+$\ell=N$. So $g_0=g_N=1$, and all the other $g_\ell$ vanish.
+Eq.~\eqref{eq:ising-ht-expansion} gives
+\begin{equation}
+  \begin{aligned}
+  Z&=2^N(\cosh K)^N\big(1+v^N\big)
+  =2^N(\cosh K)^N\Big(1+\frac{(\sinh K)^N}{(\cosh K)^N}\Big)\\
+  &=(2\cosh K)^N+(2\sinh K)^N .
+  \end{aligned}
+  \label{eq:ising-ht-chain}
+\end{equation}
+This is exactly the result of the transfer matrix,
+$Z=\lambda_+^N+\lambda_-^N$, where $\lambda_+=2\cosh K$ and
+$\lambda_-=2\sinh K$ are the two eigenvalues of the transfer matrix at zero
+field.
+% Gli autovalori lambda_+ = 2cosh K, lambda_- = 2 sinh K a campo nullo sono presi
+% da fonti/07_Modello_di_Ising.md (eq. 76-77): negli appunti c'e' solo "eigenvalues
+% of transfer matrix". TODO eqref alla soluzione in d=1 quando sara' integrata.
+In this case it is easy to count all the polygons, so the expansion gives the
+full result.
+\end{examplebox}
+
+\begin{examplebox}[Example: the square lattice in two dimensions]
+In the square lattice $q=4$, so by Eq.~\eqref{eq:ising-graph-links} the number
+of links is $L=2N$. We count the closed polygons of the lowest lengths
+(Fig.~\ref{fig:ising-closed-polygons}).
+There is one empty diagram, so $g_0=1$. With one, two or three links we
+cannot close a polygon, so $g_1=g_2=g_3=0$. The smallest closed polygon is an
+elementary square, with $\ell=4$. There is one elementary square for each
+site: we can label each square, for example, by its bottom-left corner. So
+$g_4=N$. With five links we cannot close a polygon, so $g_5=0$. With six links
+we can draw a rectangle made of two squares. For each bottom-left corner the
+rectangle can be horizontal or vertical, so $g_6=2N$. Then
+\begin{equation}
+  Z=2^N(\cosh K)^{2N}\big(1+N\,v^4+2N\,v^6+\dots\big) .
+  \label{eq:ising-ht-square}
+\end{equation}
+For longer polygons the number of shapes grows quickly, and the counting
+becomes very complicated.
+\end{examplebox}
+
+The high-temperature expansion plays for the Ising model the same role as the
+cluster expansion for the interacting gas, Eq.~\eqref{eq:cluster-diagrams},
+which leads to the virial expansion~\eqref{eq:interacting-virial}. In fact the
+high-temperature expansion of the Ising model is the cluster expansion of the
+lattice gas model, the model that is equivalent to the Ising model
+(Sec.~\ref{sec:lee-yang}).
+
+A perturbative expansion like Eq.~\eqref{eq:ising-ht-expansion} cannot
+capture a phase transition by itself. To describe a phase transition we need
+non-perturbative methods. But in the case of the square lattice in two
+dimensions we can compare the high-temperature expansion with a
+low-temperature expansion. The comparison gives a \emph{duality relation}.
+The duality relation proves that a phase transition exists and tells us at
+which value of $K$ it happens.
+
+\section{Low-temperature expansion and domain walls}
+\label{sec:ising-low-temperature}
+
+\subsection{The expansion in frustrated links}
+
+We start again from the partition function~\eqref{eq:ising-Z-links},
+\begin{equation}
+  Z=\sum_{\{s_i\}}\prod_{\langle ij\rangle}e^{Ks_is_j} .
+\end{equation}
+Now we expand around the configurations of zero temperature. At $T=0$ the
+spins are frozen: they are all $+1$ or all $-1$. At low temperature only a
+few spins differ from these configurations.
+
+For each microstate $\{s_i\}$ let $n$ be the number of \emph{frustrated}
+links. A frustrated link is a link $\langle ij\rangle$ with antiparallel spins,
+$s_is_j=-1$. The other $L-n$ links have parallel spins, $s_is_j=+1$. Each
+parallel link gives a factor $e^K$, and each frustrated link gives a factor
+$e^{-K}$. So the product over all the links is
+\begin{equation}
+  \prod_{\langle ij\rangle}e^{Ks_is_j}=e^{K(L-n)}\,e^{-Kn}
+  =\hl{e^{KL}}\,e^{-2Kn} .
+  \label{eq:ising-lt-weight}
+\end{equation}
+The factor $e^{KL}$ does not depend on the configuration of the spins. The
+factor $e^{-2Kn}$ depends on the configuration only through the number $n$
+of frustrated links. So all the configurations with the same $n$ give the same
+contribution. Let $\tilde g_n$ be the number of configurations with $n$
+frustrated links. Then the partition function becomes
+\begin{equation}
+  \boxed{Z=2\,e^{KL}\sum_n\tilde g_n\,\tilde v^{\,n} ,\qquad
+  \tilde v\equiv e^{-2K} .}
+  \label{eq:ising-lt-expansion}
+\end{equation}
+This is again a power series, but in a different parameter, $\tilde v$. The
+parameter $\tilde v=e^{-2K}$ is small when $K\gg1$, that is, when $J\gg kT$.
+In this regime the interaction dominates over the temperature: the coupling is
+strong and the temperature is low. So Eq.~\eqref{eq:ising-lt-expansion} is the
+\emph{low-temperature expansion}.
+
+The factor $2$ in Eq.~\eqref{eq:ising-lt-expansion} comes from the $\mathbb Z_2$
+symmetry $s_i\to-s_i$ for all $i$. If we flip all the spins, the number of
+frustrated links does not change. So each configuration has a partner with
+the same $n$. We count in $\tilde g_n$ only one configuration of each pair,
+and we write the factor $2$ in front. For example, for $n=0$ all the spins must
+be parallel. There are two such configurations, all $+1$ or all $-1$. We count
+only one of them, so $\tilde g_0=1$.
+
+\begin{remarkbox}
+Here and in the rest of the chapter we neglect the boundary of the lattice.
+At the boundary the sites have fewer neighbours, and many formulas change.
+But in a macroscopic sample the bulk grows with the volume, and the boundary
+grows only with the surface. So the boundary effects are small.
+\end{remarkbox}
+
+\begin{examplebox}[Example: the square lattice in two dimensions]
+We start from the configuration with all spins $+1$ and flip some spins.
+If we flip a single spin, all its four links become frustrated
+(Fig.~\ref{fig:ising-lt-flips}). So we cannot have one, two or three frustrated
+links: $\tilde g_1=\tilde g_2=\tilde g_3=0$. We can flip any of the $N$ spins,
+so $\tilde g_4=N$. The configurations with all spins $-1$ and one spin flipped
+to $+1$ are already counted by the factor $2$.
+
+The next possibility is to flip two neighbouring spins. Then the link between
+them is not frustrated, because the two spins are flipped together. The other
+six links of the two spins are frustrated. So there is no configuration with
+five frustrated links, $\tilde g_5=0$. The pair of flipped spins can be
+horizontal or vertical, and it can be at any of the $N$ sites, so
+$\tilde g_6=2N$. With $L=2N$, Eq.~\eqref{eq:ising-lt-expansion} gives
+\begin{equation}
+  Z=2\,e^{2NK}\big(1+N\,\tilde v^{\,4}+2N\,\tilde v^{\,6}+\dots\big) .
+  \label{eq:ising-lt-square}
+\end{equation}
+\end{examplebox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.7,every node/.style={font=\small}]
+  \begin{scope}
+    \foreach \x in {0,...,4} \draw[gray!60] (\x,-0.4)--(\x,4.4);
+    \foreach \y in {0,...,4} \draw[gray!60] (-0.4,\y)--(4.4,\y);
+    \draw[ochrehl,ultra thick] (1,2)--(3,2) (2,1)--(2,3);
+    \foreach \x in {0,...,4} \foreach \y in {0,...,4}
+      \draw[fill=white] (\x,\y) circle (3pt);
+    \fill[accent] (2,2) circle (4pt);
+    \node at (2,-1) {one flipped spin: $n=4$};
+  \end{scope}
+  \begin{scope}[shift={(7.6,0)}]
+    \foreach \x in {0,...,4} \draw[gray!60] (\x,-0.4)--(\x,4.4);
+    \foreach \y in {0,...,4} \draw[gray!60] (-0.4,\y)--(4.4,\y);
+    \draw[ochrehl,ultra thick] (1,2)--(2,2) (3,2)--(4,2)
+      (2,1)--(2,3) (3,1)--(3,3);
+    \foreach \x in {0,...,4} \foreach \y in {0,...,4}
+      \draw[fill=white] (\x,\y) circle (3pt);
+    \fill[accent] (2,2) circle (4pt) (3,2) circle (4pt);
+    \node at (2,-1) {two neighbouring flipped spins: $n=6$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Low-temperature expansion on the square lattice. White circles are
+spins $+1$, sage circles are flipped spins $-1$, ochre links are frustrated.
+Left: one flipped spin gives four frustrated links. Right: two neighbouring
+flipped spins give six frustrated links, because the link between them is not
+frustrated.}
+\label{fig:ising-lt-flips}
+\end{figure}
+
+\subsection{Domain walls on the dual lattice}
+
+The first coefficients of the two expansions on the square lattice are the
+same. Compare Eq.~\eqref{eq:ising-ht-square} with
+Eq.~\eqref{eq:ising-lt-square}:
+\begin{equation}
+  g_0=\tilde g_0=1,\qquad g_4=\tilde g_4=N,\qquad g_6=\tilde g_6=2N ,
+\end{equation}
+and all the coefficients with $\ell=1,2,3,5$ vanish in both expansions. This
+is surprising: the coefficients of the high-temperature expansion count
+polygons, and the coefficients of the low-temperature expansion count
+configurations of spins. We now show that the two sets of coefficients are
+equal for every $\ell$.
+
+Consider an island of flipped spins, that is, a group of neighbouring spins
+$-1$ in a sea of spins $+1$. The frustrated links are the links that go from
+the island to the sea. We can draw a closed polygon around the island. This
+polygon is called a \emph{domain wall}, because it separates two domains: a
+domain where the spins are $+1$ and a domain where the spins are $-1$. The
+frustrated links are exactly the links that cross the domain wall.
+
+The domain wall is a closed polygon on the \emph{dual lattice}. The dual
+lattice is built from the original lattice in this way. A \emph{plaquette} is
+an elementary square of the original lattice. We put a site of the dual
+lattice at the centre of each plaquette. So the sites and the plaquettes
+exchange their roles. Then we connect two dual sites if their plaquettes share
+a link. In this way each link of the dual lattice crosses exactly one link of
+the original lattice, and each link of the original lattice is crossed by
+exactly one dual link. For the square lattice, the dual lattice is again a
+square lattice, shifted by half a lattice spacing in both directions
+(Fig.~\ref{fig:ising-domain-walls}).
+% CLAUDE "BOH HELP!": spiegazione del reticolo duale e della corrispondenza con le
+% domain walls scritta da me (Claude), a partire dalla trascrizione ("exchange
+% sites with plaquettes, links stay") e da 07_Modello_di_Ising.md. In particolare
+% l'argomento "giro attorno a una plaquette => numero pari di link frustrati =>
+% la parete e' chiusa" NON e' nelle fonti.
+
+Now we draw a dual link across each frustrated link. These dual links form
+closed polygons. To see why, go around one plaquette of the original lattice,
+along its four links. We start from a spin and we come back to the same spin.
+Each frustrated link changes the sign of the spin. To come back to the same
+value, the sign must change an even number of times. So each plaquette has
+an even number of frustrated links: zero, two or four. This means that at each
+dual site an even number of dual links of the wall enters. By the same
+argument as in the high-temperature expansion, the dual links of the walls
+form closed polygons.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85,every node/.style={font=\small}]
+  % reticolo duale (tratteggiato), siti duali al centro delle plaquette
+  \foreach \x in {-0.5,0.5,...,5.5} \draw[gray!70,dashed] (\x,-0.5)--(\x,5.5);
+  \foreach \y in {-0.5,0.5,...,5.5} \draw[gray!70,dashed] (-0.5,\y)--(5.5,\y);
+  \foreach \x in {0.5,1.5,...,4.5} \foreach \y in {0.5,1.5,...,4.5}
+    \node[gray,inner sep=0pt] at (\x,\y) {\scriptsize$\times$};
+  % reticolo originale
+  \foreach \x in {0,...,5} \draw[gray!80!black] (\x,-0.3)--(\x,5.3);
+  \foreach \y in {0,...,5} \draw[gray!80!black] (-0.3,\y)--(5.3,\y);
+  % link frustrati
+  \draw[ochrehl,ultra thick]
+    (1,2)--(2,2) (2,1)--(2,2) (3,1)--(3,2) (3,2)--(4,2)
+    (3,3)--(4,3) (3,3)--(3,4) (2,4)--(3,4) (2,4)--(2,5)
+    (1,4)--(2,4) (1,3)--(2,3);
+  % parete di dominio sul reticolo duale
+  \draw[accent,line width=2pt]
+    (1.5,1.5)--(3.5,1.5)--(3.5,3.5)--(2.5,3.5)--(2.5,4.5)--(1.5,4.5)--cycle;
+  % spin
+  \foreach \x in {0,...,5} \foreach \y in {0,...,5}
+    \draw[fill=white] (\x,\y) circle (3pt);
+  \foreach \p in {(2,2),(3,2),(2,3),(3,3),(2,4)} \fill[accent!60!black] \p circle (4pt);
+  % legenda
+  \node[right,align=left] at (6.1,4.4) {\textcolor{accent}{\rule[0.5ex]{0.6cm}{2pt}} domain wall, $\ell=10$};
+  \node[right,align=left] at (6.1,3.6) {\textcolor{ochrehl}{\rule[0.5ex]{0.6cm}{2pt}} frustrated links, $n=10$};
+  \node[right,align=left] at (6.1,2.8) {\textcolor{gray}{\rule[0.5ex]{0.15cm}{0.6pt}\,\rule[0.5ex]{0.15cm}{0.6pt}\,\rule[0.5ex]{0.15cm}{0.6pt}} dual lattice};
+  \node[right,align=left] at (6.1,2.0) {\textcolor{gray}{$\times$} dual sites (plaquettes)};
+  \node[right,align=left] at (6.1,1.2) {$\circ$ spin $+1$,\; \textcolor{accent!60!black}{$\bullet$} spin $-1$};
+\end{tikzpicture}
+\caption{An island of five flipped spins on the square lattice. The ten
+frustrated links (ochre) are the links that cross the domain wall (sage). The
+domain wall is a closed polygon of length $\ell=10$ on the dual lattice
+(dashed), whose sites ($\times$) sit at the centres of the plaquettes.}
+\label{fig:ising-domain-walls}
+\end{figure}
+
+So each configuration of the spins corresponds to a set of closed polygons
+on the dual lattice, the domain walls. The two configurations related by the
+flip of all spins give the same walls, and the factor $2$ in
+Eq.~\eqref{eq:ising-lt-expansion} takes care of this. Each frustrated link is
+crossed by exactly one link of the wall. So
+\begin{equation}
+  \text{walls of total length }\ell
+  \;\longleftrightarrow\;
+  \text{configurations with }\ell\text{ frustrated links}.
+\end{equation}
+In Fig.~\ref{fig:ising-domain-walls}, for example, the wall has length $10$
+and there are $10$ frustrated links. So $\tilde g_\ell$ is the number of
+closed polygons of length $\ell$ on the dual lattice.
+
+For the square lattice the dual lattice is again a square lattice. So the
+closed polygons of length $\ell$ on the dual lattice are as many as the closed
+polygons of length $\ell$ on the original lattice:
+\begin{equation}
+  \boxed{\tilde g_\ell=g_\ell\qquad\text{(square lattice)}.}
+  \label{eq:ising-ht-lt-equal}
+\end{equation}
+For a generic graph the dual lattice does not have the same shape as the
+original one. Then $\tilde g_\ell\neq g_\ell$. But the dual lattice is still
+determined by the original lattice, so there is still a relation between the
+two expansions. It is only less simple.
+
+\section{Kramers--Wannier duality}
+\label{sec:kramers-wannier}
+
+\subsection{The duality map}
+
+On the square lattice $L=2N$. We write the high-temperature
+expansion~\eqref{eq:ising-ht-expansion} at the coupling $K$, and the
+low-temperature expansion~\eqref{eq:ising-lt-expansion} at another coupling
+$\tilde K$. By Eq.~\eqref{eq:ising-ht-lt-equal} both use the same coefficients
+$g_\ell$:
+\begin{align}
+  \text{high }T:&\quad Z(K)=\big(2\cosh^2K\big)^N\sum_\ell g_\ell\,v^\ell ,
+  &v&=\tanh K ,
+  \label{eq:kw-high}\\
+  \text{low }T:&\quad Z(\tilde K)=2\,e^{2N\tilde K}\sum_\ell g_\ell\,\tilde v^{\,\ell} ,
+  &\tilde v&=e^{-2\tilde K} .
+  \label{eq:kw-low}
+\end{align}
+In Eq.~\eqref{eq:kw-high} we used $2^N(\cosh K)^{2N}=(2\cosh^2K)^N$.
+
+Can the two expressions be related, for some pair of values $K$ and
+$\tilde K$? The prefactors are simple functions. The difficult part of each
+expression is the series, with its complicated coefficients $g_\ell$. The
+series is also the place where something singular can happen, because it is an
+infinite sum: a phase transition can come from the series, not from the
+prefactors. So we ask that the two series become equal. They have the same
+coefficients, so we need the same expansion parameter:
+\begin{equation}
+  \tilde v=v
+  \quad\Longleftrightarrow\quad
+  e^{-2\tilde K}=\tanh K .
+  \label{eq:kw-condition}
+\end{equation}
+
+We write the condition~\eqref{eq:kw-condition} in a more symmetric form. From
+Eq.~\eqref{eq:kw-condition}, $e^{2\tilde K}=1/\tanh K$. Then
+\begin{equation}
+  2\sinh(2\tilde K)=e^{2\tilde K}-e^{-2\tilde K}
+  =\frac1{\tanh K}-\tanh K
+  =\frac{1-\tanh^2K}{\tanh K} .
+\end{equation}
+From $\cosh^2K-\sinh^2K=1$, dividing by $\cosh^2K$, we get
+$1-\tanh^2K=1/\cosh^2K$. So
+\begin{equation}
+  2\sinh(2\tilde K)=\frac1{\cosh^2K\,\tanh K}=\frac1{\cosh K\,\sinh K}
+  =\frac2{\sinh(2K)} ,
+\end{equation}
+where in the last step we used $\sinh(2K)=2\sinh K\cosh K$. Dividing by $2$,
+\begin{equation}
+  \boxed{\sinh(2\tilde K)=\frac1{\sinh(2K)} .}
+  \label{eq:kw-map}
+\end{equation}
+
+Eq.~\eqref{eq:kw-map} maps a small coupling into a large coupling. If
+$2K\ll1$, then $\sinh(2K)$ is small, $\sinh(2\tilde K)$ is large, and so
+$2\tilde K\gg1$. So the map relates the weak coupling, at high temperature, to
+the strong coupling, at low temperature. If we apply the map twice we come
+back to the starting point, $K\to\tilde K\to K$, because
+$1/\sinh(2\tilde K)=\sinh(2K)$.
+
+\begin{remarkbox}[Weak--strong duality]
+The map~\eqref{eq:kw-map} gives access to the partition function of a very
+strongly coupled system with only a perturbative expansion around weak
+coupling. Usually a perturbative expansion says nothing about the
+strong-coupling regime, so this is a very powerful situation. A relation of
+this type is called a \emph{weak--strong duality}. In the last decades the
+same idea has been used in many areas of physics to obtain non-perturbative
+results: some results in one regime are mapped to another regime. Examples are
+found in condensed matter physics and in the AdS/CFT correspondence.
+\end{remarkbox}
+
+\subsection{The Kramers--Wannier relation}
+
+Now we assume that $K$ and $\tilde K$ are related by the
+map~\eqref{eq:kw-condition}. Then the two series in Eqs.~\eqref{eq:kw-high}
+and~\eqref{eq:kw-low} are equal:
+\begin{equation}
+  \sum_\ell g_\ell\,v^\ell=\sum_\ell g_\ell\,\tilde v^{\,\ell} .
+\end{equation}
+In Eq.~\eqref{eq:kw-high} we replace $v$ by $\tilde v$, and we multiply and
+divide by $e^{2N\tilde K}$:
+\begin{equation}
+  Z(K)=\big(2\cosh^2K\,\hlb{e^{-2\tilde K}}\big)^N\,
+  \hlb{e^{2N\tilde K}}\sum_\ell g_\ell\,\tilde v^{\,\ell}
+  =\big(2\cosh^2K\,e^{-2\tilde K}\big)^N\,\frac12\,Z(\tilde K) ,
+\end{equation}
+where in the last step we used Eq.~\eqref{eq:kw-low}: the factor
+$e^{2N\tilde K}$ times the series is $\frac12Z(\tilde K)$. Now we use the
+condition~\eqref{eq:kw-condition}, $e^{-2\tilde K}=\tanh K$:
+\begin{equation}
+  2\cosh^2K\,e^{-2\tilde K}=2\cosh^2K\,\tanh K=2\cosh K\,\sinh K=\sinh(2K) .
+\end{equation}
+So we get the \emph{Kramers--Wannier relation} (1942):
+\begin{equation}
+  \boxed{Z(K)=\frac12\,\big(\sinh 2K\big)^N\,Z(\tilde K) .}
+  \label{eq:kw-relation}
+\end{equation}
+The partition function at $K$ is not exactly equal to the partition function at
+$\tilde K$. But the two partition functions differ only by simple factors, and
+these factors are regular functions. The relation~\eqref{eq:kw-relation} holds
+when we neglect the boundary effects. With a careful choice of the boundary
+conditions one can also include them, but this is not simple.
+
+\subsection{The free energy and the critical coupling}
+
+The free energy is $G=-\frac1\beta\ln Z$. We take the logarithm of the
+Kramers--Wannier relation~\eqref{eq:kw-relation}:
+\begin{equation}
+  G(K)=-\frac1\beta\Big[\ln Z(\tilde K)+N\ln\sinh(2K)-\ln2\Big] .
+\end{equation}
+We call $G(\tilde K)=-\frac1\beta\ln Z(\tilde K)$, with the same factor
+$\frac1\beta$. Then
+\begin{equation}
+  \boxed{G(K)=G(\tilde K)\;\hlb{-\;\frac N\beta\ln\sinh(2K)+\frac{\ln2}\beta} .}
+  \label{eq:kw-free-energy}
+\end{equation}
+So the two free energies are the same, apart from the extra terms in ochre.
+
+Why is this important? We expect a phase transition, the ferromagnetic
+transition from the disordered phase to the ordered phase
+(Sec.~\ref{sec:symmetry-breaking}). There are also arguments, for example the
+Peierls argument, which support this expectation. A phase transition appears as
+a non-analyticity in the free energy. The extra terms in
+Eq.~\eqref{eq:kw-free-energy} are analytic for $T>0$, that is, for every
+finite $K>0$. So a non-analyticity of $G(K)$, as a function of $K$, is mapped
+one to one to a non-analyticity of $G(\tilde K)$.
+
+Now we follow the system along the axis of $K$
+(Fig.~\ref{fig:kw-critical-point}). We start at high temperature, $K=0$, and we
+increase $K$. The system is in the disordered phase. At some critical value
+$K_c$ there is a transition, that is, a non-analyticity of $G(K)$. Above $K_c$
+the system is in the ordered phase. On the axis of $\tilde K$ the picture is the
+same, because $G(\tilde K)$ is the same function evaluated at $\tilde K$: small
+$\tilde K$ is disordered, large $\tilde K$ is ordered.
+
+Now we use the duality map~\eqref{eq:kw-map}. When $K$ grows from $0$ to
+$\infty$, $\tilde K$ decreases from $\infty$ to $0$. So the map runs along the
+axis of $\tilde K$ in the opposite direction: it starts from the strongly
+coupled, ordered side and it arrives at the disordered side. Let $\tilde K_c$ be
+the image of $K_c$ under the map. By Eq.~\eqref{eq:kw-free-energy}, the
+non-analyticity of $G(K)$ at $K_c$ is also a non-analyticity of $G(\tilde K)$
+at $\tilde K_c$. But there is a single free energy $G$ and, by assumption, a
+single transition, so there is a single singular point. Then the two singular
+points must be the same point:
+\begin{equation}
+  K_c=\tilde K_c .
+  \label{eq:ising-critical-condition}
+\end{equation}
+The critical point is the point that the duality map leaves fixed.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \begin{scope}
+    \draw[->] (0,0)--(5.4,0) node[right] {$K$};
+    \fill (0,0) circle (1.5pt) node[below] {$0$};
+    \fill[accent] (2.2,0) circle (2.5pt) node[below=2pt] {$K_c$};
+    \node[above] at (1.1,0) {disordered};
+    \node[above] at (3.8,0) {ordered};
+    \node[below] at (1.1,-0.35) {high $T$};
+    \node[below] at (3.8,-0.35) {low $T$};
+  \end{scope}
+  \begin{scope}[shift={(7.4,0)}]
+    \draw[->] (0,0)--(5.4,0) node[right] {$\tilde K$};
+    \fill (0,0) circle (1.5pt) node[below] {$0$};
+    \fill[accent] (2.2,0) circle (2.5pt) node[below=2pt] {$\tilde K_c$};
+    \node[above] at (1.1,0) {disordered};
+    \node[above] at (3.8,0) {ordered};
+    \node[below,align=center] at (2.2,-0.45) {non-analyticity of $G(\tilde K)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The transition on the axis of $K$ and on the axis of $\tilde K$
+(qualitative). The duality map sends small $K$ to large $\tilde K$, so the
+non-analyticity of $G(K)$ at $K_c$ and the non-analyticity of $G(\tilde K)$ at
+$\tilde K_c$ must be the same point.}
+\label{fig:kw-critical-point}
+\end{figure}
+
+We insert the condition~\eqref{eq:ising-critical-condition} in the duality
+map~\eqref{eq:kw-map}:
+\begin{equation}
+  \sinh(2K_c)=\frac1{\sinh(2K_c)}
+  \quad\Longrightarrow\quad
+  \sinh^2(2K_c)=1
+  \quad\Longrightarrow\quad
+  \sinh(2K_c)=1 .
+\end{equation}
+We keep only the positive solution, because $K>0$. We write the hyperbolic sine
+with exponentials:
+\begin{equation}
+  e^{2K_c}-e^{-2K_c}=2 .
+\end{equation}
+We multiply by $e^{2K_c}$ and we get a quadratic equation in $e^{2K_c}$:
+\begin{equation}
+  e^{4K_c}-2\,e^{2K_c}-1=0
+  \quad\Longrightarrow\quad
+  e^{2K_c}=1\pm\sqrt2 .
+\end{equation}
+The exponential is positive, so only $e^{2K_c}=1+\sqrt2$ is acceptable. Then
+$2K_c=\ln(1+\sqrt2)$, and
+\begin{equation}
+  \boxed{K_c=\Big(\frac J{kT}\Big)_c=\frac12\ln\big(1+\sqrt2\big)\simeq0.44 .}
+  \label{eq:ising-Kc}
+\end{equation}
+At a fixed temperature, Eq.~\eqref{eq:ising-Kc} gives the critical coupling
+$J_c$. At a fixed coupling $J$, it gives the critical temperature $T_c$.
+
+So the duality argument uses only the structure of the two perturbative
+expansions, but it predicts a non-perturbative fact. On the square lattice in
+two dimensions there must be a phase transition, and it must happen at the
+value~\eqref{eq:ising-Kc} of the coupling.
+
 \appendix
 \chapter{The saddle-point method}
 \markboth{The saddle-point method}{The saddle-point method}
