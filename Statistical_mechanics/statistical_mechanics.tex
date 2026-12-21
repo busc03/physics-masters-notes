@@ -15632,7 +15632,7 @@ coexistence of two phases, Eq.~\eqref{eq:phase-coexistence-curve}.
 \paragraph{The lattice gas.} Lee and Yang (Phys.\ Rev.\ \textbf{87} (1952)
 410) proved this mechanism rigorously for an interacting model called the
 \emph{lattice gas model}. The lattice gas model is isomorphic to the Ising
-model, which we study in Chapter~\ref{chap:ising}.
+model, as we show in Sec.~\ref{sec:lattice-gas}.
 
 
 %Lezione 24
@@ -15804,14 +15804,618 @@ system near $T_c$, if the model and the real system have the same
 dimensionality $d$ and the same pattern $G\to G'$.
 
 
+%Lezione 24b (integrata il 21/12 su richiesta): definizione del modello di Ising,
+% simmetria Z_2, lattice gas, soluzione in d=1 con la matrice di trasferimento.
+% Fonti: solo appunti del docente, lez24.pdf pp. 319-332 (eqq. 1302-1351) e
+% lez25.pdf pp. 336-337 (eqq. 1364-1366); verifica su fonti/07_Modello_di_Ising.md.
+% Nessun appunto di Lorenzo ne' trascrizione per questa parte.
+% Non integrato: "Modello di Ising classico e sistemi quantistici a 2 stati"
+% (lez24.pdf p. 332 - lez25.pdf p. 336, eqq. 1352-1363).
+
+\section{The Ising model}
+\label{sec:ising-model}
+
+\subsection{Definition of the model}
+
+In real ferromagnetic materials the atoms form a more or less regular lattice.
+The atoms have a spin, and so a magnetic moment. The magnetic moments interact
+with each other, and they also interact with an external magnetic field
+$\vec B$. The Ising model is a very simplified description of this situation.
+It is defined by the following assumptions.
+
+The lattice is regular. Usually we take a (hyper)cubic lattice. On each of the
+$N$ sites of the lattice there is a dynamical variable
+\begin{equation}
+  s_i=\pm1 ,\qquad i=1,\dots,N .
+  \label{eq:ising-spin}
+\end{equation}
+The two values of $s_i$ represent the two possible eigenvalues of the third
+component of the magnetic moment, for a spin $1/2$.
+
+A microstate of the system is an assignment of the set of variables
+$\{s_i\}$, that is, a choice of $s_i=+1$ or $s_i=-1$ on every site
+(Fig.~\ref{fig:ising-microstate}). On each site there are two choices, so the
+number of microstates is
+\begin{equation}
+  \#\text{microstates}=2^N .
+  \label{eq:ising-microstates}
+\end{equation}
+
+For the interactions we make a very drastic approximation. Two magnetic
+moments $s_i$ and $s_j$ interact only if $\langle ij\rangle$ is a link of the
+lattice, that is, only if $s_i$ and $s_j$ are \emph{nearest neighbours}
+(Fig.~\ref{fig:ising-microstate}). The variables $s_i$ also interact with an
+external magnetic field $B$, which is the same at every site. The field enters
+through the combination
+\begin{equation}
+  h=B\,\mu_B ,
+  \label{eq:ising-field}
+\end{equation}
+where $\mu_B$ is the magnetic moment. The Hamiltonian of the Ising model is
+\begin{equation}
+  \boxed{\hat H=-J\sum_{\langle ij\rangle}s_is_j-h\sum_is_i .}
+  \label{eq:ising-hamiltonian}
+\end{equation}
+The microscopic parameter $J$ gives the strength of the coupling between
+nearest neighbours. To describe a ferromagnetic material we take
+\begin{equation}
+  J>0 .
+  \label{eq:ising-ferromagnetic}
+\end{equation}
+With $J>0$ the energy of a link $\langle ij\rangle$ is lower if the two spins
+are parallel, $s_is_j=1$. So the alignment of the spins with each other is
+favoured. The second term of Eq.~\eqref{eq:ising-hamiltonian},
+$-h\sum_is_i$, favours the alignment of the spins with the field $h$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.75,every node/.style={font=\small}]
+  \begin{scope}
+    \foreach \x in {0,...,4} \draw[gray!70] (\x,-0.4)--(\x,4.4);
+    \foreach \y in {0,...,4} \draw[gray!70] (-0.4,\y)--(4.4,\y);
+    \foreach \x/\y in {0/0,1/0,3/0,0/1,2/1,3/1,4/1,1/2,2/2,4/2,0/3,1/3,3/3,2/4,3/4,4/4}
+      \draw[fill=white] (\x,\y) circle (4pt);
+    \foreach \x/\y in {2/0,4/0,1/1,0/2,3/2,2/3,4/3,0/4,1/4}
+      \fill[accent] (\x,\y) circle (4pt);
+    \node at (2,-1.1) {a possible microstate};
+    \node[right] at (4.7,3) {$\circ$\; $s_i=+1$};
+    \node[right] at (4.7,2.3) {\textcolor{accent}{$\bullet$}\; $s_i=-1$};
+  \end{scope}
+  \begin{scope}[shift={(9.5,0.5)}]
+    \foreach \x in {0,...,2} \draw[gray!70] (\x,-0.4)--(\x,2.4);
+    \foreach \y in {0,...,2} \draw[gray!70] (-0.4,\y)--(2.4,\y);
+    \draw[accent,very thick] (0,1)--(2,1) (1,0)--(1,2);
+    \fill (1,1) circle (3pt) node[below right] {$s_i$};
+    \foreach \p in {(0,1),(2,1),(1,0),(1,2)} \draw[fill=white] \p circle (3pt);
+    \node[above] at (2,1.05) {$s_j$};
+    \node[above,accent] at (1.55,1) {\scriptsize$\langle ij\rangle$};
+    \node at (1,-1.6) {nearest neighbours of $s_i$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: a microstate of the Ising model on a square lattice is a choice
+of $s_i=\pm1$ on every site. Right: the spin $s_i$ interacts only with its
+nearest neighbours $s_j$, through the links $\langle ij\rangle$.}
+\label{fig:ising-microstate}
+\end{figure}
+
+The ground state, the state of minimum energy, depends on the sign of $h$:
+\begin{equation}
+  h>0:\quad s_i=+1\ \ \forall i ,\qquad\qquad
+  h<0:\quad s_i=-1\ \ \forall i .
+  \label{eq:ising-ground-state}
+\end{equation}
+All the spins are parallel to each other and to the field. Without the
+external field, $h=0$, the ground state is degenerate. There are two states of
+minimum energy:
+\begin{equation}
+  h=0:\quad s_i=+1\ \ \forall i\qquad\text{or}\qquad s_i=-1\ \ \forall i .
+  \label{eq:ising-ground-state-degenerate}
+\end{equation}
+
+\subsection{Partition function, free energy and magnetization}
+
+The partition function is the sum of the Boltzmann weight over all the
+microstates:
+\begin{equation}
+  Z=\sum_{\{s_i\}}e^{-\beta\hat H(\{s_i\})} .
+  \label{eq:ising-Z}
+\end{equation}
+The control variables are the number of sites $N$, the temperature $T$ and the
+external field $h$. $T$ and $h$ are both intensive. The model is defined on a
+lattice, so the volume $V$ plays no role. We write
+\begin{equation}
+  \boxed{Z(T,h,N)=e^{-\beta G(T,h,N)} .}
+  \label{eq:ising-G}
+\end{equation}
+In the thermodynamic limit the function $G$ is the thermodynamic potential for
+the control variables $T$, $h$, $N$. We call it $G$ because it is similar to
+the Gibbs free energy: it depends on two intensive variables, $T$ and $h$.
+
+The extensive variable conjugate to the field $h$ is the total
+\emph{magnetization} $M$. We get it from the free energy:
+\begin{equation}
+  M=-\Big(\frac{\partial G}{\partial h}\Big)_{T,N}
+  =\frac1\beta\Big(\frac{\partial\ln Z}{\partial h}\Big)_{T,N} .
+  \label{eq:ising-magnetization-G}
+\end{equation}
+The second form follows from Eq.~\eqref{eq:ising-G},
+$G=-\frac1\beta\ln Z$, at fixed $T$ and $N$. The magnetization is the average
+of the sum of the spins. To see this, we write the derivative of $\ln Z$ as
+$\frac1Z\,\partial Z/\partial h$ and we differentiate
+Eq.~\eqref{eq:ising-Z} under the sum:
+\begin{equation}
+  M=\frac1\beta\,\frac1Z\,\frac{\partial Z}{\partial h}
+  =\frac1{\beta Z}\sum_{\{s_i\}}\Big(-\beta\,\frac{\partial\hat H}{\partial h}\Big)
+  e^{-\beta\hat H}
+  =\frac1Z\sum_{\{s_i\}}\Big(-\frac{\partial\hat H}{\partial h}\Big)e^{-\beta\hat H} .
+\end{equation}
+The Hamiltonian~\eqref{eq:ising-hamiltonian} is linear in $h$, so
+$-\partial\hat H/\partial h=\sum_is_i$. Then
+\begin{equation}
+  \boxed{M=\sum_{\{s_i\}}\Big(\sum_is_i\Big)\frac{e^{-\beta\hat H(\{s_i\})}}Z
+  =\Big\langle\sum_is_i\Big\rangle .}
+  \label{eq:ising-magnetization}
+\end{equation}
+
+\subsection{The \texorpdfstring{$\mathbb Z_2$}{Z2} symmetry}
+\label{sec:ising-Z2}
+
+Now we take zero external field, $h=0$. The
+Hamiltonian~\eqref{eq:ising-hamiltonian} becomes
+\begin{equation}
+  \hat H=-J\sum_{\langle ij\rangle}s_is_j .
+  \label{eq:ising-hamiltonian-h0}
+\end{equation}
+This Hamiltonian is invariant under the \emph{parity} operation $\Pi$, which
+changes the sign of all the spins:
+\begin{equation}
+  \Pi:\quad s_i\;\longrightarrow\;-s_i\equiv\tilde s_i\qquad\forall i .
+  \label{eq:ising-parity}
+\end{equation}
+Each product $s_is_j$ contains two spins, so it does not change. If we apply
+$\Pi$ twice we come back to the start, $\Pi^2=\mathbb 1$. So $\Pi$ and the
+identity form a symmetry group $\mathbb Z_2$.
+
+The observable $\sum_is_i$ is an order parameter
+(Eq.~\eqref{eq:order-parameter}), because it is not invariant under
+$\mathbb Z_2$:
+\begin{equation}
+  \Pi:\quad\sum_is_i\;\longrightarrow\;-\Big(\sum_is_i\Big) .
+  \label{eq:ising-order-parameter}
+\end{equation}
+So a non-zero average $M=\langle\sum_is_i\rangle$ signals the spontaneous
+breaking of the $\mathbb Z_2$ symmetry.
+
+\paragraph{No symmetry breaking for finite $N$.} If the number of sites $N$ is
+finite, the symmetry cannot be broken. The reason is the following. Each
+$s_i$ takes the values $\pm1$, so summing over all the configurations of the
+$s_i$ or over all the configurations of the $\tilde s_i=-s_i$ is exactly the
+same thing. So in Eq.~\eqref{eq:ising-magnetization} we can change the
+summation variables from $s_i$ to $\tilde s_i$:
+\begin{equation}
+  M=\sum_{\{s_i\}}\Big(\sum_is_i\Big)\frac{e^{-\beta\hat H(\{s_i\})}}Z
+  =\sum_{\{\tilde s_i\}}\Big(-\sum_i\tilde s_i\Big)
+  \frac{e^{-\beta\hat H(\{\tilde s_i\})}}Z .
+\end{equation}
+In the second step we used $s_i=-\tilde s_i$ and the invariance of $\hat H$:
+$\hat H(\{s_i\})=\hat H(\{\tilde s_i\})$. The variables $\tilde s_i$ are
+summed over, so they are dummy variables. We can rename them $\tilde s_i\to
+s_i$. Then the right-hand side is $-M$:
+\begin{equation}
+  M=-\sum_{\{s_i\}}\Big(\sum_is_i\Big)\frac{e^{-\beta\hat H(\{s_i\})}}Z=-M
+  \quad\Longrightarrow\quad M=0 .
+  \label{eq:ising-M-zero}
+\end{equation}
+
+For finite $N$ these manipulations are certainly correct, because all the sums
+are finite. In the thermodynamic limit $N\to\infty$, instead, problems of
+boundary conditions and of convergence appear. In principle they can make
+these manipulations invalid. Then an ordered phase can appear, with $M\neq0$,
+where the $\mathbb Z_2$ symmetry is broken.
+
+This is similar to the result of the Lee--Yang theory
+(Sec.~\ref{sec:lee-yang}): phase transitions are related to points where the
+partition function is not analytic. Each term of the partition function is
+analytic in $\beta$. So a finite sum of such terms is also analytic. Only if
+there are infinitely many terms, and the sum becomes a series, the partition
+function can become non-analytic.
+
+\paragraph{The symmetry with an external field.} With an external field $h$,
+the parity maps the model with field $h$ into the model with field $-h$:
+\begin{equation}
+  \hat H(\{s_i\},h)=\hat H(\{\tilde s_i\},-h) .
+  \label{eq:ising-parity-field}
+\end{equation}
+It is still true that $\sum_{\{s_i\}}=\sum_{\{\tilde s_i\}}$. So the
+partition function~\eqref{eq:ising-Z} does not change if we change the sign of
+$h$:
+\begin{equation}
+  Z(T,h,N)=Z(T,-h,N) .
+  \label{eq:ising-Z-parity}
+\end{equation}
+By Eq.~\eqref{eq:ising-G} the same holds for the free energy,
+\begin{equation}
+  G(T,h,N)=G(T,-h,N) ,
+\end{equation}
+and by Eq.~\eqref{eq:ising-magnetization-G}, where we differentiate with
+respect to $h$, the magnetization changes sign:
+\begin{equation}
+  M(T,h,N)=-M(T,-h,N) .
+  \label{eq:ising-M-parity}
+\end{equation}
+
+The Ising model is very simplified, but it captures the essence of the
+spontaneous breaking of a $\mathbb Z_2$ symmetry. We will see that for
+lattices in dimension $d>1$ the model has the ferromagnetic phase transition
+and an ordered phase. Because of universality
+(Sec.~\ref{sec:universality}), the Ising model then describes some essential
+features of many systems with a similar symmetry pattern. Some of these
+systems are in fields far from physics, such as biology or economics.
+
+\section{The lattice gas model}
+\label{sec:lattice-gas}
+
+The Ising model is isomorphic to a simplified model of an interacting classical
+gas, called the \emph{lattice gas model}. The lattice gas model is a starting
+point for the study of the gas--liquid transition.
+% Dagli appunti del docente (p. 326): con idee analoghe si costruiscono modelli
+% piu' complessi (multistate/Potts models, decorated lattices, ...).
+
+\subsection{The model}
+
+The volume $V$ of the gas is divided into elementary cells of volume $v_0$.
+The volume $v_0$ is the "excluded volume" of a repulsive hard core in the
+intermolecular potential (Fig.~\ref{fig:model-potentials}). So each cell
+contains at most one particle. If $N$ is the number of cells, the volume of the
+gas is
+\begin{equation}
+  V=Nv_0 .
+  \label{eq:lattice-gas-volume}
+\end{equation}
+Note that here $N$ is the number of cells, \emph{not} the number of particles.
+We call the number of particles $N_{\mathrm{part}}$.
+
+The attractive part of the potential is modelled in a very simple way. Two
+particles in nearest-neighbour cells have energy $-\varepsilon$. In this very
+rough model we neglect the kinetic energy of the particles. So the model
+should be used at temperatures that are not too high.
+
+We work in the grand canonical ensemble, so the number of particles
+$N_{\mathrm{part}}$ can fluctuate. Each microstate is a set of occupation
+numbers
+\begin{equation}
+  \{n_i\} ,\qquad n_i=0,1 ,\qquad i=1,\dots,N ,
+  \label{eq:lattice-gas-occupation}
+\end{equation}
+where $n_i=0$ means that the cell $i$ is empty and $n_i=1$ means that the cell
+$i$ is occupied. The total energy and the number of particles of the microstate
+$\{n_i\}$ are
+\begin{equation}
+  E(\{n_i\})=-\varepsilon\sum_{\langle ij\rangle}n_in_j ,\qquad
+  N_{\mathrm{part}}(\{n_i\})=\sum_in_i .
+  \label{eq:lattice-gas-energy}
+\end{equation}
+The product $n_in_j$ is $1$ only if both cells are occupied, so only the
+pairs of occupied neighbouring cells contribute to the energy. The grand
+canonical partition function is
+\begin{equation}
+  \mathcal Q(T,V,\mu)=\sum_{\{n_i\}}
+  e^{\beta\varepsilon\sum_{\langle ij\rangle}n_in_j+\beta\mu\sum_in_i} ,
+  \label{eq:lattice-gas-Q}
+\end{equation}
+where $\mu$ is the chemical potential.
+
+\subsection{The map to the Ising model}
+
+The map between the two models is shown in Fig.~\ref{fig:lattice-gas-ising}.
+The cells of the lattice gas are the plaquettes of the lattice on which we
+define the Ising model; in other words, the Ising sites sit at the centres of
+the cells. An occupied cell, $n_i=1$, corresponds to a spin up, $s_i=+1$. An
+empty cell, $n_i=0$, corresponds to a spin down, $s_i=-1$. Explicitly,
+\begin{equation}
+  s_i=2n_i-1
+  \quad\Longleftrightarrow\quad
+  n_i=\frac{s_i+1}2 .
+  \label{eq:lattice-gas-map}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.7,every node/.style={font=\small}]
+  \begin{scope}
+    \draw (0,0) grid (5,5);
+    \foreach \x/\y in {1/3,2/3,2/2,3/2,1/2,3/1,4/4}
+      \fill[accent!35] (\x,\y) rectangle ++(1,1);
+    \foreach \x/\y in {1/3,2/3,2/2,3/2,1/2,3/1,4/4}
+      \fill[accent] (\x+0.5,\y+0.5) circle (4pt);
+    \node at (2.5,-0.7) {lattice gas: $n_i=1$ (filled), $n_i=0$ (empty)};
+  \end{scope}
+  \draw[<->,thick] (5.8,2.5)--(7.2,2.5);
+  \begin{scope}[shift={(8,0)}]
+    \draw[gray!60] (0,0) grid (5,5);
+    \foreach \x in {0.5,1.5,...,4.5} \draw (\x,0.2)--(\x,4.8);
+    \foreach \y in {0.5,1.5,...,4.5} \draw (0.2,\y)--(4.8,\y);
+    \foreach \x in {0,...,4} \foreach \y in {0,...,4}
+      \draw[fill=white] (\x+0.5,\y+0.5) circle (4pt);
+    \foreach \x/\y in {1/3,2/3,2/2,3/2,1/2,3/1,4/4}
+      \fill[accent] (\x+0.5,\y+0.5) circle (4pt);
+    \node at (2.5,-0.7) {Ising: \textcolor{accent}{$\bullet$} $s_i=+1$,\; $\circ$ $s_i=-1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The map between the lattice gas model and the Ising model. The Ising
+sites sit at the centres of the cells. An occupied cell is a spin $+1$ and an
+empty cell is a spin $-1$.}
+\label{fig:lattice-gas-ising}
+\end{figure}
+
+Now we write the exponent of Eq.~\eqref{eq:lattice-gas-Q} with the
+spins~\eqref{eq:lattice-gas-map}. Let $q$ be the coordination number of the
+lattice, that is, the number of nearest neighbours of a site ($q=4$ for the
+square lattice in two dimensions). We need two facts. First, a sum over links
+of $s_i+s_j$ contains each spin once for each link that enters its site, so
+$\sum_{\langle ij\rangle}(s_i+s_j)=q\sum_is_i$. Second, the number of links is
+$\sum_{\langle ij\rangle}1=Nq/2$. Then
+\begin{align}
+  \varepsilon\sum_{\langle ij\rangle}n_in_j+\mu\sum_in_i
+  &=\frac\varepsilon4\sum_{\langle ij\rangle}(s_i+1)(s_j+1)
+   +\frac\mu2\sum_i(s_i+1)\notag\\
+  &=\frac\varepsilon4\sum_{\langle ij\rangle}s_is_j
+   +\frac\varepsilon4\sum_{\langle ij\rangle}(s_i+s_j)
+   +\frac\varepsilon4\sum_{\langle ij\rangle}1
+   +\frac\mu2\sum_is_i+\frac N2\,\mu\notag\\
+  &=\frac\varepsilon4\sum_{\langle ij\rangle}s_is_j
+   +\frac{\varepsilon q}4\sum_is_i+\frac{\varepsilon}4\,\frac{Nq}2
+   +\frac\mu2\sum_is_i+\frac N2\,\mu\notag\\
+  &=\hl{\frac\varepsilon4}\sum_{\langle ij\rangle}s_is_j
+   +\hl{\frac12\Big(\mu+\frac{\varepsilon q}2\Big)}\sum_is_i
+   +\hlb{\frac N2\Big(\mu+\frac{\varepsilon q}4\Big)} .
+  \label{eq:lattice-gas-exponent}
+\end{align}
+% Corretto: negli appunti del docente (p. 328bis, eq. 1334-1) compare
+% (eps/2) q sum_i s_i e quindi h = (mu + eps q)/2, mu = -eps q per h = 0.
+% Poiche' sum_<ij>(s_i+s_j) = q sum_i s_i, il coefficiente giusto e' eps q/4:
+% h = (mu + eps q/2)/2 e h = 0 <=> mu = -eps q/2. Il termine costante
+% N/2 (mu + eps q/4) coincide con quello del docente.
+The first two terms have the form of $-\hat H$ of the Ising
+model~\eqref{eq:ising-hamiltonian}, with parameters
+\begin{equation}
+  \boxed{J=\frac\varepsilon4 ,\qquad h=\frac12\Big(\mu+\frac{\varepsilon q}2\Big) .}
+  \label{eq:lattice-gas-ising-parameters}
+\end{equation}
+The last term in ochre is a constant: it does not depend on the microstate.
+So the exponent of $\mathcal Q$ is $-\beta\hat H+\text{const}$. A constant shift
+of the energy is irrelevant. It factors out of the partition function, and it
+does not change the probability of the microstates, so it does not change the
+averages of the observables. The configurations $\{n_i\}$ and $\{s_i\}$ are in
+one-to-one correspondence, so $\sum_{\{n_i\}}=\sum_{\{s_i\}}$. Then
+\begin{equation}
+  \boxed{\mathcal Q(T,V,\mu)=\text{const}\times Z(T,N,h) .}
+  \label{eq:lattice-gas-Q-Z}
+\end{equation}
+With the correspondences~\eqref{eq:lattice-gas-map}
+and~\eqref{eq:lattice-gas-ising-parameters}, the lattice gas model and the
+Ising model are equivalent. In particular, zero field $h=0$, where the
+$\mathbb Z_2$ symmetry holds, corresponds to the chemical potential
+$\mu=-\varepsilon q/2$.
+
+The average number of particles of the lattice gas is related to the
+magnetization~\eqref{eq:ising-magnetization}:
+\begin{equation}
+  \langle N_{\mathrm{part}}\rangle=\Big\langle\sum_in_i\Big\rangle
+  =\frac12\Big\langle\sum_i(s_i+1)\Big\rangle=\frac{M+N}2 .
+  \label{eq:lattice-gas-N}
+\end{equation}
+So the appearance of a magnetization in the Ising model corresponds, in the
+lattice gas model, to the condensation of the particles into a liquid phase.
+
+\section{The Ising model in one dimension}
+\label{sec:ising-1d}
+
+\subsection{The transfer matrix}
+
+We consider a one-dimensional lattice, that is, a chain of spins
+$s_1,s_2,\dots,s_N$. For simplicity we choose periodic boundary conditions:
+the chain is closed, so $s_N$ and $s_1$ are nearest neighbours
+(Fig.~\ref{fig:ising-chain}). We write this as
+\begin{equation}
+  s_{N+1}=s_1 .
+  \label{eq:ising-chain-periodic}
+\end{equation}
+Other boundary conditions can also be treated without problems. Periodic
+conditions are especially simple, and anyway the thermodynamic quantities do
+not depend on the boundary conditions.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \begin{scope}
+    \foreach \i/\l in {0/s_1,1/s_2,2/s_3} {\fill (\i,0) circle (2pt); \node[below] at (\i,-0.1) {$\l$};}
+    \draw (0,0)--(2.5,0); \draw[dashed] (2.5,0)--(3.5,0); \draw (3.5,0)--(4,0);
+    \fill (4,0) circle (2pt); \node[below] at (4,-0.1) {$s_N$};
+    \node at (2,-1.1) {open chain};
+  \end{scope}
+  \begin{scope}[shift={(7.5,0)}]
+    \draw (0,0) circle (1);
+    \foreach \a/\l in {90/s_1,45/s_2,0/s_3,135/s_N,180/s_{N-1}}
+      {\fill (\a:1) circle (2pt); \node at (\a:1.4) {$\l$};}
+    \draw[dashed,white,line width=2pt] (210:1) arc (210:330:1);
+    \draw[dashed] (210:1) arc (210:330:1);
+    \node[right] at (1.7,0.2) {$s_{N+1}=s_1$};
+    \node at (0,-1.6) {closed chain};
+  \end{scope}
+\end{tikzpicture}
+\caption{The one-dimensional Ising model. With periodic boundary conditions the
+chain is closed, and $s_N$ and $s_1$ are nearest neighbours.}
+\label{fig:ising-chain}
+\end{figure}
+
+The partition function of this interacting model can be computed exactly. On
+the closed chain the links are the pairs $(i,i+1)$, so
+\begin{equation}
+  \sum_{\langle ij\rangle}s_is_j=\sum_{i=1}^Ns_is_{i+1} ,
+  \label{eq:ising-chain-links}
+\end{equation}
+because only sites whose indices differ by $1$ are nearest neighbours. We also
+write the field term in a symmetric way between $s_i$ and $s_{i+1}$. By the
+periodicity~\eqref{eq:ising-chain-periodic},
+$\sum_is_{i+1}=\sum_is_i$, so
+$\sum_is_i=\frac12\big(\sum_is_i+\sum_is_{i+1}\big)$. Then
+Eq.~\eqref{eq:ising-Z} becomes
+\begin{equation}
+  Z=\sum_{\{s_i\}}e^{\beta J\sum_{\langle ij\rangle}s_is_j+\beta h\sum_is_i}
+  =\sum_{\{s_i\}}e^{\beta J\sum_{i=1}^Ns_is_{i+1}
+   +\frac{\beta h}2\left(\sum_is_i+\sum_is_{i+1}\right)} .
+  \label{eq:ising-chain-Z}
+\end{equation}
+The exponent is a sum over $i$, so the exponential is a product over $i$:
+\begin{equation}
+  Z=\sum_{\{s_i\}}\prod_{i=1}^N
+  \underbrace{e^{\beta Js_is_{i+1}+\frac{\beta h}2s_i+\frac{\beta h}2s_{i+1}}}_{T_{s_i,s_{i+1}}}
+  =\sum_{s_1,s_2,\dots,s_N}T_{s_1s_2}\,T_{s_2s_3}\cdots T_{s_{N-1}s_N}\,T_{s_Ns_1} ,
+  \label{eq:ising-chain-product}
+\end{equation}
+where in the last factor we used the periodicity, $s_{N+1}=s_1$.
+
+The quantity $T_{s_i,s_{i+1}}$ depends only on $s_i$ and $s_{i+1}$. Each spin
+has two values, so $T_{s_i,s_{i+1}}$ has four possible values. We see them as
+the elements of a $2\times2$ matrix, with rows labelled by $s_i=+1,-1$ and
+columns labelled by $s_{i+1}=+1,-1$:
+\begin{equation}
+  \boxed{\hat T=\begin{pmatrix}
+    e^{\beta J+\beta h} & e^{-\beta J}\\
+    e^{-\beta J} & e^{\beta J-\beta h}
+  \end{pmatrix} .}
+  \label{eq:ising-transfer-matrix}
+\end{equation}
+For example, the element with $s_i=s_{i+1}=+1$ is
+$e^{\beta J+\frac{\beta h}2+\frac{\beta h}2}=e^{\beta J+\beta h}$, and the
+elements with $s_i=-s_{i+1}$ are $e^{-\beta J}$, because the two field terms
+cancel. The matrix $\hat T$ is called the \emph{transfer matrix} of the system.
+In Eq.~\eqref{eq:ising-chain-product} each sum over an intermediate spin is
+the sum over the index of a matrix product, and the last factor closes the
+chain. So the partition function is simply a trace:
+\begin{equation}
+  \boxed{Z=\operatorname{Tr}\big(\hat T^N\big) .}
+  \label{eq:ising-Z-trace}
+\end{equation}
+
+\subsection{Eigenvalues and free energy}
+
+The matrix $\hat T$ can be diagonalized. Its eigenvalues are the solutions of
+the secular equation $\det(\hat T-\lambda\mathbb 1)=0$:
+\begin{equation}
+  \lambda^2-\lambda\,\big(e^{\beta J+\beta h}+e^{\beta J-\beta h}\big)
+  +e^{2\beta J}-e^{-2\beta J}=0 ,
+\end{equation}
+that is, $\lambda^2-2\lambda\,e^{\beta J}\cosh\beta h+2\sinh(2\beta J)=0$. The
+two solutions are
+\begin{equation}
+  \lambda_\pm=e^{\beta J}\cosh\beta h
+  \pm\sqrt{e^{2\beta J}\cosh^2\beta h-2\sinh(2\beta J)} ,
+\end{equation}
+and taking $e^{\beta J}$ out of the square root,
+\begin{equation}
+  \boxed{\lambda_\pm=e^{\beta J}\Big(\cosh\beta h\pm
+  \sqrt{\cosh^2\beta h-2e^{-2\beta J}\sinh(2\beta J)}\Big) ,\qquad
+  \lambda_+>\lambda_- .}
+  \label{eq:ising-eigenvalues}
+\end{equation}
+In the basis of the eigenvectors $\hat T$ is diagonal, so
+$\hat T^N=\operatorname{diag}(\lambda_+^N,\lambda_-^N)$. The trace does not
+depend on the basis, so Eq.~\eqref{eq:ising-Z-trace} gives
+\begin{equation}
+  \boxed{Z=\lambda_+^N+\lambda_-^N
+  =\lambda_+^N\Big(1+\Big(\frac{\lambda_-}{\lambda_+}\Big)^N\Big) .}
+  \label{eq:ising-Z-eigenvalues}
+\end{equation}
+In the thermodynamic limit $N\to\infty$ we have $\lambda_-/\lambda_+<1$, so
+$(\lambda_-/\lambda_+)^N\to0$. Only the largest eigenvalue survives:
+\begin{equation}
+  Z\simeq\lambda_+^N .
+  \label{eq:ising-Z-largest}
+\end{equation}
+From Eq.~\eqref{eq:ising-G} we get the free energy,
+$G=-\frac1\beta\ln Z=-\frac N\beta\ln\lambda_+$. With
+Eq.~\eqref{eq:ising-eigenvalues}, $\ln\lambda_+=\beta J+\ln(\cosh\beta h+\dots)$,
+so
+\begin{equation}
+  \boxed{G=-NJ-\frac N\beta\ln\Big(\cosh\beta h
+  +\sqrt{\cosh^2\beta h-2e^{-2\beta J}\sinh(2\beta J)}\Big) .}
+  \label{eq:ising-1d-G}
+\end{equation}
+
+\subsection{Magnetization}
+
+We compute the magnetization with Eq.~\eqref{eq:ising-magnetization-G},
+$M=-(\partial G/\partial h)_{T,N}$. Call $c=\cosh\beta h$, $s=\sinh\beta h$ and
+$R=\sqrt{c^2-2e^{-2\beta J}\sinh(2\beta J)}$. Only $c$ depends on $h$, with
+$\partial c/\partial h=\beta s$, and so $\partial R/\partial h=\beta cs/R$.
+Then
+\begin{equation}
+  \frac\partial{\partial h}\ln(c+R)
+  =\frac{\beta s+\beta cs/R}{c+R}
+  =\frac{\beta s\,(R+c)}{R\,(c+R)}
+  =\frac{\beta s}R .
+\end{equation}
+Multiplying by $N/\beta$ we get
+\begin{equation}
+  \boxed{M=N\,\frac{\sinh\beta h}
+  {\sqrt{\cosh^2\beta h-2e^{-2\beta J}\sinh(2\beta J)}} .}
+  \label{eq:ising-1d-M}
+\end{equation}
+% Gli appunti del docente lasciano i passaggi per esercizio: li ho esplicitati io.
+With an external field the system has a magnetization. Without external field,
+$\sinh\beta h=0$, so for every $T\neq0$
+\begin{equation}
+  M(h=0)=0 .
+  \label{eq:ising-1d-M-zero}
+\end{equation}
+So in one dimension the spontaneous magnetization is always zero. The system is
+always in the disordered phase, where the $\mathbb Z_2$ symmetry is preserved.
+For lattices in dimension $d>1$, instead, there is a ferromagnetic phase
+transition. In $d=1$ the coupling terms, which tend to order the system, are
+too weak, because each site has only two nearest neighbours.
+
+\subsection{Zero external field}
+
+At zero field the exact partition function is a special case of
+Eq.~\eqref{eq:ising-Z-eigenvalues}. In Eq.~\eqref{eq:ising-eigenvalues} we put
+$h=0$, so $\cosh\beta h=1$. Under the square root,
+$1-2e^{-2\beta J}\sinh(2\beta J)=1-e^{-2\beta J}\big(e^{2\beta J}-e^{-2\beta J}\big)
+=e^{-4\beta J}$, so the square root is $e^{-2\beta J}$. Then
+\begin{equation}
+  \lambda_\pm=e^{\beta J}\pm e^{-\beta J}
+  \quad\Longrightarrow\quad
+  \lambda_+=2\cosh\beta J ,\qquad\lambda_-=2\sinh\beta J ,
+  \label{eq:ising-1d-eigenvalues-h0}
+\end{equation}
+and so
+\begin{equation}
+  \boxed{Z=(2\cosh\beta J)^N+(2\sinh\beta J)^N .}
+  \label{eq:ising-1d-Z-h0}
+\end{equation}
+For $N\to\infty$ we neglect the second term, and the free energy is
+\begin{equation}
+  G=-\frac N\beta\ln\big(2\cosh\beta J\big) .
+  \label{eq:ising-1d-G-h0}
+\end{equation}
+For $T>0$, that is, $\beta<\infty$, this is an analytic function of $\beta$.
+There are no singularities in $G$ or in its derivatives of any order. So in
+one dimension there is no phase transition.
+
+The one-dimensional model at $h=0$ can also be solved easily with methods
+different from the transfer matrix. These methods can be used also in a
+generic dimension $d$, and they give important information. The transfer
+matrix method can also solve exactly the two-dimensional Ising model at zero
+field (Onsager, 1944). This solution shows that in $d=2$ the Ising model has
+the ferromagnetic phase transition. For $d>2$ no exact solution is known.
+
+
 %Lezione 25
 % Fonti: appunti di Lorenzo (lessons_MS.pdf, 4 pp.; lessons_MS 2.pdf, 3 pp.),
 % trascrizioni "Nuova registrazione 10" e "11". Verifica su fonti/07_Modello_di_Ising.md
 % (sezioni "Sviluppo ad alta temperatura", "Espansione a basse temperature",
 % "Dualita' di Kramers Wannier", "Determinazione esatta della temperatura critica").
-% NB: la definizione del modello di Ising, la simmetria Z_2 e la soluzione in d=1
-% con la matrice di trasferimento non sono ancora nella dispensa: quando entrano,
-% aggiungere qui i \eqref (vedi i commenti "TODO eqref").
 
 % Diagrammi del triangolo: #1,#2,#3 = 1 se il link 12, 23, 31 e' occupato.
 \newcommand{\isingtri}[3]{%
@@ -15828,7 +16432,7 @@ dimensionality $d$ and the same pattern $G\to G'$.
 \label{sec:ising-high-temperature}
 
 In one dimension the Ising model can be solved exactly, but it has no phase
-transition. % TODO eqref: soluzione in d=1 con la matrice di trasferimento.
+transition (Sec.~\ref{sec:ising-1d}, Eq.~\eqref{eq:ising-1d-G-h0}).
 In more dimensions an exact solution is much harder. So we look for other
 methods to compute the partition function. The first method is the
 \emph{high-temperature expansion}. In one dimension the expansion gives back
@@ -15845,6 +16449,7 @@ $G$. The graph $G$ has $N$ nodes. On each node $i$ there is a spin variable
 The graph has $L$ links. A link $\langle ij\rangle$ connects the node $i$ to
 the node $j$. Two spins interact only if their nodes are connected by a link.
 We work at zero external field, so the Hamiltonian is
+Eq.~\eqref{eq:ising-hamiltonian-h0},
 \begin{equation}
   \hat H=-J\sum_{\langle ij\rangle}s_is_j .
 \end{equation}
@@ -16086,12 +16691,10 @@ Eq.~\eqref{eq:ising-ht-expansion} gives
   \label{eq:ising-ht-chain}
 \end{equation}
 This is exactly the result of the transfer matrix,
-$Z=\lambda_+^N+\lambda_-^N$, where $\lambda_+=2\cosh K$ and
-$\lambda_-=2\sinh K$ are the two eigenvalues of the transfer matrix at zero
-field.
-% Gli autovalori lambda_+ = 2cosh K, lambda_- = 2 sinh K a campo nullo sono presi
-% da fonti/07_Modello_di_Ising.md (eq. 76-77): negli appunti c'e' solo "eigenvalues
-% of transfer matrix". TODO eqref alla soluzione in d=1 quando sara' integrata.
+Eq.~\eqref{eq:ising-1d-Z-h0}: $Z=\lambda_+^N+\lambda_-^N$, where
+$\lambda_+=2\cosh K$ and $\lambda_-=2\sinh K$ are the two eigenvalues of the
+transfer matrix at zero field, Eq.~\eqref{eq:ising-1d-eigenvalues-h0}, with
+$\beta J=K$.
 In this case it is easy to count all the polygons, so the expansion gives the
 full result.
 \end{examplebox}
@@ -16120,7 +16723,7 @@ cluster expansion for the interacting gas, Eq.~\eqref{eq:cluster-diagrams},
 which leads to the virial expansion~\eqref{eq:interacting-virial}. In fact the
 high-temperature expansion of the Ising model is the cluster expansion of the
 lattice gas model, the model that is equivalent to the Ising model
-(Sec.~\ref{sec:lee-yang}).
+(Sec.~\ref{sec:lattice-gas}).
 
 A perturbative expansion like Eq.~\eqref{eq:ising-ht-expansion} cannot
 capture a phase transition by itself. To describe a phase transition we need
@@ -16450,7 +17053,7 @@ conditions one can also include them, but this is not simple.
 
 \subsection{The free energy and the critical coupling}
 
-The free energy is $G=-\frac1\beta\ln Z$. We take the logarithm of the
+The free energy is $G=-\frac1\beta\ln Z$, Eq.~\eqref{eq:ising-G}. We take the logarithm of the
 Kramers--Wannier relation~\eqref{eq:kw-relation}:
 \begin{equation}
   G(K)=-\frac1\beta\Big[\ln Z(\tilde K)+N\ln\sinh(2K)-\ln2\Big] .
