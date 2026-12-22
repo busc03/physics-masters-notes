@@ -17160,6 +17160,1032 @@ expansions, but it predicts a non-perturbative fact. On the square lattice in
 two dimensions there must be a phase transition, and it must happen at the
 value~\eqref{eq:ising-Kc} of the coupling.
 
+
+%Lezione 26 (prima parte)
+% Fonti: appunti del docente annotati da Lorenzo ("lez26 trascinato", pp. 356-361 e
+% 370-374, eqq. 1433-1453 e 1485-1502) e 12 foto della lavagna del 22/12. Nessuna
+% trascrizione. Verifica su fonti/07_Modello_di_Ising.md.
+% Il conto di M vicino a T_c viene da fonti/lez26.pdf p. 360-bis (richiamata a p. 360).
+% Non integrato: "Correlatori" (segnato NC), pp. 361-370; NB eq. 1492 (segnato NO).
+
+\section{Onsager's solution in two dimensions}
+\label{sec:onsager}
+
+In 1944 Lars Onsager published the exact derivation of the partition function
+of the two-dimensional Ising model, at zero external field, $h=0$. The
+derivation uses the transfer matrix, as in the one-dimensional case
+(Sec.~\ref{sec:ising-1d}). Here we describe the idea of the method, and then
+we give the result without the full calculation.
+
+\subsection{The transfer matrix in two dimensions}
+
+We consider a square lattice with $N=M^2$ sites, that is, $M$ rows and $M$
+columns. In this subsection $M$ is the number of rows, not the magnetization.
+We read the two-dimensional system as the evolution in ``time'' of a
+\emph{quantum} system in one dimension. The choice of the direction of the
+evolution is arbitrary. We choose the horizontal direction
+(Fig.~\ref{fig:onsager-transfer}). Then the quantum system is one-dimensional
+in this sense: its degrees of freedom are all the spins of one vertical
+column.
+
+A state of the quantum system is a configuration of one column. We call $s_a$
+the spin in the row $a$ of the column:
+\begin{equation}
+  |A\rangle=|s_1\rangle\otimes|s_2\rangle\otimes\dots\otimes|s_M\rangle ,
+  \qquad s_a=\pm1 ,\quad a=1,\dots,M .
+  \label{eq:onsager-column-state}
+\end{equation}
+Each spin has a two-dimensional space of states. The states $|A\rangle$ belong
+to the tensor product of $M$ of these spaces, so they belong to a space of
+dimension $2^M$. These states are called \emph{spinorial}. The reason is that
+we can see them as a spinor representation of a group of rotations. This
+group is $\mathrm{SO}(2M)$, the rotations in $2M$ dimensions.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \foreach \y in {0,...,3} {
+    \draw[gray!70] (-0.4,\y)--(3.5,\y);
+    \draw[gray!70,dashed] (3.5,\y)--(4.3,\y);}
+  \foreach \x in {0,...,3} \draw[gray!70] (\x,-0.4)--(\x,3.4);
+  \draw[accent,thick,rounded corners=6pt] (-0.28,-0.45) rectangle (0.28,3.45);
+  \draw[accent,thick,dashed,rounded corners=6pt] (0.72,-0.45) rectangle (1.28,3.45);
+  \foreach \x/\y in {0/0,0/1,0/3,1/0,1/2,1/3,2/0,2/3,3/2,3/3}
+    \draw[fill=white] (\x,\y) circle (3.5pt);
+  \foreach \x/\y in {0/2,1/1,2/1,2/2,3/0,3/1}
+    \fill[accent] (\x,\y) circle (3.5pt);
+  \node[below] at (0,-0.5) {$|A\rangle$};
+  \node[below] at (1,-0.5) {$|B\rangle$};
+  \draw[->,accent,thick] (0,3.6) to[bend left=50] node[above] {$T_{AB}$} (1,3.6);
+  \draw[->,thick] (5,1.5)--(7.4,1.5);
+  \node[align=center,below] at (6.2,1.4) {direction of the\\ ``time'' evolution};
+  \node[right] at (5,3) {$\circ$\; $s=+1$};
+  \node[right] at (5,2.4) {\textcolor{accent}{$\bullet$}\; $s=-1$};
+\end{tikzpicture}
+\caption{The square lattice as the evolution of a column of spins. The transfer
+matrix element $T_{AB}$ connects the state $|A\rangle$ of one column to the
+state $|B\rangle$ of the next column.}
+\label{fig:onsager-transfer}
+\end{figure}
+
+The transfer matrix element $T_{AB}$ encodes the probability amplitude that
+the system evolves from the state $|A\rangle$ to the state $|B\rangle$ in one
+step. We can find $T_{AB}$ explicitly from the Boltzmann weights of the
+two-dimensional model. With periodic boundary conditions in the horizontal
+direction, the $M$ steps give a trace, exactly as in
+Eq.~\eqref{eq:ising-Z-trace}:
+\begin{equation}
+  \boxed{Z=\operatorname{Tr}\big(\hat T^M\big) ,\qquad
+  \hat T\ \text{is a}\ 2^M\times2^M\ \text{matrix} .}
+  \label{eq:onsager-Z-trace}
+\end{equation}
+
+There is an important difference from $d=1$. In $d=1$ the transfer matrix is
+always a $2\times2$ matrix. In $d=2$ the size $2^M$ of the transfer matrix
+becomes infinite in the thermodynamic limit $M\to\infty$. For this reason a
+non-analytic behaviour of $Z$ is possible in this limit.
+
+\subsection{The exact partition function}
+
+The transfer matrix can be written with the ``$\gamma$ matrices'' of the
+spinors of $\mathrm{SO}(2M)$, which satisfy the Clifford algebra. With these
+algebraic properties one can compute $Z$. The calculation is not simple, and
+we give only the result. With $K=\beta J$, for large $N$,
+% CORREZIONE: lavagna, docente (eq. 1435) e 07_...md (eq. 139) hanno 2cosh K.
+% Con I e kappa dati qui sotto il prefattore giusto e' 2cosh(2K): per K grande I->0
+% e deve valere Z ~ e^{2NK} (2N link soddisfatti); per K piccolo ln Z/N = ln2 + K^2.
+% Verificato anche numericamente con la matrice di trasferimento (M=10).
+\begin{equation}
+  \boxed{Z=\big(2\cosh(2K)\;e^{I}\big)^N ,}
+  \label{eq:onsager-Z}
+\end{equation}
+where $I$ is the integral
+\begin{equation}
+  I=\int_0^\pi\frac{d\varphi}{2\pi}\,
+  \ln\frac{1+\sqrt{1-\kappa^2\sin^2\varphi}}2 ,
+  \label{eq:onsager-integral}
+\end{equation}
+and the parameter $\kappa$ depends on the coupling $K$:
+\begin{equation}
+  \kappa=\frac{2\sinh(2K)}{\cosh^2(2K)}
+  =\frac{2\sinh(2K)}{1+\sinh^2(2K)} .
+  \label{eq:onsager-kappa}
+\end{equation}
+In the last step we used $\cosh^2x=1+\sinh^2x$. The parameter $\kappa$ is not
+the Boltzmann constant $k$.
+
+From Eq.~\eqref{eq:ising-G}, $G=-\frac1\beta\ln Z$, the free energy at $h=0$ is
+\begin{equation}
+  \boxed{G=-\frac N\beta\ln\big(2\cosh(2K)\big)\;\hl{-\;\frac N\beta\,I} .}
+  \label{eq:onsager-G}
+\end{equation}
+
+\subsection{The critical point}
+
+The first term of Eq.~\eqref{eq:onsager-G} is analytic. So a non-analyticity
+can come only from the term with $I$. The integral
+\eqref{eq:onsager-integral} contains a square root, and a square root has a
+branch point where its argument is zero. The argument is
+$1-\kappa^2\sin^2\varphi$. The largest value of $\sin^2\varphi$ is $1$, at
+$\varphi=\pi/2$. So the argument reaches zero inside the integration interval
+when
+\begin{equation}
+  \kappa=\kappa_c=1 .
+  \label{eq:onsager-kappa-c}
+\end{equation}
+We insert Eq.~\eqref{eq:onsager-kappa} in this condition:
+\begin{equation}
+  \frac{2\sinh(2K_c)}{1+\sinh^2(2K_c)}=1
+  \quad\Longrightarrow\quad
+  \sinh^2(2K_c)-2\sinh(2K_c)+1=0 .
+\end{equation}
+The left-hand side is a perfect square:
+\begin{equation}
+  \big(\sinh(2K_c)-1\big)^2=0
+  \quad\Longrightarrow\quad
+  \boxed{\sinh(2K_c)=1 .}
+  \label{eq:onsager-critical}
+\end{equation}
+This is the same condition that we found with the Kramers--Wannier duality in
+Sec.~\ref{sec:kramers-wannier}. So the critical coupling is the
+value~\eqref{eq:ising-Kc}:
+\begin{equation}
+  e^{2K_c}=1+\sqrt2
+  \quad\Longrightarrow\quad
+  K_c=\frac12\ln\big(1+\sqrt2\big)\simeq0.44 .
+\end{equation}
+The duality argument assumed that there is a single transition. The exact
+solution confirms its result.
+
+\subsection{Entropy, energy and specific heat}
+
+At the critical point the free energy $G$ itself is finite and continuous. To
+find the singularity we must look at the derivatives of $G$. From
+$G(T,N,h=0)$ we get the entropy and the internal energy, at fixed $N$ and at
+$h=0$:
+\begin{equation}
+  S=-\Big(\frac{\partial G}{\partial T}\Big)_N ,\qquad
+  E=-\Big(\frac{\partial\ln Z}{\partial\beta}\Big)_N
+  =\Big(\frac{\partial(\beta G)}{\partial\beta}\Big)_N .
+  \label{eq:onsager-S-E}
+\end{equation}
+In the last step we used $\ln Z=-\beta G$. From Eq.~\eqref{eq:onsager-G} one
+finds exact expressions for $S$ and $E$. They contain elliptic integrals of
+modulus $\kappa$ (Pathria, Sec.~13.4). These expressions are continuous at the
+transition point $\kappa=\kappa_c=1$. The internal energy $E$ has no jump at
+$T_c$, so the transition has no latent heat.
+
+The specific heat at $h=0$ is one more derivative:
+\begin{equation}
+  C_N=\Big(\frac{\partial E}{\partial T}\Big)_N .
+  \label{eq:onsager-CN-definition}
+\end{equation}
+It is also given by elliptic integrals. But now the expression has a
+singularity for $\kappa\to\kappa_c$, that is, for $K\to K_c$ and $T\to T_c$.
+The singularity is logarithmic. With the reduced temperature
+$t=(T-T_c)/T_c$ of Eq.~\eqref{eq:reduced-temperature}, for $t\to0$
+(Pathria, Sec.~13.4),
+\begin{equation}
+  \boxed{C_N\simeq kN\,\big(-0.49\,\ln|t|+\text{const}\big) .}
+  \label{eq:onsager-CN}
+\end{equation}
+Here $k$ is the Boltzmann constant. For $t\to0$ we have $\ln|t|\to-\infty$, so
+$C_N\to+\infty$ on both sides of $T_c$ (Fig.~\ref{fig:onsager-CN}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (-3.2,0)--(3.6,0) node[right] {$t$};
+  \draw[->] (0,-0.3)--(0,3.1) node[above] {$C_N/(kN)$};
+  \draw[accent,very thick,domain=-2.8:-0.012,samples=200]
+    plot (\x,{0.6*ln(1+0.9/abs(\x))});
+  \draw[accent,very thick,domain=0.022:3.1,samples=200]
+    plot (\x,{0.6*ln(1+1.8/\x)});
+  \node[below right] at (0,0) {$T_c$};
+\end{tikzpicture}
+\caption{Specific heat of the two-dimensional Ising model at $h=0$ near the
+critical point (qualitative). It diverges as $-\ln|t|$ on both sides of $T_c$.}
+\label{fig:onsager-CN}
+\end{figure}
+
+The critical index $\alpha$ was defined by $c_V\propto|t|^{-\alpha}$ in
+Eq.~\eqref{eq:critical-indices-gamma-alpha}. A logarithm grows more slowly
+than any power $|t|^{-\alpha}$ with $\alpha>0$. So the index is zero, and we
+write ``log'' to remember the logarithm:
+\begin{equation}
+  \boxed{\alpha_{\text{exact}}=0\quad(\text{log}) .}
+  \label{eq:onsager-alpha}
+\end{equation}
+
+\subsection{Spontaneous magnetization}
+\label{sec:onsager-magnetization}
+
+From now on $M$ is again the magnetization. By
+Eq.~\eqref{eq:ising-magnetization-G},
+\begin{equation}
+  M=-\Big(\frac{\partial G}{\partial h}\Big)_{T,N} .
+\end{equation}
+The free energy~\eqref{eq:onsager-G} is known only at $h=0$, so we cannot
+differentiate it with respect to $h$. To get the spontaneous magnetization we
+must put $h=0$ \emph{after} the derivative. For this we do not need the full
+dependence of $G$ on $h$. The first order in $h$ is enough. This
+calculation can be done exactly. Onsager announced the result in 1949, and
+Yang derived it in detail in 1952:
+\begin{equation}
+  \boxed{M(T,N,h=0)=
+  \begin{cases}
+    N\Big(1-\dfrac1{\sinh^4(2K)}\Big)^{1/8} & T<T_c ,\\[1.2em]
+    0 & T\geq T_c .
+  \end{cases}}
+  \label{eq:onsager-M}
+\end{equation}
+For $T\to0$ we have $K\to\infty$ and $\sinh(2K)\to\infty$, so $M\to N$: all the
+spins are parallel. For $T\to T_c^-$ we have $\sinh(2K)\to1$ by
+Eq.~\eqref{eq:onsager-critical}, so $M\to0$ (Fig.~\ref{fig:onsager-M}).
+By the $\mathbb Z_2$ symmetry (Sec.~\ref{sec:ising-Z2}), below $T_c$ the
+system can also develop the opposite magnetization, $-M$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (0,0)--(5.8,0) node[right] {$T$};
+  \draw[->] (0,0)--(0,2.7) node[above] {$M/N$};
+  \draw[accent,very thick,line join=round] plot coordinates {(4.000,0.000)
+    (4.000,0.060)
+    (4.000,0.120)
+    (4.000,0.180)
+    (4.000,0.241)
+    (4.000,0.301)
+    (4.000,0.361)
+    (4.000,0.421)
+    (4.000,0.481)
+    (4.000,0.541)
+    (4.000,0.602)
+    (4.000,0.662)
+    (4.000,0.722)
+    (4.000,0.782)
+    (3.999,0.842)
+    (3.999,0.902)
+    (3.998,0.963)
+    (3.996,1.023)
+    (3.994,1.083)
+    (3.991,1.143)
+    (3.986,1.202)
+    (3.980,1.262)
+    (3.970,1.321)
+    (3.958,1.381)
+    (3.941,1.439)
+    (3.918,1.497)
+    (3.888,1.554)
+    (3.848,1.611)
+    (3.797,1.665)
+    (3.731,1.718)
+    (3.647,1.769)
+    (3.541,1.817)
+    (3.408,1.861)
+    (3.243,1.900)
+    (3.039,1.935)
+    (2.788,1.962)
+    (2.482,1.982)
+    (2.110,1.994)
+    (1.660,1.999)
+    (1.120,2.000)
+    (0,2.000)};
+  \draw[accent,very thick] (4,0)--(5.4,0);
+  \fill[accent] (4,0) circle (2pt) node[below,black] {$T_c$};
+  \node[left] at (0,2) {$1$};
+\end{tikzpicture}
+\caption{Exact spontaneous magnetization per site of the two-dimensional Ising
+model, Eq.~\eqref{eq:onsager-M}. The curve is almost flat at low temperature
+and drops to zero very fast near $T_c$.}
+\label{fig:onsager-M}
+\end{figure}
+
+\paragraph{Behaviour near the critical point.} We expand
+Eq.~\eqref{eq:onsager-M} for $T$ just below $T_c$, so $t<0$ and $K>K_c$. We
+define the small quantity $\delta=2(K-K_c)$. Then $2K=2K_c+\delta$, and
+\begin{equation}
+  \sinh(2K)=\sinh(2K_c)\cosh\delta+\cosh(2K_c)\sinh\delta .
+\end{equation}
+At the critical point $\sinh(2K_c)=1$, so
+$\cosh^2(2K_c)=1+\sinh^2(2K_c)=2$ and $\cosh(2K_c)=\sqrt2$. To first order in
+$\delta$ we have $\cosh\delta\simeq1$ and $\sinh\delta\simeq\delta$. Then
+\begin{equation}
+  \sinh(2K)\simeq1+\sqrt2\,\delta
+  \quad\Longrightarrow\quad
+  \frac1{\sinh^4(2K)}\simeq1-4\sqrt2\,\delta .
+\end{equation}
+So the bracket in Eq.~\eqref{eq:onsager-M} is
+\begin{equation}
+  1-\frac1{\sinh^4(2K)}\simeq4\sqrt2\,\delta=8\sqrt2\,(K-K_c) .
+  \label{eq:onsager-M-expansion}
+\end{equation}
+Now we write $K-K_c$ with the reduced temperature, at fixed $J$:
+\begin{equation}
+  K-K_c=\frac Jk\Big(\frac1T-\frac1{T_c}\Big)
+  =-\frac J{kT}\,\frac{T-T_c}{T_c}=-K\,t\simeq-K_c\,t .
+\end{equation}
+In the last step we replaced $K$ by $K_c$, because the difference is of higher
+order in $t$. We insert this in Eq.~\eqref{eq:onsager-M-expansion}, and we take
+the power $1/8$:
+\begin{equation}
+  \boxed{M\simeq N\,\big(8\sqrt2\,K_c\big)^{1/8}\,(-t)^{1/8}
+  \simeq1.22\,N\,(-t)^{1/8} .}
+  \label{eq:onsager-M-critical}
+\end{equation}
+We compare with the definition~\eqref{eq:critical-index-beta},
+$M\propto(-t)^\beta$. The critical index of the magnetization is
+\begin{equation}
+  \boxed{\beta_{\text{exact}}=\frac18 .}
+  \label{eq:onsager-beta}
+\end{equation}
+This $\beta$ is the critical index, not $1/kT$.
+
+\paragraph{Susceptibility.} The magnetic susceptibility at zero field is more
+difficult to compute. The calculation was done in the 1970s. Near the critical
+point the result is (Pathria, Sec.~13.4)
+\begin{equation}
+  \chi\propto|t|^{-7/4} .
+\end{equation}
+By Eq.~\eqref{eq:critical-indices-gamma-alpha}, $\chi\propto|t|^{-\gamma}$, so
+\begin{equation}
+  \boxed{\gamma_{\text{exact}}=\frac74 .}
+  \label{eq:onsager-gamma}
+\end{equation}
+
+\section{The mean-field approximation}
+\label{sec:mean-field}
+
+The methods of the previous sections do not describe the Ising model in $d>1$
+with an external field $h$. One very important approach to this problem is
+numerical: the Monte Carlo simulations. Here we use an analytic approach, the
+\emph{mean-field approximation}. It is based on strong approximations, but it
+can be applied to many different models, not only to the Ising model.
+
+For the Ising model, the mean-field results are better when the dimension $d$
+of the lattice is higher. In low dimension the results are only qualitatively
+correct. In $d=2$ the approximation predicts the ferromagnetic transition, but
+its critical indices are quite different from the exact ones. In $d=1$ the
+approximation is wrong also qualitatively. It predicts a second-order
+transition, but the exact solution of Sec.~\ref{sec:ising-1d} has no
+transition.
+
+\subsection{One spin in the average field of the others}
+
+In the mean-field approximation we neglect the fluctuations of the
+magnetization. More precisely, we keep the fluctuations only to linear order.
+This is equivalent to the following recipe. We choose one spin $s_i$, at any
+site $i$. We keep only this spin as a dynamical variable, $s_i=\pm1$. We
+freeze all the other spins to their average value:
+\begin{equation}
+  \langle s_k\rangle=m=\frac MN .
+  \label{eq:mf-average}
+\end{equation}
+Here $m$ is the magnetization per site. By Eq.~\eqref{eq:ising-magnetization},
+$M=\sum_k\langle s_k\rangle$. If the average is the same at every site, then
+$M=Nm$.
+
+The spin $s_i$ interacts only with its nearest neighbours. There are $q$ of
+them, where $q$ is the coordination number of the lattice. Each of them has
+the value $m$. So there are only two configurations, $s_i=+1$ and $s_i=-1$
+(Fig.~\ref{fig:mf-configurations}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \foreach \X in {0,5} {
+    \begin{scope}[shift={(\X,0)}]
+      \draw (-1,0)--(1,0) (0,-1)--(0,1);
+      \node[left] at (-1,0) {$m$}; \node[right] at (1,0) {$m$};
+      \node[above] at (0,1) {$m$}; \node[below] at (0,-1) {$m$};
+    \end{scope}}
+  \draw[fill=white] (0,0) circle (3.5pt);
+  \fill[accent] (5,0) circle (3.5pt);
+  \node[above right] at (0,0) {$s_i=+1$};
+  \node[above right] at (5,0) {$s_i=-1$};
+\end{tikzpicture}
+\caption{The two configurations of the mean-field approximation, for the square
+lattice ($q=4$). The spin $s_i$ is free. Its nearest neighbours are frozen to
+the average value $m$.}
+\label{fig:mf-configurations}
+\end{figure}
+
+In the Hamiltonian~\eqref{eq:ising-hamiltonian} the terms with $s_i$ are
+$-J\sum_js_is_j-hs_i$, where $j$ runs over the $q$ nearest neighbours of $i$.
+We replace each $s_j$ by $m$. The sum gives $q$ equal terms, so the Boltzmann
+weight is
+\begin{equation}
+  e^{\beta J\,qm\,s_i+\beta h\,s_i}=e^{\beta(Jqm+h)\,s_i} .
+  \label{eq:mf-weight}
+\end{equation}
+This is the weight of a single spin in the effective field $Jqm+h$. The
+partition function of the single spin is a sum of two terms:
+\begin{equation}
+  Z_{(i)}=\sum_{s_i=\pm1}e^{\beta(Jqm+h)\,s_i}
+  =2\cosh\big[\beta(Jqm+h)\big] .
+  \label{eq:mf-Z}
+\end{equation}
+
+\subsection{The self-consistency equation}
+
+With the weight~\eqref{eq:mf-weight} we compute the average of $s_i$:
+\begin{equation}
+  \langle s_i\rangle=\frac1{Z_{(i)}}\sum_{s_i=\pm1}s_i\,e^{\beta(Jqm+h)\,s_i}
+  =\frac{e^{\beta(Jqm+h)}-e^{-\beta(Jqm+h)}}{Z_{(i)}}
+  =\frac{2\sinh[\beta(Jqm+h)]}{2\cosh[\beta(Jqm+h)]} .
+\end{equation}
+In the last step we used Eq.~\eqref{eq:mf-Z}. So
+\begin{equation}
+  \langle s_i\rangle=\tanh\big[\beta(Jqm+h)\big] .
+  \label{eq:mf-average-si}
+\end{equation}
+But the site $i$ is not special. We chose it freely among all the sites. So
+the average of $s_i$ must be equal to the average $m$ of the other spins,
+Eq.~\eqref{eq:mf-average}. The condition $\langle s_i\rangle=m$ gives the
+\emph{mean-field equation}, or \emph{self-consistency equation}:
+\begin{equation}
+  \boxed{m=\tanh\big[\beta(Jqm+h)\big] .}
+  \label{eq:mf-self-consistency}
+\end{equation}
+The unknown $m$ appears on both sides. The equation is transcendental, so we
+cannot solve it for $m$ in closed form. It determines the possible values of
+$m$ for given $\beta$, $h$ and $J$. We can solve it numerically or
+graphically.
+
+\subsection{Graphical solution}
+
+We call $x$ the argument of the hyperbolic tangent:
+\begin{equation}
+  x=\beta Jq\,m+\beta h
+  \quad\Longleftrightarrow\quad
+  m=\frac{x-\beta h}{\beta Jq} .
+  \label{eq:mf-x}
+\end{equation}
+Then Eq.~\eqref{eq:mf-self-consistency} becomes
+\begin{equation}
+  \frac{x-\beta h}{\beta Jq}=\tanh x .
+  \label{eq:mf-graphical}
+\end{equation}
+So the solutions are the intersections of two curves in the $(x,y)$ plane:
+\begin{equation}
+  y=\tanh x ,\qquad y=\frac{x-\beta h}{\beta Jq} .
+  \label{eq:mf-curves}
+\end{equation}
+The second curve is a straight line with slope $1/(\beta Jq)$. At an
+intersection the height $y$ is the value of $m$. We also need the slope of
+$\tanh x$ at the origin:
+\begin{equation}
+  \frac{d}{dx}\tanh x=\frac1{\cosh^2x}
+  \quad\Longrightarrow\quad
+  \frac{d\tanh x}{dx}\bigg|_{x=0}=1 .
+  \label{eq:mf-slope}
+\end{equation}
+
+\subsection{Zero field: spontaneous magnetization}
+
+At $h=0$ the straight line is $y=x/(\beta Jq)$, and it goes through the
+origin. So $x=0$, that is $m=0$, is always a solution. Whether there are
+other solutions depends on the slope of the line, compared with the slope $1$
+of $\tanh x$ at the origin (Fig.~\ref{fig:mf-zero-field}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \begin{scope}
+    \draw[->] (-3,0)--(3.2,0) node[right] {$x$};
+    \draw[->] (0,-1.9)--(0,2.1) node[above] {$y$};
+    \draw[dashed,gray] (-3,1.4)--(3,1.4) (-3,-1.4)--(3,-1.4);
+    \draw[accent,very thick,domain=-3:3,samples=100] plot (\x,{1.4*tanh(\x)});
+    \draw[ochrehl,thick] (-0.65,-1.82)--(0.65,1.82)
+      node[above right] {$\dfrac x{\beta Jq}$};
+    \fill (0,0) circle (2pt);
+    \node[accent,below] at (2.4,1.3) {$\tanh x$};
+    \node[align=center] at (0,-2.6) {$\dfrac1{\beta Jq}>1$: only $m=0$};
+  \end{scope}
+  \begin{scope}[shift={(7.9,0)}]
+    \draw[->] (-3,0)--(3.2,0) node[right] {$x$};
+    \draw[->] (0,-1.9)--(0,2.1) node[above] {$y$};
+    \draw[dashed,gray] (-3,1.4)--(3,1.4) (-3,-1.4)--(3,-1.4);
+    \draw[accent,very thick,domain=-3:3,samples=100] plot (\x,{1.4*tanh(\x)});
+    \draw[ochrehl,thick] (-2.6,-1.82)--(2.6,1.82)
+      node[above] {$\dfrac x{\beta Jq}$};
+    \draw[dashed] (1.915,1.3405)--(0,1.3405) node[left,yshift=-3pt] {$m$};
+    \fill (0,0) circle (2pt);
+    \fill (1.915,1.3405) circle (2pt) (-1.915,-1.3405) circle (2pt);
+    \node[accent,below] at (2.5,1.15) {$\tanh x$};
+    \draw[->] (1.2,-0.75) node[below] {unstable}--(0.1,-0.08);
+    \node[align=center] at (0,-2.6) {$\dfrac1{\beta Jq}<1$: also $m\neq0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Graphical solution of the mean-field equation at $h=0$, drawn for
+$\beta Jq=\frac12$ (left) and $\beta Jq=2$ (right). The dashed horizontal lines
+are $y=\pm1$.}
+\label{fig:mf-zero-field}
+\end{figure}
+
+\paragraph{High temperature.} Take $1/(\beta Jq)>1$, that is,
+$K=\beta J<1/q$. The line starts from the origin steeper than $\tanh x$.
+By Eq.~\eqref{eq:mf-slope} the slope of $\tanh x$ is never larger than $1$. So
+the two curves meet only at $x=0$. The only solution is
+\begin{equation}
+  \boxed{m=0 .}
+\end{equation}
+There is no spontaneous magnetization. The system is in the symmetric phase.
+
+\paragraph{Low temperature.} Take $1/(\beta Jq)<1$, that is,
+$K=\beta J>1/q$. Near the origin, for $x>0$, the line is now below
+$\tanh x$. But $\tanh x$ is always smaller than $1$, and the line grows without
+limit. So the line must cross $\tanh x$ at some $x>0$. Both functions are odd,
+so there is also a crossing at $-x$. There are two solutions with
+\begin{equation}
+  \boxed{m\neq0 ,}
+\end{equation}
+with opposite signs. These two solutions are stable, and the solution $m=0$ is
+unstable. So there is a spontaneous magnetization. The system is in the
+ordered phase. The two signs correspond to the two directions related by the
+$\mathbb Z_2$ symmetry.
+
+\paragraph{The critical point.} The two phases are separated by the value
+where the two slopes are equal, $\beta_cJq=1$:
+\begin{equation}
+  \boxed{K_c=\beta_cJ=\frac1q
+  \quad\Longleftrightarrow\quad
+  kT_c=\frac1{\beta_c}=Jq .}
+  \label{eq:mf-Kc}
+\end{equation}
+On a hypercubic lattice in $d$ dimensions each site has two nearest neighbours
+in each of the $d$ directions. So $q=2d$, and
+\begin{equation}
+  K_c=\frac1{2d} .
+  \label{eq:mf-Kc-hypercubic}
+\end{equation}
+Table~\ref{tab:mf-Kc} compares this value with the exact or numerical value of
+$K_c$.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}cll@{}}
+\toprule
+$d$ & $K_c$, mean field & $K_c$, exact or Monte Carlo\\
+\midrule
+$1$ & $1/2=0.5$ & $\infty$ (exact: no transition)\\
+$2$ & $1/4=0.25$ & $\frac12\ln(1+\sqrt2)\simeq0.44$ (exact)\\
+$3$ & $1/6\simeq0.167$ & $0.221$ (Monte Carlo)\\
+$4$ & $1/8=0.125$ & $0.149$ (Monte Carlo)\\
+\bottomrule
+\end{tabular}
+\caption{Critical coupling of the Ising model on hypercubic lattices.}
+\label{tab:mf-Kc}
+\end{table}
+
+In $d=1$ the mean-field value is completely wrong, because there is no
+transition. When $d$ grows, the mean-field value gets closer to the correct
+value. In high dimension each spin has many nearest neighbours, and replacing
+them by their average is a better approximation.
+
+\subsection{Non-zero field: induced magnetization}
+
+Now we take $h>0$. The line in Eq.~\eqref{eq:mf-curves} can be written as
+\begin{equation}
+  y=\frac x{\beta Jq}-\frac h{Jq} .
+  \label{eq:mf-line-h}
+\end{equation}
+The slope is the same as before, but the line is shifted down by $h/(Jq)$. It
+crosses the $x$ axis at $x=\beta h>0$ (Fig.~\ref{fig:mf-field}). At this point
+the line is at $y=0$, and $\tanh x$ is positive. For large $x$ the line is above
+$\tanh x$. So there is always an intersection with $x>\beta h$, and its height
+is $m>0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \draw[->] (-3.2,0)--(3.6,0) node[right] {$x$};
+  \draw[->] (0,-2)--(0,2.4) node[above] {$y$};
+  \draw[dashed,gray] (-3.2,1.6)--(3.3,1.6) (-3.2,-1.6)--(3.3,-1.6);
+  \draw[accent,very thick,domain=-3.2:3.2,samples=100] plot (\x,{1.6*tanh(\x)});
+  \draw[ochrehl,thick] (-0.4,-1.8)--(1.5,2)
+    node[above right] {$\dfrac x{\beta Jq}-\dfrac h{Jq}$};
+  \draw[dashed] (1.156,1.312)--(0,1.312) node[left] {$m$};
+  \fill (1.156,1.312) circle (2pt);
+  \fill (0,-1) circle (1.5pt) node[right=3pt,yshift=-5pt] {$-h/(Jq)$};
+  \fill (0.5,0) circle (1.5pt) node[below right] {$\beta h$};
+  \node[accent,below] at (2.7,1.5) {$\tanh x$};
+\end{tikzpicture}
+\caption{Graphical solution of the mean-field equation for $h>0$, drawn for
+$\beta Jq=0.8$ and $\beta h=0.5$. The field shifts the line, and the
+intersection is at $m>0$.}
+\label{fig:mf-field}
+\end{figure}
+
+So the external field induces a magnetization $m>0$. This is called
+\emph{induced magnetization}. Here the $\mathbb Z_2$ symmetry is broken
+\emph{explicitly}: the Hamiltonian~\eqref{eq:ising-hamiltonian} contains the
+term $-h\sum_is_i$, which is not invariant under $\mathbb Z_2$. This is
+different from the spontaneous breaking at $h=0$, where the Hamiltonian is
+invariant and only the state is not. For $h<0$ the situation is the same, with
+the opposite sign: the induced magnetization is $m<0$.
+
+
+%Lezione 26 (seconda parte)
+% Fonti: PDF "lez26 trascinato 2" (appunti del docente pp. 374-378, eqq. 1503-1524, e
+% pagine 37-42 di 07_Modello_di_Ising.md, annotate da Lorenzo), 7 foto della lavagna
+% del 22/12 (11:59-12:29), trascrizione "Via Giovanni Falcone 4 5" (solo correlatori).
+% Non integrato: correlatore per d generico (segnato NO) e correlatore in d=1
+% (non evidenziato, non fatto a lezione).
+
+\section{The mean-field equation near the critical point}
+\label{sec:mf-critical}
+
+The mean-field approximation predicts a phase transition. Now we ask which
+critical indices it predicts, and we compare them with the exact ones.
+
+\subsection{Expansion of the self-consistency equation}
+
+We apply the inverse function $\operatorname{arctanh}$ to both sides of the
+self-consistency equation~\eqref{eq:mf-self-consistency}. By
+Eq.~\eqref{eq:mf-Kc}, $Jq=1/\beta_c$. So
+% CORREZIONE: nell'eq. 1503 del docente manca il fattore m in "beta J q".
+\begin{equation}
+  \operatorname{arctanh}m=\beta Jq\,m+\beta h
+  =\frac\beta{\beta_c}\,m+\beta h .
+  \label{eq:mf-arctanh}
+\end{equation}
+We work near the critical point: $\beta$ is close to $\beta_c$, and $h$ is
+small. The graphical solution shows that in this case the magnetization per
+site $m$ is also small. So we can expand the left-hand side in powers of $m$,
+$\operatorname{arctanh}m=m+\frac{m^3}3+\dots$ On the right-hand side we write
+$\frac\beta{\beta_c}=1+\big(\frac\beta{\beta_c}-1\big)$:
+\begin{equation}
+  \hlb{\cancel{m}}+\frac{m^3}3+\dots=\hlb{\cancel{m}}
+  +\Big(\frac\beta{\beta_c}-1\Big)m+\beta_ch .
+  \label{eq:mf-expansion}
+\end{equation}
+In the last term we replaced $\beta$ by $\beta_c$. We can do this because $h$
+is already small, so the difference $(\beta-\beta_c)h$ is of higher order. The
+bracket is the reduced temperature~\eqref{eq:reduced-temperature}, with the
+opposite sign:
+\begin{equation}
+  \frac\beta{\beta_c}-1=\frac{T_c}T-1=\frac{T_c-T}T
+  \simeq\frac{T_c-T}{T_c}=-t .
+  \label{eq:mf-reduced-temperature}
+\end{equation}
+Here we replaced $T$ by $T_c$ in the denominator, because the difference is of
+higher order in $t$. With $\beta_c=1/(Jq)$, Eq.~\eqref{eq:mf-expansion} becomes
+\begin{equation}
+  \boxed{\frac{m^3}3=-t\,m+\frac h{Jq} .}
+  \label{eq:mf-critical-equation}
+\end{equation}
+This is the mean-field equation near the critical point.
+
+\subsection{Spontaneous magnetization}
+
+We approach the critical point from the ordered phase, $t<0$, and we keep
+$h=0$. We look for the solution with $m\neq0$, so we can divide
+Eq.~\eqref{eq:mf-critical-equation} by $m$:
+\begin{equation}
+  \frac{m^2}3=-t
+  \quad\Longrightarrow\quad
+  \boxed{m\simeq\sqrt3\,(-t)^{1/2} .}
+  \label{eq:mf-m-critical}
+\end{equation}
+We took the positive solution. The solution with the opposite sign also
+exists. We compare with the definition~\eqref{eq:critical-index-beta},
+$M\propto(-t)^\beta$. The critical index of the magnetization is
+\begin{equation}
+  \boxed{\beta_{\text{MF}}=\frac12 .}
+  \label{eq:mf-beta}
+\end{equation}
+This index does not depend on the dimension $d$. The critical
+temperature~\eqref{eq:mf-Kc}, instead, depends on the lattice through $q$.
+
+The correct results depend on $d$. In $d=1$ there is no spontaneous
+magnetization. In $d=2$ the exact index is $\beta_{\text{exact}}=1/8$,
+Eq.~\eqref{eq:onsager-beta}. In $d=3$ the numerical simulations give
+$\beta_{\text{num}}\simeq0.3$. So when $d$ grows from $2$ to $3$, the correct
+index gets closer to the mean-field value $1/2$.
+
+\subsection{Internal energy and specific heat}
+
+We keep $h=0$. In the Hamiltonian~\eqref{eq:ising-hamiltonian-h0} we replace
+each spin by its average, $s_i\to m$. Each link then gives $-Jm^2$. The number
+of links is $L=Nq/2$, Eq.~\eqref{eq:ising-graph-links}. So
+\begin{equation}
+  E=\langle\hat H\rangle=-J\,L\,m^2=-\frac{NJq}2\,m^2 .
+  \label{eq:mf-energy}
+\end{equation}
+In the ordered phase, just below $T_c$, Eq.~\eqref{eq:mf-m-critical} gives
+$m^2=3(-t)$. Then
+\begin{equation}
+  E=-\frac{NJq}2\,3\,(-t)=\frac32\,NJq\,t
+  =\frac32\,N\,\frac{Jq}{T_c}\,(T-T_c) .
+\end{equation}
+By Eq.~\eqref{eq:mf-Kc}, $Jq/T_c=k$. In the symmetric phase $m=0$, so $E=0$.
+Therefore
+\begin{equation}
+  E=
+  \begin{cases}
+    \dfrac32\,kN\,(T-T_c) & T<T_c ,\\[0.8em]
+    0 & T\geq T_c .
+  \end{cases}
+  \label{eq:mf-energy-critical}
+\end{equation}
+The internal energy is continuous at $T_c$. We differentiate it with respect to
+$T$ at fixed $N$, and we get the specific heat near $T_c$:
+\begin{equation}
+  \boxed{C_N=\Big(\frac{\partial E}{\partial T}\Big)_N=
+  \begin{cases}
+    \dfrac32\,kN & T<T_c ,\\[0.8em]
+    0 & T>T_c .
+  \end{cases}}
+  \label{eq:mf-CN}
+\end{equation}
+So the mean-field specific heat is discontinuous at $T_c$: it has a finite
+jump. The exact solution in $d=2$ is different. There the specific heat
+diverges as a logarithm, Eq.~\eqref{eq:onsager-CN}, with index $\alpha=0$.
+
+\subsection{Magnetic susceptibility}
+
+To compute the susceptibility we turn on a small field $h$. The solution of
+Eq.~\eqref{eq:mf-critical-equation} is then close to the solution without
+field. We write
+\begin{equation}
+  m=m_0+\varepsilon ,
+  \label{eq:mf-epsilon}
+\end{equation}
+where $m_0$ is the spontaneous magnetization per site, that is, the solution at
+$h=0$, and $\varepsilon$ is small. By Eq.~\eqref{eq:ising-field}, $h=B\,\mu_B$,
+so $\partial/\partial B=\mu_B\,\partial/\partial h$. The total magnetization is
+$M=Nm$, and $m_0$ does not depend on $h$. So
+\begin{equation}
+  \chi=\frac{\partial M}{\partial B}
+  =N\mu_B\,\frac{\partial m}{\partial h}
+  =N\mu_B\,\frac{\partial\varepsilon}{\partial h} .
+  \label{eq:mf-chi-definition}
+\end{equation}
+
+\paragraph{Ordered phase, $T<T_c$.} We insert Eq.~\eqref{eq:mf-epsilon} in
+Eq.~\eqref{eq:mf-critical-equation}:
+\begin{equation}
+  \frac13\big(\hlb{\cancel{m_0^3}}+3m_0^2\varepsilon+3m_0\varepsilon^2
+  +\varepsilon^3\big)=-t\,(\hlb{\cancel{m_0}}+\varepsilon)+\frac h{Jq} .
+\end{equation}
+The terms in ochre cancel each other, because $m_0$ solves the equation at
+$h=0$: $\frac13m_0^3=-t\,m_0$. We keep only the first order in $\varepsilon$, so
+we drop $\varepsilon^2$ and $\varepsilon^3$:
+\begin{equation}
+  m_0^2\,\varepsilon=-t\,\varepsilon+\frac h{Jq} .
+\end{equation}
+By Eq.~\eqref{eq:mf-m-critical}, $m_0^2=3(-t)$. Then
+\begin{equation}
+  -3t\,\varepsilon=-t\,\varepsilon+\frac h{Jq}
+  \quad\Longrightarrow\quad
+  -2t\,\varepsilon=\frac h{Jq}
+  \quad\Longrightarrow\quad
+  \varepsilon=\frac h{2Jq}\,\frac1{(-t)} .
+  \label{eq:mf-epsilon-ordered}
+\end{equation}
+From Eq.~\eqref{eq:mf-chi-definition},
+\begin{equation}
+  \boxed{\chi=\frac{N\mu_B}{2Jq}\,(-t)^{-1} ,\qquad T<T_c .}
+  \label{eq:mf-chi-ordered}
+\end{equation}
+
+\paragraph{Symmetric phase, $T>T_c$.} Now $m_0=0$, so $m=\varepsilon$ and
+Eq.~\eqref{eq:mf-critical-equation} is
+\begin{equation}
+  \underbrace{\frac{\varepsilon^3}3}_{\text{negligible}}
+  =-t\,\varepsilon+\frac h{Jq}
+  \quad\Longrightarrow\quad
+  \varepsilon=\frac h{Jq}\,\frac1t .
+\end{equation}
+From Eq.~\eqref{eq:mf-chi-definition},
+\begin{equation}
+  \boxed{\chi=\frac{N\mu_B}{Jq}\,t^{-1} ,\qquad T>T_c .}
+  \label{eq:mf-chi-symmetric}
+\end{equation}
+
+On both sides of $T_c$ the susceptibility diverges as $|t|^{-1}$. Only the
+coefficient is different. We compare with $\chi\propto|t|^{-\gamma}$,
+Eq.~\eqref{eq:critical-indices-gamma-alpha}:
+\begin{equation}
+  \boxed{\gamma_{\text{MF}}=1 .}
+  \label{eq:mf-gamma}
+\end{equation}
+The exact value in $d=2$ is $\gamma_{\text{exact}}=7/4$,
+Eq.~\eqref{eq:onsager-gamma}.
+
+\section{Correlators and the fluctuation--response theorem}
+\label{sec:correlators}
+
+\subsection{The connected correlator}
+
+The \emph{correlators} are observables that tell us how much the spins on
+different sites influence each other. They contain important information on the
+model and on its critical behaviour. We consider two sites $i$ and $j$ at
+distance $r$, measured in units of the lattice spacing. Their correlator is
+\begin{equation}
+  \langle s_is_j\rangle .
+  \label{eq:correlator}
+\end{equation}
+When $r\to\infty$ the two spins cannot influence each other. Then the
+correlator factorizes into the product of the two averages. This property is
+called \emph{cluster decomposition}:
+\begin{equation}
+  \langle s_is_j\rangle\;\xrightarrow[\;r\to\infty\;]{}\;
+  \langle s_i\rangle\langle s_j\rangle .
+  \label{eq:cluster-decomposition}
+\end{equation}
+So the product $\langle s_i\rangle\langle s_j\rangle$ is present also when the
+two spins are independent. To see only the influence of one spin on the other,
+we subtract it.
+
+\begin{definitionbox}[Connected correlator]
+The \emph{connected correlator}, or \emph{Green function}, of two spins is
+\begin{equation}
+  \boxed{G_{ij}\equiv\langle s_is_j\rangle_c
+  =\langle s_is_j\rangle-\langle s_i\rangle\langle s_j\rangle .}
+  \label{eq:connected-correlator}
+\end{equation}
+\end{definitionbox}
+
+Here $G_{ij}$ is not the free energy $G$. The same definitions are used in
+quantum field theory. There the field $\phi(x)$ takes the place of the spin
+$s_i$, and the point $x$ takes the place of the site index $i$.
+
+On an infinite lattice, or on a lattice with periodic boundary conditions, all
+the sites are equivalent. So the system is invariant under translations, and
+$G_{ij}$ depends only on the relative position of $i$ and $j$.
+
+\subsection{The generating function}
+
+To compute $G_{ij}$ we introduce an external field that can be different on
+each site. We call $h_m$ the field on the site $m$, and we define
+\begin{equation}
+  j_m=\beta h_m .
+  \label{eq:source}
+\end{equation}
+The quantity $j_m$ is called the \emph{source} of the spin $s_m$, because it
+multiplies $s_m$ in the exponent. It is the analogue of the source $j(x)$ of
+quantum field theory. The partition function with the sources is
+\begin{equation}
+  \boxed{Z(j)=\sum_{\{s_i\}}e^{-\beta\hat H+\sum_kj_ks_k} .}
+  \label{eq:Z-source}
+\end{equation}
+Here $\hat H$ is the Hamiltonian without field,
+Eq.~\eqref{eq:ising-hamiltonian-h0}. So $Z(j=0)$ is the usual partition function
+at zero field. We use the short notation $j\cdot s\equiv\sum_kj_ks_k$. In
+quantum field theory, the sum over the configurations $\{s_i\}$ corresponds to
+the path integral over the fields, and $j\cdot s$ corresponds to the integral
+of $j(x)\,\phi(x)$ over $x$.
+
+\paragraph{First derivative.} We differentiate $\ln Z(j)$ with respect to $j_n$,
+with all the other sources fixed. The derivative of the exponential brings down
+a factor $s_n$:
+\begin{equation}
+  \frac{\partial\ln Z(j)}{\partial j_n}
+  =\frac1Z\,\frac\partial{\partial j_n}\sum_{\{s_i\}}e^{-\beta\hat H+j\cdot s}
+  =\frac1Z\sum_{\{s_i\}}s_n\,e^{-\beta\hat H+j\cdot s}
+  \equiv\langle s_n\rangle_j .
+  \label{eq:source-first-derivative}
+\end{equation}
+The symbol $\langle\cdots\rangle_j$ is the average in the presence of the
+sources.
+
+\paragraph{Second derivative.} Now we differentiate
+Eq.~\eqref{eq:source-first-derivative} with respect to $j_m$. The source $j_m$
+appears in two places: in the exponential and in the factor $1/Z$. So there are
+two terms:
+\begin{equation}
+  \frac{\partial^2\ln Z(j)}{\partial j_m\partial j_n}
+  =\underbrace{\frac1Z\sum_{\{s_i\}}s_ms_n\,e^{-\beta\hat H+j\cdot s}}_{\langle s_ms_n\rangle_j}
+  \;-\;\underbrace{\frac1Z\frac{\partial Z}{\partial j_m}}_{\langle s_m\rangle_j}\;
+  \underbrace{\frac1Z\sum_{\{s_i\}}s_n\,e^{-\beta\hat H+j\cdot s}}_{\langle s_n\rangle_j} .
+\end{equation}
+In the second term we used $\partial(1/Z)/\partial j_m=-\frac1{Z^2}\,\partial
+Z/\partial j_m$, and $\frac1Z\,\partial Z/\partial j_m=\partial\ln Z/\partial
+j_m=\langle s_m\rangle_j$ by Eq.~\eqref{eq:source-first-derivative}. So the
+second derivative is the connected correlator in the presence of the sources:
+\begin{equation}
+  \frac{\partial^2\ln Z(j)}{\partial j_m\partial j_n}
+  =\langle s_ms_n\rangle_j-\langle s_m\rangle_j\langle s_n\rangle_j
+  =\langle s_ms_n\rangle_{c,j} .
+  \label{eq:source-second-derivative}
+\end{equation}
+To get the connected correlator of the model at zero field, we put $j=0$
+\emph{after} the derivatives:
+\begin{equation}
+  \boxed{G_{mn}=\frac{\partial^2\ln Z(j)}{\partial j_m\partial j_n}\bigg|_{j=0} .}
+  \label{eq:correlator-generating}
+\end{equation}
+So $\ln Z(j)$ is the \emph{generating function} of the connected correlators.
+The same holds for the connected correlators of more than two spins: we take one
+derivative for each spin.
+
+\paragraph{The correlator as a response.} By
+Eq.~\eqref{eq:source-first-derivative}, the first derivative
+$\partial\ln Z/\partial j_n$ is $\langle s_n\rangle_j$. So we can write
+Eq.~\eqref{eq:correlator-generating} with only one derivative:
+\begin{equation}
+  \boxed{G_{mn}=\frac{\partial\langle s_n\rangle_j}{\partial j_m}\bigg|_{j=0} .}
+  \label{eq:correlator-response}
+\end{equation}
+This equation has a clear meaning. We change the field $h_m=j_m/\beta$ on the
+site $m$. The average of the spin on a \emph{different} site $n$ changes. The
+connected correlator $G_{mn}$ tells us how much it changes.
+
+\subsection{Susceptibility and correlators}
+
+Now we use this result for the total magnetization,
+Eq.~\eqref{eq:ising-magnetization}. With translation invariance all the
+averages $\langle s_n\rangle$ are equal. We can take for example the site
+$n=1$:
+\begin{equation}
+  M=\Big\langle\sum_ns_n\Big\rangle=N\langle s_1\rangle=Nm .
+  \label{eq:magnetization-translation}
+\end{equation}
+We turn on a constant field $h$, the same on every site. A constant field does
+not break the translation invariance. As in Eq.~\eqref{eq:mf-chi-definition},
+the magnetic susceptibility is
+\begin{equation}
+  \chi=\frac{\partial M}{\partial B}=\mu_B\,\frac{\partial M}{\partial h}
+  =N\mu_B\,\frac{\partial\langle s_1\rangle}{\partial h} .
+  \label{eq:chi-single-spin}
+\end{equation}
+A constant field is a source on every site at the same time:
+\begin{equation}
+  h_n=\frac{j_n}\beta=h\qquad\forall n .
+  \label{eq:constant-source}
+\end{equation}
+So when we change $h$ we change all the sources $j_n=\beta h$ together, with
+$\partial j_n/\partial h=\beta$. By the chain rule,
+\begin{equation}
+  \frac{\partial\langle s_1\rangle}{\partial h}
+  =\sum_n\frac{\partial j_n}{\partial h}\,
+  \frac{\partial\langle s_1\rangle_j}{\partial j_n}\bigg|_{h_n=h}
+  =\beta\sum_n\frac{\partial\langle s_1\rangle_j}{\partial j_n}\bigg|_{h_n=h} .
+\end{equation}
+Each derivative is a connected correlator, by
+Eq.~\eqref{eq:source-second-derivative}. Here $G_{1n}$ is computed in the
+presence of the constant field $h$. For $h\to0$ it is the
+correlator~\eqref{eq:correlator-response}. We insert this in
+Eq.~\eqref{eq:chi-single-spin}:
+\begin{equation}
+  \boxed{\chi=N\mu_B\,\beta\sum_nG_{1n} .}
+  \label{eq:chi-correlators}
+\end{equation}
+So the spin $s_1$ responds to the field on its own site and also to the field
+on all the other sites. The susceptibility is the sum of all these responses.
+
+\paragraph{Long-range correlations.} The correlator $G_{1n}$ is substantially
+different from zero only if the spins $s_1$ and $s_n$ are correlated. So the sum
+$\sum_nG_{1n}$ measures how many spins are correlated with $s_1$. By translation
+invariance the same holds for any other spin.
+
+Near the critical point the susceptibility $\chi$ diverges,
+Eq.~\eqref{eq:critical-indices-gamma-alpha}. By Eq.~\eqref{eq:chi-correlators}
+this means that more and more spins become correlated with each other. The
+typical distance between correlated spins is called the \emph{correlation
+length}. At the critical point the correlation length diverges. The interaction
+is local, because it connects only nearest neighbours. But at the transition
+each spin feels the effect of spins that are very far away. So a divergence of
+$\chi$ is the sign of \emph{long-range correlations}. This happens in
+second-order transitions.
+
+\subsection{The fluctuation--response theorem}
+
+The susceptibility is also related to the fluctuations of the magnetization. By
+translation invariance the sum $\sum_nG_{kn}$ is the same for every site $k$. So
+$N$ times the sum with $k=1$ is equal to the sum over all $k$:
+\begin{equation}
+  N\sum_nG_{1n}=\sum_{k,n}G_{kn} .
+  \label{eq:correlator-double-sum}
+\end{equation}
+We insert the definition~\eqref{eq:connected-correlator} of the connected
+correlator:
+\begin{equation}
+  \sum_{k,n}G_{kn}
+  =\sum_{k,n}\langle s_ks_n\rangle-\sum_{k,n}\langle s_k\rangle\langle s_n\rangle
+  =\Big\langle\Big(\sum_ns_n\Big)^2\Big\rangle-\Big\langle\sum_ns_n\Big\rangle^2
+  \equiv\sigma_M^2 .
+  \label{eq:magnetization-variance}
+\end{equation}
+In the second step we used $\sum_{k,n}s_ks_n=\big(\sum_ns_n\big)^2$. The result
+is the variance $\sigma_M^2$ of the observable $\sum_ns_n$, whose average is the
+magnetization $M$. With Eqs.~\eqref{eq:chi-correlators} and
+\eqref{eq:correlator-double-sum} we get the \emph{fluctuation--response
+theorem} for the magnetization:
+\begin{equation}
+  \boxed{\chi=\mu_B\,\beta\,\sigma_M^2=\frac{\mu_B}{kT}\,\sigma_M^2 .}
+  \label{eq:fluctuation-response}
+\end{equation}
+
+The left-hand side is the \emph{response} of the system to a change of the
+external field. The right-hand side is the size of the \emph{spontaneous
+fluctuations} of the magnetization. So a system with larger spontaneous
+fluctuations responds more strongly to a change of the external field. At the
+critical point $\chi$ diverges, so the fluctuations of the magnetization diverge
+too.
+
 \appendix
 \chapter{The saddle-point method}
 \markboth{The saddle-point method}{The saddle-point method}
