@@ -4351,12 +4351,81 @@ The factors in Eq.~\eqref{eq:binary-liouville-relative-coordinates}
 follow from defining $\mathbf p$ as the \emph{full} momentum difference
 in Eq.~\eqref{eq:collision-centre-relative-variables}.
 
+% Added 2026-12-27 at Lorenzo's request: two-particle Hamiltonian and proof of
+% df_2/dt=0. Not in the lecture sources in this form. The displays are
+% unnumbered on purpose, so that the equation numbers do not change.
 \subsection{Following a scattering trajectory}
 
-In the centre-of-mass frame, $\mathbf P=0$. On the short collision
-scale, we also neglect the slow dependence on $\mathbf R$.
-Equation~\eqref{eq:binary-liouville-relative-coordinates} then states
-that $f_2$ is transported along the relative classical trajectories.
+During a binary collision, only particles 1 and 2 interact. Their motion
+is given by the Hamiltonian~\eqref{eq:pair-interaction-gas-hamiltonian}
+with $N=2$:
+\begin{equation*}
+  H=\frac{\mathbf p_1^2}{2m}+\frac{\mathbf p_2^2}{2m}
+    +\Phi(|\mathbf q_2-\mathbf q_1|).
+\end{equation*}
+Hamilton's equations for the two particles are
+\begin{equation*}
+  \begin{aligned}
+    \dot{\mathbf q}_1&=\nabla_{\mathbf p_1}H=\frac{\mathbf p_1}{m},&\qquad
+    \dot{\mathbf p}_1&=-\nabla_{\mathbf q_1}\Phi=\mathbf k_{12},\\
+    \dot{\mathbf q}_2&=\nabla_{\mathbf p_2}H=\frac{\mathbf p_2}{m},&\qquad
+    \dot{\mathbf p}_2&=-\nabla_{\mathbf q_2}\Phi=\mathbf k_{21}.
+  \end{aligned}
+\end{equation*}
+Here $\mathbf k_{12}$ is the force on particle 1 due to particle 2. The
+force on particle 2 is opposite, $\mathbf k_{21}=-\mathbf k_{12}$, by
+Eq.~\eqref{eq:pair-force-definition}. Now differentiate
+$\mathbf r=\mathbf q_2-\mathbf q_1$ and $\mathbf p=\mathbf p_2-\mathbf p_1$
+with respect to time, and write $\mathbf k(\mathbf r)=\mathbf k_{12}$:
+\begin{equation*}
+  \begin{aligned}
+    \dot{\mathbf r}&=\dot{\mathbf q}_2-\dot{\mathbf q}_1
+      =\frac{\mathbf p_2-\mathbf p_1}{m}
+      =\hl{\frac{\mathbf p}{m}},\\
+    \dot{\mathbf p}&=\dot{\mathbf p}_2-\dot{\mathbf p}_1
+      =\underbrace{\mathbf k_{21}}_{-\mathbf k_{12}}-\mathbf k_{12}
+      =\hl{-2\mathbf k(\mathbf r)}.
+  \end{aligned}
+\end{equation*}
+The factor 2 appears because the two momenta change by opposite amounts.
+Their difference therefore changes by twice the amount of each one.
+
+In the centre-of-mass frame, $\mathbf P=0$. This value does not change
+during the collision, because
+$\dot{\mathbf P}=\mathbf k_{12}+\mathbf k_{21}=0$. On the short collision
+scale, we also neglect the slow dependence on $\mathbf R$. Then $f_2$
+depends only on $\mathbf r$, $\mathbf p$ and $t$, and
+Eq.~\eqref{eq:binary-liouville-relative-coordinates} becomes
+\begin{equation*}
+  \frac{\partial f_2}{\partial t}
+    +\frac{\mathbf p}{m}\cdot\nabla_{\mathbf r}f_2
+    -2\mathbf k(\mathbf r)\cdot\nabla_{\mathbf p}f_2=0.
+\end{equation*}
+
+We now show that $f_2$ is constant along the relative trajectory. Let
+$\mathbf r(t)$ and $\mathbf p(t)$ be a solution of Hamilton's equations,
+and evaluate $f_2$ at $(\mathbf r(t),\mathbf p(t);t)$. The chain rule
+gives the total time derivative. Then we insert the values of
+$\dot{\mathbf r}$ and $\dot{\mathbf p}$ found above:
+\begin{equation*}
+  \begin{aligned}
+    \frac{\mathrm df_2}{\mathrm dt}
+      &=\frac{\partial f_2}{\partial t}
+        +\dot{\mathbf r}\cdot\nabla_{\mathbf r}f_2
+        +\dot{\mathbf p}\cdot\nabla_{\mathbf p}f_2\\
+      &=\underbrace{\frac{\partial f_2}{\partial t}
+        +\hl{\frac{\mathbf p}{m}}\cdot\nabla_{\mathbf r}f_2
+        \hl{{}-2\mathbf k(\mathbf r)}\cdot\nabla_{\mathbf p}f_2}_{
+          \text{left-hand side of the pair equation}}
+      =0.
+  \end{aligned}
+\end{equation*}
+The last line is the left-hand side of the pair equation, so it is zero.
+This means that $f_2$ has the same value at two successive points of the
+trajectory. After a time $\mathrm dt$, the pair has moved from
+$(\mathbf r,\mathbf p)$ to
+$(\mathbf r+\dot{\mathbf r}\,\mathrm dt,
+  \mathbf p+\dot{\mathbf p}\,\mathrm dt)$.
 To first order in $\mathrm dt$,
 \begin{equation}
   f_2\left(\mathbf r+\frac{\mathbf p}{m}\mathrm dt,
@@ -4365,10 +4434,21 @@ To first order in $\mathrm dt$,
     =f_2(\mathbf r,\mathbf p;t)+O(\mathrm dt^2).
   \label{eq:binary-distribution-characteristics}
 \end{equation}
-Indeed, Hamilton's equations give
-$\dot{\mathbf r}=(\mathbf p_2-\mathbf p_1)/m$ and
-$\dot{\mathbf p}=\mathbf k_{21}-\mathbf k_{12}=-2\mathbf k_{12}$,
-using Eq.~\eqref{eq:pair-force-definition}.
+
+\begin{remarkbox}[Two different derivatives]
+The result $\mathrm df_2/\mathrm dt=0$ is not exact. The exact
+equation~\eqref{eq:second-kinetic-hierarchy-equation} has a term with
+$f_3$ on the right. We neglected this term for a dilute gas, and we
+obtained Eq.~\eqref{eq:binary-pair-liouville-equation}. The zero comes
+from this approximation.
+
+The result also does not mean that $\partial f_2/\partial t=0$. The total
+derivative $\mathrm df_2/\mathrm dt$ follows the moving pair. The partial
+derivative $\partial f_2/\partial t$ is taken at fixed $\mathbf r$ and
+$\mathbf p$. Neglecting $\partial f_2/\partial t$ is an additional
+assumption, the quasi-stationary one, and we make it only in the next
+subsection.
+\end{remarkbox}
 
 Outside $r_0$, the force is zero and the relative trajectory is straight.
 The impact parameter $b$ is the perpendicular distance between the
