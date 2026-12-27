@@ -4492,16 +4492,24 @@ outgoing flux along the trajectories. The boundary values are linked
 by the scattering dynamics even though the force vanishes outside the
 interaction region.
 
+% Rewritten 2026-12-27 at Lorenzo's request, for clarity. Same results and
+% same numbered equations as before; the added displays are unnumbered.
 \subsection{From the interaction volume to its boundary}
 
-Because the collision is short compared with the evolution of $f_1$,
-we treat the pair scattering as quasi-stationary at fixed slow
-one-particle conditions. Thus, in the interaction region, the explicit
-time derivative in Eq.~\eqref{eq:binary-pair-liouville-equation}
-is neglected relative to the rapid pair dynamics. This approximation
-does not set the slow time derivative of $f_1$ to zero.
+The collision term in Eq.~\eqref{eq:first-kinetic-hierarchy-equation}
+contains $f_2$ inside the interaction region, $|\mathbf r|<r_0$. There the
+two particles are correlated, so we cannot replace $f_2$ by a product
+$f_1f_1$. The aim of this subsection is to rewrite the collision term
+using only the values of $f_2$ on the boundary of the region. On the
+boundary we can use molecular chaos, if we apply it to pairs that have
+not collided yet.
 
-The pair equation then gives
+First we use the pair equation to replace the force term with position
+derivatives. The collision is short compared with the evolution of $f_1$.
+During the collision we therefore treat $f_2$ as stationary, and we neglect
+$\partial f_2/\partial t$ in Eq.~\eqref{eq:binary-pair-liouville-equation}.
+This does not mean that $\partial f_1/\partial t$ is zero: $f_1$ still
+changes, but slowly. The pair equation gives
 \begin{equation}
   \mathbf k_{12}\cdot
        (\nabla_{\mathbf p_1}-\nabla_{\mathbf p_2})f_2
@@ -4509,30 +4517,42 @@ The pair equation then gives
                +\frac{\mathbf p_2}{m}\cdot\nabla_{\mathbf q_2}\right)f_2.
   \label{eq:quasistationary-pair-force-streaming}
 \end{equation}
-Inside the integral over $\mathbf p_2$, the added derivative
-$\mathbf k_{12}\cdot\nabla_{\mathbf p_2}f_2$ integrates to zero.
-The force is independent of momentum and the momentum boundary values
-vanish, as in Eq.~\eqref{eq:bbgky-mixed-momentum-boundary-term}.
-Consequently, Eq.~\eqref{eq:first-kinetic-hierarchy-equation} becomes
+
+The left-hand side contains the difference
+$\nabla_{\mathbf p_1}-\nabla_{\mathbf p_2}$, but the collision term
+contains only $\nabla_{\mathbf p_1}$. To use
+Eq.~\eqref{eq:quasistationary-pair-force-streaming}, we need to add the term
+with $\nabla_{\mathbf p_2}$. We can add it because its integral over
+$\mathbf p_2$ is zero:
+\begin{equation*}
+  \int\mathrm d^3p_2\,\mathbf k_{12}\cdot\nabla_{\mathbf p_2}f_2
+    =\mathbf k_{12}\cdot\int\mathrm d^3p_2\,\nabla_{\mathbf p_2}f_2=0.
+\end{equation*}
+The force does not depend on $\mathbf p_2$, and $f_2$ vanishes at infinite
+momentum, as in Eq.~\eqref{eq:bbgky-mixed-momentum-boundary-term}. The
+collision term becomes
 \begin{align}
   \left(\frac{\partial f_1}{\partial t}\right)_{\mathrm{coll}}
     &=-\int_{|\mathbf r|<r_0}\mathrm d\mu_2\,
         \mathbf k_{12}\cdot
-          (\nabla_{\mathbf p_1}-\nabla_{\mathbf p_2})f_2\notag\\
+          (\nabla_{\mathbf p_1}\hlb{{}-\nabla_{\mathbf p_2}})f_2\notag\\
     &\simeq\int\mathrm d^3p_2\int_{|\mathbf r|<r_0}\mathrm d^3r\,
-       \left(\frac{\mathbf P}{2m}\cdot\nabla_{\mathbf R}
+       \left(\hlb{\frac{\mathbf P}{2m}\cdot\nabla_{\mathbf R}}
             +\frac{\mathbf p}{m}\cdot\nabla_{\mathbf r}\right)f_2.
   \label{eq:collision-integral-streaming-form}
 \end{align}
-Here $\mathbf q_1$ is held fixed, so
-$\mathrm d^3q_2=\mathrm d^3r$. The last line uses
-Eqs.~\eqref{eq:quasistationary-pair-force-streaming} and
-\eqref{eq:binary-relative-operators}.
+In the second line we used
+Eq.~\eqref{eq:quasistationary-pair-force-streaming}, and then
+Eq.~\eqref{eq:binary-relative-operators} to pass to the relative variables.
+The position $\mathbf q_1$ is fixed, so $\mathrm d^3q_2=\mathrm d^3r$. The
+force no longer appears.
 
-Neglect the variation with $\mathbf R$ on the collision scale. For
-fixed momenta, choose the longitudinal coordinate $x$ along
-$\mathbf p=\mathbf p_2-\mathbf p_1$, and use polar coordinates
-$(b,\phi)$ in the perpendicular plane. Then
+Now we do the integral over $\mathbf r$. We neglect the term with
+$\nabla_{\mathbf R}$, because $f_2$ varies little with $\mathbf R$ on the
+collision scale. The momenta $\mathbf p_1$ and $\mathbf p_2$ are fixed
+during this integral. We choose the $x$ axis along
+$\mathbf p=\mathbf p_2-\mathbf p_1$, and polar coordinates $(b,\phi)$ in the
+plane perpendicular to $\mathbf p$. Then
 \begin{equation}
   \frac{\mathbf p}{m}\cdot\nabla_{\mathbf r}f_2
       =g\frac{\partial f_2}{\partial x},\qquad
@@ -4541,9 +4561,14 @@ $(b,\phi)$ in the perpendicular plane. Then
   \mathrm d^3r=b\,\mathrm db\,\mathrm d\phi\,\mathrm dx.
   \label{eq:collision-cylindrical-coordinates}
 \end{equation}
-For each transverse position, the longitudinal integral runs between
-the two boundary points $x_-$ and $x_+$. Integrating the derivative in
-Eq.~\eqref{eq:collision-integral-streaming-form} gives
+For fixed $b$ and $\phi$, the line parallel to $x$ enters the interaction
+region at $x_-$ and leaves it at $x_+$. The integrand is a derivative with
+respect to $x$, so its integral is a difference of boundary values:
+\begin{equation*}
+  \int_{x_-}^{x_+}\mathrm dx\,\frac{\partial f_2}{\partial x}
+    =f_2(x_+)-f_2(x_-).
+\end{equation*}
+Equation~\eqref{eq:collision-integral-streaming-form} becomes
 \begin{equation}
   \left(\frac{\partial f_1}{\partial t}\right)_{\mathrm{coll}}
     \simeq\int\mathrm d^3p_2\,g
@@ -4551,26 +4576,63 @@ Eq.~\eqref{eq:collision-integral-streaming-form} gives
        \big[f_2(x_+)-f_2(x_-)\big].
   \label{eq:collision-integral-boundary-form}
 \end{equation}
-This step replaces an integral through the region where the particles
-interact by values at its boundary.
+Both values of $f_2$ are taken at the same momenta $\mathbf p_1$ and
+$\mathbf p_2$. The two boundary points, however, describe two different
+situations.
 
-The incoming value is factorized using
-Eq.~\eqref{eq:molecular-chaos-factorization}. To evaluate the other
-boundary value at fixed momenta, follow the binary trajectory back to
-its incoming state and apply the same assumption there. Reversibility
-allows the gain term to be labelled by the inverse collision. The result
-is expressed with the products
+At $x_-$ the relative momentum $\mathbf p$ points into the region. The pair
+is about to collide, and the two particles are not correlated yet. We can
+use molecular chaos, Eq.~\eqref{eq:molecular-chaos-factorization}, directly:
+\begin{equation*}
+  f_2(x_-)=f_1(\mathbf q,\mathbf p_1;t)\,f_1(\mathbf q,\mathbf p_2;t).
+\end{equation*}
+We use the same position $\mathbf q$ for both particles, because $f_1$
+varies little over a distance of order $r_0$.
+
+At $x_+$ the relative momentum $\mathbf p$ points out of the region. The
+pair has just collided, and $\mathbf p_1$ and $\mathbf p_2$ are its momenta
+\emph{after} the collision. The collision has correlated the two particles,
+so we cannot use molecular chaos at $x_+$. Instead, we follow the trajectory
+of this pair back in time, to the point where it entered the region. Call
+$\mathbf p'_1$ and $\mathbf p'_2$ the momenta of the pair at that point,
+\emph{before} the collision. They are determined by $\mathbf p_1$,
+$\mathbf p_2$, $b$ and $\phi$. By
+Eq.~\eqref{eq:binary-distribution-characteristics}, $f_2$ is constant along
+the trajectory, so $f_2(x_+)$ is equal to the value of $f_2$ at the entry
+point. At the entry point the particles have not collided yet, and there we
+can use molecular chaos:
+\begin{equation*}
+  f_2(x_+)
+    \underbrace{{}={}}_{\substack{\text{$f_2$ constant along}\\
+                         \text{the trajectory}}}
+  f_2\big|_{\text{entry},\,\mathbf p'_1,\mathbf p'_2}
+    \underbrace{{}={}}_{\substack{\text{molecular chaos}\\
+                         \text{before the collision}}}
+  f_1(\mathbf q,\mathbf p'_1;t)\,f_1(\mathbf q,\mathbf p'_2;t).
+\end{equation*}
+The collision is short, so we use the same time $t$ in $f_1$ before and
+after it. The two boundary values are therefore
 \begin{equation}
-  f_1(\mathbf q,\mathbf p_1;t)f_1(\mathbf q,\mathbf p_2;t),\qquad
-  f_1(\mathbf q,\mathbf p'_1;t)f_1(\mathbf q,\mathbf p'_2;t).
+  \begin{aligned}
+    f_2(x_-)&=\hl{f_1(\mathbf q,\mathbf p_1;t)\,f_1(\mathbf q,\mathbf p_2;t)},\\
+    f_2(x_+)&=\hl{f_1(\mathbf q,\mathbf p'_1;t)\,f_1(\mathbf q,\mathbf p'_2;t)}.
+  \end{aligned}
   \label{eq:collision-factorized-boundary-products}
 \end{equation}
-The primed and unprimed pairs are connected by the same reversible
-scattering process. Both factors are evaluated at the same coarse
-position $\mathbf q$, because $f_1$ varies little across a distance
-of order $r_0$. This construction uses factorization for incoming
-states; it does not require that an actual outgoing pair has lost the
-correlations produced by its collision.
+Molecular chaos is used twice, and both times before a collision. It is
+never used for a pair that has just collided.
+
+\begin{remarkbox}[The meaning of the primes]
+In Fig.~\ref{fig:binary-relative-scattering}, $\mathbf p'$ is the relative
+momentum \emph{after} the collision. In $f_2(x_+)$, the primed momenta are
+those \emph{before} the collision. The two uses agree because the binary
+dynamics is reversible. If a collision takes
+$(\mathbf p'_1,\mathbf p'_2)$ to $(\mathbf p_1,\mathbf p_2)$, the inverse
+collision takes $(\mathbf p_1,\mathbf p_2)$ to
+$(\mathbf p'_1,\mathbf p'_2)$, with the same cross-section. We can thus use
+one cross-section for both terms. Reversibility is not needed to obtain
+the factorized form of $f_2(x_+)$.
+\end{remarkbox}
 
 \subsection{The differential cross-section}
 
