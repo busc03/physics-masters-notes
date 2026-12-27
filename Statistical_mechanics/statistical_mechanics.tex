@@ -4083,26 +4083,43 @@ Insert the pair operator from Eq.~\eqref{eq:streaming-pair-operators}
 into Eq.~\eqref{eq:bbgky-pair-operator-form}. Its two momentum
 derivatives act on the retained particle $i$ and the integrated particle
 $s+1$, respectively. The second contribution vanishes after integration
-by parts:
+by parts. To see this, write the measure $\mathrm d\mu_{s+1}$ as an
+integral over $\mathbf q_{s+1}$ and an integral over $\mathbf p_{s+1}$.
+The force $\mathbf k_{i,s+1}$ depends only on the positions, so it can be
+taken outside the integral over $\mathbf p_{s+1}$:
 \begin{equation}
   \int\mathrm d\mu_{s+1}\,
-    \mathbf k_{i,s+1}\cdot\nabla_{\mathbf p_{s+1}}f_{s+1}=0.
+    \mathbf k_{i,s+1}\cdot\nabla_{\mathbf p_{s+1}}f_{s+1}
+  =\int\mathrm d^3q_{s+1}\,\mathbf k_{i,s+1}\cdot
+    \underbrace{\int\mathrm d^3p_{s+1}\,
+      \nabla_{\mathbf p_{s+1}}f_{s+1}}_{
+      \hlb{\textstyle\left[f_{s+1}\right]_{\mathbf p_{s+1}=-\infty}
+        ^{\mathbf p_{s+1}=+\infty}=0}}
+  =0.
   \label{eq:bbgky-mixed-momentum-boundary-term}
 \end{equation}
-The force is independent of $\mathbf p_{s+1}$, so the integral contains
-only a momentum boundary term. The same boundary assumption used in
-Eq.~\eqref{eq:integrated-liouville-operator-vanishes} sets it to zero.
+The boundary term is meant for each Cartesian component of
+$\mathbf p_{s+1}$: the integral of $\partial f_{s+1}/\partial
+p_{s+1,\alpha}$ over $p_{s+1,\alpha}$, with all other variables held
+fixed, is the difference between the values of $f_{s+1}$ at
+$p_{s+1,\alpha}=+\infty$ and at $p_{s+1,\alpha}=-\infty$. Both values are
+zero, by the same boundary assumption used in
+Eq.~\eqref{eq:integrated-liouville-operator-vanishes}.
 The derivative with respect to $\mathbf p_i$ remains, because that
 momentum is retained rather than integrated.
 
 The resulting \emph{BBGKY hierarchy} is
 \begin{equation}
   \boxed{\begin{aligned}
-    \left(\frac{\partial}{\partial t}+\widehat L_s\right)
-        f_s(1,\ldots,s;t)
-      &=-\sum_{i=1}^{s}\int\mathrm d\mu_{s+1}\,
+    \underbrace{\left(\frac{\partial}{\partial t}+\widehat L_s\right)
+        f_s(1,\ldots,s;t)}_{\substack{
+          \text{the $s$ particles as if isolated,}\\
+          \text{with the interactions between them}}}
+      &=\underbrace{-\sum_{i=1}^{s}\int\mathrm d\mu_{s+1}\,
          \mathbf k_{i,s+1}\cdot\nabla_{\mathbf p_i}
-         f_{s+1}(1,\ldots,s+1;t),\\[-0.2em]
+         f_{s+1}(1,\ldots,s+1;t)}_{\substack{
+          \text{interaction of the other particles}\\
+          \text{(particle $s+1$) with the $s$ particles}}},\\[0.2em]
     &\hspace{2cm}1\le s<N.
   \end{aligned}}
   \label{eq:bbgky-hierarchy}
