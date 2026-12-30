@@ -1390,20 +1390,52 @@ increase in gravitational energy with height.
 
 \subsection{A general potential and partition fluctuations}
 
+% Added 2026-12-30 at Lorenzo's request: explicit steps from the general
+% Legendre transform to the differential of Phi. The added displays are
+% unnumbered, so the equation numbers do not change.
 Choose extensive coordinates $X_1,\ldots,X_n$ and their signed conjugates
-$I_i$. A potential in which the first $r$ extensive variables are retained
-and the remaining ones are Legendre transformed has natural variables
-$X_1,\ldots,X_r,I_{r+1},\ldots,I_n$. Its equilibrium differential, obtained by the Legendre transformation
-in Eq.~\eqref{eq:legendre-transform-general}, is
+$I_i=\partial E/\partial X_i$. The energy depends on all the $X_i$, so its
+differential is
+\begin{equation*}
+  \mathrm dE=\sum_{i=1}^{n}I_i\,\mathrm dX_i.
+\end{equation*}
+We keep the first $r$ extensive variables and we Legendre transform the
+remaining ones. The new potential $\Phi$ has natural variables
+$X_1,\ldots,X_r,I_{r+1},\ldots,I_n$. To build $\Phi$, we apply
+Eq.~\eqref{eq:legendre-transform-general} once for each transformed
+variable, with $x=X_j$ and $y=I_j$. Each transform subtracts one product
+$I_jX_j$:
+\begin{equation*}
+  \Phi=E-\sum_{j=r+1}^{n}I_jX_j.
+\end{equation*}
+Now we differentiate $\Phi$. We use the product rule on each $I_jX_j$, and
+we split the sum in $\mathrm dE$ into the retained variables ($i\leq r$) and
+the transformed ones ($j>r$):
+\begin{align*}
+  \mathrm d\Phi
+    &=\sum_{i=1}^{n}I_i\,\mathrm dX_i
+      -\sum_{j=r+1}^{n}\left(I_j\,\mathrm dX_j+X_j\,\mathrm dI_j\right)\\
+    &=\hl{\sum_{i=1}^{r}I_i\,\mathrm dX_i}
+      +\underbrace{\hlb{\sum_{j=r+1}^{n}I_j\,\mathrm dX_j
+      -\sum_{j=r+1}^{n}I_j\,\mathrm dX_j}}_{=0}
+      \hl{{}-\sum_{j=r+1}^{n}X_j\,\mathrm dI_j}.
+\end{align*}
+The terms in $\mathrm dX_j$ cancel. The equilibrium differential of $\Phi$ is
+therefore
 \begin{equation}
-  \mathrm d\Phi=\sum_{i=1}^{r}I_i\,\mathrm dX_i
-    -\sum_{j=r+1}^{n}X_j\,\mathrm dI_j,
+  \boxed{\mathrm d\Phi=\sum_{i=1}^{r}I_i\,\mathrm dX_i
+    -\sum_{j=r+1}^{n}X_j\,\mathrm dI_j,}
   \quad
   I_i=\frac{\partial\Phi}{\partial X_i},\qquad
   X_j=-\frac{\partial\Phi}{\partial I_j}.
   \label{eq:general-potential-differential}
 \end{equation}
-Other natural variables are held fixed in each derivative. 
+The two derivatives are the coefficients of $\mathrm dX_i$ and
+$\mathrm dI_j$. Other natural variables are held fixed in each derivative.
+For example, transform only $S$ into $T$ and keep $V,N,X$. Then
+$\Phi=E-TS=F$, and the formula gives
+$\mathrm dF=-S\,\mathrm dT-p\,\mathrm dV+\mu\,\mathrm dN+g\,\mathrm dX$.
+This is Eq.~\eqref{eq:helmholtz-differential}.
 
 At fixed total retained extensive variables and fixed imposed intensive
 variables, equilibrium minimizes the total potential. Divide the system
